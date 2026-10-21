@@ -1,0 +1,505 @@
+# PLANS.md — ebd bn'b execution plan (living document)
+
+> **How to use this file.** It is the memory of the build. A fresh thread must be able to resume from it alone.
+> Work through the phases **in order**. A phase is done only when **every gate passes**, the docs are updated, this file is updated and the phase commit is made.
+> Never start a phase while an earlier gate is red.
+> At the end of each phase, update: *Phase status*, *Progress log*, *Decision log*, *Verification matrix*. Add *Open questions* and *Blockers* whenever they come up.
+
+**Universal gates.** Every phase must also pass these, in addition to its own gates:
+- `npm run lint`
+- `npm test`
+- E2E specs touched so far
+- `npm run test:postman` (cumulative from Phase 0)
+- `npm run build`
+- Multi-phase rows stay partial until complete; no existing test/gate is weakened.
+- the "Definition of done" in `AGENTS.md`
+
+## Phase status
+
+| # | Phase | Priority | Status | Commit |
+|---|---|---|---|---|
+| 0 | Foundation | P0 | ☐ | |
+| 1 | Data layer, read-only listings API, seed, pricing | P0 | ☐ | |
+| 2 | Auth core + listing writes | P0 | ☐ | |
+| 3 | Guest browsing and search | P0/P1 | ☐ | |
+| 4 | Hosting: wizard, photos, calendar | P0/P1 | ☐ | |
+| 5 | Bookings, payments, cancellations | P0/P1 | ☐ | |
+| 6 | Reviews, wishlists, profiles, account | P0/P1 | ☐ | |
+| 7 | Messaging and notifications | P1 | ☐ | |
+| 8 | Host dashboard and admin console | P0/P1 | ☐ | |
+| 9 | Advanced auth | P1 | ☐ | |
+| 10 | Hardening and QA | P0 | ☐ | |
+| 11 | Deployment and documentation | P0 | ☐ | |
+| 12 | P2 polish (only if 0–11 are all green) | P2 | ☐ | |
+
+---
+
+## Phase 0 — Foundation
+**Goal:** a monorepo where `npm run dev`, `npm test`, `npm run build` and `npm start` all work, with an app shell and the platform plumbing in place.
+**SPEC:** PLT-1, PLT-4 (boot part), §6 shell + tokens, §7 env validation.
+
+**Steps**
+- **Repo and tooling**
+  - Initialize Git and commit approved docs before application implementation.
+  - Postman health/config collection, environments and fresh-memory-server runner.
+  - Working smoke/screenshots for current routes; CI also runs Postman.
+  - Root `package.json` with workspaces `server`, `client`, `shared` and working Phase 0 commands; seed/make-admin arrive in Phase 1, without stubs.
+  - `.gitignore`, `.env.example` (all §7 vars, commented), ESLint flat config, Prettier.
+  - Vitest configs for `server` and `client`, `playwright.config.js` with a `webServer` that boots dev mode on a fresh memory DB.
+  - GitHub Actions `ci.yml`.
+- **`shared/`:** package skeleton exporting enums (statuses, policies, property and room types, amenities grouped, categories) and the zod schema helpers.
+- **Server**
+  - `app.js` / `server.js` split.
+  - `config/env.js` (zod; dev auto-generates missing secrets with a warning; production fails fast).
+  - `utils/clock.js`.
+  - `AppError` + `errorHandler` + `notFound`.
+  - `validate()`, `originCheck`, helmet with the CSP from §9, pino-http with request id.
+  - Graceful shutdown.
+  - Memory replica set when `MONGODB_URI` is unset (dev/test only), with a loud warning. Auto-seeding/demo-account banner completes in Phase 1; do not claim seed data in Phase 0.
+  - `GET /api/health`, `GET /api/config`.
+  - Production static serving of `client/dist` + SPA fallback (`/{*splat}`).
+- **Client**
+  - Vite with `/api` and `/socket.io` proxy.
+  - Tailwind 4 `@theme` tokens (§6) and Plus Jakarta Sans.
+  - Router structure with route-level lazy loading. Hosting/admin routes get registered in the phase that builds them, never as placeholders.
+  - `ConfigContext` (loads `/api/config`).
+  - `services/apiClient.js` (JSON, error normalisation; refresh logic comes in Phase 2).
+  - Layout: top nav, mobile tab bar, footer.
+  - UI primitives: Button, IconButton, Input, Dialog, Skeleton, EmptyState, ErrorState, Toast.
+  - 404 page.
+- **Docs:** `README.md` skeleton; `docs/*.md` created with headings; `WALKTHROUGH.md` sections L1.7, L1.8, L2.6, L2.7, L2.8, L3.2, L3.5 drafted against the real files.
+
+**Gates (done when)**
+- `npm install` from clean succeeds. `npm run dev` → `GET http://localhost:5173/api/health` returns 200 with `db: "up"` (through the proxy).
+- `npm test` green: health, config, env-validation and clock tests; a Button/Dialog test (focus trap and Esc).
+- `npm run build` then `npm run prod:local` (production mode against a throwaway memory DB with dummy secrets) serves the shell and `/api/health` from a single port.
+- A Playwright smoke spec loads `/`, sees the wordmark, and gets the 404 page on `/nope`; check mobile layout, keyboard dialog focus, config loading/error/retry.
+- Postman health/config passes; production-local smoke passes.
+- Integration rejects missing/bad mutation origins, preserves JSON API 404s, verifies redacted logs and production config failures without secret leakage.
+- **Commit:** `chore(phase-0): monorepo foundation, platform plumbing and app shell`
+
+## Phase 1 — Data layer, read-only listings API, seed, pricing
+**Goal:** realistic data in MongoDB and the Lab 3/4 read contract on Mongoose.
+**SPEC:** LST-1 (reads), §3.1, §3.2 (indexes only), §4 (users, listings, priceOverrides, reservedNights), §8 (users + listings + photos), PLT-4 (auto-seed).
+
+**Steps**
+- **Models:** User (minimal + `toJSON` transform), Listing, PriceOverride, ReservedNight, with every index from §4.
+- **Shared code:** `shared/src/pricing.js` (§3.1) and `utils/dates.js` (night ranges, Fri/Sat detection, timezone-aware helpers), both with table-driven unit tests.
+- **Listing reads:** listing service + controller + routes for `GET /api/listings` (basic `q`, `category`, pagination) and `GET /api/listings/:id` (`400 INVALID_ID` vs `404`).
+- **Seed:** 45 Egyptian + 8 Berlin listings including lab titles, compliant demo credentials, clock-relative dates; seed/auto-seed and make-admin share the promotion service.
+- **Postman:** extend the Phase 0 collection with Listings tests; retain health/config.
+- **Walkthrough:** L1.1, L2.1, L2.2, L2.4, L2.5, L3.6, L3.7, Lab 3/4, and "Lab → project evolution".
+
+**Gates**
+- Pricing tests cover: weekend nights, overrides, the 7- and 28-night thresholds, zero fees and rounding to integer cents.
+- Integration: list (pagination shape `{data,page,limit,total}`), one (200), malformed id (400), missing (404); private fields (`location`, `checkInInstructions`) are absent from public responses.
+- Seed test asserts ≥ 45 listings, 3 demo accounts, and that the lab listings exist by title.
+- newman Listings folder is green.
+- **Commit:** `feat(phase-1): mongoose models, listings read API, deterministic seed, pricing engine`
+
+## Phase 2 — Auth core + listing writes
+**Goal:** secure accounts end to end, and the full Lab 4 CRUD behind auth.
+**SPEC:** AUTH-1…7, LST-1 (writes), PLT-2, email adapter (§7).
+
+**Steps**
+- **Server auth**
+  - Sessions + authTokens models.
+  - Auth service: register, login, lockout, refresh rotation + reuse detection, logout, me, verification, reset.
+  - Middleware: `auth`, `requireVerified`, `requireRole`.
+  - Rate limiters.
+  - Email adapter: SMTP + dev mailbox, plus a base HTML email template.
+  - `/api/dev/mail`.
+- **Listing writes:** CRUD with ownership/allowlists, full booking schema and fixture-backed active-booking deletion guards.
+- **Draft UI:** usable own-draft list/create/edit/delete for verified guests, expanded in Phase 4.
+- **Client**
+  - `AuthContext`, single-flight refresh plus Web Locks cross-tab coordination; one indexed session lookup per request, no cache.
+  - Pages: signup (strength meter), login, verify-email, forgot/reset.
+  - Unverified banner with resend + cooldown.
+  - Guards (`RequireAuth`, `RequireVerified`, `RequireRole`) with redirect-back.
+  - Avatar menu, `/dev/mail` page.
+- **Postman** Auth folder (cookie jar). **Walkthrough:** L3.4 (headers and cookies) + primers on JWT, cookies and bcrypt.
+
+**Gates**
+- Integration covers every AUTH-1…7 criterion, including: identical status/body/`Set-Cookie` for a new vs an existing email at registration; lockout after 5 failures; reuse of a rotated refresh token revokes the family; verification and reset tokens are single-use and expire (clock time travel); reset revokes all sessions.
+- Listing writes: 201/400/401/403/404/409 cases, and mass-assignment attempts (`hostId`, `status`, `ratingSummary`) are ignored.
+- Client tests: refresh single-flight (3 concurrent 401s → 1 refresh call).
+- Revoked access tokens fail immediately; cross-tab refresh avoids false reuse; lean responses leak no private fields.
+- **E2E J1, J8** and draft CRUD green.
+- **Commit:** `feat(phase-2): authentication, email verification, password reset, protected listing CRUD`
+
+## Phase 3 — Guest browsing and search
+**Goal:** a visitor can find a place for their dates and see an exact, trustworthy price.
+**SPEC:** SRCH-1…7, CAL-2, CAL-3, LST-7, LST-9.
+
+**Steps**
+- **Search service:** full filter set, date-availability exclusion (via `reservedNights` + advance notice + booking window + min/max nights), capacity, `bbox` on `publicLocation`, sorts.
+- **Listing endpoints:** destinations/calendar/quote; 3-day visitorHash dedup records; privacy-secret-derived public offset.
+- **Client pages:**
+  - Home: categories + infinite grid.
+  - Search pill: where/when/who.
+  - `/s`: URL-synced filters modal with live count, map split view with price pins and "search as I move", mobile map toggle.
+  - `/rooms/:id`: full detail page with gallery, 2-month calendar and sticky booking widget fed by the quote endpoint.
+- **Walkthrough:** L1.5 (client/server, DOM), L2.3 (components/services/router), L3.3 (async with TanStack Query).
+
+**Gates**
+- Integration:
+  - Overlapping reserved nights exclude a listing; back-to-back dates do not.
+  - Capacity and pets filters work.
+  - `bbox` returns only in-box listings.
+  - Each quote error code is reachable.
+  - Public responses never contain the exact `location`.
+- Client: filters ↔ URL round trip; booking widget renders the server breakdown.
+- Perf: 50 sequential seeded searches with dates, p95 ≤ 300 ms (logged).
+- E2E: first half of J2 (search → filter → detail → quote visible). axe on home, `/s` and `/rooms/:id`: no serious/critical issues.
+- **Commit:** `feat(phase-3): search, filters, map, listing detail and quotes`
+
+## Phase 4 — Hosting: wizard, photos, calendar
+**Goal:** any verified user can become a host and publish a high-quality listing.
+**SPEC:** LST-2…6, LST-8, CAL-1, CAL-4, storage adapter, geocoding proxy.
+
+**Steps**
+- **Storage and geocoding:** storage adapter (local + Cloudinary, production guard); upload pipeline (MIME sniffing, size and count limits, sharp re-encode to 3 widths, EXIF/GPS stripped); geocode proxy (cache + 1 req/s + User-Agent).
+- **Server endpoints:** publication endpoints with completeness `details`; host role on first publish; calendar `PUT` (blocks + overrides).
+- **Client hosting UI:**
+  - 9-step wizard with autosave and resume.
+  - Draggable map pin.
+  - Photo manager (drag reorder, captions, delete).
+  - Pricing step with a live "Guest pays / You earn" preview using shared `pricing.js`.
+  - My listings.
+  - Per-listing calendar (range select → block or price).
+  - Multi-listing calendar.
+  - IANA timezone, neighbourhood and safety fields; past calendar dates read-only, retained reservedNights history; no snapshots. Reservation links arrive Phase 5.
+- **Walkthrough:** L3.8 (multipart is not JSON: why multer exists) + storage-adapter design.
+
+**Gates**
+- Integration: oversize file → 400, wrong type with a spoofed extension → 400, processed image has **no GPS EXIF**; incomplete publish → 400 with every missing step; complete publish → listing appears in search; a calendar block makes those dates unavailable in calendar, quote and search.
+- **E2E J3** green (uses fixture images in `e2e/fixtures`). axe on the wizard.
+- **Commit:** `feat(phase-4): hosting wizard, photo pipeline, availability calendar`
+
+## Phase 5 — Bookings, payments, cancellations  *(use the highest reasoning effort)*
+**Goal:** money and inventory are always correct, even under concurrency and late webhooks.
+**SPEC:** BKG-1…9, PAY-1…5, CNL-1…4, §3.2, §3.3, §3.4, §3.6 (earning creation/transitions), PLT-3, PLT-5 support submission, BKG-10/11, PAY-6, REL-1; notification/socket prerequisites from Phase 7.
+
+**Steps**
+- **Inventory and lifecycle**
+  - Reservation service (§3.2, replica-set transactions; standalone inventory safety separately tested).
+  - `bookingStateMachine.js` (§3.3).
+  - Booking service for instant and request flows, holds, decisions, withdrawals.
+  - Jobs: expire holds/requests, complete stays and transition ledger entries.
+  - Derived-on-read expiry.
+- Notifications/system messages commit within booking transactions; basic notification/support UI and authenticated socket user rooms ship here. Email/socket delivery is best-effort after commit. No outbox.
+- Only booking creation/payment initiation take Idempotency-Key; other mutations use atomic status guards.
+- **Payments:** `PaymentProvider` interface; Simulated provider + TEST MODE form; Stripe provider (Payment Element, raw-body webhook mounted before `express.json()`, `processedWebhookEvents` idempotency); late-payment re-reserve-or-refund (PAY-4).
+- **Cancellations and money records:** refund calculator (§3.4) with preview + execute; ledger earning + adjustment entries; booking codes.
+- **Client:** checkout page with hold countdown, trips list + detail, host reservations with request countdowns, accept/decline, cancellation dialog showing the preview, printable receipt, payments & receipts page.
+- **Walkthrough:** state machines, race conditions and why the unique index prevents double booking, webhooks, idempotency.
+
+**Gates**
+- Unit: every allowed transition plus a set of illegal ones (`409`); refund calculator at **every** tier boundary for all 3 policies (±1 minute around each threshold, in a non-UTC listing timezone).
+- Integration:
+  - **10 concurrent overlapping bookings → exactly 1 succeeds, 9 get `409`** (run 5× in a loop, never flaky).
+  - Hold expiry via clock travel, both derived on read and via the job.
+  - Request expiry after 24 h.
+  - Accept on now-taken dates → `409`.
+  - Webhook with a bad signature → 400; a duplicate event is processed once.
+  - Late payment → automatic refund + `LATE_PAYMENT_REFUNDED`.
+  - Valid cancellation preview equals execution; changed tier returns REFUND_PREVIEW_CHANGED and requires reconfirmation.
+  - Client-supplied totals are ignored.
+  - Test no-cron expired holds, attempt-scoped rollback, accept/block/pay/cancel races and repeated creation/payment.
+  - Verify payment identity/amount/currency, atomic processed-event effects and interrupted retry; no reconciliation job/store in P0/P1.
+  - Test successful late recovery as well as refund, DST boundaries, stale previews, check-in cutoff and post-payout adjustments.
+- **E2E J2 (full), J4, J5** green.
+- **Commit:** `feat(phase-5): bookings, holds, payments (simulated + Stripe), cancellations, receipts`
+
+## Phase 6 — Reviews, wishlists, profiles, account
+**SPEC:** REV-1…4, WSH-1, WSH-2, ACC-1…3, HST-5, PLT-3 (review publishing job).
+
+**Steps**
+- **Reviews:** service with eligibility, 14-day window, double-blind publishing, rating-summary recompute, host responses; listing and profile review sections + "Show all" modal; `/hosting/reviews`.
+- **Wishlists:** service + save modal with optimistic heart state shared app-wide; `/wishlists` pages with a map.
+- **Account and profiles:** account hub, personal info/avatar/public profile, functional login/security baseline and substantive privacy information. Only link working destinations.
+
+**Gates**
+- Integration: reviewing before completion → 403; duplicate → 409; after the window closes → 403; a review stays hidden until both sides submit or the window closes (clock travel); averages are correct after publishing.
+- **E2E J7** green + `wishlists.spec.js` (heart → save → appears in list → remove).
+- **Commit:** `feat(phase-6): double-blind reviews, wishlists, profiles and account hub`
+
+## Phase 7 — Messaging and notifications
+**SPEC:** MSG-1…4, NTF-1, NTF-2.
+
+**Steps**
+- **Real-time layer:** extend the Phase 5 Socket.IO cookie auth at the handshake, `user:` and `conversation:` rooms with participant checks.
+- **Messaging:** extend Phase 5 transaction-created conversations/system messages with conversation and message services, contact masking (MSG-3), system messages wired to booking events, rate limit; inbox UI (two-pane / stacked), read receipts, unread badges.
+- **Notifications:** service called from every booking/review/admin event; bell dropdown + page; preferences page; email templates for each notification type with throttling.
+
+**Gates**
+- Unit: masking (emails, phone formats including Egyptian `+20`/`01x` and German `+49`, URLs) with false-positive checks (e.g. prices, dates).
+- Integration with `socket.io-client`: unauthenticated connect is rejected; user C cannot join A–B's conversation room; `message:new` arrives in real time; an email is sent only when the recipient is offline, at most 1 per conversation per 15 min.
+- **E2E J6** green.
+- **Commit:** `feat(phase-7): real-time messaging, notification center, email notifications`
+
+## Phase 8 — Host dashboard and admin console
+**SPEC:** HST-1…4, ADM-1…6, PLT-5, §3.5, §3.6 (ledger reporting; transitions already Phase 5); admin CLI already Phase 1.
+
+**Steps**
+- **Host side:** Today page, earnings (existing ledger lifecycle + recharts), insights computations, Superhost job + badge.
+- **Admin side:** extend Phase 5 reports with remaining target menus; admin API + UI (KPIs, users, listings, bookings, reports, audit log) with an audit entry written by every admin action.
+
+**Gates**
+- Unit: Superhost criteria edge cases; occupancy calculation.
+- Integration: a table-driven test proves **every** `/api/admin/*` route returns 403 for guest and host and 401 when logged out; suspending a user revokes sessions and blocks login; a suspended listing vanishes from search and its host gets a notification; every admin mutation writes an audit entry.
+- **E2E J9** green.
+- **Commit:** `feat(phase-8): host today/earnings/insights, superhost, admin console with audit log`
+
+## Phase 9 — Advanced auth
+**SPEC:** AUTH-8…11.
+
+**Steps**
+- **Google:** sign-in with the linking rules (verifier injectable for tests); link/unlink in Login & security.
+- **2FA:** TOTP setup (QR), enable/disable, backup codes, challenge-token login (password and Google).
+- **Account security:** sessions/devices, password/security emails, one ten-minute recent-auth middleware/reauthentication endpoint; Google-only first password through reset email; takeover clears sessions/tokens/2FA.
+
+**Gates**
+- Integration: all 3 Google linking cases, including "unverified password account → password removed"; TOTP happy path, wrong code, expired challenge token, backup code single-use; revoking a session invalidates its refresh token; a password change revokes the other sessions.
+- **E2E J10** green. The Google button is hidden when `GOOGLE_CLIENT_ID` is unset (client test).
+- **Commit:** `feat(phase-9): google sign-in, TOTP two-factor, session management`
+
+## Phase 10 — Hardening and QA
+**Goal:** prove it works for a real user and survives a grader poking at it.
+
+**Steps**
+- **Security pass** against SPEC §9; log each item as ✅ in the decision log.
+- **Route audit:** visit **every route** in §6 as visitor, guest, host and admin, in both an identity-only business-empty DB and the seeded DB. Each must show correct loading, empty and error states, no console errors and no dead buttons. Record a route-audit table below.
+- **Performance:** `explain()` on search and booking queries to confirm index use.
+- **Accessibility:** run J11 axe across key pages.
+- **Coverage:** apply the thresholds.
+- **Supply chain:** `npm audit --omit=dev`; fix high/critical or justify in the decision log.
+- **Screenshots:** `npm run screenshots`.
+
+**Gates**
+- All unit/integration/E2E/newman suites green **three runs in a row** (flake check).
+- Coverage thresholds met.
+- Zero serious/critical axe violations.
+- Route-audit table all ✅.
+- **Commit:** `test(phase-10): hardening, full E2E suite, accessibility and route audit`
+
+## Phase 11 — Deployment and documentation
+**Steps**
+- **Deployment:** render config, extend smoke, deployment/provider docs. Local proof is mandatory; live deployment is separately tracked and requires account access.
+- **Architecture:** `ARCHITECTURE.md` with all the Mermaid diagrams from §12.
+- **Walkthrough:** finish `WALKTHROUGH.md`, including the 30 examiner questions with model answers, each citing the file paths.
+- **References:** `API.md` complete; README with screenshots and quickstart; Postman final with the production environment.
+
+**Gates**
+- `npm run prod:local` + `npm run smoke -- --url http://localhost:3000` green.
+- A script checks that every relative link in `docs/` and the README resolves.
+- `API.md` lists every route mounted in Express (a test compares them against the route metadata registry).
+- Full final gate: `npm run lint && npm test && npm run test:e2e && npm run test:postman && npm run build`.
+- **Commit:** `docs(phase-11): deployment config, architecture, walkthrough, API reference`
+
+## Phase 12 — P2 polish (only if Phases 0–11 are all ✅)
+In this order, each item with its own tests:
+1. ACC-4 privacy export/delete
+2. AUTH-12 new-device email
+3. REV-5 review reminders
+4. WSH-3 wishlist sharing
+5. MSG-5 typing indicator
+6. SRCH-8 price histogram
+7. UI-1 dark mode
+8. PAY-7 payment reconciliation job
+
+Commit per item: `feat(p2): …`
+
+---
+
+## Progress log
+<!-- Append one entry per working session: date, phase, what changed, gate results, next step. -->
+
+- 2026-10-21 — Planning baseline: resolved all 61 questions with user modifications; updated SPEC contracts, phase dependencies/gates and verification IDs. Project relocated to `UNI/EBD-NB Project`. No application code yet. Next: planning commit, then Phase 0 only.
+
+## Decision log
+
+
+### 2026-10-21 — OQ-01–OQ-61 resolved by the user
+
+User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mechanism must be explainable in two sentences. These accepted decisions take precedence over conflicting earlier conventions; AGENTS.md is unchanged.
+
+| ID | Status | Resolution |
+|---|---|---|
+| OQ-01 | Resolved | Commands ship with working capability: Postman health/config, smoke and screenshots in Phase 0; seed and make-admin in Phase 1. Extend coverage as routes arrive; no script placeholders. |
+| OQ-02 | Resolved | Phase 2 includes usable draft CRUD UI, expanded by Phase 4. Expose later-dependent controls only with working destinations; multi-phase criteria remain partial until complete. |
+| OQ-03 | Resolved | Introduce the full booking schema and fixture-backed deletion guards in Phase 2; calendar reservation navigation arrives in Phase 5, without earlier dead links. |
+| OQ-04 | Resolved | Phase 5 includes authenticated user rooms, booking:updated, durable notifications and basic notification UI. Phase 7 completes messaging and notifications. |
+| OQ-05 | Resolved | Move verified report submission/support UI into Phase 5; listing/user targets may include an authorized bookingId. Admin handling stays Phase 8. |
+| OQ-06 | Resolved | Phase 6 provides functional login/security using existing capabilities and a substantive privacy information page. Expand security in Phase 9 and export/delete in Phase 12; no dead hub links. |
+| OQ-07 | Resolved | Extend coherent seed fixtures in each owning phase; complete marketplace data by Phase 8 and advanced-auth fixtures in Phase 9. |
+| OQ-08 | Resolved | Separate P2 typing/histogram/dark-mode rows and add cross-cutting verification IDs. Mark a row verified only when all its required behavior passes. |
+| OQ-09 | Resolved | After two failures, record the diagnosis and continue independent work only within the current phase. Never advance with a red gate. |
+| OQ-10 | Resolved | Preserve top-level pricePerNight in public requests/responses as integer cents, mapped internally to pricing.pricePerNight. Reject conflicting duplicate representations; document the cents migration. |
+| OQ-11 | Resolved | Discard protected server-owned fields and client totals where the contract explicitly requires ignoring them, then strictly validate allowed fields. Reject unrelated unknown fields; never pass raw input to models. |
+| OQ-12 | Resolved | Permit retryAfter plus Retry-After for lockout/throttling. Quote DATES_UNAVAILABLE is 409; other quote validation failures are 400. details remains validation-only. |
+| OQ-13 | Resolved | Messages use bounded cursor pagination {data,nextCursor,limit}; calendars use bounded date-range responses. Other lists use {data,page,limit,total}, default 20/max 50. |
+| OQ-14 | Resolved | Add POST /bookings/:id/withdrawal and POST /auth/google-link. Keep prescribed authentication paths as explicit exceptions to noun-only paths. |
+| OQ-15 | Resolved | Use shared partial draft schemas and separate complete publication validation. Define canonical enums/field limits before each owning feature, including property types, amenities, report reasons and guest counts. |
+| OQ-16 | Resolved | Add neighbourhood and structured safety fields. Location editing includes an IANA timezone selector and manual pin placement without geocoding. |
+| OQ-17 | Resolved | capacity.guests is the sole overnight limit: adults plus children count, at least one adult required. Bound infants/pets separately and enforce the pets rule. |
+| OQ-18 | Resolved | With dates, filter/sort price by discounted accommodation per night and display all-in totals. Without dates use base price. Recommended score = avg * log1p(count), then recency and _id. Trending is curated. |
+| OQ-19 | Resolved | Reconcile expired holds before acquisition with expiry-conditional deletion and guarded booking transitions, so reads and booking agree without cron. |
+| OQ-20 | Resolved | Each acquisition attempt owns its inserted nights; cleanup uses attemptId, not just bookingId. Serialize booking transitions and use replica-set transactions; separately test standalone unique-index safety/partial rollback. |
+| OQ-21 | Resolved | Both pending_payment flows can expire. expired -> confirmed is allowed only for verified late payment with eligible dates successfully reacquired; no other terminal state is resurrected. |
+| OQ-22 | Resolved | One-winner concurrency applies to instant holds and competing host acceptances; multiple unheld requested bookings may coexist. |
+| OQ-23 | Resolved | Reject self-booking, cap request/payment deadlines at scheduled check-in, and reject acceptance/confirmation at or after check-in. |
+| OQ-24 | Resolved | Only POST /bookings and POST /bookings/:id/payment take Idempotency-Key, stored with request identity on the booking/payment record. Same input returns the original result; conflicting reuse is 409. Other mutations use conditional findOneAndUpdate on current status. No generic idempotency middleware. |
+| OQ-25 | Resolved | Verify bookingId, amount and currency on every payment event. Use Stripe idempotency keys for PaymentIntent creation/refunds. Commit the processed-event marker in the same transaction as its effects, after effects succeed. No separate operation-state store or reconciliation job in P0/P1; reconciliation is P2 in Phase 12. |
+| OQ-26 | Resolved | Only expired payment holds can recover while listing/dates remain eligible. Refund late successes for cancelled/declined or otherwise ineligible stays, preserving terminal status and recording the reason. Test recovery and refund paths. |
+| OQ-27 | Resolved | No outbox/event bus. Persist notifications and system messages inside the booking-transition transaction. Socket emits/emails are best-effort after commit with redacted failure logs; clients refetch on reconnect and window focus. |
+| OQ-28 | Resolved | Snapshot price/policy, currency/fees, listing identity, booked address, timezone and scheduled check-in/out terms. Current operational instructions may change without silently changing booked terms. |
+| OQ-29 | Resolved | Accommodation means discounted accommodation. Refund taxes proportionally to refunded taxable line items, recompute host fees on retained host revenue, and adjust the ledger by the reduction in host payout. Full refund reverses all host payout. |
+| OQ-30 | Resolved | Version cancellation previews and recompute on execution. A changed amount returns 409 REFUND_PREVIEW_CHANGED with a fresh preview field (not validation details) and requires reconfirmation. |
+| OQ-31 | Resolved | Convert listing-local check-in/out times to UTC instants. Cancellation tiers use elapsed hours (24/120/168/336); complete at scheduled checkout and close reviews 14 elapsed days later. Test Berlin/Cairo DST. |
+| OQ-32 | Resolved | Follow 3.6: earnings available 24 hours after check-in and paid_out after 3 days; completion opens reviews only. Upcoming is a reporting category. Ledger transitions ship Phase 5, charts Phase 8. |
+| OQ-33 | Resolved | Enforce guest cancellation cutoff on server as well as UI. Withdraw requests via withdrawal; cancel unpaid holds before check-in and release nights without refund, with explicit legal transitions. |
+| OQ-34 | Resolved | Block listing deletion during requests, live holds and ongoing/upcoming confirmed stays; soft-delete listings with history. Preserve confirmed stays when unlisting/suspending, forbid new acquisition while suspended, and prevent host edits clearing suspension. |
+| OQ-35 | Resolved | Use compliant demo passwords Nile!Stay602 (guest), Cedar!Home602 (host), Atlas!Desk602 (admin). Seed invokes the same internal promotion operation as the CLI; no API grants admin. |
+| OQ-36 | Resolved | Vendor an attributed/licensed/versioned top-1000 password list. Compare local-part/list case-insensitively; require >=10 characters and <=72 UTF-8 bytes for bcrypt. |
+| OQ-37 | Resolved | JWTs identify the stable session family. Use one indexed session lookup per authenticated request, with no caching, and enforce user status. Group rotated records by device family; disconnect revoked sockets and reauthorize actions. |
+| OQ-38 | Resolved | Coordinate refresh using navigator.locks; fall back to per-tab single-flight where unavailable. Keep strict server reuse detection; check whether another tab already refreshed before rotating again. |
+| OQ-39 | Resolved | Use allowlist DTOs/projections even for lean reads, with toJSON defense in depth. Separate public/self profiles and test API/socket outputs for secrets and private location. |
+| OQ-40 | Resolved | Verified guests may onboard and manage their own drafts before first publish grants host. Operational dashboards require host; ownership remains a separate service check. |
+| OQ-41 | Resolved | Reject missing/mismatched Origin/Referer on cookie-authenticated mutations and auth entrypoints. Tests/CLI send APP_URL as Origin. Signed Stripe webhook is exempt; validate socket origins too. |
+| OQ-42 | Resolved | Google takeover of an unverified account revokes all sessions/tokens, removes its password and clears all 2FA setup. Google-only users set a first password via normal password-reset email. One recent-auth middleware protects 2FA changes, backup regeneration, Google link/unlink and deletion: signed in within 10 minutes, otherwise password/Google reauthentication. Refresh does not reset this time; established 2FA is enforced. |
+| OQ-43 | Resolved | Only verified users enable TOTP; pending secrets require confirmation. Challenges are single-use/rate-limited; backup codes are atomically consumed. Apply the common recent-auth rule to sensitive security changes. |
+| OQ-44 | Resolved | Derive the deterministic 150–400 m public offset from listing ID plus stable LOCATION_PRIVACY_SECRET. Exact location is for host/admin/currently confirmed guests only, not completed/cancelled guests. |
+| OQ-45 | Resolved | Keep the mailbox development/test-only, visibly labelled and sandbox its HTML while allowing explicit links. No production override. |
+| OQ-46 | Resolved | A conversation is the listing/guest relationship; query related bookings and show active/latest context. New messages may be unmasked with a confirmed/completed booking. Persist pre-confirmation text already masked; never expose originals in previews/email/sockets. |
+| OQ-47 | Resolved | Add booking_updated with status metadata and report_updated to notification types. Persist per-conversation email-throttle timestamps across restarts. |
+| OQ-48 | Resolved | Unique (listingId,date,visitorHash) view records hash an anonymous first-party cookie ID and expire after 3 days; aggregate into listingStatsDaily. No availability snapshots. Past calendar dates are read-only and past reservedNights remain history. Occupancy = booked nights / (nights in range - host-blocked nights). |
+| OQ-49 | Resolved | Response rate = requests answered within 24 hours / eligible requests; host cancellation rate = host-cancelled / confirmed reservations in trailing 365 days; ratings use published guest reviews. Use OQ-48 occupancy and show No data for zero denominators; test date boundaries. |
+| OQ-50 | Resolved | Hide suspended users listings from discovery, preserve existing bookings and prior listing status, and restore only prior eligibility. Audit successful admin mutations with actor, reason and before/after metadata. |
+| OQ-51 | Resolved | Reports require verified email, consistent with the role definition. |
+| OQ-52 | Resolved | Full zero-key operation means local development/test. Production needs persistent MongoDB and SMTP for signup/recovery. Cloudinary enables uploads; without it production uploads are explicitly disabled. |
+| OQ-53 | Resolved | Stripe requires the complete test-key trio; reject partial configuration. Add geocoding to runtime features; absent GEOCODER_USER_AGENT means manual pin fallback. |
+| OQ-54 | Resolved | prod:local is a separate launcher that starts a disposable replica set and supplies its URI/dummy secrets to a normal production server. Production never silently falls back to memory. |
+| OQ-55 | Resolved | Use resource-specific CSP for actual provider origins, necessary data:/blob: images, maps and previews. Zero keys does not mean offline; provider failures get usable states and manual location entry. |
+| OQ-56 | Resolved | Seed 45 Egyptian plus 8 Berlin listings, deterministic IDs/content and clock-relative dates, with legitimate supporting bookings/inventory for roughly 150 reviews and consistent ledger/conversation records. |
+| OQ-57 | Resolved | Approve matching-version @vitest/coverage-v8 for required coverage. Apply the direct-dependency allowlist and review the lockfile/transitive tree rather than requiring every transitive dependency to be listed. |
+| OQ-58 | Resolved | Include Postman in CI. A small route metadata registry drives mounting/API coverage checks, avoiding Express private internals. Isolate mutable test fixtures and control provider responses in automated tests; live smoke is separate. |
+| OQ-59 | Resolved | Empty-data audits use identity-only fixtures for roles. Test all applicable endpoint statuses including 202/204/402/429 and webhook failures; do not invent impossible status branches. |
+| OQ-60 | Resolved | Phase 11 requires deployment configuration/docs and local production proof. Track live deployment separately; verify only with supplied account access and a passing deployed smoke test. |
+| OQ-61 | Resolved | Phase 12 adds revocable opaque wishlist sharing and a read-only endpoint. Deletion uses common recent authentication plus configured 2FA; Google-only users reauthenticate with Google. Block deletion for active and upcoming stays. |
+
+
+## Open questions
+None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Record new questions here before changing behavior.
+
+## Blockers
+<!-- Failure, diagnosis, what was tried (max 2 attempts), what is needed to unblock. -->
+
+## Route audit (Phase 10)
+| Route | Visitor | Guest | Host | Admin | Empty DB | Notes |
+|---|---|---|---|---|---|---|
+
+## Verification matrix
+<!-- Fill the Tests/E2E columns with file paths (and test names) as each criterion is implemented. Status: ☐ todo · ◐ partial · ✅ verified. -->
+
+| ID | P | Phase | Tests | E2E | Status |
+|---|---|---|---|---|---|
+| AUTH-1 | P0 | 2 | | J1 | ☐ |
+| AUTH-2 | P0 | 2 | | | ☐ |
+| AUTH-3 | P0 | 2 | | | ☐ |
+| AUTH-4 | P0 | 2 | | | ☐ |
+| AUTH-5 | P0 | 2 | | J1 | ☐ |
+| AUTH-6 | P0 | 2 | | J8 | ☐ |
+| AUTH-7 | P0 | 2 | | | ☐ |
+| AUTH-8 | P1 | 9 | | | ☐ |
+| AUTH-9 | P1 | 9 | | J10 | ☐ |
+| AUTH-10 | P1 | 9 | | | ☐ |
+| AUTH-11 | P1 | 9 | | | ☐ |
+| AUTH-12 | P2 | 12 | | | ☐ |
+| ACC-1 | P0 | 6 | | | ☐ |
+| ACC-2 | P1 | 6 | | | ☐ |
+| ACC-3 | P1 | 6 | | | ☐ |
+| ACC-4 | P2 | 12 | | | ☐ |
+| LST-1 | P0 | 1–2 | | | ☐ |
+| LST-2 | P0 | 4 | | J3 | ☐ |
+| LST-3 | P0 | 4 | | J3 | ☐ |
+| LST-4 | P0 | 4 | | | ☐ |
+| LST-5 | P0 | 4 | | | ☐ |
+| LST-6 | P0 | 4 | | J3 | ☐ |
+| LST-7 | P0 | 3 | | | ☐ |
+| LST-8 | P0 | 4 | | | ☐ |
+| LST-9 | P1 | 3 | | | ☐ |
+| CAL-1 | P0 | 4–5 | | | ☐ |
+| CAL-2 | P0 | 3 | | | ☐ |
+| CAL-3 | P0 | 3 | | | ☐ |
+| CAL-4 | P1 | 4 | | | ☐ |
+| SRCH-1 | P0 | 3 | | J2 | ☐ |
+| SRCH-2 | P0 | 3 | | J2 | ☐ |
+| SRCH-3 | P0 | 3 | | J2 | ☐ |
+| SRCH-4 | P0 | 3 | | J2 | ☐ |
+| SRCH-5 | P1 | 3 | | | ☐ |
+| SRCH-6 | P0 | 3–7 | | J2 | ☐ |
+| SRCH-7 | P0 | 3 | | | ☐ |
+| BKG-1 | P0 | 5 | | J2 | ☐ |
+| BKG-2 | P0 | 5 | | J2 | ☐ |
+| BKG-3 | P0 | 5 | | J4 | ☐ |
+| BKG-4 | P0 | 5 | | | ☐ |
+| BKG-5 | P0 | 5 | | J2 | ☐ |
+| BKG-6 | P0 | 5 | | J4 | ☐ |
+| BKG-7 | P0 | 5 | | J5 | ☐ |
+| BKG-8 | P0 | 5 | | | ☐ |
+| BKG-9 | P0 | 5 | | | ☐ |
+| PAY-1 | P0 | 5 | | | ☐ |
+| PAY-2 | P0 | 5 | | J2 | ☐ |
+| PAY-3 | P1 | 5 | | | ☐ |
+| PAY-4 | P0 | 5 | | | ☐ |
+| PAY-5 | P1 | 5 | | | ☐ |
+| CNL-1 | P0 | 5 | | J5 | ☐ |
+| CNL-2 | P0 | 5 | | | ☐ |
+| CNL-3 | P0 | 5 | | | ☐ |
+| CNL-4 | P0 | 5 | | | ☐ |
+| REV-1 | P0 | 6 | | J7 | ☐ |
+| REV-2 | P0 | 6 | | J7 | ☐ |
+| REV-3 | P0 | 6 | | | ☐ |
+| REV-4 | P1 | 6 | | | ☐ |
+| REV-5 | P2 | 12 | | | ☐ |
+| WSH-1 | P0 | 6 | | wishlists | ☐ |
+| WSH-2 | P0 | 6 | | wishlists | ☐ |
+| WSH-3 | P2 | 12 | | | ☐ |
+| MSG-1 | P1 | 5–7 | | J6 | ☐ |
+| MSG-2 | P1 | 7 | | J6 | ☐ |
+| MSG-3 | P1 | 7 | | J6 | ☐ |
+| MSG-4 | P1 | 5–7 | | | ☐ |
+| NTF-1 | P1 | 5–7 | | | ☐ |
+| NTF-2 | P1 | 5–7 | | | ☐ |
+| HST-1 | P0 | 8 | | | ☐ |
+| HST-2 | P1 | 8 | | | ☐ |
+| HST-3 | P1 | 8 | | | ☐ |
+| HST-4 | P1 | 8 | | | ☐ |
+| HST-5 | P1 | 6 | | | ☐ |
+| ADM-1 | P1 | 8 | | | ☐ |
+| ADM-2 | P1 | 8 | | | ☐ |
+| ADM-3 | P1 | 8 | | J9 | ☐ |
+| ADM-4 | P1 | 8 | | | ☐ |
+| ADM-5 | P1 | 8 | | | ☐ |
+| ADM-6 | P1 | 8 | | | ☐ |
+| PLT-1 | P0 | 0 | | | ☐ |
+| PLT-2 | P0 | 2 | | J1 | ☐ |
+| PLT-3 | P0 | 5–8 | | | ☐ |
+| PLT-4 | P0 | 0–1 | | | ☐ |
+| PLT-5 | P1 | 5–8 | | | ☐ |
+| AUTH-13 | P0 | 2 | | | ☐ |
+| AUTH-14 | P1 | 9 | | | ☐ |
+| BKG-10 | P0 | 5 | | | ☐ |
+| BKG-11 | P0 | 5 | | | ☐ |
+| PAY-6 | P1 | 5 | | | ☐ |
+| PAY-7 | P2 | 12 | | | ☐ |
+| CAL-5 | P0 | 4 | | | ☐ |
+| MSG-5 | P2 | 12 | | | ☐ |
+| SRCH-8 | P2 | 12 | | | ☐ |
+| UI-1 | P2 | 12 | | | ☐ |
+| SEC-1 | P0 | 0–10 | | | ☐ |
+| REL-1 | P0 | 5–8 | | | ☐ |
+| QA-1 | P0 | 0–11 | | | ☐ |
+| DOC-1 | P0 | 0–11 | | | ☐ |
+| DEP-1 | P0 | 0–11 | | | ☐ |
