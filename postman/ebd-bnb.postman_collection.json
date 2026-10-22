@@ -86,6 +86,181 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Listings",
+      "item": [
+        {
+          "name": "List listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('pagination shape', () => pm.expect(pm.response.json()).to.have.all.keys('data','page','limit','total'));",
+                  "pm.test('seeded listings', () => pm.expect(pm.response.json().total).to.eql(53));",
+                  "pm.test('twenty per page', () => pm.expect(pm.response.json().data).to.have.length(20));",
+                  "pm.collectionVariables.set('listingId', pm.response.json().data[0]._id);",
+                  "pm.test('public privacy', () => pm.response.json().data.forEach(x => {pm.expect(x).not.to.have.property('location');pm.expect(x).not.to.have.property('checkInInstructions');pm.expect(x.address).not.to.have.property('line1');pm.expect(x.address).not.to.have.property('postalCode');}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get listing",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{listingId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('legacy price in cents', () => pm.expect(pm.response.json().pricePerNight).to.eql(pm.response.json().pricing.pricePerNight));",
+                  "pm.test('private fields absent', () => {pm.expect(pm.response.json()).not.to.have.property('location');pm.expect(pm.response.json()).not.to.have.property('checkInInstructions');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter Berlin city listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?q=Berlin&category=City&limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Berlin results', () => pm.expect(pm.response.json().total).to.eql(8));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Empty page",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?page=99"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('empty result', () => pm.expect(pm.response.json().data).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/abc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('invalid id code', () => pm.expect(pm.response.json().code).to.eql('INVALID_ID'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing listing",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/00000000000000000000270f"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('missing code', () => pm.expect(pm.response.json().code).to.eql('LISTING_NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid limit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?limit=51"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('validation code', () => pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unknown query",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?roles=admin"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detail query rejected",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{listingId}}?private=true"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

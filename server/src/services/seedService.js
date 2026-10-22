@@ -1,0 +1,27 @@
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+import { User } from '../models/User.js';
+import { Listing } from '../models/Listing.js';
+import { PriceOverride } from '../models/PriceOverride.js';
+import { ReservedNight } from '../models/ReservedNight.js';
+import { buildFixtures, demoAccounts } from '../../seed/fixtures.js';
+import { promoteAdmin } from './adminService.js';
+import { now } from '../utils/clock.js';
+
+export async function seedDatabase({ privacySecret }) {
+  const fixtures = buildFixtures(now(), privacySecret);
+  const hashes = await Promise.all(demoAccounts.map(({ password }) => bcrypt.hash(password, 12)));
+  for (let index = 0; index < 3; index++) fixtures.users[index].passwordHash = hashes[index];
+  await mongoose.connection.dropDatabase();
+  for (const Model of [User, Listing, PriceOverride, ReservedNight]) await Model.createIndexes();
+  await User.insertMany(fixtures.users);
+  await promoteAdmin('admin@ebdbnb.test');
+  await Listing.insertMany(fixtures.listings);
+  await PriceOverride.insertMany(fixtures.overrides);
+  await ReservedNight.insertMany(fixtures.reservedNights);
+  return { users: fixtures.users.length, listings: fixtures.listings.length };
+}
+
+export function demoBanner() {
+  return `DEMO ACCOUNTS (development/test only):\n${demoAccounts.map(({ email, password }) => `${email} / ${password}`).join('\n')}`;
+}

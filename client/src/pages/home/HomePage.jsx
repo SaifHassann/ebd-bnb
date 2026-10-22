@@ -1,5 +1,5 @@
 import { ArrowDown, Sun } from 'lucide-react';
-import { EmptyState } from '../../components/ui/EmptyState.jsx';
+import { ListingBrowser } from '../../components/listings/ListingBrowser.jsx';
 export function HomePage() {
   return (
     <>
@@ -41,9 +41,7 @@ export function HomePage() {
             ↗
           </span>
         </div>
-        <EmptyState title="No stays to show">
-          There are no published stays to explore right now.
-        </EmptyState>
+        <ListingBrowser />
       </section>
     </>
   );

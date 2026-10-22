@@ -1,0 +1,45 @@
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'node:url';
+import { parseEnv, EnvironmentError } from '../server/src/config/env.js';
+import { createLogger } from '../server/src/config/logger.js';
+import { connectDatabase } from '../server/src/config/database.js';
+import { promoteAdmin } from '../server/src/services/adminService.js';
+import { AppError } from '../server/src/utils/AppError.js';
+
+dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)), quiet: true });
+let close;
+try {
+  const [command, email, ...extra] = process.argv.slice(2);
+  if (
+    !['seed', 'make-admin'].includes(command) ||
+    extra.length ||
+    (command === 'seed' && email) ||
+    (command === 'make-admin' && !email)
+  )
+    throw new Error('Usage: npm run seed OR npm run make-admin -- <email>');
+  if (!process.env.MONGODB_URI)
+    throw new Error('MONGODB_URI is required; this command never creates a disposable database.');
+  const env = parseEnv(process.env);
+  close = await connectDatabase(env, createLogger(env));
+  if (command === 'seed') {
+    const { seedDatabase } = await import('../server/src/services/seedService.js');
+    console.warn('Dropping and reseeding the database selected by MONGODB_URI.');
+    const counts = await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET });
+    console.log(`Seeded ${counts.users} users and ${counts.listings} listings.`);
+  } else {
+    await promoteAdmin(email);
+    console.log('Admin role granted.');
+  }
+} catch (error) {
+  console.error(
+    error instanceof AppError ||
+      error instanceof EnvironmentError ||
+      error.message.startsWith('Usage:') ||
+      error.message.startsWith('MONGODB_URI is required')
+      ? error.message
+      : 'Database command failed; check connectivity and configuration.',
+  );
+  process.exitCode = 1;
+} finally {
+  await close?.();
+}

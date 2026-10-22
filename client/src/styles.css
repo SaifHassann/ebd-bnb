@@ -562,3 +562,120 @@ p {
     transition: none !important;
   }
 }
+/* Read-only catalogue; date search and booking controls arrive with their owning phases. */
+.listing-search {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.listing-search .field {
+  flex: 1;
+  min-width: 180px;
+}
+.listing-search select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: white;
+}
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.listing-card {
+  min-width: 0;
+}
+.listing-card a {
+  text-decoration: none;
+}
+.listing-card .listing-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--color-sand);
+}
+.listing-card h3 {
+  margin: 0.8rem 0 0.35rem;
+  font-size: 1rem;
+}
+.listing-card p {
+  margin: 0.35rem 0;
+}
+.listing-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.listing-skeleton {
+  min-height: 220px;
+  border-radius: 16px;
+}
+.listing-detail {
+  max-width: 1120px;
+  margin: auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.listing-detail h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 1rem 0;
+}
+.listing-detail h2 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+}
+.listing-detail p {
+  margin: 1rem 0;
+}
+.listing-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.listing-gallery .listing-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--color-sand);
+}
+.listing-gallery .listing-photo:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  height: 100%;
+}
+.listing-description {
+  max-width: 75ch;
+}
+.photo-unavailable {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 800px) {
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .listing-grid {
+    grid-template-columns: 1fr;
+  }
+  .listing-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .listing-pagination {
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+}

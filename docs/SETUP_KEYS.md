@@ -1,6 +1,6 @@
 # Configuration and provider setup
 
-Phase 0 validates all planned settings and exposes public configuration. Payment, storage, email and identity adapters are implemented in later phases; setting their keys now does not create those endpoints.
+Phases 0–1 validate planned settings, expose public configuration and provide a seeded read-only catalogue. Payment, storage, email and identity adapters are implemented in later phases; setting their keys now does not create those endpoints.
 
 Development requires no keys or `.env`. Copy `.env.example` when changing settings; it is safe to commit the example but `.env` is ignored.
 
@@ -32,4 +32,4 @@ Never paste generated secrets into tracked documents. Phase 2 documents SMTP/dev
 
 `API_PROXY_TARGET` is an optional **development tooling** override for Vite's API/WebSocket proxy; the E2E runner uses port 3100. It is not a value embedded in the browser build.
 
-The full zero-key path needs network access for package/binary downloads and later maps/photos; it is not an offline promise. `prod:local` uses dummy SMTP settings on loopback solely for Phase 0 configuration/routing checks, and does not send email.
+The full zero-key path needs network access for package/binary downloads, demo photos and later maps; it is not an offline promise. `prod:local` uses dummy SMTP settings on loopback for configuration/routing and seeded catalogue checks, and does not send email.

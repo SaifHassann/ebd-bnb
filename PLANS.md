@@ -19,7 +19,7 @@
 | # | Phase | Priority | Status | Commit |
 |---|---|---|---|---|
 | 0 | Foundation | P0 | ✅ | `chore(phase-0): monorepo foundation, platform plumbing and app shell` |
-| 1 | Data layer, read-only listings API, seed, pricing | P0 | ☐ | |
+| 1 | Data layer, read-only listings API, seed, pricing | P0 | ✅ | `feat(phase-1): mongoose models, listings read API, deterministic seed, pricing engine` |
 | 2 | Auth core + listing writes | P0 | ☐ | |
 | 3 | Guest browsing and search | P0/P1 | ☐ | |
 | 4 | Hosting: wizard, photos, calendar | P0/P1 | ☐ | |
@@ -116,6 +116,28 @@ No active blocker. Startup lifecycle and malformed-database-credential logging h
 - Seed test asserts ≥ 45 listings, 3 demo accounts, and that the lab listings exist by title.
 - newman Listings folder is green.
 - **Commit:** `feat(phase-1): mongoose models, listings read API, deterministic seed, pricing engine`
+
+### Phase 1 verification — 2026-10-22
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Previous phase baseline | PASS | Before implementation: lint/build, 51 unit/integration/client tests, 4 E2E, 10 Postman assertions |
+| Lint / formatting | PASS | `npm run lint`; `npm run format:check`; `git diff --check` |
+| Unit/integration/component tests | PASS, 114/114 | `npm test`: 106 server + 8 client; client rerun after final UI refinement |
+| Pricing / dates | PASS | `pricing.test.js`: Fri/Sat, overrides, 7/28 nights, zero fees and rounding; `dates.test.js`: leap dates, night boundaries, Berlin/Cairo DST |
+| Data / listing API | PASS | `listings.test.js`: 53 listings (45 Egypt/8 Berlin), 45 users, demo host six/lab titles, bcrypt credentials, deterministic fixtures, privacy, indexes, filtered/paginated reads, 400/404, CLI and empty DB |
+| Chromium E2E | PASS, 8/8 | `npm run test:e2e`: foundation + catalogue/filter/page/detail, loading/error/retry/empty/mobile and explicit photo-failure fallback |
+| Accessibility | PASS | Home/dialog/detail axe: no serious or critical violations |
+| Postman | PASS, 30/30 assertions | 13 requests across cumulative Platform and Listings folders |
+| Build | PASS | `npm run build`; lazy home/detail/404 chunks |
+| Coverage | PASS | `npm run test:coverage`: 91.60% server lines; 100% service lines |
+| Zero-key startup | PASS | Test/E2E/Postman servers auto-seed disposable replicas before readiness; demo account banner printed |
+| Production-local | PASS | `npm run prod:local`; `npm run smoke -- --url http://localhost:3000`: health/config/listings 3/3; production screenshots exercise SPA/detail/404 |
+| Screenshots | PASS, 4/4 | `npm run screenshots`; home desktop/mobile, listing desktop and 404, photos awaited and visually checked |
+| Production dependencies | PASS | `npm audit --omit=dev`: 0 vulnerabilities; pre-existing development advisories remain assigned to Phase 10 |
+| Documentation | PASS | API/Postman/walkthrough/README/current architecture and provider/deployment notes updated; relative documentation links resolve |
+
+No active blocker or new open question. LST-1 and cross-phase criteria remain partial where writes, full browsing, authenticated location access or later audits are pending. Phase 2 is next; it was not started. The local phase commit is identified by its unique subject, with its actual hash in the handoff report.
 
 ## Phase 2 — Auth core + listing writes
 **Goal:** secure accounts end to end, and the full Lab 4 CRUD behind auth.
@@ -339,6 +361,8 @@ Commit per item: `feat(p2): …`
 
 - 2026-10-22 — Phase 0 complete: npm workspaces, shared contracts, Express/Mongoose memory boot, validated env, safe middleware/logs, health/config routes, production serving and cleanup; React data-router/Query config, accessible primitives, responsive branded shell/404, test/CI/Postman/smoke/screenshot tooling and current docs. Final gates: lint/format pass; 51 unit/integration/client tests; 4 E2E; 10 Postman assertions; build and production smoke pass. Coverage 88.17% overall/100% services. Screenshots and docs links checked. Next: await user direction for Phase 1; do not start it in this turn.
 
+- 2026-10-22 — Phase 1 complete: User/Listing/PriceOverride/ReservedNight schemas and indexes, public read API, shared integer-cent pricing/date helpers, deterministic 53-listing/45-user seed, auto-seed banner and root seed/admin commands. Basic catalogue/detail UI makes reads reachable; private coordinates/addresses/instructions stay off public responses. All cumulative gates pass: lint/format/build, 114 tests, 8 E2E, 30 Postman assertions, 91.60% overall/100% services coverage, production smoke 3/3 and four inspected screenshots. Docs/matrix updated. Next: Phase 2 auth core and listing writes, on user continuation.
+
 ## Decision log
 
 
@@ -419,6 +443,17 @@ User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mec
 - First npm install failed with registry DNS ENOTFOUND; the single retry succeeded. Production audit reports 0 vulnerabilities. Full install reported 19 development-tree advisories; review/fix or justify them in the Phase 10 supply-chain gate (Newman has legacy transitive dependencies); no force update applied.
 - Original planning write was rejected by automatic approval review for touching AGENTS.md and lacking backup. Resolved safely: backed up SPEC/PLANS, checked each replacement, wrote only those two, verified AGENTS hash unchanged, then committed baseline 49199e2.
 
+### 2026-10-22 — Phase 1 implementation decisions
+
+- Universal Phase 0 gates were rerun before implementation: lint/build, 51 unit/integration/client tests, 4 E2E and 10 Postman assertions passed. The initial sandbox run denied local listeners (EPERM); approved local execution resolved the environment restriction without changing tests.
+- Basic home catalogue/filter/pagination and read-only `/rooms/:id` ship to satisfy UI reachability. Phase 3 still owns date search, full detail/gallery/maps/quotes and infinite scrolling; no booking or auth controls are exposed prematurely. The original foundation empty-state assertion remains, now backed by an explicitly empty API fixture.
+- Introduce secret-derived public coordinates alongside the first public reads, rather than publishing exact seed coordinates before Phase 3. Public list/detail use projections and DTOs; exact address, instructions and provider IDs remain private.
+- Dates are checkout-exclusive UTC strings, limited to 366 nights; timezone conversion rejects nonexistent DST wall times and selects the earlier instant during overlaps. Cairo/Berlin transition tests document this choice.
+- Seed produces 45 users (three demo accounts, 12 additional hosts, 30 additional guests), 53 listings, one future override and one future host block. No unsupported ratings/bookings are fabricated; their fixtures arrive in owning phases. Demo passwords use bcrypt cost 12 and seed/CLI share the internal admin promotion service.
+- Explicit-URI startup never seeds or drops data. `seed` and `make-admin` require MONGODB_URI; only memory startup and the production-local launcher seed their owned throwaway databases. Picsum photos are clearly identified as generic illustrative demo images.
+- Browser hydration now has an explicit route skeleton, and unavailable external photos show a labelled fallback. Screenshots wait for lazy images before capturing; seeded photos loaded successfully in final captures.
+- Approved dependencies added: bcryptjs 3.0.3 and seed-only @faker-js/faker 10.6.0. Unversioned install initially selected legacy Faker 5.5.3, causing one failed suite run; pinning verified 10.6.0 resolved its ESM API mismatch. Mongoose 9 sanitization rejects `$text` unless the server-constructed value is explicitly trusted; strict shared input validation remains enabled.
+
 ## Open questions
 None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Record new questions here before changing behavior.
 
@@ -450,13 +485,13 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | ACC-2 | P1 | 6 | | | ☐ |
 | ACC-3 | P1 | 6 | | | ☐ |
 | ACC-4 | P2 | 12 | | | ☐ |
-| LST-1 | P0 | 1–2 | | | ☐ |
+| LST-1 | P0 | 1–2 | `server/test/integration/listings.test.js`: reads, privacy, filters, IDs; writes pending Phase 2 | `e2e/listings.spec.js` | ◐ |
 | LST-2 | P0 | 4 | | J3 | ☐ |
 | LST-3 | P0 | 4 | | J3 | ☐ |
-| LST-4 | P0 | 4 | | | ☐ |
+| LST-4 | P0 | 1/4 | `server/test/unit/pricing.test.js`: shared engine; host settings/preview pending Phase 4 | | ◐ |
 | LST-5 | P0 | 4 | | | ☐ |
 | LST-6 | P0 | 4 | | J3 | ☐ |
-| LST-7 | P0 | 3 | | | ☐ |
+| LST-7 | P0 | 1/3–5 | `publicLocation.test.js`, `listings.test.js`: deterministic offset/public exclusions; authorized exact-location flows pending | `e2e/listings.spec.js` | ◐ |
 | LST-8 | P0 | 4 | | | ☐ |
 | LST-9 | P1 | 3 | | | ☐ |
 | CAL-1 | P0 | 4–5 | | | ☐ |
@@ -516,7 +551,7 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | PLT-1 | P0 | 0 | [platform.test.js](server/test/integration/platform.test.js): readiness, safe config; [env.test.js](server/test/unit/env.test.js) | [foundation.spec.js](e2e/foundation.spec.js): proxy health/config recovery | ✅ |
 | PLT-2 | P0 | 2 | | J1 | ☐ |
 | PLT-3 | P0 | 5–8 | | | ☐ |
-| PLT-4 | P0 | 0–1 | [startup.test.js](server/test/integration/startup.test.js): memory boot/cleanup; seed/demo banner due Phase 1 | [foundation.spec.js](e2e/foundation.spec.js) | ◐ |
+| PLT-4 | P0 | 0–1 | `startup.test.js`, `listings.test.js`: memory boot/auto-seed/credentials/cleanup; Postman startup banner | `e2e/foundation.spec.js`, `e2e/listings.spec.js` | ✅ |
 | PLT-5 | P1 | 5–8 | | | ☐ |
 | AUTH-13 | P0 | 2 | | | ☐ |
 | AUTH-14 | P1 | 9 | | | ☐ |
@@ -528,8 +563,8 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | MSG-5 | P2 | 12 | | | ☐ |
 | SRCH-8 | P2 | 12 | | | ☐ |
 | UI-1 | P2 | 12 | | | ☐ |
-| SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js) | ◐ |
+| SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; `listings.test.js`: public DTO privacy/operator inputs; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js) | ◐ |
 | REL-1 | P0 | 5–8 | | | ☐ |
-| QA-1 | P0 | 0–11 | Phase 0 gate table; [CI](.github/workflows/ci.yml); remaining phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js): 4/4 | ◐ |
-| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified | | ◐ |
-| DEP-1 | P0 | 0–11 | [startup.test.js](server/test/integration/startup.test.js), [smoke](scripts/smoke.js); production-local passed, live deployment not performed | [screenshots](docs/screenshots/home-desktop.png) | ◐ |
+| QA-1 | P0 | 0–11 | Phase 0/1 gate tables; [CI](.github/workflows/ci.yml); remaining phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js): 8/8 cumulative | ◐ |
+| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phase 1 read contracts/course mappings documented | | ◐ |
+| DEP-1 | P0 | 0–11 | [startup.test.js](server/test/integration/startup.test.js), [smoke](scripts/smoke.js); production-local health/config/listings passed, live deployment not performed | [screenshots](docs/screenshots/home-desktop.png) | ◐ |

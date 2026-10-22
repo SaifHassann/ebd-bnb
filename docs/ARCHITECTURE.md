@@ -1,6 +1,6 @@
-# Architecture — Phase 0
+# Architecture — Phase 1
 
-The three workspaces separate HTTP/server startup, browser rendering and shared contracts. Only platform reads are implemented; there are no marketplace models or booking services yet.
+The three workspaces separate HTTP/server startup, browser rendering and shared contracts. Platform and listing reads are implemented, backed by User, Listing, PriceOverride and ReservedNight models. Authentication and booking services arrive in later phases.
 
 ```mermaid
 flowchart LR
@@ -15,8 +15,8 @@ flowchart LR
 ```mermaid
 flowchart LR
   Route[Route + validate middleware] --> Controller[HTTP controller]
-  Controller --> Service[Platform service]
-  Service --> Connection[Mongoose connection readiness]
+  Controller --> Service[Platform or listing service]
+  Service --> Connection[Mongoose models / connection readiness]
 ```
 
 `server/src/app.js` builds an app without listening. `server/src/server.js` loads/validates configuration, connects the database, creates the HTTP server and installs shutdown handlers. The HTTP server can accept Socket.IO in Phase 5; no unauthenticated placeholder socket service is mounted now.
@@ -28,3 +28,7 @@ The browser uses a data router with lazy page imports. Config flows from the HTT
 Secrets and environment-specific provider settings stay on the server. The DTO returned by `/api/config` is validated against a shared allowlist schema; only public identifiers reach the browser.
 
 Database entity diagrams and booking/auth/payment sequence diagrams will be documented against their actual implementations in their owning phases; the specification remains the behavioral contract for those features.
+
+Phase 1 listing reads flow from `ListingBrowser` / `ListingPage` → Query hooks → HTTP service → listing router → controller → listing service → Mongoose. `shared/src/pricing.js` and `shared/src/dates.js` are pure shared modules ready for server quotes and host previews.
+
+Listing belongs to User through hostId. PriceOverride and ReservedNight each belong to Listing and enforce a unique listing/date index. ReservedNight has optional bookingId, expiresAt and attemptId fields for later inventory transitions; no booking behavior is claimed yet.

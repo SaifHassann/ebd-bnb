@@ -1,6 +1,6 @@
 # Deployment and local production verification
 
-No live deployment exists in Phase 0. Render/Atlas provisioning, provider setup and deployed smoke evidence belong to Phase 11; never treat a local check as proof of a hosted deployment.
+No live deployment exists in Phase 1. Render/Atlas provisioning, provider setup and deployed smoke evidence belong to Phase 11; never treat a local check as proof of a hosted deployment.
 
 ## Production-style local check
 
@@ -15,11 +15,11 @@ In another terminal:
 npm run smoke -- --url http://localhost:3000
 ```
 
-The launcher creates a temporary replica set and generated dummy secrets, then starts the real server in production mode. It passes an explicit MongoDB URI, so `server/src/server.js` follows its normal production path; stopping the launcher releases its child and database.
+The launcher creates and explicitly seeds a temporary replica set with generated dummy secrets, then starts the real server in production mode. It passes an explicit MongoDB URI, so `server/src/server.js` follows its normal production path; stopping the launcher releases its child and database.
 
 The API and built SPA share port 3000. `/nope` serves the app, whose router displays the 404 screen; `/api/nope` and missing assets retain HTTP 404. Secure-cookie policy will apply when auth ships; this localhost preview does not weaken production validation globally.
 
-SMTP settings in this Phase 0 launcher are dummy loopback values because there are no email endpoints. It proves production routing/configuration, not delivery of real email or payments.
+SMTP settings in this local launcher are dummy loopback values because there are no email endpoints. It proves production routing/configuration, not delivery of real email or payments.
 
 ## Real production prerequisites
 

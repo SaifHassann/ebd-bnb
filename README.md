@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 0 provides the foundation and app shell**, not booking or listing functionality. The home page has a real empty state and navigation only to working screens.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 1 adds a seeded read-only catalogue, listing details and the shared pricing engine**. Browse 53 fictional stays, filter by text/category and open their details; authentication, listing writes and booking arrive in later phases.
 
 ## Run locally
 
@@ -14,7 +14,15 @@ npm run dev
 
 Open [localhost:5173](http://localhost:5173). The API runs on port 3000; Vite proxies `/api` and `/socket.io`. No `.env` or third-party keys are needed: missing secrets are generated with warnings and a disposable MongoDB replica set starts automatically. The first run needs internet to download npm packages and MongoDB; data disappears when this database stops.
 
-**Seed data and demo accounts arrive in Phase 1.** The approved future credentials are guest@ebdbnb.test / Nile!Stay602, host@ebdbnb.test / Cedar!Home602, and admin@ebdbnb.test / Atlas!Desk602; they are not accounts in Phase 0.
+The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints these verified demo accounts. Their passwords are bcrypt-hashed at cost 12; the login UI/API arrives in Phase 2.
+
+| Account | Email             | Password      |
+| ------- | ----------------- | ------------- |
+| Guest   | guest@ebdbnb.test | Nile!Stay602  |
+| Host    | host@ebdbnb.test  | Cedar!Home602 |
+| Admin   | admin@ebdbnb.test | Atlas!Desk602 |
+
+The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. Photos use seeded Picsum URLs and are generic, replaceable illustrations, not property photographs. Ratings remain empty until legitimate booking/review fixtures arrive in their owning phases.
 
 ## Commands available now
 
@@ -30,10 +38,10 @@ Open [localhost:5173](http://localhost:5173). The API runs on port 3000; Vite pr
 | `npm run test:e2e`                             | Chromium checks with fresh DB and isolated ports 3100/5273                  |
 | `npm run test:postman`                         | Newman with fresh DB and an ephemeral API port                              |
 | `npm run test:coverage`                        | Server V8 coverage report and configured thresholds                         |
-| `npm run smoke -- --url http://localhost:3000` | Health/config checks; listing check added with Phase 1                      |
+| `npm run smoke -- --url http://localhost:3000` | Health/config/listings contract checks                                      |
 | `npm run screenshots`                          | Built production-local screenshots into `docs/screenshots`                  |
 
-Before browser tests or screenshots, run `npx playwright install chromium`. Build before screenshots or production-local preview. Scripts for seeding/admin promotion appear with their implementation in Phase 1; there are no placeholder commands.
+Before browser tests or screenshots, run `npx playwright install chromium`. Build before screenshots or production-local preview. `npm run seed` drops and reseeds the database named by `MONGODB_URI`; `npm run make-admin -- <email>` adds the admin role to an existing active account. Both require an explicit URI and load root `.env`; neither silently creates a throwaway database. Seed and CLI use the same internal promotion service, with no public admin-grant endpoint. Normal startup with an explicit URI never drops or seeds it.
 
 ## Current screens
 
@@ -53,4 +61,4 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phases 1–11 remain unimplemented.
+No remote deployment has been performed. Phases 2–11 remain unimplemented.

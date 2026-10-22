@@ -24,7 +24,9 @@
     "start": "node scripts/start.js",
     "prod:local": "node scripts/prod-local.js",
     "smoke": "node scripts/smoke.js",
-    "screenshots": "node scripts/screenshots.js"
+    "screenshots": "node scripts/screenshots.js",
+    "seed": "node scripts/database-command.js seed",
+    "make-admin": "node scripts/database-command.js make-admin"
   },
   "devDependencies": {
     "concurrently": "10.0.6",

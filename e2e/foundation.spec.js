@@ -6,6 +6,10 @@ test('home shell, proxy health, native dialog keyboard behavior and 404 navigati
   request,
 }) => {
   const errors = [];
+  // Preserve the original empty-state coverage now that normal startup auto-seeds listings.
+  await page.route('**/api/listings?*', (route) =>
+    route.fulfill({ json: { data: [], page: 1, limit: 20, total: 0 } }),
+  );
   page.on('pageerror', (error) => errors.push(error.message));
   const health = await request.get('/api/health');
   expect(health.status()).toBe(200);

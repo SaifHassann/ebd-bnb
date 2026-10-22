@@ -8,13 +8,18 @@ export async function connectDatabase(env, logger) {
     if (!uri) {
       if (env.NODE_ENV === 'production') throw new Error('MONGODB_URI is required in production');
       logger.warn(
-        'DEVELOPMENT ONLY: disposable in-memory MongoDB replica set. Data is lost on exit. Phase 0 contains no seed data.',
+        'DEVELOPMENT ONLY: disposable in-memory MongoDB replica set. Data is lost on exit. Loading demo seed data.',
       );
       const { MongoMemoryReplSet } = await import('mongodb-memory-server');
       memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
       uri = memory.getUri();
     }
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+    if (memory) {
+      const { seedDatabase, demoBanner } = await import('../services/seedService.js');
+      await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET });
+      logger.warn(demoBanner());
+    }
     return async () => {
       await mongoose.disconnect();
       await memory?.stop();

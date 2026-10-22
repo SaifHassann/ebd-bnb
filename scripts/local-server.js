@@ -47,6 +47,15 @@ export async function startLocalServer({ production = false, port = 0, appUrl } 
     if (production) {
       memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
       env.MONGODB_URI = memory.getUri();
+      // Seed only this launcher's disposable database; normal production never auto-seeds.
+      const { default: mongoose } = await import('mongoose');
+      const { seedDatabase } = await import('../server/src/services/seedService.js');
+      await mongoose.connect(env.MONGODB_URI);
+      try {
+        await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET });
+      } finally {
+        await mongoose.disconnect();
+      }
       // Local-only test configuration; Phase 0 does not send email.
       Object.assign(env, {
         SMTP_HOST: '127.0.0.1',

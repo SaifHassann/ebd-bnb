@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { extname } from 'node:path';
 import { createPlatformRouter } from './routes/platformRoutes.js';
+import { createListingRouter } from './routes/listingRoutes.js';
 import { originCheck } from './middleware/originCheck.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -73,6 +74,7 @@ export function createApp({
     next();
   });
   app.use('/api', createPlatformRouter());
+  app.use('/api', createListingRouter());
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {
     app.use(express.static(clientDirectory, { index: false }));
