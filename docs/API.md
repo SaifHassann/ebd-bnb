@@ -1,6 +1,6 @@
 # API reference
 
-Phases 0–2 expose platform/listing reads, authentication, the dev mailbox and protected listing writes below. All paths begin with `/api`; later phase routes are described in SPEC.md but are **not mounted yet**. The mounted route metadata is in `server/src/routes/platformRoutes.js`, `listingRoutes.js`, `authRoutes.js` and `mailRoutes.js`.
+Phases 0–2b expose platform/listing reads, authentication, the dev mailbox, protected listing writes and the admin foundation below. All paths begin with `/api`; later phase routes are described in SPEC.md but are **not mounted yet**. The mounted route metadata is in `server/src/routes/platformRoutes.js`, `listingRoutes.js`, `authRoutes.js`, `mailRoutes.js` and `adminRoutes.js`.
 
 ## GET /api/health
 
@@ -20,6 +20,7 @@ Public runtime settings; no parameters. **200**, default development configurati
 {
   "currency": "USD",
   "fees": { "guestBps": 1200, "hostBps": 300, "taxBps": 0 },
+  "announcement": { "enabled": false, "text": "" },
   "features": {
     "stripe": false,
     "cloudinary": false,
@@ -134,3 +135,34 @@ Deletion is blocked by unexpired requests, live payment holds, or confirmed stay
 ## GET /api/dev/mail
 
 Development/test only; production returns 404 and never falls back to this storage. Query `page,limit` uses standard bounds. **200** `{data:[{_id,to,subject,html,text,createdAt}],page,limit,total}`; malformed pagination → **400**. This intentionally public local mailbox is visibly labelled in the UI, renders HTML in a sandboxed iframe without script or same-origin permission, and exposes explicit verification/reset links. SMTP configuration chooses Nodemailer instead; successful delivery is tested with an injected transport, while delivery failures log a redacted code and preserve registration/reset anti-enumeration responses.
+
+## Role mode and admin foundation (Phase 2b)
+
+`PATCH /api/users/me/mode` accepts `{ "mode": "traveling" | "hosting" }` and returns `{user}` including `preferredMode` and its explicit choice timestamp `modeChosenAt`. Authentication is required (401); hosting also requires verified email (403). It never grants a role. The saved mode is per user; an explicit safe return URL takes precedence at login. Admins without an explicit saved choice land on `/admin/users`; their saved traveling/hosting choice otherwise wins.
+
+Every `/api/admin/*` request, including an unknown sub-route, requires an active authenticated admin (401 logged out/revoked; 403 wrong role) and verified email. All mutations require the normal Origin check. IDs and all body/query fields are strictly validated: malformed IDs → 400 INVALID_ID, missing resources → 404, conflicting states → 409. No API grants roles. Admins cannot suspend/reactivate themselves or another admin (403 ADMIN_PROTECTED); deleted accounts cannot change status (409 INVALID_USER_STATE).
+
+| Method and path                                 | Input / result                                                                                          | Success                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| GET /api/admin/users                            | `q` literal name/email search, `role`, `status`, `page`, `limit`; safe user list                        | 200                                     |
+| GET /api/admin/users/:id                        | Profile/roles, verification, status and suspension reason; no auth secrets                              | 200                                     |
+| PATCH /api/admin/users/:id                      | `{status:"active"                                                                                       | "suspended",reason}`; safe updated user | 200 |
+| GET /api/admin/users/:id/sessions               | `page,limit`; active sessions with ID, user agent and timestamps; no IP, hash or family credentials     | 200                                     |
+| DELETE /api/admin/users/:id/sessions            | `{reason}`; revoke all active sessions, empty response                                                  | 204                                     |
+| DELETE /api/admin/users/:id/sessions/:sessionId | `{reason}`; revoke that user's device family; wrong-user/missing session → 404                          | 204                                     |
+| GET /api/admin/users/:id/notes                  | `page,limit`; private notes with text, actor ID and timestamp                                           | 200                                     |
+| POST /api/admin/users/:id/notes                 | `{text}` (trimmed, 1–2,000 chars); returns created note                                                 | 201                                     |
+| POST /api/admin/users/:id/password-reset        | `{reason}`; existing single-use email flow, no token in response; inactive account → 409                | 200                                     |
+| GET /api/admin/listings                         | `q` literal title search, `status`, `hostId`, `page`, `limit`; non-deleted listing moderation summaries | 200                                     |
+| PATCH /api/admin/listings/:id                   | `{suspended:boolean,reason}`; returns ID/title/resulting status                                         | 200                                     |
+| GET /api/admin/audit-logs                       | `action,targetType,targetId,actorId,page,limit`; immutable administrative history                       | 200                                     |
+| GET /api/admin/settings                         | Effective `{fees:{guestBps,hostBps,taxBps},announcement:{enabled,text}}`                                | 200                                     |
+| PATCH /api/admin/settings                       | Complete fees/announcement plus `reason`; returns effective settings                                    | 200                                     |
+
+All lists use `{data,page,limit,total}`, default 20/max 50, sorted newest first with stable ID tie-break. Reasons are trimmed 3–500 characters. Fees are integer basis points in 0–10,000. Announcement text is plain text up to 500 characters and cannot be empty while enabled. The listing approval toggle is not accepted until Phase 4.
+
+User suspension revokes sessions in the same transaction as the status and audit entry. Old access and refresh credentials fail immediately; reactivation allows new logins without reviving sessions. Public listing reads require both a listed, undeleted listing and an active host. Listing suspension remembers/restores the previous state independently of host suspension; it sends a host email after commit. Booking records/snapshots are unchanged. Booking flags and in-app notification completion remain later-phase work.
+
+`/api/config` now includes `announcement` and reads current fees/banner from the MongoDB singleton, falling back to environment fee defaults plus a disabled empty announcement when no override exists. The UI refreshes config on focus and every 15 seconds. A host's draft pricing preview uses the shared integer-cent calculator and effective fees. Existing booked prices/terms remain immutable.
+
+Each successful admin mutation appends one audit record in the same transaction (actor, action, target, reason, before/after, UTC time); rollback leaves neither mutation nor audit. Notes log their created note ID rather than duplicating private text. Reset audits never contain tokens. Existing admin overrides of another owner's draft edit/delete also append audit entries with their fixed correction/deletion purpose. Regular own-listing actions remain ordinary hosting actions. All email delivery happens after commit via the existing adapter.

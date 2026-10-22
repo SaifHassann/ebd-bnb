@@ -1,10 +1,20 @@
 import { chromium } from '@playwright/test';
+import { createServer } from 'node:net';
+import { smoke } from './smoke.js';
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { startLocalServer } from './local-server.js';
 const directory = fileURLToPath(new URL('../docs/screenshots/', import.meta.url));
 await mkdir(directory, { recursive: true });
-const server = await startLocalServer({ production: true });
+// Choose a free port before boot so the browser Origin matches production APP_URL.
+const probe = createServer();
+await new Promise((resolve, reject) => {
+  probe.once('error', reject);
+  probe.listen(0, '127.0.0.1', resolve);
+});
+const port = probe.address().port;
+await new Promise((resolve, reject) => probe.close((error) => (error ? reject(error) : resolve())));
+const server = await startLocalServer({ production: true, port });
 let browser;
 async function waitForPhotos(page) {
   await page.evaluate(() => {
@@ -17,6 +27,7 @@ async function waitForPhotos(page) {
   );
 }
 try {
+  await smoke(server.url);
   browser = await chromium.launch();
   for (const [name, viewport] of [
     ['desktop', { width: 1440, height: 1000 }],
@@ -39,8 +50,54 @@ try {
       await page.screenshot({ path: `${directory}not-found.png`, fullPage: true });
     }
     await page.close();
+    for (const [role, email, password, destination] of [
+      ['hosting', 'host@ebdbnb.test', 'Cedar!Home602', '/hosting/listings'],
+      ['admin', 'admin@ebdbnb.test', 'Atlas!Desk602', '/admin/users'],
+    ]) {
+      const workspace = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+      await workspace.goto(`${server.url}/login`);
+      await workspace.getByLabel('Email', { exact: true }).fill(email);
+      await workspace.getByLabel('Password', { exact: true }).fill(password);
+      await workspace.getByRole('button', { name: 'Log in', exact: true }).click();
+      await workspace.waitForURL(`${server.url}${destination}`);
+      await workspace
+        .getByRole('heading', { name: role === 'admin' ? 'Users' : 'My listings', exact: true })
+        .waitFor();
+      if (role === 'admin') await workspace.getByRole('table', { name: 'User accounts' }).waitFor();
+      else await workspace.getByRole('heading', { name: 'Nile View Apartment' }).waitFor();
+      await workspace.locator('main').focus();
+      await workspace.evaluate(() => window.scrollTo(0, 0));
+      await workspace.screenshot({
+        path: `${directory}${role === 'admin' ? 'admin-users' : 'hosting-listings'}-${name}.png`,
+        fullPage: true,
+      });
+      if (role === 'hosting' && name === 'mobile') {
+        await workspace.getByRole('link', { name: 'Create a listing' }).click();
+        await workspace.getByLabel('Nightly price (USD)').fill('100');
+        await workspace.locator('main').focus();
+        await workspace.evaluate(() => window.scrollTo(0, 0));
+        await workspace.screenshot({
+          path: `${directory}hosting-preview-mobile.png`,
+          fullPage: true,
+        });
+      }
+      if (role === 'admin' && name === 'mobile') {
+        await workspace
+          .getByRole('navigation', { name: 'Admin navigation' })
+          .getByRole('link', { name: 'Settings', exact: true })
+          .click();
+        await workspace.getByRole('button', { name: 'Save settings' }).waitFor();
+        await workspace.locator('main').focus();
+        await workspace.evaluate(() => window.scrollTo(0, 0));
+        await workspace.screenshot({
+          path: `${directory}admin-settings-mobile.png`,
+          fullPage: true,
+        });
+      }
+      await workspace.close();
+    }
   }
-  console.log('Captured home-desktop.png, home-mobile.png, listing-desktop.png and not-found.png');
+  console.log('Captured public, hosting and admin screenshots in desktop/mobile layouts');
 } finally {
   await browser?.close();
   await server.stop();

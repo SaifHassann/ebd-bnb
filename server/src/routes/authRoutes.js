@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { modeSchema } from '@ebd/shared';
+import { mode } from '../controllers/userModeController.js';
 import {
   emptyQuerySchema,
   emptyBodySchema,
@@ -13,6 +15,7 @@ import { auth } from '../middleware/auth.js';
 import { authRateLimit } from '../middleware/rateLimits.js';
 import * as controller from '../controllers/authController.js';
 export const authRoutes = [
+  { method: 'patch', path: '/users/me/mode', body: modeSchema, controller: mode, protected: true },
   {
     method: 'post',
     path: '/auth/register',

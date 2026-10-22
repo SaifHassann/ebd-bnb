@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { recordAudit } from './auditService.js';
 import { Listing } from '../models/Listing.js';
 import { Booking } from '../models/Booking.js';
 import { PriceOverride } from '../models/PriceOverride.js';
@@ -47,6 +48,16 @@ function ownerDto(listing) {
       caption,
       order,
     })),
+  };
+}
+function auditListing(listing) {
+  // Exact addresses/instructions remain out of audit metadata; record public editing context.
+  const value = listing.toObject();
+  return {
+    title: value.title,
+    description: value.description,
+    status: value.status,
+    pricing: value.pricing,
   };
 }
 function assertOwner(listing, user) {
@@ -105,8 +116,20 @@ export async function updateListing(id, input, user, env) {
       .select('+location +checkInInstructions')
       .session(transaction);
     assertOwner(listing, user);
+    const before = auditListing(listing);
     mergeInput(listing, draftListingSchema.parse(input), env.LOCATION_PRIVACY_SECRET);
     await listing.save({ session: transaction });
+    if (user.roles.includes('admin') && String(listing.hostId) !== String(user._id))
+      await recordAudit(
+        user._id,
+        'listing.edit',
+        'listing',
+        id,
+        'Admin listing correction',
+        before,
+        { ...auditListing(listing), fields: Object.keys(input) },
+        transaction,
+      );
     return ownerDto(listing.toObject());
   });
 }
@@ -127,6 +150,17 @@ export async function deleteListing(id, user) {
         409,
         'LISTING_HAS_BOOKINGS',
         'This listing has active requests, payment holds or stays',
+      );
+    if (user.roles.includes('admin') && String(listing.hostId) !== String(user._id))
+      await recordAudit(
+        user._id,
+        'listing.delete',
+        'listing',
+        id,
+        'Admin listing deletion',
+        { status: listing.status },
+        { deleted: true },
+        transaction,
       );
     const history = await Booking.exists({ listingId: id }).session(transaction);
     if (history) {

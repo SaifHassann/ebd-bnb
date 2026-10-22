@@ -2,14 +2,17 @@ import { useState } from 'react';
 import { AvatarMenu } from './components/auth/AvatarMenu.jsx';
 import { UnverifiedBanner } from './components/auth/UnverifiedBanner.jsx';
 import { Link, NavLink, Outlet } from 'react-router';
-import { Compass, Info, Globe2 } from 'lucide-react';
+import { Compass, UserRound, Globe2 } from 'lucide-react';
 import { useConfig } from './context/ConfigContext.jsx';
 import { Wordmark } from './components/layout/Wordmark.jsx';
 import { Dialog } from './components/ui/Dialog.jsx';
 import { Button } from './components/ui/Button.jsx';
 import { Toast } from './components/ui/Toast.jsx';
 
+import { ModeSwitch } from './components/layout/ModeSwitch.jsx';
+import { Announcement } from './components/layout/Announcement.jsx';
 export function App() {
+  const [profileOpen, setProfileOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const { currency } = useConfig();
   return (
@@ -26,15 +29,20 @@ export function App() {
             <NavLink to="/" end>
               Explore
             </NavLink>
-            <button onClick={() => setAboutOpen(true)}>Our story</button>
+            <button onClick={() => setProfileOpen(true)}>Profile</button>
           </nav>
-          <AvatarMenu />
+          <button className="story-trigger" onClick={() => setAboutOpen(true)}>
+            Our story
+          </button>
+          <ModeSwitch mode="hosting" />
+          <AvatarMenu profileOpen={profileOpen} closeProfile={() => setProfileOpen(false)} />
           <span className="currency" aria-label={`Currency: ${currency}`}>
             <Globe2 size={17} aria-hidden="true" />
             {currency}
           </span>
         </div>
       </header>
+      <Announcement />
       <main id="main-content" tabIndex={-1}>
         <UnverifiedBanner />
         <Outlet />
@@ -53,9 +61,9 @@ export function App() {
           <Compass size={21} aria-hidden="true" />
           Explore
         </NavLink>
-        <button onClick={() => setAboutOpen(true)}>
-          <Info size={21} aria-hidden="true" />
-          Our story
+        <button onClick={() => setProfileOpen(true)}>
+          <UserRound size={21} aria-hidden="true" />
+          Profile
         </button>
       </nav>
       <Dialog open={aboutOpen} onClose={() => setAboutOpen(false)} title="A little more at home">

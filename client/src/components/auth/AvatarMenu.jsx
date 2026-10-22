@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useConfig } from '../../context/ConfigContext.jsx';
 import { Dialog } from '../ui/Dialog.jsx';
 import { Button } from '../ui/Button.jsx';
-export function AvatarMenu() {
+export function AvatarMenu({ profileOpen, closeProfile }) {
   const { user, loading, error, retry, signOut, signingOut } = useAuth();
   const { features } = useConfig();
   const [open, setOpen] = useState(false);
@@ -16,6 +16,7 @@ export function AvatarMenu() {
     try {
       await signOut();
       setOpen(false);
+      closeProfile?.();
       navigate('/');
     } catch (error) {
       setFailure(error.message);
@@ -32,8 +33,11 @@ export function AvatarMenu() {
         <span>{user ? user.firstName : 'Account'}</span>
       </button>
       <Dialog
-        open={open}
-        onClose={() => setOpen(false)}
+        open={open || Boolean(profileOpen)}
+        onClose={() => {
+          setOpen(false);
+          closeProfile?.();
+        }}
         title={user ? `Hello, ${user.firstName}` : 'Welcome to ebd bn’b'}
       >
         <div className="account-menu">
@@ -53,25 +57,62 @@ export function AvatarMenu() {
                   Email verified
                 </p>
               )}
-              <Link to="/hosting/listings" onClick={() => setOpen(false)}>
-                My listings
-              </Link>
+              {user.emailVerifiedAt && (
+                <Link
+                  to="/hosting/listings"
+                  onClick={() => {
+                    setOpen(false);
+                    closeProfile?.();
+                  }}
+                >
+                  My listings
+                </Link>
+              )}
+              {user.emailVerifiedAt && user.roles.includes('admin') && (
+                <Link
+                  to="/admin"
+                  onClick={() => {
+                    setOpen(false);
+                    closeProfile?.();
+                  }}
+                >
+                  Admin console
+                </Link>
+              )}
               <Button onClick={leave} disabled={signingOut}>
                 {signingOut ? 'Signing out…' : 'Log out'}
               </Button>
             </>
           ) : (
             <>
-              <Link to="/login" onClick={() => setOpen(false)}>
+              <Link
+                to="/login"
+                onClick={() => {
+                  setOpen(false);
+                  closeProfile?.();
+                }}
+              >
                 Log in
               </Link>
-              <Link to="/signup" onClick={() => setOpen(false)}>
+              <Link
+                to="/signup"
+                onClick={() => {
+                  setOpen(false);
+                  closeProfile?.();
+                }}
+              >
                 Sign up
               </Link>
             </>
           )}
           {!features.smtp && (
-            <Link to="/dev/mail" onClick={() => setOpen(false)}>
+            <Link
+              to="/dev/mail"
+              onClick={() => {
+                setOpen(false);
+                closeProfile?.();
+              }}
+            >
               Development mailbox
             </Link>
           )}

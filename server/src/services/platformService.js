@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { effectiveSettings } from './settingsService.js';
 import { publicConfigSchema } from '@ebd/shared';
 import { readFileSync } from 'node:fs';
 
@@ -14,17 +15,13 @@ export function getHealth() {
     version,
   };
 }
-export function getPublicConfig(env) {
+export async function getPublicConfig(env) {
   const stripe = Boolean(
     env.STRIPE_SECRET_KEY && env.STRIPE_PUBLISHABLE_KEY && env.STRIPE_WEBHOOK_SECRET,
   );
   return publicConfigSchema.parse({
     currency: env.CURRENCY,
-    fees: {
-      guestBps: env.SERVICE_FEE_GUEST_BPS,
-      hostBps: env.SERVICE_FEE_HOST_BPS,
-      taxBps: env.TAX_BPS,
-    },
+    ...(await effectiveSettings(env)),
     features: {
       stripe,
       cloudinary: Boolean(env.CLOUDINARY_URL),

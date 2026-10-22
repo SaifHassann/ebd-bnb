@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 2 adds secure accounts and protected listing CRUD**. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Full hosting publication and booking arrive in later phases.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 2b adds distinct traveling/hosting/admin workspaces and an audited admin foundation**. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Full hosting publication and booking arrive in later phases.
 
 ## Run locally
 
@@ -66,3 +66,11 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
 No remote deployment has been performed. Phases 3–11 remain unimplemented.
+
+### Role workspaces (Phase 2b)
+
+- Traveling: Explore and Profile/account menu. Verified guests can select **Switch to hosting** and create drafts before becoming hosts.
+- Hosting: its own workspace, **Listings**, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user.
+- Admin: avatar → **Admin console** (admins only), or the demo admin's default landing page. **Users**, **Listings**, **Audit log**, **Settings** are working destinations with search, moderation, session controls and audited fees/banner changes.
+
+Future tabs appear only when their features ship. The complete current/planned/forbidden role matrix is in [PLANS.md](PLANS.md). Run `npm run test:e2e -- e2e/roles.spec.js` for the five-role navigation/access gate; the cumulative server suite includes the API authorization table and transaction/snapshot tests. Do not run database-heavy suites simultaneously on the development laptop.

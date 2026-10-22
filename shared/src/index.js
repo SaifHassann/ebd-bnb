@@ -4,3 +4,4 @@ export * from './dates.js';
 export * from './pricing.js';
 export * from './authSchemas.js';
 export * from './listingSchemas.js';
+export * from './adminSchemas.js';

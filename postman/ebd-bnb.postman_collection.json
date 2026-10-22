@@ -40,7 +40,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "pm.test('safe config', () => pm.expect(pm.response.json()).to.have.all.keys('currency','fees','features','stripePublishableKey','googleClientId'));",
+                  "pm.test('safe config', () => pm.expect(pm.response.json()).to.have.all.keys('currency','announcement','fees','features','stripePublishableKey','googleClientId'));",
                   "pm.test('zero-key mode', () => pm.expect(pm.response.json().features.stripe).to.eql(false));"
                 ]
               }
@@ -1219,6 +1219,901 @@
         },
         {
           "name": "Final logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Role shells and admin foundation",
+      "item": [
+        {
+          "name": "Admin requires authentication",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest device session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"host@ebdbnb.test\", \"password\": \"Cedar!Home602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host cannot administer",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remember traveling mode",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me/mode",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"traveling\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('mode saved',()=>pm.expect(pm.response.json().user.preferredMode).to.eql('traveling'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remember hosting mode",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me/mode",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"hosting\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@ebdbnb.test\", \"password\": \"Atlas!Desk602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users?q=guest%40ebdbnb.test&role=guest&status=active",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('guest found',()=>pm.expect(pm.response.json().total).to.eql(1)); pm.collectionVariables.set('adminTargetId',pm.response.json().data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "User 360 profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('safe profile',()=>pm.expect(pm.response.text()).not.to.include('passwordHash'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Active sessions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}/sessions",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('active device exists',()=>pm.expect(pm.response.json().total).to.be.above(0));pm.collectionVariables.set('adminDeviceId',pm.response.json().data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add internal note",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}/notes",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\": \"Account reviewed through the admin support flow.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read internal notes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}/notes",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('note persisted',()=>pm.expect(pm.response.json().total).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Send admin reset email",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}/password-reset",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Force sign-out one device",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}/sessions/{{adminDeviceId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Force sign-out all",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}/sessions",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing device is refused",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}/sessions/00000000000000000000270f",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suspend user",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\", \"status\": \"suspended\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suspended login refused",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reactivate user",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/users/{{adminTargetId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\", \"status\": \"active\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cannot suspend admin",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/users/000000000000000000000003",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\", \"status\": \"suspended\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List admin listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/listings?q=Nile%20View%20Apartment&status=listed",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('adminListingId',pm.response.json().data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suspend listing",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/listings/{{adminListingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\", \"suspended\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suspended detail is hidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{adminListingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restore listing",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/listings/{{adminListingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\", \"suspended\": false}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restored detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{adminListingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read settings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/settings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update fees and banner",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/settings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\", \"fees\": {\"guestBps\": 1500, \"hostBps\": 500, \"taxBps\": 1000}, \"announcement\": {\"enabled\": true, \"text\": \"Postman verified platform settings\"}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Effective public config",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/config",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('effective fees',()=>pm.expect(pm.response.json().fees).to.eql({guestBps:1500,hostBps:500,taxBps:1000}));",
+                  "pm.test('announcement',()=>pm.expect(pm.response.json().announcement.enabled).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Settings validation",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/settings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Postman support review\", \"fees\": {\"guestBps\": -1, \"hostBps\": 500, \"taxBps\": 1000}, \"announcement\": {\"enabled\": false, \"text\": \"\"}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter audit log",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/audit-logs?targetType=user&targetId={{adminTargetId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('every successful user mutation audited',()=>pm.expect(pm.response.json().total).to.eql(6));",
+                  "pm.test('audit has reasons and no tokens',()=>{pm.response.json().data.forEach(row=>pm.expect(row.reason.length).to.be.above(2));pm.expect(pm.response.text()).not.to.include('tokenHash');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin logout",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/api/auth/logout",

@@ -8,7 +8,7 @@
 **Universal gates.** Every phase must also pass these, in addition to its own gates:
 - `npm run lint`
 - `npm test`
-- E2E specs touched so far
+- E2E specs touched so far, including `e2e/roles.spec.js` (ROLE-2): exact nav for all five identities, every built restricted route, server authorization table, and current role experience matrix
 - `npm run test:postman` (cumulative from Phase 0)
 - `npm run build`
 - Multi-phase rows stay partial until complete; no existing test/gate is weakened.
@@ -21,6 +21,7 @@
 | 0 | Foundation | P0 | ✅ | `chore(phase-0): monorepo foundation, platform plumbing and app shell` |
 | 1 | Data layer, read-only listings API, seed, pricing | P0 | ✅ | `feat(phase-1): mongoose models, listings read API, deterministic seed, pricing engine` |
 | 2 | Auth core + listing writes | P0 | ✅ | `feat(phase-2): authentication, email verification, password reset, protected listing CRUD` |
+| 2b | Role shells and admin foundation | P0/P1 | ✅ | `feat(phase-2b): role shells and admin foundation` |
 | 3 | Guest browsing and search | P0/P1 | ☐ | |
 | 4 | Hosting: wizard, photos, calendar | P0/P1 | ☐ | |
 | 5 | Bookings, payments, cancellations | P0/P1 | ☐ | |
@@ -31,6 +32,116 @@
 | 10 | Hardening and QA | P0 | ☐ | |
 | 11 | Deployment and documentation | P0 | ☐ | |
 | 12 | P2 polish (only if 0–11 are all green) | P2 | ☐ | |
+
+---
+
+## Role experience matrix
+
+### Audit baseline — 2026-10-23, Phase 2 commit `b599326` (before code changes)
+
+Logged in through the browser as visitor, a newly registered unverified guest, verified demo guest Nour, demo host Salma and demo admin Omar. Visited every currently mounted route, including an owned audit draft for the verified guest and a seeded listing for the host. The audit used a disposable zero-key development database; raw observations and screenshots were captured under `/tmp/ebd-role-audit-before.json` and `/tmp/ebd-role-before-*.png`. No application code was changed during this audit.
+
+| Role | Exact primary/mobile navigation now | Avatar menu now | Role-specific view/action now |
+|---|---|---|---|
+| Visitor | Explore · Our story (dialog) | Log in · Sign up · Development mailbox | Catalogue and details; protected listing routes redirect to login |
+| Unverified guest | Explore · Our story | Email · My listings · Log out · Development mailbox | Verification banner/resend countdown; listing routes show verification guard, API 403 |
+| Verified guest | Explore · Our story | Email · Email verified · My listings · Log out · Development mailbox | Own draft list, create/edit/delete; no host role needed (OQ-40) |
+| Host | Explore · Our story | Same as verified guest | Same draft UI, with six seeded listings; no hosting shell or mode switch |
+| Admin | Explore · Our story | Same as verified guest/host; no Admin entry or badge | Empty own-listings view; can edit another owner's listing by known URL/API; `/admin` and `/admin/users` are marketplace 404s |
+
+**Current route/view/action inventory (complete at audit time).** Public pages share the header, footer, Our story dialog, currency and mobile bar. Every role can use those views. Pagination is content navigation, not a role tab.
+
+| Route(s) / view | Visitor | Unverified guest | Verified guest | Host | Admin | Existing actions |
+|---|---|---|---|---|---|---|
+| `/` | built | built | built | built | built | Text/category filtering, listing cards, pagination, error retry, empty state |
+| `/rooms/:id` | built | built | built | built | built | Read-only photos/details/amenities/rules/public location/price; back to explore; not-found/retry |
+| `/login`, `/signup` | built | built | built | built | built | Login, registration, live password strength, redirect-back, lockout countdown; no automatic redirect for signed-in visitors |
+| `/forgot-password`, `/reset-password` | built | built | built | built | built | Request reset; consume single-use email token; invalid-link state; all-session revocation |
+| `/verify-email` | built (token) | built (token) | built (token) | built (token) | built (token) | Explicit token confirmation/sign-in; invalid-link state; continue/My listings |
+| `/dev/mail` | built, dev/test | built, dev/test | built, dev/test | built, dev/test | built, dev/test | Paginated mailbox, sandboxed HTML, explicit verification/reset links; API forbidden by 404 in production |
+| `/hosting/listings` | forbidden, login redirect | forbidden, verification guard | built, own | built, own | built, own | Cards/status/price; create, edit, public preview of listed places, delete confirmation; pagination/empty/retry |
+| `/hosting/listings/new` | forbidden | forbidden | built | built | built | Basics form: title, description, property/room type, nightly price; save private draft/cancel |
+| `/hosting/listings/:id/edit/basics` | forbidden | forbidden | built, owner only | built, owner only | built, any owner | Partial update/save/cancel; ownership 403; deletion 409 for active bookings |
+| `*` (all other routes) | built 404 | built 404 | built 404 | built 404 | built 404 | Return to Explore; all planned routes below are still unmounted |
+| Header/avatar/banner dialogs | built, guest menu | built, resend | built, badge/logout | same as verified guest | same as verified guest | Modal close/Escape; About; email identity; logout; dev mailbox |
+| `/api/health`, `/api/config`, public listing reads | built | built | built | built | built | Safe config/health/public DTOs; public results exclude inactive hosts |
+| Auth API (AUTH-1–7) | built entrypoints; `/me` 401 | built self; writes requiring verification 403 | built self | built self | built self | Sessions/rotation/logout/verification/reset; role + ownership middleware |
+| Admin API | planned, 404 now | planned, 404 now | planned, 404 now | planned, 404 now | planned, 404 now | No `/api/admin/*` router yet |
+
+### Capability matrix (living; update every phase)
+
+Legend: **built** = implemented and reachable; **planned (phase)** = approved but not built; **forbidden** = not permitted for that identity. "Own"/"participant" always requires service ownership checks. Admins can travel with their guest identity; administrator access is separate from host ownership. An unverified host/admin must also satisfy verification where the operation requires it. Development mailbox is a local tooling exception, not a privileged production console. Planned unverified history/inbox read permissions follow the auth-only routes in SPEC §5; booking creation, request withdrawal and message sending remain verified-only.
+
+| Capability / complete planned route or action set | Visitor | Unverified guest | Verified guest | Host | Admin |
+|---|---|---|---|---|---|
+| Basic catalogue/detail (`/`, `/rooms/:id`, LST-1 reads) | built | built | built | built | built |
+| Full browsing/search (`/s`, SRCH-1–7, LST-7/9, CAL-2/3): dates/guests, filters, sorts, map, gallery, calendar, server quote, copy share link, view counts | planned (3) | planned (3) | planned (3) | planned (3) | planned (3) |
+| Signup/login/verify/reset (AUTH-1/2/5/6) | built | built | built | built | built |
+| Self session/me/logout (AUTH-3/4/7/13 HTTP) | forbidden | built | built | built | built |
+| Google, TOTP, devices/revoke, password/link changes, recent reauthentication (AUTH-8–11/14; `/account/login-security`) | planned (9), sign-in only | planned (9), TOTP forbidden until verified | planned (9), self | planned (9), self | planned (9), self |
+| New-device security email (AUTH-12) | forbidden | planned (12) | planned (12) | planned (12) | planned (12) |
+| Own draft CRUD (`/hosting` redirects to listings until Phase 8; `/hosting/listings`, `/hosting/listings/new`, `/hosting/listings/:id/edit/basics`, LST-1/OQ-40) | forbidden | forbidden | built | built | built; owner override |
+| Full wizard/edit steps, photos/reorder/cover/captions/delete, location/geocode, pricing/settings, completeness, publish/unlist/relist (LST-2–6/8; `/hosting/listings/:id/edit/:step`) | forbidden | forbidden | planned (4), onboard | planned (4), own | planned (4), override |
+| Exact location/instructions (LST-7) | forbidden | forbidden | planned (5), confirmed guest only; built for own drafts | built, own | built, known private editor |
+| Per-listing and multi-listing calendar, blocks/overrides (CAL-1/4/5; `/hosting/calendar`) | forbidden | forbidden | forbidden until host | planned (4); reservation links (5) | planned (4), authorized override |
+| Checkout, instant/request booking, holds/payment, withdraw (`/book/:listingId`, BKG-1–4, PAY-1–4/6) | forbidden | forbidden | planned (5) | planned (5), as guest | planned (5), as guest |
+| Trips/status/history/detail/receipt/guest cancellation/refund preview (`/trips`, `/trips/:id`, `/trips/:id/receipt`, BKG-5/7–11, CNL-1/2/4) | forbidden | planned (5), auth-only participant reads/receipt/cancellation per §5 | planned (5), participant | planned (5), as guest | planned (5), participant; admin cancellation (8) |
+| Payment history/refunds (`/account/payments`, PAY-5) | forbidden | planned (5), self (auth-only history) | planned (5), self | planned (5), self | planned (5), self |
+| Host reservations: request accept/decline, upcoming/current/completed/cancelled, host cancellation (`/hosting/reservations`, BKG-3/6, CNL-3) | forbidden | forbidden | forbidden until host | planned (5), owner | planned (8), admin booking tools |
+| Public profiles/reviews (`/users/:id`, listing review sections; ACC-2, REV-2/3) | planned (6) | planned (6) | planned (6) | planned (6) | planned (6) |
+| Submit guest/host reviews, host public response (`REV-1/4`, `/hosting/reviews`, HST-5) | forbidden | forbidden | planned (6), eligible guest | planned (6), eligible host/guest | planned (6), eligible participant |
+| Wishlist save/create/list/rename/remove/delete/map (`/wishlists`, `/wishlists/:id`, WSH-1/2) | forbidden | planned (6), own | planned (6), own | planned (6), own | planned (6), own |
+| Wishlist read-only share/revoke (WSH-3) | planned (12), shared link read | planned (12), own | planned (12), own | planned (12), own | planned (12), own |
+| Account hub/personal info/avatar/preferences/privacy (`/account`, `/account/personal-info`, `/account/privacy`, ACC-1/3) | forbidden | planned (6), self | planned (6), self | planned (6), self | planned (6), self |
+| Data export/account deletion (ACC-4) | forbidden | planned (12), recent auth + safeguards | planned (12), same | planned (12), same | planned (12), same |
+| Contact host/conversations/inbox/read receipts (`/inbox`, `/inbox/:conversationId`, MSG-1–4) | forbidden | planned (5/7), existing participant reads/read receipts; sending forbidden | planned (5 basic prerequisite; 7 full), participant | planned (5/7), participant | planned (5/7), participant; moderation (8) |
+| Notifications/bell/read/email/preferences (`/notifications`, `/account/notifications`, NTF-1/2) | forbidden | planned (5/7), self security | planned (5/7), self | planned (5/7), self | planned (5/7), self |
+| Report/support submission (PLT-5, CNL-4, REV-4, MSG-4) | forbidden | forbidden | planned (5–8), authorized targets | planned (5–8), authorized targets | planned (5–8), authorized targets |
+| Host Today (`/hosting`, HST-1), check-ins/out, requests, upcoming, reviews | forbidden | forbidden | forbidden until host | planned (8) | forbidden without host role |
+| Host earnings/chart/ledger (`/hosting/earnings`, HST-2) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role |
+| Host insights/occupancy/conversion/rating (`/hosting/insights`, HST-3), Superhost progress (HST-4) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role; public badges visible |
+| Admin KPIs (`/admin`, ADM-1) | forbidden | forbidden | forbidden | forbidden | planned (8) |
+| Admin user search/filter/detail/status/session revocation (`/admin/users`, `/admin/users/:id`, ADM-2) | forbidden | forbidden | forbidden | forbidden | built (2b) |
+| Admin listing search/filter/suspend/restore (`/admin/listings`, ADM-3) | forbidden | forbidden | forbidden | forbidden | built (2b) suspension/restore/email; booking flags/in-app notification planned (5–7) |
+| Admin booking search/detail/full cancellation (`/admin/bookings`, ADM-4) | forbidden | forbidden | forbidden | forbidden | planned (8) |
+| Admin report queue/detail/resolve/dismiss (`/admin/reports`, ADM-5) | forbidden | forbidden | forbidden | forbidden | planned (8) |
+| Admin audit viewer/filter (`/admin/audit`, ADM-6) | forbidden | forbidden | forbidden | forbidden | built (2b) |
+| Dev mailbox (`/dev/mail`, PLT-2); health/config (PLT-1) | built, local only for mail | built, same | built, same | built, same | built, same |
+| P2 review reminders/typing/histogram/dark mode/reconciliation (REV-5/MSG-5/SRCH-8/UI-1/PAY-7) | planned (12), public browsing/theme only | planned (12), eligible self/theme | planned (12), eligible actions | planned (12), eligible actions | planned (12), eligible actions |
+| Distinct shells / remembered mode (ROLE-1) | built (2b), traveling | built (2b), traveling | built (2b), traveling + draft hosting | built (2b), hosting/traveling | built (2b), admin console + traveling/drafts |
+| Exact role navigation + route/API boundaries (ROLE-2) | built (2b), universal gate | built (2b), same | built (2b), same | built (2b), same | built (2b), same |
+| Quality score/checklist (HST-6), owner iCal export/token rotation (HST-10) | forbidden | forbidden | planned (4), own onboarding | planned (4), own | planned (4), authorized override |
+| Secret iCal feed read (HST-10; no guest identity/private location) | planned (4), valid token only | planned (4), valid token only | planned (4), valid token only | planned (4), valid token only | planned (4), valid token only |
+| Request review/message before decision (HST-7) | forbidden | forbidden | forbidden until host | planned (5; review data grows 6) | planned (8), admin booking context |
+| Guidebook Wi-Fi/manual/recommendations (HST-9) | forbidden | forbidden | planned (5), confirmed guest/own listing only | planned (5), own or confirmed guest | planned (5), authorized override |
+| Quick replies and scheduled messages (HST-8) | forbidden | forbidden | forbidden until host | planned (7), own templates/eligible bookings | forbidden without host role |
+| Earnings CSV/filter and simulated payout preferences (`/hosting/payouts`, HST-11) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role |
+| Early-bird/last-minute promotions (HST-12) | planned (12), prices visible | planned (12), prices visible | planned (12), guest quote/own draft | planned (12), owner rules | planned (12), authorized override |
+| Platform fees/banner (`/admin/settings`, ADM-7); announcement on built shells | built effective config/banner (2b) | same | same | same | built (2b), edit; approval toggle planned (4) |
+| Listing approval queue/decision (ADM-8) | forbidden | forbidden | planned (4), submit own draft | planned (4), submit own | planned (4), approve/reject; notification completion (5–7) |
+| User 360/profile/roles/sessions/force sign-out/notes/reset (`/admin/users/:id`, ADM-9) | forbidden | forbidden | forbidden | forbidden | built (2b); bookings planned (5), reports planned (8) |
+| Goodwill partial refund/ledger/audit (ADM-10) | forbidden | forbidden | forbidden | forbidden | planned (8) |
+| Analytics/CSV bookings/GMV/cities/cancellations/conversion (ADM-11) | forbidden | forbidden | forbidden | forbidden | planned (8) |
+| Report moderation hide review/message/suspend listing/user and undo (ADM-12) | forbidden | forbidden | forbidden | forbidden | planned (8) |
+
+**Role gaps flagged by the audit.** G1: verified guest/host/admin have identical shell/nav; SPEC §6/HST-1 intends traveling/hosting switching. G2: admin has neither an Admin menu item nor badge/sidebar/admin routes despite ADM-1–6. G3: draft list/editor inherit guest footer/mobile tabs rather than a focused host workspace; operational host destinations must appear only as their phases ship. G4: unverified users see the same My listings entry as verified users although their API/UI access is forbidden. G5: admin ownership override exists only through known private URLs; no moderation discovery or audit trail exists yet. G6: signed-in role differentiation is presently just identity/verification plus different own-listing data; future Trips/Wishlists/Inbox/Profile, host operations and admin controls are all absent. Shared public browsing, auth entrypoints and local mailbox are intentional similarities, not gaps. No placeholder links should be added to disguise unbuilt features.
+
+
+### Current experience — Phase 2b
+
+| Identity / mode | Exact role navigation | Reachable utilities and controls |
+|---|---|---|
+| Visitor, traveling | Explore · Profile (account menu) | Log in, Sign up, About; development mailbox only in local fallback mode |
+| Unverified guest, traveling | Explore · Profile | Identity, verification banner/resend, logout; no hosting or admin link; direct hosting redirects to `/verify-required` |
+| Verified guest, traveling | Explore · Profile | Verified identity, My listings, Switch to hosting, logout; owns drafts without host role |
+| Verified guest or host, hosting | Listings | My listings list/create/edit/delete; pricing preview; Switch to traveling; own account menu |
+| Host, traveling | Explore · Profile | Same guest tools plus remembered hosting switch; host operations join nav in their approved phases |
+| Admin, console | Users · Listings · Audit log · Settings | Admin badge; profile/role inspection; sessions, notes, reset email; user/listing moderation; settings; avatar menu and Switch to traveling |
+| Admin, traveling/hosting | Exact traveling/hosting nav above | Admin console entry in the avatar menu; ownership override remains audited |
+
+New current routes are `/hosting` → listings, `/admin` → users, `/admin/users`, `/admin/users/:id`, `/admin/listings`, `/admin/audit`, `/admin/settings`, `/verify-required` and `/access-denied`. Existing public/auth/mail/draft routes from the baseline remain built; the draft list/editor now live inside HostLayout. User 360 includes only currently implemented profile/roles, sessions, listings and notes. Settings has fees/tax/banner; approval controls are not present. The draft editor has date inputs and an effective-fee preview (guest total, host net, line items) with empty/invalid-date states. Admin lists have pagination, filters, loading, empty and retry states; mutations have confirmation/reason, pending/error/success feedback.
+
+G1–G5 are resolved for the approved Phase 2b scope: independent shells, admin entry/badge/routes, focused hosting workspace, verified-only hosting entry and discoverable audited moderation. G6 now has real role distinctions; future traveling/hosting operations remain explicitly planned in the matrix, not placeholder navigation. ROLE-1/2 remain ongoing universal obligations as later phases add destinations.
 
 ---
 
@@ -189,6 +300,50 @@ No active blocker or new open question. LST-1 and cross-phase criteria remain pa
 
 No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified; AUTH-13 and other multi-phase criteria remain partial until their later dependencies ship. Phase 3 is next and was not started. The local phase commit is identified by its unique subject above; its actual hash is in the handoff report.
 
+## Phase 2b — Role shells and admin foundation
+**Goal:** traveling, hosting and administration have distinct working experiences that grow every phase.
+**SPEC:** ROLE-1/2, ADM-2, ADM-3 foundation, ADM-6, ADM-7 fees/banner, ADM-9 current data; OQ-40 onboarding.
+
+**Steps**
+- Audit all five roles before code; preserve the baseline above and maintain the living role matrix.
+- Traveling shell: existing Explore and profile/account-menu action; retain working About access. HostLayout wraps existing draft list/editor, with Listings and Switch to traveling. Save mode per user. Verified guests can onboard/manage drafts; operational host pages remain host-only.
+- AdminLayout: admin-only avatar entry, badge, sidebar and dense tables; Users, Listings, Audit log, Settings; `/admin` redirects to Users until Phase 8 KPIs exist. No marketplace chrome.
+- Users: search/filter/pagination, suspend/reactivate with reason, self/other-admin suspension protection, immediate all-session revocation on suspension. User 360: safe profile/roles, active sessions and force sign-out, owned listings, private notes, send reset email; postpone bookings/reports sections until Phases 5/8.
+- Listings: search/filter/pagination and reasoned suspend/restore. Preserve prior status, independent host suspension and existing snapshots; public reads hide changes immediately. Send host email now; booking flags/in-app notifications expand later.
+- Audit log: append audited before/after metadata in the same transaction as every admin mutation, excluding credentials. Search/filter/paginated viewer.
+- Platform settings: MongoDB singleton with env defaults, validated guest/host/tax bps and announcement. Effective config drives the draft pricing preview via shared pricing; no approval toggle until Phase 4.
+- Add strict shared schemas, endpoint metadata, server role table, `e2e/roles.spec.js`, Postman, API/walkthrough/architecture/README and screenshots.
+
+**Gates**
+- Universal gates, run database-heavy commands sequentially; ≥80% server/≥90% services line coverage.
+- Exact traveling/hosting/admin nav for visitor, unverified guest, verified guest (including drafts), host, admin; all built restricted routes reject wrong identities through client redirects and server 401/403; mode persists per user without affecting others.
+- Metadata-driven table covers every admin and host-only API; draft onboarding remains allowed to verified guests, with ownership enforced. No role grants or private note/token leaks.
+- Every successful admin mutation has one actor/reason/target/before-after audit record; failed/rolled-back mutations have none. Audit viewer works through normal navigation.
+- Suspended user cannot log in; old access/refresh sessions fail immediately; reactivation never revives old sessions. Admin self/other-admin suspension is forbidden.
+- Listing suspension and suspended-host visibility disappear from public list/detail immediately; restore preserves earlier status, including separate listing suspension; bookings/snapshots remain unchanged.
+- Changed fees and banner appear in `/api/config` and live pricing preview; existing snapshots stay unchanged. Strict bps/input validation; env-default path and database persistence covered.
+- Admin/host pages have loading/empty/error/retry, mobile layout and zero serious/critical axe issues. No unbuilt links or controls.
+- **Commit:** `feat(phase-2b): role shells and admin foundation`.
+
+
+### Phase 2b verification — 2026-10-23
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Role audit/spec/plan | PASS | Five browser identities before code; baseline + living role matrix; all 15 approved IDs and owning phases/gates recorded |
+| Lint/format/build | PASS | `npm run lint`, `npm run format:check`, `npm run build`; no dependencies or AGENTS.md edits |
+| Unit/integration | PASS | `npm test`: 159 server + 17 client; shared preview recalculation, full booking snapshot equality, authorization, transactional rollback and existing auth/listing regressions |
+| Coverage | PASS | Final `npm run test:coverage`: 159 tests; 96.07% server lines / 99.14% services lines |
+| Universal E2E | PASS | Final frozen-source `npm run test:e2e`: 24/24; auth, catalogue, draft CRUD, admin workflows and seven role tests; zero serious/critical axe violations on checked screens |
+| ROLE-2 | PASS | `roles.spec.js`: exact five-identity nav/menu, every built restricted page + API, owner boundary, per-user mode, admin saved choice and mobile Profile logout; no browser page errors. `server/test/integration/admin.test.js`: all 14 admin routes discovered from route metadata plus verified-owner listing exceptions; operational host-only endpoints arrive later |
+| Admin mutations | PASS | Every admin mutation has actor/reason/target/before-after audit; failed audit rolls back mutation; session DELETE = 204; private notes/tokens stay off public/self DTOs |
+| Suspension/visibility | PASS | Login blocked; old access/refresh denied immediately; reactivation does not revive sessions; public listing reads compose listing and owner state; restore retains prior status |
+| Settings/snapshots | PASS | Persisted fee/banner config, open host preview refresh ≤15 seconds, strict input bounds, env fallback, unchanged entire existing booking fixture |
+| Postman/API | PASS | `npm run test:postman`: 79 requests / 118 assertions, including every admin endpoint and role mode; mounted admin routes checked against API docs/collection |
+| Production/screenshots | PASS | `npm run screenshots` boots a disposable production replica set, smoke passes health/config/listings 3/3, host/admin logins and navigation work; public/hosting/admin desktop/mobile captures visually inspected |
+
+Phase 3 remains unstarted. ADM-3 booking flags/in-app notifications, ADM-7 approval toggle, ADM-9 bookings/reports and later ROLE-1 destinations remain explicitly partial/planned. The local commit is identified by its exact subject above; no push or remote deployment is part of this phase.
+
 ## Phase 3 — Guest browsing and search
 **Goal:** a visitor can find a place for their dates and see an exact, trustworthy price.
 **SPEC:** SRCH-1…7, CAL-2, CAL-3, LST-7, LST-9.
@@ -217,7 +372,7 @@ No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified
 
 ## Phase 4 — Hosting: wizard, photos, calendar
 **Goal:** any verified user can become a host and publish a high-quality listing.
-**SPEC:** LST-2…6, LST-8, CAL-1, CAL-4, storage adapter, geocoding proxy.
+**SPEC:** LST-2…6, LST-8, CAL-1, CAL-4, HST-6/10, ADM-8, ADM-7 approval toggle, storage adapter, geocoding proxy.
 
 **Steps**
 - **Storage and geocoding:** storage adapter (local + Cloudinary, production guard); upload pipeline (MIME sniffing, size and count limits, sharp re-encode to 3 widths, EXIF/GPS stripped); geocode proxy (cache + 1 req/s + User-Agent).
@@ -231,11 +386,12 @@ No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified
   - Per-listing calendar (range select → block or price).
   - Multi-listing calendar.
   - IANA timezone, neighbourhood and safety fields; past calendar dates read-only, retained reservedNights history; no snapshots. Reservation links arrive Phase 5.
+- **Role additions:** HST-6 quality score/checklist; HST-10 revocable secret iCal export; ADM-7/8 approval settings and review queue with pending_review/reasoned decisions. Extend HostLayout with Calendar and admin navigation with the built review queue.
 - **Walkthrough:** L3.8 (multipart is not JSON: why multer exists) + storage-adapter design.
 
 **Gates**
 - Integration: oversize file → 400, wrong type with a spoofed extension → 400, processed image has **no GPS EXIF**; incomplete publish → 400 with every missing step; complete publish → listing appears in search; a calendar block makes those dates unavailable in calendar, quote and search.
-- **E2E J3** green (uses fixture images in `e2e/fixtures`). axe on the wizard.
+- **E2E J3** green with approval off (uses fixture images in `e2e/fixtures`); new approval-on E2E proves rejection/correction/approval/host-role grant. Quality score/checklist consistency and token rotation/privacy/checkout-exclusive iCal intervals tested. Host notification remains partial until notifications exist. axe on the wizard; update ROLE-2.
 - **Commit:** `feat(phase-4): hosting wizard, photo pipeline, availability calendar`
 
 ## Phase 5 — Bookings, payments, cancellations  *(use the highest reasoning effort)*
@@ -253,6 +409,7 @@ No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified
 - Only booking creation/payment initiation take Idempotency-Key; other mutations use atomic status guards.
 - **Payments:** `PaymentProvider` interface; Simulated provider + TEST MODE form; Stripe provider (Payment Element, raw-body webhook mounted before `express.json()`, `processedWebhookEvents` idempotency); late-payment re-reserve-or-refund (PAY-4).
 - **Cancellations and money records:** refund calculator (§3.4) with preview + execute; ledger earning + adjustment entries; booking codes.
+- **Host distinctions:** HST-7 request review card, published host-review summary read/empty state and working pre-decision Message guest with masking; HST-9 editable private guidebook available only on confirmed guest trips. Expand User 360 with booking sections once implemented and HostLayout with Reservations.
 - **Client:** checkout page with hold countdown, trips list + detail, host reservations with request countdowns, accept/decline, cancellation dialog showing the preview, printable receipt, payments & receipts page.
 - **Walkthrough:** state machines, race conditions and why the unique index prevents double booking, webhooks, idempotency.
 
@@ -270,7 +427,7 @@ No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified
   - Test no-cron expired holds, attempt-scoped rollback, accept/block/pay/cancel races and repeated creation/payment.
   - Verify payment identity/amount/currency, atomic processed-event effects and interrupted retry; no reconciliation job/store in P0/P1.
   - Test successful late recovery as well as refund, DST boundaries, stale previews, check-in cutoff and post-payout adjustments.
-- **E2E J2 (full), J4, J5** green.
+- **E2E J2 (full), J4, J5** green; request review/message-before-decision and guidebook confirmed-only privacy tests; ROLE-2 nav/matrix current.
 - **Commit:** `feat(phase-5): bookings, holds, payments (simulated + Stripe), cancellations, receipts`
 
 ## Phase 6 — Reviews, wishlists, profiles, account
@@ -287,30 +444,32 @@ No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified
 - **Commit:** `feat(phase-6): double-blind reviews, wishlists, profiles and account hub`
 
 ## Phase 7 — Messaging and notifications
-**SPEC:** MSG-1…4, NTF-1, NTF-2.
+**SPEC:** MSG-1…4, NTF-1, NTF-2, HST-8.
 
 **Steps**
 - **Real-time layer:** extend the Phase 5 Socket.IO cookie auth at the handshake, `user:` and `conversation:` rooms with participant checks.
 - **Messaging:** extend Phase 5 transaction-created conversations/system messages with conversation and message services, contact masking (MSG-3), system messages wired to booking events, rate limit; inbox UI (two-pane / stacked), read receipts, unread badges.
+- **Host tools:** saved quick replies with safe supported placeholders and preview; scheduled booking messages with durable occurrence idempotency, cancellation suppression and private-content authorization.
 - **Notifications:** service called from every booking/review/admin event; bell dropdown + page; preferences page; email templates for each notification type with throttling.
 
 **Gates**
 - Unit: masking (emails, phone formats including Egyptian `+20`/`01x` and German `+49`, URLs) with false-positive checks (e.g. prices, dates).
 - Integration with `socket.io-client`: unauthenticated connect is rejected; user C cannot join A–B's conversation room; `message:new` arrives in real time; an email is sent only when the recipient is offline, at most 1 per conversation per 15 min.
-- **E2E J6** green.
+- **E2E J6** green; quick-reply substitution/ownership and scheduled-job duplicate/cancelled/private-instruction tests. Extend both shells with Inbox and update ROLE-2.
 - **Commit:** `feat(phase-7): real-time messaging, notification center, email notifications`
 
 ## Phase 8 — Host dashboard and admin console
-**SPEC:** HST-1…4, ADM-1…6, PLT-5, §3.5, §3.6 (ledger reporting; transitions already Phase 5); admin CLI already Phase 1.
+**SPEC:** HST-1…4/11, ADM-1/4/5/10/11/12, ADM-3/9 remaining sections, PLT-5, §3.5, §3.6 (ledger reporting; transitions already Phase 5); admin CLI already Phase 1.
 
 **Steps**
 - **Host side:** Today page, earnings (existing ledger lifecycle + recharts), insights computations, Superhost job + badge.
-- **Admin side:** extend Phase 5 reports with remaining target menus; admin API + UI (KPIs, users, listings, bookings, reports, audit log) with an audit entry written by every admin action.
+- **Host additions:** HST-11 earnings CSV/per-listing filtering and simulated payout method/schedule page; add built Today/Earnings/Insights tabs.
+- **Admin side:** extend the Phase 2b console with ADM-1 KPIs, ADM-4 bookings/full cancellation, ADM-5 reports, ADM-10 goodwill partial refunds/ledger/audit, ADM-11 analytics/CSV and ADM-12 reversible report moderation. Expand User 360 with reports filed/against and remaining booking context. Existing users/listing suspension/settings/audit foundation stays in Phase 2b.
 
 **Gates**
 - Unit: Superhost criteria edge cases; occupancy calculation.
 - Integration: a table-driven test proves **every** `/api/admin/*` route returns 403 for guest and host and 401 when logged out; suspending a user revokes sessions and blocks login; a suspended listing vanishes from search and its host gets a notification; every admin mutation writes an audit entry.
-- **E2E J9** green.
+- **E2E J9** fully green including notifications. Test goodwill refund cap/concurrency/ledger/audit, analytics/export totals/zero denominators, reversible moderation and simulated payout privacy. Update ROLE-2.
 - **Commit:** `feat(phase-8): host today/earnings/insights, superhost, admin console with audit log`
 
 ## Phase 9 — Advanced auth
@@ -369,12 +528,16 @@ In this order, each item with its own tests:
 6. SRCH-8 price histogram
 7. UI-1 dark mode
 8. PAY-7 payment reconciliation job
+9. HST-12 early-bird/last-minute promotions in shared pricing (resolve combination policy first; boundary/rounding/snapshot tests)
 
 Commit per item: `feat(p2): …`
 
 ---
 
 ## Progress log
+
+- 2026-10-23 — Phase 2b complete: audited all five identities before code and preserved the full baseline/current role matrix; added the 15 approved ROLE/HST/ADM requirements and later-phase steps/gates. Built separate traveling/hosting/admin shells, per-user saved mode (including admin choices), draft pricing preview, users/User 360, immediate session revocation, listing moderation/email, transactional audit history and effective fees/banner. Final gates: 159 server + 17 client tests; 24 cumulative E2E; 118 Postman assertions / 79 requests; lint/format/build; 96.07% server and 99.14% services line coverage; production smoke 3/3, production role login/navigation and inspected desktop/mobile screenshots. No new dependencies or AGENTS.md changes. Multi-phase rows remain partial, OQ-63–66 contain unbuilt role-feature recommendations with cost estimates, and there are no active blockers. Next: Phase 3 on user continuation; not started here. Local phase commit uses the exact subject in the status table; its hash is in the handoff report.
+
 <!-- Append one entry per working session: date, phase, what changed, gate results, next step. -->
 
 - 2026-10-21 — Planning baseline: resolved all 61 questions with user modifications; updated SPEC contracts, phase dependencies/gates and verification IDs. Project relocated to `UNI/EBD-NB Project`. No application code yet. Next: planning commit, then Phase 0 only.
@@ -387,6 +550,17 @@ Commit per item: `feat(p2): …`
 - 2026-10-22 — Phase 2 complete: Phase 1 universal baseline reconfirmed; Node floor housekeeping committed separately as `cdd6c31`. Auth core, email adapters/mailbox, draft writes/UI, booking schema/deletion guards, client refresh/guards and cumulative Postman/docs are implemented. Both snapshot regressions were resolved after explicit user-authorized exceptions, preserving original assertions and adding nested-mutation/location-editing checks. Final isolated `npm test` passes 146 server and 15 client tests; cumulative E2E passes 13 journeys and Postman passes 77 assertions. Lint/format/build, production-local smoke 3/3, screenshots/docs and production dependency audit pass. Final coverage is 95.10% server lines / 98.73% service lines. No active blockers or new open questions. Next: Phase 3 guest browsing/search on user continuation; not started here.
 
 ## Decision log
+
+### 2026-10-23 — Approved role experience upgrade
+
+- Completed browser role audit before application changes; the baseline matrix preserves observed routes, menus, actions and gaps G1–G6. User explicitly approved SPEC changes ROLE-1/2, HST-6–12, ADM-7–12 and new Phase 2b.
+- Only built destinations appear. Profile opens the existing account menu until Phase 6; hosting begins with Listings and `/hosting` redirects there until Today ships. Admin begins with Users/Listings/Audit log/Settings; `/admin` redirects to Users until Phase 8 KPIs. About remains a working utility outside role tab navigation.
+- Persist traveling/hosting preference on User via a strict own-mode endpoint; hosts in deterministic seed initially prefer hosting. Explicit login redirects win; admin login without a return destination or explicit saved mode opens the console. `modeChosenAt` distinguishes a saved choice from the default, so admins also retain a chosen traveling/hosting mode. Verified guests can enter hosting even before their first draft to support OQ-40 onboarding.
+- All admin mutations require reasoned transactional audits. Existing admin edits/deletes of another owner’s listing also audit their fixed correction/deletion purpose; edit metadata includes public title/description/pricing before/after and changed field names, excluding private addresses/instructions. Listing moderation uses `{suspended,reason}`; user status uses `{status,reason}`. Device/all-session DELETE endpoints follow the repository’s 204/no-body convention. Browser audit history keeps the specified `/admin/audit` path; API remains `/api/admin/audit-logs`. Internal notes are append-only admin data; reset-token issuance and its audit commit together, and email is sent after commit. User suspension relies on public active-host filtering without rewriting listing statuses; separate listing suspension retains prior status.
+- Admin authorization tests discover exported route metadata in every `*Routes.js` module, so future admin/host-only routes join the table. Phase 2b has no operational host-only endpoints yet; verified-owner draft routes have separate visitor/unverified/ownership tests.
+- New User 360 sections follow their owning data workflows: identity/sessions/listings/notes now, bookings in Phase 5, reports in Phase 8. HST-7's Phase 5 card includes a real read-only host-review summary/empty state; reviews become populated through Phase 6. No future-section placeholders.
+- Existing navigation assertions were updated only for the explicitly approved shell/redirect behavior, preserving and expanding journey, accessibility, guard and error assertions. Database-heavy gates remain sequential. AGENTS.md stays unchanged.
+
 
 
 ### 2026-10-21 — OQ-01–OQ-61 resolved by the user
@@ -496,7 +670,16 @@ User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mec
 - Final verification initially ran unit/integration, coverage, E2E and Postman concurrently. Startup lifecycle tests exceeded their existing 30-second limits under that load; the two redundant heavy runners were stopped. Final server test and coverage gates passed sequentially, without changing timeouts or assertions. E2E and Postman passed all 13 journeys and 77 assertions. Keep database-heavy gate commands sequential on this development machine.
 
 ## Open questions
-None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Record new questions here before changing behavior.
+OQ-01–OQ-61 and the 2026-10-23 role upgrade are approved. Further recommendations are recorded here after Phase 2b and remain unbuilt.
+
+- OQ-62 (Phase 12 detail): how should early-bird/last-minute promotions combine with weekly/monthly discounts? Recommend a single highest applicable discount, not stacking; resolve before HST-12 implementation (small decision; ~0.5 day implementation/testing difference).
+
+- OQ-63 — **Guest trip-readiness checklist**: arrival time, saved directions and essentials on the trip page, with useful progress rather than extra notifications. Recommend considering after Phase 5. Estimated 1–2 developer days including responsive UI and tests; no external service cost. Unapproved/unbuilt.
+- OQ-64 — **Host turnover workspace**: per-stay cleaning/preparation tasks and a printable checklist, using the host's own account (no co-host roles). Recommend after Phase 8. Estimated 2–3 developer days; no external service cost. Unapproved/unbuilt.
+- OQ-65 — **Admin saved views**: personal saved user/listing/report filters with named views, so recurring support queues are one click away. Recommend after Phase 8. Estimated 1–2 developer days; no external service cost. Unapproved/unbuilt.
+- OQ-66 — **Admin change comparison**: a readable field-by-field audit diff and a reason template picker for routine moderation, without bulk actions or impersonation. Estimated 1–2 developer days; no external service cost. Unapproved/unbuilt.
+
+Estimates assume one developer, existing components and automated tests; they are planning ranges, not delivery commitments. None of OQ-63–66 is included in Phase 2b or implemented.
 
 ## Blockers
 <!-- Failure, diagnosis, what was tried (max 2 attempts), what is needed to unblock. -->
@@ -515,6 +698,21 @@ No active blockers.
 
 | ID | P | Phase | Tests | E2E | Status |
 |---|---|---|---|---|---|
+| ROLE-1 | P0 | 2b–12 | `server/test/integration/admin.test.js`: persisted mode; current role matrix | `e2e/roles.spec.js`: all five identities, exact nav, separate shells, mode and mobile Profile; future tabs remain planned | ◐ |
+| ROLE-2 | P0 | 2b–12 | `server/test/integration/admin.test.js`: discovered admin/host route table and verified-owner exceptions; living role matrix | `e2e/roles.spec.js`: every built restricted page + API, menu/navigation; gate expands each phase | ◐ |
+| HST-6 | P1 | 4 | | | ☐ |
+| HST-7 | P1 | 5/6 | | | ☐ |
+| HST-8 | P1 | 7 | | | ☐ |
+| HST-9 | P1 | 5 | | | ☐ |
+| HST-10 | P1 | 4 | | | ☐ |
+| HST-11 | P1 | 8 | | | ☐ |
+| HST-12 | P2 | 12 | | | ☐ |
+| ADM-7 | P1 | 2b/4 | `server/test/integration/admin.test.js`: env defaults, persisted fees/banner, strict validation, unchanged full booking snapshot, audit rollback; `client/src/components/hosting/PricingPreview.test.jsx` | `e2e/admin.spec.js`: open-preview refresh + banner; approval toggle remains Phase 4 | ◐ |
+| ADM-8 | P1 | 4/5–7 | | | ☐ |
+| ADM-9 | P1 | 2b/5/8 | `server/test/integration/admin.test.js`: safe profile/sessions, one/all device revocation, private notes, reset email/token audit | `e2e/admin.spec.js`: currently available User 360 sections; bookings/reports remain Phases 5/8 | ◐ |
+| ADM-10 | P1 | 8 | | | ☐ |
+| ADM-11 | P1 | 8 | | | ☐ |
+| ADM-12 | P1 | 8 | | | ☐ |
 | AUTH-1 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
 | AUTH-2 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
 | AUTH-3 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
@@ -589,11 +787,11 @@ No active blockers.
 | HST-4 | P1 | 8 | | | ☐ |
 | HST-5 | P1 | 6 | | | ☐ |
 | ADM-1 | P1 | 8 | | | ☐ |
-| ADM-2 | P1 | 8 | | | ☐ |
-| ADM-3 | P1 | 8 | | J9 | ☐ |
+| ADM-2 | P1 | 2b | `server/test/integration/admin.test.js`: users/filter/status, immediate access/refresh revocation, suspended login, reactivation, admin protection, transaction rollback | `e2e/admin.spec.js`: User 360 and suspension/reactivation; `roles.spec.js` | ✅ |
+| ADM-3 | P1 | 2b/5–7 | `server/test/integration/admin.test.js`: reasoned suspension/prior-state restore, public visibility, independent owner status, email and audit | `e2e/admin.spec.js`: listing moderation; booking flags/in-app notification pending | ◐ |
 | ADM-4 | P1 | 8 | | | ☐ |
 | ADM-5 | P1 | 8 | | | ☐ |
-| ADM-6 | P1 | 8 | | | ☐ |
+| ADM-6 | P1 | 2b | `server/test/integration/admin.test.js`: every admin mutation audited, filtered history, rollback, credential exclusion; `listingWrites.test.js`: admin overrides | `e2e/admin.spec.js`: audit viewer via navigation | ✅ |
 | PLT-1 | P0 | 0 | [platform.test.js](server/test/integration/platform.test.js): readiness, safe config; [env.test.js](server/test/unit/env.test.js) | [foundation.spec.js](e2e/foundation.spec.js): proxy health/config recovery | ✅ |
 | PLT-2 | P0 | 2 | `auth.test.js`: SMTP adapter, fallback, production 404 | `e2e/auth.spec.js`: sandboxed mailbox J1/J8 | ✅ |
 | PLT-3 | P0 | 5–8 | | | ☐ |
@@ -611,6 +809,6 @@ No active blockers.
 | UI-1 | P2 | 12 | | | ☐ |
 | SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; `listings.test.js`: public DTO privacy/operator inputs; `auth.test.js`: cookies, tokens, lockout and revocation; `listingWrites.test.js`: ownership/allowlists; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js), [auth.spec.js](e2e/auth.spec.js) | ◐ |
 | REL-1 | P0 | 5–8 | | | ☐ |
-| QA-1 | P0 | 0–11 | Phase 0–2 gate tables; [CI](.github/workflows/ci.yml); later phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js), [auth.spec.js](e2e/auth.spec.js): 13/13 cumulative | ◐ |
-| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phase 2 auth, private writes, email setup and course mappings documented | | ◐ |
+| QA-1 | P0 | 0–11 | Phase 0–2b gate tables; [CI](.github/workflows/ci.yml); later phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js), [auth.spec.js](e2e/auth.spec.js), [admin.spec.js](e2e/admin.spec.js), [roles.spec.js](e2e/roles.spec.js): 24/24 cumulative | ◐ |
+| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phase 2b role shells/admin settings, private writes, email setup and course mappings documented | | ◐ |
 | DEP-1 | P0 | 0–11 | [startup.test.js](server/test/integration/startup.test.js), [smoke](scripts/smoke.js); production-local health/config/listings passed, live deployment not performed | [screenshots](docs/screenshots/home-desktop.png) | ◐ |

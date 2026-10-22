@@ -9,7 +9,7 @@ async function login(page, email, password) {
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL(email === 'host@ebdbnb.test' ? '/hosting/listings' : '/');
 }
 async function openMail(page, email, subject) {
   await page.goto('/dev/mail');
@@ -167,7 +167,10 @@ test('unverified login has banner, resend countdown, verification guard and logo
   await page.getByRole('button', { name: 'Resend email', exact: true }).click();
   await expect(page.getByRole('button', { name: /Resend in \d+s/ })).toBeDisabled();
   await accountMenu(page);
-  await page.getByRole('link', { name: 'My listings' }).click();
+  await expect(page.getByRole('link', { name: 'My listings' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.goto('/hosting/listings');
+  await expect(page).toHaveURL('/verify-required');
   await expect(page.getByRole('heading', { name: 'Verify your email to continue' })).toBeVisible();
   await accountMenu(page);
   await page.getByRole('button', { name: 'Log out' }).click();

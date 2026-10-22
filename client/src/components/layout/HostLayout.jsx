@@ -1,0 +1,29 @@
+import { Link, NavLink, Outlet } from 'react-router';
+import { AvatarMenu } from '../auth/AvatarMenu.jsx';
+import { ModeSwitch } from './ModeSwitch.jsx';
+import { Announcement } from './Announcement.jsx';
+import { Toast } from '../ui/Toast.jsx';
+export function HostLayout() {
+  return (
+    <div className="host-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <header className="host-header">
+        <Link className="workspace-brand" to="/hosting/listings">
+          ebd bn’b <span>Hosting</span>
+        </Link>
+        <nav aria-label="Hosting navigation">
+          <NavLink to="/hosting/listings">Listings</NavLink>
+        </nav>
+        <ModeSwitch mode="traveling" />
+        <AvatarMenu />
+      </header>
+      <Announcement />
+      <main id="main-content" tabIndex={-1}>
+        <Outlet />
+      </main>
+      <Toast />
+    </div>
+  );
+}

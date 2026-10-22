@@ -30,13 +30,7 @@ export function RequireVerified({ children }) {
   return (
     <RequireAuth>
       {user && !user.emailVerifiedAt ? (
-        <section className="content-page">
-          <h1>Verify your email to continue</h1>
-          <p>
-            Open the email we sent you, or use “Resend email” above. Your listing tools will be
-            available after verification.
-          </p>
-        </section>
+        <Navigate to="/verify-required" replace />
       ) : (
         (children ?? <Outlet />)
       )}
@@ -48,10 +42,7 @@ export function RequireRole({ role, children }) {
   return (
     <RequireAuth>
       {user && !user.roles.includes(role) ? (
-        <section className="content-page">
-          <h1>Access restricted</h1>
-          <p>This page requires the {role} role.</p>
-        </section>
+        <Navigate to="/access-denied" replace />
       ) : (
         (children ?? <Outlet />)
       )}

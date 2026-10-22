@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from 'react-router';
+import { useParams, Link, useNavigate, Navigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -9,6 +9,7 @@ import { Input } from '../../components/ui/Input.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { ErrorState } from '../../components/ui/ErrorState.jsx';
+import { PricingPreview } from '../../components/hosting/PricingPreview.jsx';
 const editorSchema = z.preprocess(
   (values) =>
     Object.fromEntries(
@@ -29,6 +30,7 @@ function DraftForm({ listing }) {
   const mutation = useDraftMutation(listing ? 'updateDraft' : 'createDraft');
   const {
     register,
+    watch,
     handleSubmit,
     formState: { errors },
   } = useForm({
@@ -103,6 +105,7 @@ function DraftForm({ listing }) {
             : 'You can leave this blank and decide later.'
         }
       />
+      <PricingPreview price={watch('pricePerNight')} pricing={listing?.pricing} />
       {mutation.error && (
         <p role="alert" className="field-error">
           {mutation.error.message}
@@ -125,6 +128,7 @@ function DraftForm({ listing }) {
 export function DraftEditorPage() {
   const { id } = useParams();
   const query = useDraft(id);
+  if (query.error?.status === 403) return <Navigate to="/access-denied" replace />;
   return (
     <section className="content-page narrow">
       <Link className="text-link" to="/hosting/listings">

@@ -180,3 +180,15 @@ A draft is usable before a guest becomes a host, through Account → My listings
 - `e2e/auth.spec.js`: J1, J8, independent draft CRUD, unverified resend/guards/logout, mobile and axe.
 - Postman Auth and listing writes folder: real cookie jar, complete signup/reset flows and HTTP status assertions, cumulative with Platform/Listings.
 - [Nodemailer SMTP documentation](https://nodemailer.com/smtp) and [password-list provenance/license](../shared/src/data/README.md).
+
+## Phase 2b — distinct role workspaces and administrative controls
+
+Start with zero keys (`npm run dev`). Log in as the demo guest and use **Switch to hosting** to manage private drafts; verified guests do not need a host grant to onboard. The host demo opens its green hosting workspace with **Listings** and a pricing preview in the editor. **Switch to traveling** saves a per-user preference. Traveling has Explore and the Profile account-menu action; other role destinations join navigation only when implemented.
+
+Log in as the demo admin: the separate blue console opens **Users**. Search by name/email and filter role/status; click a user for safe profile/roles, active sessions, their listings and private notes. Try a reasoned suspension, reactivation, device/all-device sign-out or password-reset email. The local mailbox receives the normal single-use reset link. Another signed-in browser immediately loses access when its session is revoked, and a suspended user cannot log in.
+
+Use **Listings** to suspend/restore a property. Its public detail/list visibility changes immediately; restore respects its previous publication status and the owner's status. The host receives email. **Audit log** shows who changed what, why, and before/after metadata. **Settings** changes guest/host fees, tax and the announcement; an open draft preview refreshes within 15 seconds and calculates new values with the shared pricing engine. Previously booked snapshots stay unchanged (integration fixture proof).
+
+Course mapping: L3 REST controllers choose HTTP status and delegate to services; shared zod schemas validate all inputs, including filter/query and reason bodies. L4 model relationships connect User to Session/AdminNote and AuditLog actor/target. MongoDB transactions commit each admin mutation with its audit record; a test injects an audit write failure to prove rollback. Indexed session-family lookups make authorization depend on current database state, not a stale JWT role claim. `adminRoutes.js` supplies the authorization table; `e2e/roles.spec.js` exercises five identities, exact navigation and client/API boundaries. Existing CRUD/ownership/immutable-snapshot tests remain in place.
+
+Role upgrade requirements and future host/admin capabilities are recorded in SPEC.md with the pre-code audit and living role matrix in PLANS.md. Booking-dependent admin work, approval review, host dashboards, messaging and payout tooling remain in their approved later phases.

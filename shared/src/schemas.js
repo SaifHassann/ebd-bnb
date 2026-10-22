@@ -23,9 +23,15 @@ export const dateOnlySchema = z.string().refine((value) => {
   }
 }, 'Expected a valid YYYY-MM-DD date');
 const bps = z.number().int().min(0).max(10000);
+export const feeSchema = z.strictObject({ guestBps: bps, hostBps: bps, taxBps: bps });
+export const announcementSchema = z.strictObject({
+  enabled: z.boolean(),
+  text: z.string().trim().max(500),
+});
 export const publicConfigSchema = z.strictObject({
   currency: z.string().regex(/^[A-Z]{3}$/),
-  fees: z.strictObject({ guestBps: bps, hostBps: bps, taxBps: bps }),
+  fees: feeSchema,
+  announcement: announcementSchema.default({ enabled: false, text: '' }),
   features: z.strictObject({
     stripe: z.boolean(),
     cloudinary: z.boolean(),

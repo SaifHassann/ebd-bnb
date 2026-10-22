@@ -1,5 +1,5 @@
 export const selfUserProjection =
-  'firstName lastName email emailVerifiedAt avatar.url bio languages homeCity roles status notificationPrefs hostStats createdAt updatedAt';
+  'firstName lastName email emailVerifiedAt avatar.url bio languages homeCity roles status preferredMode modeChosenAt notificationPrefs hostStats createdAt updatedAt';
 export function selfUser(user) {
   return Object.fromEntries(
     [
@@ -15,6 +15,8 @@ export function selfUser(user) {
         'homeCity',
         'roles',
         'status',
+        'preferredMode',
+        'modeChosenAt',
         'notificationPrefs',
         'hostStats',
         'createdAt',

@@ -9,6 +9,7 @@ import { testEnv } from '../helpers.js';
 import { fixtureId } from '../../seed/fixtures.js';
 import { User } from '../../src/models/User.js';
 import { Listing } from '../../src/models/Listing.js';
+import { AuditLog } from '../../src/models/AuditLog.js';
 import { Booking } from '../../src/models/Booking.js';
 import { ReservedNight } from '../../src/models/ReservedNight.js';
 import { PriceOverride } from '../../src/models/PriceOverride.js';
@@ -167,6 +168,8 @@ it('write/read authorization distinguishes 401, unverified 403, other-owner 403,
     200,
   );
   await send('delete', `/api/listings/${draft._id}`, {}, admin).expect(204);
+  const audit = await AuditLog.find({ targetId: draft._id }).lean();
+  expect(audit.map((entry) => entry.action).sort()).toEqual(['listing.delete', 'listing.edit']);
 });
 it.each(['requested', 'pending_payment', 'confirmed'])(
   'blocks deletion for active %s bookings with 409',

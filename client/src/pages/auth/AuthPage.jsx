@@ -81,7 +81,13 @@ function AuthForm({ pathname }) {
       const result = await mutation.mutateAsync(values);
       if (result.user) {
         acceptUser(result.user);
-        navigate(redirect, { replace: true });
+        const landing =
+          result.user.roles.includes('admin') && !result.user.modeChosenAt
+            ? '/admin/users'
+            : result.user.preferredMode === 'hosting' && result.user.emailVerifiedAt
+              ? '/hosting/listings'
+              : '/';
+        navigate(params.has('redirect') ? redirect : landing, { replace: true });
       } else {
         if (signup) sessionStorage.setItem('ebd-return-to', redirect);
         if (reset) acceptUser(null);

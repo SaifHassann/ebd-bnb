@@ -11,6 +11,8 @@ function show(guard) {
       <Routes>
         <Route path="/private" element={guard} />
         <Route path="/login" element={<p>Login destination</p>} />
+        <Route path="/verify-required" element={<p>Verify your email to continue</p>} />
+        <Route path="/access-denied" element={<p>Access restricted</p>} />
       </Routes>
     </MemoryRouter>,
   );

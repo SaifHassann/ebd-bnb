@@ -29,6 +29,13 @@ A two-sided marketplace. **Guests** discover, book and pay for stays. **Hosts** 
 
 ## 2. Features and acceptance criteria
 
+### 2.0 Role experience (ROLE)
+
+| ID | P | Acceptance criteria |
+|---|---|---|
+| ROLE-1 | P0 | Three distinct shells, introduced in Phase 2b and expanded every phase. **Traveling**: Explore · Wishlists · Trips · Inbox · Profile. **HostLayout**: Today · Calendar · Listings · Reservations · Inbox · Earnings · Insights, a distinct visual treatment and “Switch to traveling”. Verified guests may enter hosting to create/manage drafts before first publication grants host (OQ-40); operational dashboards still require host. Remember traveling/hosting preference per user across sign-ins. **AdminLayout**: admin-only avatar entry, sidebar, dense data tables and an Admin badge, with no marketplace header/footer/mobile tabs. Link only built destinations: Phase 2b hosting has Listings; traveling has Explore and its existing profile/account-menu action; admin has Users, Listings, Audit log and Settings. Future tabs appear with their owning phase, never as disabled or placeholder links. |
+| ROLE-2 | P0 | Keep the role experience matrix in PLANS.md current every phase: visitor, unverified guest, verified guest, host, admin × route/view/action = built / planned (phase) / forbidden. Universal gate `e2e/roles.spec.js` logs in as each identity, asserts exact current navigation, checks every built out-of-role route redirects on the client and returns 401/403 at the API, and exercises owned-vs-other-user boundaries. A metadata-driven server authorization table covers every `/api/admin/*` and host-only route; verified-guest draft onboarding is explicitly classified separately. New routes must join the table and matrix. |
+
 ### 2.1 Authentication (AUTH)
 
 **Session model.** Access token = JWT (HS256, 15 min) in httpOnly cookie `ebd_at` (`SameSite=Lax`, `Secure` in production, `path=/`). Refresh token = opaque 256-bit random value in httpOnly cookie `ebd_rt` (`path=/api/auth`, 30 days, sliding). Only its SHA-256 hash is stored, in `sessions`. Every refresh rotates the token. Presenting an already-rotated refresh token is **reuse**: revoke the whole token family and send a security email. The client `apiClient` handles `401 TOKEN_EXPIRED` by calling `/api/auth/refresh` once (single-flight, shared by concurrent requests) and retrying.
@@ -68,7 +75,7 @@ A two-sided marketplace. **Guests** discover, book and pay for stays. **Hosts** 
 | LST-3 | P0 | **Photos:** JPEG/PNG/WebP, ≤8 MB each, ≤30 per listing, **≥5 to publish**. Re-encoded with sharp (strips EXIF, **including GPS**) into 400/800/1600 px widths, served with `srcset`. Drag to reorder (first = cover), captions, delete. |
 | LST-4 | P0 | **Pricing:** `pricePerNight`, optional `weekendPrice` (Fri and Sat nights), `cleaningFee`, `weeklyDiscountBps` (≥7 nights), `monthlyDiscountBps` (≥28 nights). A live preview shows "Guest pays" and "You earn" using the same pricing function as the server (imported from `shared`). |
 | LST-5 | P0 | **Booking settings:** instant book vs request to book, min/max nights, advance notice (0–7 days), booking window (3/6/12 months), check-in window and checkout time, house rules (pets, smoking, events, quiet hours, max guests, free text), cancellation policy (flexible / moderate / strict), private check-in instructions. |
-| LST-6 | P0 | **Publish** (`POST /api/listings/:id/publication`) validates completeness. Missing items → `400 LISTING_INCOMPLETE` with `details` listing each missing step, which the UI shows as a checklist linking to the steps. Unlist = `DELETE …/publication`. Statuses: `draft`, `listed`, `unlisted`, `suspended` (admin only). The `host` role is added on the first publish. |
+| LST-6 | P0 | **Publish** (`POST /api/listings/:id/publication`) validates completeness. Missing items → `400 LISTING_INCOMPLETE` with `details` listing each missing step, which the UI shows as a checklist linking to the steps. Unlist = `DELETE …/publication`. Statuses: `draft`, `pending_review` (Phase 4 with approval on), `listed`, `unlisted`, `suspended` (admin only). With approval off, the `host` role is added on first publish; with approval on, on first approved publication (ADM-8). |
 | LST-7 | P0 | **Location privacy.** The exact address and coordinates are visible only to the host, admins and guests with a confirmed booking. Everyone else sees `publicLocation`: a point offset deterministically 150–400 m from the real one (derived from the listing ID plus LOCATION_PRIVACY_SECRET), drawn as a circle, with the neighbourhood/city name only. |
 | LST-8 | P0 | **My listings** `/hosting/listings`: table/cards with status, completeness, price, rating and actions (edit any step, preview, unlist/relist, delete). Edits never change existing bookings (they store a price/policy snapshot). |
 | LST-9 | P1 | Listing views are counted per day (`listingStatsDaily`) for insights. A view is counted at most once per anonymous first-party visitor cookie per listing per day (OQ-48). |
@@ -165,6 +172,13 @@ A two-sided marketplace. **Guests** discover, book and pay for stays. **Hosts** 
 | HST-3 | P1 | **Insights** `/hosting/insights`: per listing over 30/90 days: occupancy (booked nights ÷ bookable nights), views, view→booking conversion, average nightly rate, rating trend. |
 | HST-4 | P1 | **Superhost** status card with progress against criteria (§3.5). A badge appears on listings and the profile. |
 | HST-5 | P1 | `/hosting/reviews`: reviews received, respond, and pending reviews to write about guests. |
+| HST-6 | P1 | **Phase 4 — Listing quality.** A deterministic 0–100 score and actionable checklist appear on My listings and in the wizard: ≥8 photos, cover chosen, description ≥300 characters, ≥10 amenities, house rules and pricing. Checklist links open the relevant built wizard steps; shared scoring and documented weights keep both views consistent. Quality recommendations do not silently change the ≥5-photo publication minimum. |
+| HST-7 | P1 | **Phase 5 — Request review card.** Before accepting/declining, show the guest profile, email verification, published reviews from previous hosts (or an explicit empty state), dates/guest counts/listing, expiry and message. “Message guest” works before deciding, with the same contact masking and participant checks as messaging. Phase 5 introduces the required read-only host-review summary and scoped request conversation; Phase 6 supplies the review-writing lifecycle and Phase 7 expands the inbox. |
+| HST-8 | P1 | **Phase 7 — Quick replies and scheduled messages.** Hosts manage saved templates containing only supported placeholders `{guestFirstName}`, `{checkIn}`, `{listingTitle}` and preview substituted text before sending. Schedule messages such as check-in instructions N days before arrival. A durable idempotency key per booking/template/scheduled occurrence prevents duplicate job sends; cancellation/ineligible bookings suppress sends, and private instructions are delivered only to authorized confirmed guests. |
+| HST-9 | P1 | **Phase 5 — Guidebook.** Hosts edit Wi-Fi details, house manual and local recommendations for their listing. A confirmed guest sees the guidebook on the trip page; visitors, unverified users, unrelated guests and former/cancelled guests cannot read it. Owner/admin access is separate; exact/private content never enters public listing DTOs. |
+| HST-10 | P1 | **Phase 4 — iCal export.** Each listing has a secret-token `.ics` feed of booked and host-blocked nights, using checkout-exclusive all-day intervals and stable event identifiers. Owners can generate/regenerate the token; regeneration immediately invalidates the previous feed. Public feed access requires the unguessable token and reveals no guest identity, private address or access instructions. No iCal import is implied. |
+| HST-11 | P1 | **Phase 8 — Earnings operations.** Earnings supports per-listing filters and CSV export consistent with the displayed period/totals. A payout method/schedule page stores simulated preferences, clearly says “Payouts are simulated”, and never requests or stores real bank/card credentials. |
+| HST-12 | P2 | **Phase 12 — Promotions.** Hosts configure early-bird and last-minute discount rules; eligibility and discounts are computed in shared `pricing.js`, used by preview and server quotes, and captured in immutable booking snapshots. Boundaries/rounding and the approved combination rule are tested. No algorithmic pricing. |
 
 ### 2.13 Admin console (ADM)
 
@@ -176,6 +190,12 @@ A two-sided marketplace. **Guests** discover, book and pay for stays. **Hosts** 
 | ADM-4 | P1 | Bookings: search by code, guest or host. View detail. Admin cancellation with a full refund. |
 | ADM-5 | P1 | Reports queue (`listing`, `user`, `review`, `message`): view the target, resolve or dismiss with a note, and the reporter is notified. |
 | ADM-6 | P1 | **Audit log** of every admin action (actor, action, target, metadata, time), filterable. |
+| ADM-7 | P1 | **Platform settings (Phase 2b/4).** Persist guest/host fee bps, tax bps and a plain-text site-wide announcement in MongoDB, with environment values as defaults when no override exists. Every settings mutation requires an audit entry with actor, reason and before/after values; strict validation bounds bps to 0–10000. `/api/config` and live pricing previews use effective settings, while existing booking snapshots never change. Phase 4 adds the listing-approval toggle with ADM-8; it is not exposed earlier. |
+| ADM-8 | P1 | **Phase 4 — Listing review queue.** With approval on, valid publication creates `pending_review`; admins approve or reject with a reason. Approval lists the property and grants host on first approved publication; rejection returns the draft with feedback. Host feedback is visible in listing management; notification completion stays partial until the notification infrastructure exists. J3 runs with approval off; a separate E2E covers approval on, rejection/correction/approval and role/visibility changes. |
+| ADM-9 | P1 | **User 360 (Phase 2b, expanded 5–8).** An admin can inspect a user's profile and roles, paginated active device sessions, listings, bookings as guest/host, reports filed/against and private internal admin notes. Force sign-out revokes one device family or all active sessions immediately; sending a password-reset email uses the existing single-use reset flow and never returns the token to the admin. Every mutation is audited. Render only implemented data sections: Phase 2b profile/roles/sessions/listings/notes/reset, bookings in Phase 5 and reports in Phase 8. Internal notes and session details never enter public/self-user DTOs. |
+| ADM-10 | P1 | **Phase 8 — Goodwill partial refund.** Admins may refund an integer amount ≤ remaining paid through the payment adapter, with a required reason, ledger adjustment and audit entry. Concurrent/retried refunds cannot over-refund; success/failure/pending states reflect the provider outcome. |
+| ADM-11 | P1 | **Phase 8 — Analytics.** Date-filtered bookings and GMV over time, top cities, cancellation rate and views→bookings conversion, plus CSV export. Charts, tables and exports share metric definitions; zero denominators show No data. |
+| ADM-12 | P1 | **Phase 8 — Report moderation.** From an authorized report, admins can hide a review, hide a message, suspend a listing or suspend a user, with a reason. Each action is audited and reversible, preserving prior eligibility/status, existing bookings and contact-masking/privacy rules. |
 
 ### 2.14 Platform (PLT)
 
@@ -206,7 +226,7 @@ total            = discounted + cleaningFee + guestServiceFee + taxes
 hostServiceFee   = round((discounted + cleaningFee) × SERVICE_FEE_HOST_BPS / 10000)
 hostPayout       = discounted + cleaningFee − hostServiceFee
 ```
-The quote returns every line plus a per-night list. The booking stores an immutable `priceSnapshot`. Table-driven unit tests cover weekend nights, overrides, both discount thresholds, zero fees and rounding.
+Fee rates come from effective MongoDB platform settings, falling back to the environment defaults; shared pricing receives those rates explicitly. The quote returns every line plus a per-night list. The booking stores an immutable `priceSnapshot`. Table-driven unit tests cover weekend nights, overrides, both discount thresholds, zero fees and rounding.
 
 ### 3.2 Reservation algorithm (race-safe, needs no transactions)
 
@@ -278,6 +298,8 @@ When a booking is confirmed, create a `pending` earning (`hostPayout`). It becom
 
 ### Approved data-model additions
 
+- `users`: `preferredMode` (`traveling`/`hosting`), `modeChosenAt` (explicit choice timestamp) and private suspension reason; no API role grants.
+- `platformSettings`: singleton key, fee bps, announcement `{enabled,text}`; Phase 4 adds approval toggle. `adminNotes`: userId, actorId, text; indexed by userId/createdAt. Audit metadata contains allowlisted before/after values, never credentials/tokens.
 - `sessions`: stable family identifier indexed, authenticatedAt for recent authentication; rotation does not reset it. One indexed lookup per authenticated request, no cache.
 - `listings`: neighbourhood, explicit IANA timezone, structured safety information, deletedAt and prior status for suspension restoration. Public pricePerNight maps to nested pricing.
 - `reservedNights`: attemptId for cleanup ownership; retain historical booking/block rows. `listingViews {listingId,date,visitorHash,createdAt}` has unique (listingId,date,visitorHash) and a three-day TTL.
@@ -289,7 +311,7 @@ When a booking is confirmed, create a `pending` earning (`hostPayout`). It becom
 
 **Auth** `POST /auth/register` · `POST /auth/login` · `POST /auth/login/2fa` · `POST /auth/google` · `POST /auth/refresh` · `POST /auth/logout` 🔒 · `GET /auth/me` 🔒 · `POST /auth/email-verification` 🔒 (resend) · `POST /auth/email-verification/confirmation` · `POST /auth/password-reset` · `POST /auth/password-reset/confirmation` · `PATCH /auth/password` 🔒 · `GET /auth/sessions` 🔒 · `DELETE /auth/sessions/:id` 🔒 · `DELETE /auth/sessions` 🔒 (all others) · `POST /auth/2fa/setup` 🔒 · `POST /auth/2fa` 🔒 (enable) · `DELETE /auth/2fa` 🔒 · `POST /auth/2fa/backup-codes` 🔒 · `POST /auth/google-link` 🔒 · `DELETE /auth/google-link` 🔒 · `POST /auth/reauthentication` 🔒 (password/Google; AUTH-14)
 
-**Users** `GET /users/:id` · `GET /users/:id/reviews` · `PATCH /users/me` 🔒 · `PUT /users/me/avatar` 🔒 · `GET/PATCH /users/me/notification-preferences` 🔒 · `GET /users/me/export` 🔒 · `DELETE /users/me` 🔒
+**Users** `PATCH /users/me/mode` 🔒 (traveling/hosting; hosting requires verification) · `GET /users/:id` · `GET /users/:id/reviews` · `PATCH /users/me` 🔒 · `PUT /users/me/avatar` 🔒 · `GET/PATCH /users/me/notification-preferences` 🔒 · `GET /users/me/export` 🔒 · `DELETE /users/me` 🔒
 
 **Listings** `GET /listings` (`q, category, bbox, checkIn, checkOut, adults, children, infants, pets, minPrice, maxPrice, propertyType, roomType, bedrooms, beds, bathrooms, amenities, instantBook, superhost, sort, page, limit`) · `GET /listings/destinations?q=` · `GET /listings/:id` · `GET /listings/:id/quote` · `GET /listings/:id/calendar` · `GET /listings/:id/reviews` · `POST /listings` 🔒✅ · `PATCH /listings/:id` 🏠 · `DELETE /listings/:id` 🏠 · `POST /listings/:id/photos` 🏠 (multipart) · `PATCH /listings/:id/photos` 🏠 (order/captions) · `DELETE /listings/:id/photos/:photoId` 🏠 · `POST/DELETE /listings/:id/publication` 🏠 · `PUT /listings/:id/calendar` 🏠 (blocks/overrides) · `GET /geocode?q=` 🔒 (Nominatim proxy: server-side, cached, ≤1 req/s, proper User-Agent; never used for autocomplete)
 
@@ -310,6 +332,10 @@ When a booking is confirmed, create a `pending` earning (`hostPayout`). It becom
 **Reports** `POST /reports` 🔒✅
 
 **Admin** 🛡 `GET /admin/stats` · `GET /admin/users` · `GET/PATCH /admin/users/:id` · `GET /admin/listings` · `PATCH /admin/listings/:id` · `GET /admin/bookings` · `POST /admin/bookings/:id/cancellation` · `GET /admin/reports` · `PATCH /admin/reports/:id` · `GET /admin/audit-logs`
+
+**Admin foundation (Phase 2b)** 🛡 `GET/PATCH /admin/settings` · `GET /admin/users/:id/sessions` · `DELETE /admin/users/:id/sessions` · `DELETE /admin/users/:id/sessions/:sessionId` · `GET/POST /admin/users/:id/notes` · `POST /admin/users/:id/password-reset`. Existing user PATCH accepts status + reason; listing PATCH accepts suspended boolean + reason; roles are never grantable through the API.
+
+**Planned role APIs** Phase 4: listing review queue/decision and owner calendar-feed token management plus token-only `.ics` reads. Phase 5: private guidebook and scoped request-review conversation. Phase 7: owned quick-reply/scheduled-message resources. Phase 8: earnings/analytics CSV, simulated payout preferences, goodwill refund and reversible report moderation. Exact contracts join API.md and the role registry when built.
 
 **Platform** `GET /health` · `GET /config` · `GET /dev/mail` (non-production only)
 
@@ -332,11 +358,11 @@ When a booking is confirmed, create a `pending` earning (`hostPayout`). It becom
 
 The wordmark is lowercase bold "ebd bn'b" with the apostrophe in the brand colour. P2: dark mode.
 
-**Shell.** Top nav: logo, search pill (collapses on scroll), "Switch to hosting/traveling", avatar menu (Trips, Wishlists, Inbox with badge, Notifications bell with badge, Account, Hosting, Admin if admin, Log out). Mobile: bottom tab bar (Explore, Wishlists, Trips, Inbox, Profile). Footer.
+**Shells.** ROLE-1 governs distinct traveling, hosting and admin layouts. Traveling retains the branded marketplace header/footer and responsive tabs; hosting uses a focused workspace treatment and mode switch; admin uses a sidebar, dense tables and Admin badge without marketplace chrome. Only built destinations appear. Search, badges and future tabs are introduced in their owning phases. Traveling/hosting mode is persisted per user; an explicit login return destination takes precedence over the remembered mode. Admin sign-in without a return destination opens the built console. Profile currently opens the account menu; the full account hub arrives in Phase 6.
 
 **UI primitives** (`components/ui`): Button, IconButton, Input, Textarea, Select, Checkbox, Switch, RadioCards, Dialog (focus trap, Esc, restores focus), Drawer/BottomSheet, Tabs, Badge, Avatar, Skeleton, EmptyState, ErrorState, Toast (sonner), DateRangePicker (react-day-picker), GuestPicker, Stepper, Pagination, MapView, PhotoCarousel, Gallery, RatingStars, PriceBreakdown, Countdown, ConfirmDialog.
 
-**Routes.** `/` · `/s` · `/rooms/:id` · `/book/:listingId` · `/trips` · `/trips/:id` · `/trips/:id/receipt` · `/wishlists` · `/wishlists/:id` · `/inbox` · `/inbox/:conversationId` · `/notifications` · `/users/:id` · `/account` · `/account/personal-info` · `/account/login-security` · `/account/notifications` · `/account/payments` · `/account/privacy` · `/login` · `/signup` · `/verify-email` · `/forgot-password` · `/reset-password` · `/hosting` · `/hosting/listings` · `/hosting/listings/new` · `/hosting/listings/:id/edit/:step` · `/hosting/calendar` · `/hosting/reservations` · `/hosting/earnings` · `/hosting/insights` · `/hosting/reviews` · `/admin` · `/admin/users` · `/admin/listings` · `/admin/bookings` · `/admin/reports` · `/admin/audit` · `/dev/mail` · `*` (404). Hosting and admin are lazy-loaded route chunks.
+**Routes.** `/` · `/s` · `/rooms/:id` · `/book/:listingId` · `/trips` · `/trips/:id` · `/trips/:id/receipt` · `/wishlists` · `/wishlists/:id` · `/inbox` · `/inbox/:conversationId` · `/notifications` · `/users/:id` · `/account` · `/account/personal-info` · `/account/login-security` · `/account/notifications` · `/account/payments` · `/account/privacy` · `/login` · `/signup` · `/verify-email` · `/forgot-password` · `/reset-password` · `/hosting` · `/hosting/listings` · `/hosting/listings/new` · `/hosting/listings/:id/edit/:step` · `/hosting/calendar` · `/hosting/reservations` · `/hosting/earnings` · `/hosting/insights` · `/hosting/reviews` · `/admin` · `/admin/users` · `/admin/listings` · `/admin/bookings` · `/admin/reports` · `/admin/audit` · `/dev/mail` · `/admin/users/:id` · `/admin/settings` · `/access-denied` · `/verify-required` · `/hosting/listings/:id/guidebook` (5) · `/hosting/payouts` (8) · `*` (404). Hosting and admin are lazy-loaded route chunks.
 
 ---
 
@@ -421,6 +447,7 @@ Other env: `NODE_ENV, PORT=3000, APP_URL` (public origin used in emails and the 
   - webhook signature + idempotency (Stripe SDK mocked)
   - late-payment refund (PAY-4)
   - derived-on-read expiry
+- **Role universal gate:** ROLE-2 matrix and exact-nav browser audit plus metadata-driven admin/host API authorization table run every phase.
 - **Client:** search filters ↔ URL sync, booking widget breakdown, wizard step validation, apiClient refresh single-flight.
 - **E2E (Playwright, fresh memory DB + seed, Chromium):**
   - **J1** sign up → open the dev mailbox → verify → logged in
@@ -471,7 +498,7 @@ Other env: `NODE_ENV, PORT=3000, APP_URL` (public origin used in emails and the 
 
 ## 13. Out of scope
 
-Real payouts or Stripe Connect, native mobile apps, SMS or phone verification, government-ID verification, currency conversion, experiences/services, co-hosts, i18n/RTL, dynamic-pricing algorithms.
+Real payouts or Stripe Connect, native mobile apps, SMS or phone verification, government-ID verification, currency conversion, experiences/services, co-hosts, impersonating users, moderator sub-roles, i18n/RTL, algorithmic pricing.
 
 
 ## 14. Approved planning resolutions — 2026-10-21
@@ -559,3 +586,7 @@ These are normative, user-approved changes, not open questions. They supersede c
 | QA-1 | P0 | Cumulative lint/test/E2E/Postman/build, coverage thresholds and seeded/identity-only route/axe audits. |
 | DOC-1 | P0 | Current API/Postman/walkthrough each phase; final diagrams, resolved links and 30 examiner questions. |
 | DEP-1 | P0 | Local production proof and deployment instructions/config; actual live deployment separately evidenced. |
+
+## 16. Approved role experience upgrade — 2026-10-23
+
+The user approved ROLE-1/2, HST-6–12, ADM-7–12 and Phase 2b between Phases 2 and 3. Phase 2b delivers role shells, the role matrix/gates, ADM-2 users, current ADM-9 sections, ADM-3 listing suspension/restoration, ADM-6 audit viewer, and ADM-7 fees/banner. Phase 8 retains booking-dependent ADM-1/4/5/10/11/12. Later phases extend role navigation and User 360 only when destinations/data are implemented. Recommendations recorded under PLANS Open questions are not authorized features.

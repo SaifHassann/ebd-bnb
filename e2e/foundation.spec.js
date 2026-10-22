@@ -18,9 +18,7 @@ test('home shell, proxy health, native dialog keyboard behavior and 404 navigati
   await expect(page.getByRole('link', { name: "ebd bn'b home" })).toBeVisible();
   await expect(page.getByRole('heading', { name: /A little closer/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No stays to show' })).toBeVisible();
-  const trigger = page
-    .getByRole('navigation', { name: 'Main navigation', exact: true })
-    .getByRole('button', { name: 'Our story' });
+  const trigger = page.getByRole('button', { name: 'Our story', exact: true });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'A little more at home' });
   await expect(dialog).toBeVisible();
@@ -43,8 +41,11 @@ test('mobile shell has no horizontal overflow and uses working navigation', asyn
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
   await expect(nav).toBeVisible();
-  await nav.getByRole('button', { name: 'Our story' }).click();
+  await nav.getByRole('button', { name: 'Profile' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Log in', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Close dialog' }).click();
+  await page.getByRole('button', { name: /About ebd/ }).click();
   await page.getByRole('button', { name: 'Back to exploring' }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
@@ -67,11 +68,7 @@ test('home and dialog have no serious or critical accessibility violations', asy
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /A little closer/ })).toBeVisible();
   for (const open of [false, true]) {
-    if (open)
-      await page
-        .getByRole('navigation', { name: 'Main navigation', exact: true })
-        .getByRole('button', { name: 'Our story' })
-        .click();
+    if (open) await page.getByRole('button', { name: 'Our story', exact: true }).click();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.filter((item) => ['serious', 'critical'].includes(item.impact))).toEqual([]);
   }

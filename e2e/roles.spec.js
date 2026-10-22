@@ -1,0 +1,224 @@
+import { test, expect } from '@playwright/test';
+let browserErrors;
+test.beforeEach(({ page }) => {
+  browserErrors = [];
+  page.on('pageerror', (error) => browserErrors.push(error.message));
+});
+test.afterEach(() => expect(browserErrors).toEqual([]));
+const origin = 'http://127.0.0.1:5273';
+const password = 'Role!Compass602';
+const verifiedEmail = 'roles-verified@example.test';
+const pendingEmail = 'roles-pending@example.test';
+let foreignListing, verifiedId;
+const adminPages = [
+  '/admin',
+  '/admin/users',
+  '/admin/users/000000000000000000000001',
+  '/admin/listings',
+  '/admin/audit',
+  '/admin/settings',
+];
+const hostingPages = ['/hosting', '/hosting/listings', '/hosting/listings/new'];
+test.beforeAll(async ({ request }) => {
+  for (const [email, firstName] of [
+    [pendingEmail, 'Pending'],
+    [verifiedEmail, 'Verified'],
+  ]) {
+    expect(
+      (
+        await request.post('/api/auth/register', {
+          headers: { Origin: origin },
+          data: { email, password, firstName, lastName: 'Role audit' },
+        })
+      ).status(),
+    ).toBe(202);
+  }
+  const mail = (await (await request.get('/api/dev/mail')).json()).data.find(
+    (mail) => mail.to === verifiedEmail && mail.subject === 'Verify your email',
+  );
+  const token = mail.text.match(/token=([a-f\d]{64})/)[1];
+  const verified = await request.post('/api/auth/email-verification/confirmation', {
+    headers: { Origin: origin },
+    data: { token },
+  });
+  expect(verified.status()).toBe(200);
+  verifiedId = (await verified.json()).user._id;
+  const draft = await request.post('/api/listings', {
+    headers: { Origin: origin },
+    data: { title: 'Verified role draft' },
+  });
+  expect(draft.status()).toBe(201);
+  foreignListing = (await (await request.get('/api/listings')).json()).data[0]._id;
+});
+for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
+  test(`ROLE-1/2 ${identity}: exact navigation, menu and every restricted page`, async ({
+    page,
+  }) => {
+    const credentials = {
+      unverified: [pendingEmail, password],
+      verified: [verifiedEmail, password],
+      host: ['host@ebdbnb.test', 'Cedar!Home602'],
+      admin: ['admin@ebdbnb.test', 'Atlas!Desk602'],
+    };
+    if (identity !== 'visitor') {
+      await page.goto('/login');
+      await page.getByLabel('Email', { exact: true }).fill(credentials[identity][0]);
+      await page.getByLabel('Password', { exact: true }).fill(credentials[identity][1]);
+      await page.getByRole('button', { name: 'Log in', exact: true }).click();
+      await expect(page).toHaveURL(
+        identity === 'admin' ? '/admin/users' : identity === 'host' ? '/hosting/listings' : '/',
+      );
+    } else await page.goto('/');
+    const label =
+      identity === 'admin'
+        ? 'Admin navigation'
+        : identity === 'host'
+          ? 'Hosting navigation'
+          : 'Main navigation';
+    const expected =
+      identity === 'admin'
+        ? ['Users', 'Listings', 'Audit log', 'Settings']
+        : identity === 'host'
+          ? ['Listings']
+          : ['Explore', 'Profile'];
+    await expect(
+      page.getByRole('navigation', { name: label, exact: true }).locator('a,button'),
+    ).toHaveText(expected);
+    if (['host', 'admin'].includes(identity)) {
+      await expect(page.locator('.site-header,.site-footer,.mobile-nav')).toHaveCount(0);
+      if (identity === 'admin')
+        await expect(page.getByText('Admin', { exact: true })).toBeVisible();
+    }
+    await page.getByRole('button', { name: /Account menu/ }).click();
+    const dialog = page.getByRole('dialog');
+    const links =
+      identity === 'visitor'
+        ? ['Log in', 'Sign up', 'Development mailbox']
+        : identity === 'unverified'
+          ? ['Development mailbox']
+          : identity === 'admin'
+            ? ['My listings', 'Admin console', 'Development mailbox']
+            : ['My listings', 'Development mailbox'];
+    await expect(dialog.getByRole('link')).toHaveText(links);
+    await page.keyboard.press('Escape');
+    for (const route of adminPages) {
+      await page.goto(route);
+      if (identity === 'admin')
+        await expect(page.getByRole('navigation', { name: 'Admin navigation' })).toBeVisible();
+      else
+        await expect(page).toHaveURL(
+          identity === 'visitor' ? /\/login\?redirect=/ : /\/access-denied$/,
+        );
+      const apiPath =
+        route === '/admin'
+          ? '/api/admin/users'
+          : route === '/admin/audit'
+            ? '/api/admin/audit-logs'
+            : `/api${route}`;
+      expect((await page.request.get(apiPath)).status()).toBe(
+        identity === 'admin' ? 200 : identity === 'visitor' ? 401 : 403,
+      );
+    }
+    const adminApi = await page.request.get('/api/admin/users');
+    expect(adminApi.status()).toBe(identity === 'admin' ? 200 : identity === 'visitor' ? 401 : 403);
+    for (const route of [...hostingPages, `/hosting/listings/${foreignListing}/edit/basics`]) {
+      await page.goto(route);
+      if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
+      else if (identity === 'unverified') await expect(page).toHaveURL('/verify-required');
+      else if (identity === 'verified' && route.includes('/edit/'))
+        await expect(page).toHaveURL('/access-denied');
+      else await expect(page.getByRole('navigation', { name: 'Hosting navigation' })).toBeVisible();
+    }
+    if (['visitor', 'unverified'].includes(identity)) {
+      for (const [method, path] of [
+        ['get', '/api/hosting/listings'],
+        ['get', `/api/hosting/listings/${foreignListing}`],
+        ['post', '/api/listings'],
+      ])
+        expect(
+          (
+            await page.request[method](path, {
+              headers: { Origin: origin },
+              ...(method === 'post' ? { data: {} } : {}),
+            })
+          ).status(),
+        ).toBe(identity === 'visitor' ? 401 : 403);
+    }
+    if (identity === 'verified')
+      expect((await page.request.get(`/api/hosting/listings/${foreignListing}`)).status()).toBe(
+        403,
+      );
+  });
+}
+test('ROLE-1 mode persists per user and verified guests with drafts have a hosting workspace', async ({
+  page,
+  browser,
+}) => {
+  await page.goto('/login');
+  await page.getByLabel('Email', { exact: true }).fill(verifiedEmail);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await expect(page).toHaveURL('/');
+  await page.getByRole('button', { name: 'Switch to hosting', exact: true }).click();
+  await expect(page).toHaveURL('/hosting/listings');
+  await expect(page.getByRole('heading', { name: 'Verified role draft' })).toBeVisible();
+  expect((await (await page.request.get('/api/auth/me')).json()).user).toMatchObject({
+    _id: verifiedId,
+    preferredMode: 'hosting',
+    roles: ['guest'],
+  });
+  await page.reload();
+  await expect(page.getByRole('navigation', { name: 'Hosting navigation' })).toBeVisible();
+  const context = await browser.newContext();
+  try {
+    const other = await context.newPage();
+    await other.goto('/login');
+    await other.getByLabel('Email', { exact: true }).fill(verifiedEmail);
+    await other.getByLabel('Password', { exact: true }).fill(password);
+    await other.getByRole('button', { name: 'Log in', exact: true }).click();
+    await expect(other).toHaveURL('/hosting/listings');
+    await other.getByRole('button', { name: 'Switch to traveling' }).click();
+    await expect(other).toHaveURL('/');
+    expect((await (await other.request.get('/api/auth/me')).json()).user.preferredMode).toBe(
+      'traveling',
+    );
+  } finally {
+    await context.close();
+  }
+  await page.goto('/');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = page.getByRole('navigation', { name: 'Mobile navigation' });
+  await expect(mobile.locator('a,button')).toHaveText(['Explore', 'Profile']);
+  await mobile.getByRole('button', { name: 'Profile' }).click();
+  await page.getByRole('button', { name: 'Log out', exact: true }).click();
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+});
+
+test('ROLE-1 admin defaults to the console but honors an explicit saved traveling or hosting choice', async ({
+  page,
+}) => {
+  const login = async (destination) => {
+    await page.goto('/login');
+    await page.getByLabel('Email', { exact: true }).fill('admin@ebdbnb.test');
+    await page.getByLabel('Password', { exact: true }).fill('Atlas!Desk602');
+    await page.getByRole('button', { name: 'Log in', exact: true }).click();
+    await expect(page).toHaveURL(destination);
+  };
+  const logout = async () => {
+    await page.getByRole('button', { name: /Account menu/ }).click();
+    await page.getByRole('button', { name: 'Log out', exact: true }).click();
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  };
+  await login('/admin/users');
+  await page.getByRole('button', { name: 'Switch to traveling' }).click();
+  await expect(page).toHaveURL('/');
+  await logout();
+  await login('/');
+  await page.getByRole('button', { name: 'Switch to hosting' }).click();
+  await expect(page).toHaveURL('/hosting/listings');
+  await logout();
+  await login('/hosting/listings');
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('link', { name: 'Admin console' }).click();
+  await expect(page).toHaveURL('/admin/users');
+});

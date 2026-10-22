@@ -1,4 +1,5 @@
 import express from 'express';
+import { createAdminRouter } from './routes/adminRoutes.js';
 import { createAuthRouter } from './routes/authRoutes.js';
 import { createMailRouter } from './routes/mailRoutes.js';
 import { createEmailProvider } from './providers/email/index.js';
@@ -88,6 +89,7 @@ export function createApp({
   app.use('/api', createAuthRouter());
   if (env.NODE_ENV !== 'production') app.use('/api', createMailRouter());
   app.use('/api', createListingRouter());
+  app.use('/api', createAdminRouter());
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {
     app.use(express.static(clientDirectory, { index: false }));

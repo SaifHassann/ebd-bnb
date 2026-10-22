@@ -184,23 +184,28 @@ export async function verifyEmail(token, meta, context) {
     };
   });
 }
+export async function createPasswordResetToken(user, transaction) {
+  // Serialize issuance with account changes and other requests, including Google-only accounts.
+  user.updatedAt = now();
+  user.markModified('updatedAt');
+  await user.save({ session: transaction });
+  return issueToken(user._id, 'reset_password', transaction);
+}
+export async function deliverPasswordReset(email, token, context) {
+  await sendEmail(context, email, {
+    subject: 'Reset your password',
+    message: 'Choose a new password using this single-use link. It expires in 30 minutes.',
+    link: `${context.env.APP_URL}/reset-password?token=${token}`,
+    action: 'Reset password',
+  });
+}
 export async function requestPasswordReset(email, context) {
   const result = await mongoose.connection.transaction(async (transaction) => {
     const user = await User.findOne({ email, status: 'active' }).session(transaction);
     if (!user) return null;
-    // Serialize issuance with account changes and other requests, including Google-only accounts.
-    user.updatedAt = now();
-    user.markModified('updatedAt');
-    await user.save({ session: transaction });
-    return await issueToken(user._id, 'reset_password', transaction);
+    return createPasswordResetToken(user, transaction);
   });
-  if (result)
-    await sendEmail(context, email, {
-      subject: 'Reset your password',
-      message: 'Choose a new password using this single-use link. It expires in 30 minutes.',
-      link: `${context.env.APP_URL}/reset-password?token=${result}`,
-      action: 'Reset password',
-    });
+  if (result) await deliverPasswordReset(email, result, context);
   return resetMessage;
 }
 export async function resetPassword({ token, password }, context) {

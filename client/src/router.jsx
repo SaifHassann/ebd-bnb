@@ -1,14 +1,78 @@
-import { createBrowserRouter } from 'react-router';
-import { RequireVerified } from './components/auth/Guards.jsx';
+import { createBrowserRouter, Navigate } from 'react-router';
+import { RequireVerified, RequireRole } from './components/auth/Guards.jsx';
 import { App } from './App.jsx';
+import { HostLayout } from './components/layout/HostLayout.jsx';
+import { AdminLayout } from './components/layout/AdminLayout.jsx';
 import { RouteError } from './pages/error/RouteError.jsx';
 import { RouteLoading } from './components/layout/RouteLoading.jsx';
+const common = { ErrorBoundary: RouteError, HydrateFallback: RouteLoading };
 export const router = createBrowserRouter([
   {
+    ...common,
+    path: '/hosting',
+    element: (
+      <RequireVerified>
+        <HostLayout />
+      </RequireVerified>
+    ),
+    children: [
+      { index: true, element: <Navigate to="listings" replace /> },
+      {
+        path: 'listings',
+        lazy: async () => ({
+          Component: (await import('./pages/hosting/ListingsPage.jsx')).ListingsPage,
+        }),
+      },
+      ...['listings/new', 'listings/:id/edit/basics'].map((path) => ({
+        path,
+        lazy: async () => ({
+          Component: (await import('./pages/hosting/DraftEditorPage.jsx')).DraftEditorPage,
+        }),
+      })),
+    ],
+  },
+  {
+    ...common,
+    path: '/admin',
+    element: (
+      <RequireRole role="admin">
+        <RequireVerified>
+          <AdminLayout />
+        </RequireVerified>
+      </RequireRole>
+    ),
+    children: [
+      { index: true, element: <Navigate to="users" replace /> },
+      {
+        path: 'users',
+        lazy: async () => ({ Component: (await import('./pages/admin/UsersPage.jsx')).UsersPage }),
+      },
+      {
+        path: 'users/:id',
+        lazy: async () => ({ Component: (await import('./pages/admin/UserPage.jsx')).UserPage }),
+      },
+      {
+        path: 'listings',
+        lazy: async () => ({
+          Component: (await import('./pages/admin/AdminListingsPage.jsx')).AdminListingsPage,
+        }),
+      },
+      {
+        path: 'audit',
+        lazy: async () => ({ Component: (await import('./pages/admin/AuditPage.jsx')).AuditPage }),
+      },
+      {
+        path: 'settings',
+        lazy: async () => ({
+          Component: (await import('./pages/admin/SettingsPage.jsx')).SettingsPage,
+        }),
+      },
+    ],
+  },
+  {
+    ...common,
     path: '/',
     Component: App,
-    ErrorBoundary: RouteError,
-    HydrateFallback: RouteLoading,
     children: [
       {
         index: true,
@@ -30,26 +94,15 @@ export const router = createBrowserRouter([
           Component: (await import('./pages/auth/VerifyEmailPage.jsx')).VerifyEmailPage,
         }),
       },
+      ...['verify-required', 'access-denied'].map((path) => ({
+        path,
+        lazy: async () => ({
+          Component: (await import('./pages/error/AccessPage.jsx')).AccessPage,
+        }),
+      })),
       {
         path: 'dev/mail',
         lazy: async () => ({ Component: (await import('./pages/dev/MailPage.jsx')).MailPage }),
-      },
-      {
-        Component: RequireVerified,
-        children: [
-          {
-            path: 'hosting/listings',
-            lazy: async () => ({
-              Component: (await import('./pages/hosting/ListingsPage.jsx')).ListingsPage,
-            }),
-          },
-          ...['hosting/listings/new', 'hosting/listings/:id/edit/basics'].map((path) => ({
-            path,
-            lazy: async () => ({
-              Component: (await import('./pages/hosting/DraftEditorPage.jsx')).DraftEditorPage,
-            }),
-          })),
-        ],
       },
       {
         path: '*',

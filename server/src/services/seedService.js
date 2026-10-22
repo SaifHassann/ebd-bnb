@@ -1,3 +1,6 @@
+import { AuditLog } from '../models/AuditLog.js';
+import { AdminNote } from '../models/AdminNote.js';
+import { PlatformSettings } from '../models/PlatformSettings.js';
 import { Session } from '../models/Session.js';
 import { AuthToken } from '../models/AuthToken.js';
 import { DevEmail } from '../models/DevEmail.js';
@@ -26,8 +29,13 @@ export async function seedDatabase({ privacySecret }) {
     AuthToken,
     DevEmail,
     Booking,
+    AuditLog,
+    AdminNote,
+    PlatformSettings,
   ])
     await Model.createIndexes();
+  for (const user of fixtures.users)
+    if (user.roles.includes('host')) user.preferredMode = 'hosting';
   await User.insertMany(fixtures.users);
   await promoteAdmin('admin@ebdbnb.test');
   await Listing.insertMany(fixtures.listings);

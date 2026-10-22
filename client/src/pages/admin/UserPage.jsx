@@ -1,0 +1,202 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { noteSchema } from '@ebd/shared';
+import { useAdminRead, useAdminWrite } from '../../hooks/useAdmin.js';
+import { QueryView, Pager, AdminAction, timestamp } from '../../components/admin/AdminTools.jsx';
+import { UserListings } from '../../components/admin/AdminListings.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+function Sessions({ id }) {
+  const [page, setPage] = useState(1);
+  const query = useAdminRead(`/users/${id}/sessions`, { page });
+  return (
+    <section className="admin-panel">
+      <h2>Active sessions</h2>
+      <QueryView query={query} empty="No active sessions.">
+        {(result) => (
+          <>
+            <AdminAction
+              label="Force sign-out everywhere"
+              path={`/users/${id}/sessions`}
+              method="DELETE"
+              explanation="All devices will need to log in again immediately."
+            />
+            <div className="table-scroll">
+              <table>
+                <caption>Signed-in devices</caption>
+                <thead>
+                  <tr>
+                    <th>Device</th>
+                    <th>Signed in</th>
+                    <th>Last refreshed</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.data.map((session) => (
+                    <tr key={session._id}>
+                      <td className="device-cell">{session.userAgent || 'Unknown device'}</td>
+                      <td>{timestamp(session.authenticatedAt)}</td>
+                      <td>{timestamp(session.lastUsedAt)}</td>
+                      <td>
+                        <AdminAction
+                          label="Force sign-out"
+                          path={`/users/${id}/sessions/${session._id}`}
+                          method="DELETE"
+                          explanation="This device will need to log in again immediately."
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Pager result={result} onPage={setPage} />
+          </>
+        )}
+      </QueryView>
+    </section>
+  );
+}
+function Notes({ id }) {
+  const [page, setPage] = useState(1);
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+  const [saved, setSaved] = useState(false);
+  const query = useAdminRead(`/users/${id}/notes`, { page });
+  const mutation = useAdminWrite();
+  const submit = async (event) => {
+    event.preventDefault();
+    setSaved(false);
+    const parsed = noteSchema.safeParse({ text });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0].message);
+      return;
+    }
+    setError('');
+    try {
+      await mutation.mutateAsync({ path: `/users/${id}/notes`, method: 'POST', body: parsed.data });
+      setText('');
+      setSaved(true);
+    } catch {
+      /* Display the mutation error; preserve the note. */
+    }
+  };
+  return (
+    <section className="admin-panel">
+      <h2>Internal notes</h2>
+      <p>Visible only to administrators. Keep notes factual and relevant.</p>
+      <form onSubmit={submit} className="admin-note-form">
+        <label htmlFor="admin-note">New internal note</label>
+        <textarea
+          id="admin-note"
+          rows={3}
+          value={text}
+          maxLength={2000}
+          onChange={(e) => setText(e.target.value)}
+        />
+        {(error || mutation.error) && <p role="alert">{error || mutation.error.message}</p>}
+        <Button type="submit" disabled={mutation.isPending}>
+          {mutation.isPending ? 'Adding…' : 'Add note'}
+        </Button>
+        {saved && <p role="status">Note added</p>}
+      </form>
+      <QueryView query={query} empty="No internal notes yet.">
+        {(result) => (
+          <>
+            <ul className="admin-notes">
+              {result.data.map((note) => (
+                <li key={note._id}>
+                  <p>{note.text}</p>
+                  <small>
+                    {timestamp(note.createdAt)} ·{' '}
+                    <Link to={`/admin/users/${note.actorId}`}>Author</Link>
+                  </small>
+                </li>
+              ))}
+            </ul>
+            <Pager result={result} onPage={setPage} />
+          </>
+        )}
+      </QueryView>
+    </section>
+  );
+}
+export function UserPage() {
+  const { id } = useParams();
+  const query = useAdminRead(`/users/${id}`);
+  return (
+    <section className="admin-page">
+      <Link to="/admin/users" className="text-link">
+        ← Users
+      </Link>
+      <p className="eyebrow">USER 360</p>
+      <QueryView query={query}>
+        {(user) => (
+          <>
+            <h1>
+              {user.firstName} {user.lastName}
+            </h1>
+            <section className="admin-panel">
+              <h2>Profile & access</h2>
+              <dl className="profile-facts">
+                <div>
+                  <dt>Email</dt>
+                  <dd>{user.email}</dd>
+                </div>
+                <div>
+                  <dt>Roles</dt>
+                  <dd>{user.roles.join(', ')}</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>{user.status}</dd>
+                </div>
+                <div>
+                  <dt>Verification</dt>
+                  <dd>{user.emailVerifiedAt ? timestamp(user.emailVerifiedAt) : 'Unverified'}</dd>
+                </div>
+                <div>
+                  <dt>Joined</dt>
+                  <dd>{timestamp(user.createdAt)}</dd>
+                </div>
+                {user.homeCity && (
+                  <div>
+                    <dt>Home city</dt>
+                    <dd>{user.homeCity}</dd>
+                  </div>
+                )}
+              </dl>
+              {user.bio && <p>{user.bio}</p>}
+              {user.suspendedReason && <p>Suspension reason: {user.suspendedReason}</p>}
+              <div className="admin-actions">
+                {!user.roles.includes('admin') && user.status !== 'deleted' && (
+                  <AdminAction
+                    label={user.status === 'suspended' ? 'Reactivate user' : 'Suspend user'}
+                    path={`/users/${id}`}
+                    body={{ status: user.status === 'suspended' ? 'active' : 'suspended' }}
+                    explanation={
+                      user.status === 'suspended'
+                        ? 'Allow new logins. Revoked sessions stay revoked.'
+                        : 'Block login and revoke all current sessions immediately. This user’s listings will disappear from public reads.'
+                    }
+                  />
+                )}
+                {user.status === 'active' && (
+                  <AdminAction
+                    label="Send password-reset email"
+                    path={`/users/${id}/password-reset`}
+                    method="POST"
+                    explanation="Send a single-use reset link to the account email. The link expires after 30 minutes."
+                  />
+                )}
+              </div>
+            </section>
+            <Sessions key={`sessions-${id}`} id={id} />
+            <UserListings key={`listings-${id}`} userId={id} />
+            <Notes key={`notes-${id}`} id={id} />
+          </>
+        )}
+      </QueryView>
+    </section>
+  );
+}
