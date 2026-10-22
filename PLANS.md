@@ -18,7 +18,7 @@
 
 | # | Phase | Priority | Status | Commit |
 |---|---|---|---|---|
-| 0 | Foundation | P0 | ☐ | |
+| 0 | Foundation | P0 | ✅ | `chore(phase-0): monorepo foundation, platform plumbing and app shell` |
 | 1 | Data layer, read-only listings API, seed, pricing | P0 | ☐ | |
 | 2 | Auth core + listing writes | P0 | ☐ | |
 | 3 | Guest browsing and search | P0/P1 | ☐ | |
@@ -77,6 +77,26 @@
 - Postman health/config passes; production-local smoke passes.
 - Integration rejects missing/bad mutation origins, preserves JSON API 404s, verifies redacted logs and production config failures without secret leakage.
 - **Commit:** `chore(phase-0): monorepo foundation, platform plumbing and app shell`
+
+### Phase 0 verification — 2026-10-22
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Install / clean lockfile install | PASS | `npm install --no-fund` (DNS retry succeeded); `npm ci --no-fund` from a clean dependency tree |
+| Lint / format | PASS, 0 errors | `npm run lint`; `npm run format:check` |
+| Unit/integration/component tests | PASS, 51/51 | `npm test`: 43 server + 8 client, 8 test files |
+| Chromium E2E | PASS, 4/4 | `npm run test:e2e`; native dialog focus/Escape, 404, mobile, config recovery, axe |
+| Accessibility | PASS, 0 serious/critical | Home and dialog axe checks; decorative-caption contrast fixed without changing assertions |
+| Postman | PASS, 10/10 assertions | `npm run test:postman`, 4 requests, 0 failures |
+| Build | PASS | `npm run build`, lazy route chunks in `client/dist` |
+| Zero-key development | PASS | `npm run dev`; `http://localhost:5173/api/health` returned 200 with db up through Vite |
+| Production-local | PASS | `npm run prod:local`; `npm run smoke -- --url http://localhost:3000`, health/config 2/2; `/nope` serves SPA shell |
+| Coverage | PASS | `npm run test:coverage`: server lines 88.17%, services 100%; startup included, 43 tests |
+| Screenshots | PASS, 3/3 | `npm run screenshots`; desktop/mobile/404 images in `docs/screenshots`, visually inspected |
+| Supply chain | PASS for production | `npm audit --omit=dev`: 0 vulnerabilities; development-tree advisories recorded below for Phase 10 review |
+| Documentation | PASS for current phase | README/docs relative links resolve; all 61 decisions preserved; API/Postman match mounted platform routes |
+
+No active blocker. Startup lifecycle and malformed-database-credential logging have regression tests. No application features from Phase 1 were started; PLT-4 remains partial until seed/credentials are implemented. The phase commit is identified by its unique subject above because a commit cannot embed its own hash; the handoff reports its actual hash.
 
 ## Phase 1 — Data layer, read-only listings API, seed, pricing
 **Goal:** realistic data in MongoDB and the Lab 3/4 read contract on Mongoose.
@@ -317,6 +337,8 @@ Commit per item: `feat(p2): …`
 
 - 2026-10-21 — Planning baseline: resolved all 61 questions with user modifications; updated SPEC contracts, phase dependencies/gates and verification IDs. Project relocated to `UNI/EBD-NB Project`. No application code yet. Next: planning commit, then Phase 0 only.
 
+- 2026-10-22 — Phase 0 complete: npm workspaces, shared contracts, Express/Mongoose memory boot, validated env, safe middleware/logs, health/config routes, production serving and cleanup; React data-router/Query config, accessible primitives, responsive branded shell/404, test/CI/Postman/smoke/screenshot tooling and current docs. Final gates: lint/format pass; 51 unit/integration/client tests; 4 E2E; 10 Postman assertions; build and production smoke pass. Coverage 88.17% overall/100% services. Screenshots and docs links checked. Next: await user direction for Phase 1; do not start it in this turn.
+
 ## Decision log
 
 
@@ -388,6 +410,14 @@ User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mec
 | OQ-60 | Resolved | Phase 11 requires deployment configuration/docs and local production proof. Track live deployment separately; verify only with supplied account access and a passing deployed smoke test. |
 | OQ-61 | Resolved | Phase 12 adds revocable opaque wishlist sharing and a read-only endpoint. Deletion uses common recent authentication plus configured 2FA; Google-only users reauthenticate with Google. Block deletion for active and upcoming stays. |
 
+
+### 2026-10-22 — Phase 0 implementation decisions
+
+- Use Node 24.22.0 / npm 11.19.1 and pin exact approved dependencies. React Router 8/jsdom 30 have newer minor-version engine requirements than the original root floor; `.nvmrc`/CI/README select Node 24. ESLint 9.39.5 matches the approved React plugin peer range; no new unapproved direct dependency was added.
+- Phase 0 mounts only health/config, home and 404. Socket.IO attaches with authenticated behavior in Phase 5; no placeholder socket endpoint or future-route links are mounted.
+- Production-local supplies explicit memory URI/generated secrets and dummy SMTP config; Phase 0 checks routing/configuration, not email delivery. Real production still requires SMTP.
+- First npm install failed with registry DNS ENOTFOUND; the single retry succeeded. Production audit reports 0 vulnerabilities. Full install reported 19 development-tree advisories; review/fix or justify them in the Phase 10 supply-chain gate (Newman has legacy transitive dependencies); no force update applied.
+- Original planning write was rejected by automatic approval review for touching AGENTS.md and lacking backup. Resolved safely: backed up SPEC/PLANS, checked each replacement, wrote only those two, verified AGENTS hash unchanged, then committed baseline 49199e2.
 
 ## Open questions
 None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Record new questions here before changing behavior.
@@ -483,10 +513,10 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | ADM-4 | P1 | 8 | | | ☐ |
 | ADM-5 | P1 | 8 | | | ☐ |
 | ADM-6 | P1 | 8 | | | ☐ |
-| PLT-1 | P0 | 0 | | | ☐ |
+| PLT-1 | P0 | 0 | [platform.test.js](server/test/integration/platform.test.js): readiness, safe config; [env.test.js](server/test/unit/env.test.js) | [foundation.spec.js](e2e/foundation.spec.js): proxy health/config recovery | ✅ |
 | PLT-2 | P0 | 2 | | J1 | ☐ |
 | PLT-3 | P0 | 5–8 | | | ☐ |
-| PLT-4 | P0 | 0–1 | | | ☐ |
+| PLT-4 | P0 | 0–1 | [startup.test.js](server/test/integration/startup.test.js): memory boot/cleanup; seed/demo banner due Phase 1 | [foundation.spec.js](e2e/foundation.spec.js) | ◐ |
 | PLT-5 | P1 | 5–8 | | | ☐ |
 | AUTH-13 | P0 | 2 | | | ☐ |
 | AUTH-14 | P1 | 9 | | | ☐ |
@@ -498,8 +528,8 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | MSG-5 | P2 | 12 | | | ☐ |
 | SRCH-8 | P2 | 12 | | | ☐ |
 | UI-1 | P2 | 12 | | | ☐ |
-| SEC-1 | P0 | 0–10 | | | ☐ |
+| SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js) | ◐ |
 | REL-1 | P0 | 5–8 | | | ☐ |
-| QA-1 | P0 | 0–11 | | | ☐ |
-| DOC-1 | P0 | 0–11 | | | ☐ |
-| DEP-1 | P0 | 0–11 | | | ☐ |
+| QA-1 | P0 | 0–11 | Phase 0 gate table; [CI](.github/workflows/ci.yml); remaining phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js): 4/4 | ◐ |
+| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified | | ◐ |
+| DEP-1 | P0 | 0–11 | [startup.test.js](server/test/integration/startup.test.js), [smoke](scripts/smoke.js); production-local passed, live deployment not performed | [screenshots](docs/screenshots/home-desktop.png) | ◐ |

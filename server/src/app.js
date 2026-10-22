@@ -1,0 +1,88 @@
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
+import pinoHttp from 'pino-http';
+import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { extname } from 'node:path';
+import { createPlatformRouter } from './routes/platformRoutes.js';
+import { originCheck } from './middleware/originCheck.js';
+import { notFound } from './middleware/notFound.js';
+import { errorHandler } from './middleware/errorHandler.js';
+
+export function createApp({
+  env,
+  logger,
+  clientDirectory = fileURLToPath(new URL('../../client/dist', import.meta.url)),
+}) {
+  const app = express();
+  app.locals.env = env;
+  app.disable('x-powered-by');
+  if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
+  app.use(
+    pinoHttp({
+      logger,
+      genReqId: () => randomUUID(),
+      serializers: {
+        req: (req) => ({ id: req.id, method: req.method, path: req.url?.split('?')[0] }),
+        res: (res) => ({ statusCode: res.statusCode }),
+        err: (error) => ({ type: error.name, code: error.code }),
+      },
+    }),
+  );
+  app.use((req, res, next) => {
+    res.set('X-Request-Id', req.id);
+    next();
+  });
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'", 'https://js.stripe.com', 'https://accounts.google.com'],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+          imgSrc: [
+            "'self'",
+            'data:',
+            'blob:',
+            'https://*.tile.openstreetmap.org',
+            'https://picsum.photos',
+            'https://fastly.picsum.photos',
+            'https://res.cloudinary.com',
+          ],
+          fontSrc: ["'self'"],
+          connectSrc: ["'self'", 'https://api.stripe.com', 'https://accounts.google.com'],
+          frameSrc: [
+            'https://js.stripe.com',
+            'https://hooks.stripe.com',
+            'https://accounts.google.com',
+          ],
+          objectSrc: ["'none'"],
+          baseUri: ["'self'"],
+          frameAncestors: ["'none'"],
+          upgradeInsecureRequests: env.APP_URL.startsWith('https:') ? [] : null,
+        },
+      },
+    }),
+  );
+  app.use(cookieParser());
+  app.use('/api', originCheck(env.APP_URL));
+  app.use(express.json({ limit: '64kb' }));
+  app.use('/api', (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
+  app.use('/api', createPlatformRouter());
+  app.use('/api', notFound);
+  if (env.NODE_ENV === 'production') {
+    app.use(express.static(clientDirectory, { index: false }));
+    app.get('/{*splat}', (req, res, next) => {
+      if (extname(req.path)) return next();
+      res.set('Cache-Control', 'no-store');
+      res.sendFile('index.html', { root: clientDirectory });
+    });
+  }
+  app.use(notFound);
+  app.use(errorHandler);
+  return app;
+}

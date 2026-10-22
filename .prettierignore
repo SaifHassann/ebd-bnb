@@ -1,0 +1,9 @@
+package-lock.json
+node_modules
+client/dist
+coverage
+playwright-report
+test-results
+AGENTS.md
+SPEC.md
+PLANS.md

@@ -1,0 +1,31 @@
+import { chromium } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { startLocalServer } from './local-server.js';
+const directory = fileURLToPath(new URL('../docs/screenshots/', import.meta.url));
+await mkdir(directory, { recursive: true });
+const server = await startLocalServer({ production: true });
+let browser;
+try {
+  browser = await chromium.launch();
+  for (const [name, viewport] of [
+    ['desktop', { width: 1440, height: 1000 }],
+    ['mobile', { width: 390, height: 844 }],
+  ]) {
+    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+    await page.goto(server.url);
+    await page.getByRole('heading', { name: /A little closer/ }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `${directory}home-${name}.png`, fullPage: true });
+    if (name === 'desktop') {
+      await page.goto(`${server.url}/nope`);
+      await page.getByRole('heading', { name: 'This place is off the map.' }).waitFor();
+      await page.screenshot({ path: `${directory}not-found.png`, fullPage: true });
+    }
+    await page.close();
+  }
+  console.log('Captured home-desktop.png, home-mobile.png and not-found.png');
+} finally {
+  await browser?.close();
+  await server.stop();
+}

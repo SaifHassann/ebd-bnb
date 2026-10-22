@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "ebd bn'b",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Platform",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('database is up', () => pm.expect(pm.response.json().db).to.eql('up'));",
+                  "pm.test('health fields', () => pm.expect(pm.response.json()).to.have.all.keys('status','db','uptime','version'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Config",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/config"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('safe config', () => pm.expect(pm.response.json()).to.have.all.keys('currency','fees','features','stripePublishableKey','googleClientId'));",
+                  "pm.test('zero-key mode', () => pm.expect(pm.response.json().features.stripe).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing route",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/unknown"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('typed missing route', () => pm.expect(pm.response.json().code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bad query",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/config?roles=admin"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('typed validation', () => pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

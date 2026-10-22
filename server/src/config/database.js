@@ -1,0 +1,27 @@
+import mongoose from 'mongoose';
+
+mongoose.set('sanitizeFilter', true);
+export async function connectDatabase(env, logger) {
+  let memory;
+  try {
+    let uri = env.MONGODB_URI;
+    if (!uri) {
+      if (env.NODE_ENV === 'production') throw new Error('MONGODB_URI is required in production');
+      logger.warn(
+        'DEVELOPMENT ONLY: disposable in-memory MongoDB replica set. Data is lost on exit. Phase 0 contains no seed data.',
+      );
+      const { MongoMemoryReplSet } = await import('mongodb-memory-server');
+      memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+      uri = memory.getUri();
+    }
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+    return async () => {
+      await mongoose.disconnect();
+      await memory?.stop();
+    };
+  } catch (error) {
+    await mongoose.disconnect();
+    await memory?.stop();
+    throw error;
+  }
+}
