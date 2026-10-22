@@ -454,6 +454,12 @@ User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mec
 - Browser hydration now has an explicit route skeleton, and unavailable external photos show a labelled fallback. Screenshots wait for lazy images before capturing; seeded photos loaded successfully in final captures.
 - Approved dependencies added: bcryptjs 3.0.3 and seed-only @faker-js/faker 10.6.0. Unversioned install initially selected legacy Faker 5.5.3, causing one failed suite run; pinning verified 10.6.0 resolved its ESM API mismatch. Mongoose 9 sanitization rejects `$text` unless the server-constructed value is explicitly trusted; strict shared input validation remains enabled.
 
+### 2026-10-22 — Node floor housekeeping
+
+- Reconfirmed Phase 1 before changes: lint/build, 114 unit/integration/client tests, 8 E2E and 30 Postman assertions passed. Sandbox listener EPERM was resolved by approved local execution; no code or tests changed.
+- Align the root engine and lockfile metadata with the Node 24 line in `.nvmrc`: `>=24.15.0` is the actual minimum from pinned jsdom 30.1.3 and its dependencies (`^24.15.0`). Update only the runtime line in AGENTS.md and correct the obsolete README explanation. Workspace packages retain their narrower package-level declarations; root installation enforces the project floor.
+- Separate commit: `chore: align Node engine floor`.
+
 ## Open questions
 None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Record new questions here before changing behavior.
 

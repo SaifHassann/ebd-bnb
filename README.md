@@ -4,7 +4,7 @@ A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. T
 
 ## Run locally
 
-Use Node 24 LTS (`.nvmrc`; verified with 24.22.0) and npm 11. The root engine floor retains the course's `>=22.12` declaration, but the pinned latest React Router/jsdom require newer Node minors: use Node 24.22.0 or later in that LTS line rather than the minimum declaration.
+Use Node 24 LTS (`.nvmrc`; verified with 24.22.0) and npm 11. The engine floor is `>=24.15.0`, the minimum Node 24 release supported by the pinned jsdom dependency tree.
 
 ```sh
 npm install

@@ -13,7 +13,7 @@ Three files govern the work. Read all of them before doing anything:
 ## Stack (fixed: do not substitute)
 
 - **Language:** plain JavaScript (ES2023), ES modules everywhere (`"type": "module"`, `import`/`export`). **No TypeScript**: the course requires plain JS. JSDoc types are welcome on service functions.
-- **Runtime:** Node.js current LTS (`"engines": { "node": ">=22.12" }`).
+- **Runtime:** Node.js 24 LTS (`"engines": { "node": ">=24.15.0" }`; `.nvmrc` selects Node 24).
 - **Server:** Express **5**, Mongoose (latest stable), MongoDB, Socket.IO 4.
 - **Client:** React (latest stable) + Vite, React Router (latest stable, data-router API), TanStack Query 5, Tailwind CSS **4** via `@tailwindcss/vite`, react-hook-form + zod.
 - **Shared:** a `shared/` workspace (`@ebd/shared`) holds zod schemas, enums and constants (amenities, statuses, policies) imported by both server and client. Validation rules are written once.
