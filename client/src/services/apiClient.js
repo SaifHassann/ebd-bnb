@@ -1,13 +1,14 @@
 export class ApiError extends Error {
-  constructor(message, { code, status = 0, details } = {}) {
+  constructor(message, { code, status = 0, details, retryAfter } = {}) {
     super(message);
     this.name = 'ApiError';
     this.code = code;
     this.status = status;
     this.details = details;
+    this.retryAfter = retryAfter;
   }
 }
-export async function apiClient(path, { method = 'GET', body, signal } = {}) {
+async function request(path, { method = 'GET', body, signal } = {}) {
   let response;
   try {
     response = await fetch(`/api${path}`, {
@@ -41,6 +42,50 @@ export async function apiClient(path, { method = 'GET', body, signal } = {}) {
       code: data.code ?? 'REQUEST_FAILED',
       status: response.status,
       details: data.details,
+      retryAfter: data.retryAfter,
     });
   return data;
+}
+let refreshing;
+function refresh() {
+  if (!refreshing) {
+    const recover = async () => {
+      // A different tab (or an earlier delayed request) may already have rotated the cookies.
+      try {
+        await request('/auth/me');
+        return;
+      } catch (error) {
+        if (!['TOKEN_EXPIRED', 'UNAUTHENTICATED'].includes(error.code)) throw error;
+      }
+      await request('/auth/refresh', { method: 'POST', body: {} });
+    };
+    refreshing = (
+      navigator.locks ? navigator.locks.request('ebd-session-refresh', recover) : recover()
+    ).finally(() => {
+      refreshing = undefined;
+    });
+  }
+  return refreshing;
+}
+const entrypoints = new Set([
+  '/auth/register',
+  '/auth/login',
+  '/auth/refresh',
+  '/auth/email-verification/confirmation',
+  '/auth/password-reset',
+  '/auth/password-reset/confirmation',
+]);
+export async function apiClient(path, options = {}) {
+  try {
+    return await request(path, options);
+  } catch (error) {
+    if (
+      error.status !== 401 ||
+      !['TOKEN_EXPIRED', 'UNAUTHENTICATED'].includes(error.code) ||
+      entrypoints.has(path)
+    )
+      throw error;
+    await refresh();
+    return request(path, options);
+  }
 }

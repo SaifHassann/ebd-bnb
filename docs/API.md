@@ -1,6 +1,6 @@
 # API reference
 
-Phase 1 exposes platform reads and listing reads below. All paths begin with `/api`; later phase routes are described in SPEC.md but are **not mounted yet**. The mounted route metadata is in `server/src/routes/platformRoutes.js` and `server/src/routes/listingRoutes.js`.
+Phases 0–2 expose platform/listing reads, authentication, the dev mailbox and protected listing writes below. All paths begin with `/api`; later phase routes are described in SPEC.md but are **not mounted yet**. The mounted route metadata is in `server/src/routes/platformRoutes.js`, `listingRoutes.js`, `authRoutes.js` and `mailRoutes.js`.
 
 ## GET /api/health
 
@@ -49,13 +49,13 @@ Unknown query parameters on these two endpoints return **400**:
 
 Exact zod wording can vary; clients use the stable code and paths. Unknown API paths return **404** `{ "error": "Resource not found", "code": "NOT_FOUND" }`. API misses never receive SPA HTML, including in production.
 
-Mutations require the configured `APP_URL` origin, or a matching Referer when Origin is absent; bad/missing origins return **403 BAD_ORIGIN** before route handling. There are no application mutation endpoints in Phase 1; tests exercise middleware behavior with unknown paths and isolated test-only routes, which are never mounted in the application. The signed Stripe webhook will be mounted ahead of this middleware and JSON parsing in Phase 5.
+Mutations require the configured `APP_URL` origin, or a matching Referer when Origin is absent; bad/missing origins return **403 BAD_ORIGIN** before route handling. Auth and listing-write endpoints apply the same origin check. The signed Stripe webhook will be mounted ahead of this middleware and JSON parsing in Phase 5.
 
-Malformed JSON returns **400 INVALID_JSON**, JSON over 64 KiB returns **400 BODY_TOO_LARGE**. Unexpected failures return **500 INTERNAL_ERROR**, with no stack or private provider message. `details` is validation-only; later throttling uses `retryAfter` plus `Retry-After`, and changed cancellation previews use a dedicated `preview` field.
+Malformed JSON returns **400 INVALID_JSON**, JSON over 64 KiB returns **400 BODY_TOO_LARGE**. Unexpected failures return **500 INTERNAL_ERROR**, with no stack or private provider message. `details` is validation-only; throttling uses `retryAfter` plus `Retry-After`, and changed cancellation previews use a dedicated `preview` field.
 
 ## Postman
 
-Import the collection and `local.postman_environment.json`; start development and use the local base URL. The production environment intentionally has an empty baseUrl until a deployment exists. `npm run test:postman` overrides baseUrl with its own isolated server, so it never mutates a configured external database.
+Import the collection and `local.postman_environment.json`; start development and use the local base URL. The production environment intentionally has an empty baseUrl until a deployment exists. The local `appUrl` is the expected browser origin; set it to your deployed origin for production. `npm run test:postman` overrides baseUrl and appUrl with its own isolated server, so it never mutates a configured external database.
 
 ## GET /api/listings
 
@@ -87,6 +87,50 @@ The example abbreviates `data`; the complete public listing also includes hostId
 
 Public; no query parameters. **200** returns the full public listing. Example: `/api/listings/0000000000000000000003e9` returns Nile View Apartment at `pricePerNight: 4500`. Malformed IDs such as `abc` return **400** `{ "error": "Expected a valid ObjectId", "code": "INVALID_ID" }`. A valid but missing/nonpublic ID returns **404** `{ "error": "Listing not found", "code": "LISTING_NOT_FOUND" }`; unexpected query fields return **400 VALIDATION_ERROR**.
 
-Neither list nor detail includes exact `location`, `address.line1`, `address.postalCode`, `checkInInstructions`, moderation fields or user secrets. Public coordinates are a deterministic 150–400 metre offset keyed by LOCATION_PRIVACY_SECRET. Exact-location authorization will be introduced with the relevant authenticated flows.
+Neither list nor detail includes exact `location`, `address.line1`, `address.postalCode`, `checkInInstructions`, moderation fields or user secrets. Public coordinates are a deterministic 150–400 metre offset keyed by LOCATION_PRIVACY_SECRET. Private owner/admin draft reads below return the exact address and coordinates; confirmed-guest access arrives with bookings.
 
 The Listings Postman folder checks seeded pagination, filtering, detail, private-field exclusions, cents, empty pages, 400 and 404 responses. The existing Platform folder remains cumulative.
+
+## Authentication and cookies (Phase 2)
+
+All mutation requests require `Origin: <APP_URL>` (or matching Referer). Bodies are strict shared schemas; no query parameters are accepted. The cookie jar is the credential: neither JWT nor refresh token appears in JSON. Successful login/verification/refresh returns `{ "user": { "_id": "…", "firstName": "Mina", "lastName": "Guest", "email": "mina@example.test", "emailVerifiedAt": "…", "roles": ["guest"], "status": "active" } }` plus other allowlisted profile/preferences fields.
+
+| Method and path                                | Auth           | Body / result                                                                                      | Status and errors                                                                         |
+| ---------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| POST /api/auth/register                        | Public         | `{firstName,lastName,email,password}` → `{message:"Check your inbox to finish signing up"}`        | 202, identical for new/existing email and no Set-Cookie; 400 validation; 429 IP limit     |
+| POST /api/auth/login                           | Public         | `{email,password}` → safe user and cookies                                                         | 200; 401 INVALID_CREDENTIALS; 403 ACCOUNT_SUSPENDED; 429 ACCOUNT_LOCKED or RATE_LIMITED   |
+| POST /api/auth/refresh                         | Refresh cookie | Empty body → safe user and rotated cookies                                                         | 200; 401 INVALID_REFRESH / REFRESH_REUSE; 403 suspended; 429 IP limit                     |
+| POST /api/auth/logout                          | Access cookie  | Empty body; revokes current family and clears both cookies                                         | 204; 401                                                                                  |
+| GET /api/auth/me                               | Access cookie  | Safe current user, one indexed session-family lookup                                               | 200; 401 UNAUTHENTICATED / TOKEN_EXPIRED / SESSION_REVOKED; 403 suspended                 |
+| POST /api/auth/email-verification              | Access cookie  | Empty body → `{message,retryAfter:60}`                                                             | 200; 401; 409 EMAIL_ALREADY_VERIFIED; 429 VERIFICATION_COOLDOWN / VERIFICATION_RATE_LIMIT |
+| POST /api/auth/email-verification/confirmation | Public         | `{token}` → verified user and session cookies                                                      | 200; 400 INVALID_TOKEN / validation; 403 suspended; 429 IP limit                          |
+| POST /api/auth/password-reset                  | Public         | `{email}` → `{message:"If an account exists, check your inbox for a password reset link"}`         | 200 regardless of existence; 400 validation; 429 IP limit                                 |
+| POST /api/auth/password-reset/confirmation     | Public         | `{token,password}` → `{message:"Password reset. Sign in with your new password."}`; clears cookies | 200; 400 INVALID_TOKEN / validation; 403 suspended; 429 IP limit                          |
+
+The 15-minute HS256 JWT is `ebd_at` (HttpOnly, SameSite=Lax, Path=/). The opaque 32-byte refresh token is `ebd_rt` (HttpOnly, SameSite=Lax, Path=/api/auth, sliding 30 days). Both are Secure in production. Registration deliberately sets neither cookie. Tokens are hashed with SHA-256 in MongoDB; raw token links appear only in delivered email, including the explicitly local development mailbox.
+
+Passwords require at least 10 characters, at most 72 UTF-8 bytes, no email local-part (case-insensitive), and exclusion from the vendored top-1000 list plus documented `password123` supplement. Bcrypt cost is 12. Five consecutive failed logins lock an account for 15 minutes; successful login resets the count. Login allows 10 attempts/minute/IP; reset requests allow 5/hour/IP. Registration is additionally limited to 10/hour/IP, confirmation to 20/minute/IP, and refresh to 60/minute/IP. In-process IP windows reset on server restart; account lockout and resend throttling persist in MongoDB. A 429 includes integer `retryAfter` seconds and `Retry-After`.
+
+Verification links expire after 24 hours; reset links after 30 minutes. They are single-use, consumed transactionally, and newer links invalidate previous links of the same type. Verification also signs in. Password reset revokes all sessions and outstanding tokens, clears lockout and sends a security email. Resend permits three resends per hour with a 60-second cooldown starting at signup delivery. Refresh reuse revokes the whole family and sends a security email; access authorization never caches session validity.
+
+## Draft listing writes and private reads
+
+Verified guests can use these endpoints before receiving the host role. Ownership is enforced in the service; admin can read/edit/delete a specific listing. The host role is granted only by publication in Phase 4.
+
+| Method and path               | Input / result                                                                   | Status and errors                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| POST /api/listings            | Partial draft object, including `{}` → created private listing                   | 201; 400 validation; 401; 403 EMAIL_NOT_VERIFIED                                       |
+| PATCH /api/listings/:id       | Partial draft object → updated private listing                                   | 200; 400 validation/INVALID_ID; 401; 403 verification/ownership; 404 LISTING_NOT_FOUND |
+| DELETE /api/listings/:id      | Empty body; deletes draft or soft-deletes a listing with history                 | 204; 400 INVALID_ID/validation; 401; 403; 404; 409 LISTING_HAS_BOOKINGS                |
+| GET /api/hosting/listings     | `page,limit` → `{data,page,limit,total}` for the current owner, including drafts | 200; 400 pagination; 401; 403 unverified                                               |
+| GET /api/hosting/listings/:id | No query; owner/admin private detail for the draft editor                        | 200; 400 INVALID_ID/validation; 401; 403 verification/ownership; 404                   |
+
+Example create: `{ "title": "Courtyard retreat", "description": "A quiet place to unwind", "pricePerNight": 8550, "propertyType": "apartment", "roomType": "entire" }`. The returned resource has `_id`, server-derived `hostId`, `status:"draft"`, defaults and `pricePerNight:8550`. PATCH `{ "pricing": { "cleaningFee": 1200 } }` preserves existing sibling pricing values. Conflicting top-level/nested nightly prices return 400. Prices are always integer minor units; the editor displays currency amounts and converts at its boundary.
+
+Allowed fields and canonical bounds live in `shared/src/listingSchemas.js`: title ≤50, description ≤500; shared property/room/category/amenity enums; partial capacity/address/pricing/settings/houseRules/safety; valid IANA timezone; bounded GeoJSON coordinates; private check-in instructions ≤2,000. `hostId`, `status`, `ratingSummary`, IDs, publication/moderation/deletion metadata, public coordinates and photo-provider fields are discarded. Unrelated unknown fields and operator objects are rejected. Nested partial updates preserve siblings; merged min/max-night contradictions are rejected. Changing private coordinates recomputes the public offset.
+
+Deletion is blocked by unexpired requests, live payment holds, or confirmed stays whose scheduled checkout is still future, including currently hosting stays. Expired deadlines are derived from the clock without a job. Any booking history requires soft deletion and keeps booked snapshots; with no history, deletion removes the listing and its blocks/price overrides. Edits cannot clear a suspension or alter booking snapshots. Booking fixtures exercise these guards; booking-creation routes arrive in Phase 5.
+
+## GET /api/dev/mail
+
+Development/test only; production returns 404 and never falls back to this storage. Query `page,limit` uses standard bounds. **200** `{data:[{_id,to,subject,html,text,createdAt}],page,limit,total}`; malformed pagination → **400**. This intentionally public local mailbox is visibly labelled in the UI, renders HTML in a sandboxed iframe without script or same-origin permission, and exposes explicit verification/reset links. SMTP configuration chooses Nodemailer instead; successful delivery is tested with an injected transport, while delivery failures log a redacted code and preserve registration/reset anti-enumeration responses.

@@ -261,6 +261,993 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Auth and listing writes",
+      "item": [
+        {
+          "name": "Unauthenticated listing write",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid registration",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"bad\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstName\": \"Postman\", \"lastName\": \"Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 202', () => pm.response.to.have.status(202));",
+                  "pm.collectionVariables.set('registrationBody', pm.response.text());",
+                  "pm.test('no session cookies', () => pm.expect(pm.response.headers.has('Set-Cookie')).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate registration",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstName\": \"Postman\", \"lastName\": \"Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 202', () => pm.response.to.have.status(202));",
+                  "pm.test('same response', () => pm.expect(pm.response.text()).to.eql(pm.collectionVariables.get('registrationBody')));",
+                  "pm.test('still no cookies', () => pm.expect(pm.response.headers.has('Set-Cookie')).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read verification mailbox",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dev/mail",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const mail = pm.response.json().data.find(m => m.to === 'postman-phase2@example.test' && m.subject === 'Verify your email');",
+                  "pm.test('dev email delivered', () => pm.expect(mail).to.be.an('object'));",
+                  "pm.collectionVariables.set('verifyToken', mail.text.match(/token=([a-f0-9]{64})/)[1]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong credentials",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"postman-phase2@example.test\", \"password\": \"wrong\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unverified login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('two HttpOnly cookies', () => pm.expect(pm.response.headers.all().filter(h => h.key.toLowerCase() === 'set-cookie' && h.value.includes('HttpOnly'))).to.have.length(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unverified listing write",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('verification required', () => pm.expect(pm.response.json().code).to.eql('EMAIL_NOT_VERIFIED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verification cooldown",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/email-verification",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 429', () => pm.response.to.have.status(429));",
+                  "pm.test('retry header', () => pm.expect(pm.response.headers.has('Retry-After')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/email-verification/confirmation",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"token\": \"{{verifyToken}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('verified user', () => pm.expect(pm.response.json().user.emailVerifiedAt).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verification single use",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/email-verification/confirmation",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"token\": \"{{verifyToken}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Already verified",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/email-verification",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409', () => pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('safe user', () => { for(const key of ['passwordHash','secretEnc','tokenHash','googleId']) pm.expect(pm.response.text()).not.to.include(key); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create draft ignores mass assignment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Postman courtyard\", \"pricePerNight\": 8500, \"status\": \"listed\", \"hostId\": \"000000000000000000000002\", \"ratingSummary\": {\"avg\": 5, \"count\": 99}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const draft = pm.response.json(); pm.collectionVariables.set('draftId',draft._id);",
+                  "pm.test('private draft', () => pm.expect(draft.status).to.eql('draft'));",
+                  "pm.test('no injected rating', () => pm.expect(draft.ratingSummary.count).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Own listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/listings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('draft reachable', () => pm.expect(pm.response.json().data.some(d => d._id === pm.collectionVariables.get('draftId'))).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Own draft detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/listings/{{draftId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Private draft absent publicly",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{draftId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update draft",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/{{draftId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Postman courtyard updated\", \"pricing\": {\"cleaningFee\": 1000}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('nightly price retained', () => pm.expect(pm.response.json().pricePerNight).to.eql(8500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject conflicting prices",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/{{draftId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pricePerNight\": 10, \"pricing\": {\"pricePerNight\": 20}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Another owner write",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Unauthorized\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Another owner read",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/listings/0000000000000000000003e9",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid write id",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/bad",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing write id",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/00000000000000000000270f",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete draft",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/listings/{{draftId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete missing draft",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/listings/{{draftId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Refresh cookie jar",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/refresh",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me after logout",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request password reset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/password-reset",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"postman-phase2@example.test\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read reset mailbox",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dev/mail",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const mail = pm.response.json().data.find(m => m.to === 'postman-phase2@example.test' && m.subject === 'Reset your password'); pm.collectionVariables.set('resetToken',mail.text.match(/token=([a-f0-9]{64})/)[1]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/password-reset/confirmation",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"token\": \"{{resetToken}}\", \"password\": \"New!Sunrise602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset single use",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/password-reset/confirmation",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"token\": \"{{resetToken}}\", \"password\": \"New!Sunrise602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login with reset password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"postman-phase2@example.test\", \"password\": \"New!Sunrise602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Final logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -8,7 +8,14 @@ try {
   );
   await new Promise((resolve, reject) =>
     newman.run(
-      { collection, envVar: [{ key: 'baseUrl', value: server.url }], reporters: 'cli' },
+      {
+        collection,
+        envVar: [
+          { key: 'baseUrl', value: server.url },
+          { key: 'appUrl', value: 'http://127.0.0.1:3000' },
+        ],
+        reporters: 'cli',
+      },
       (error, summary) => {
         if (error) reject(error);
         else if (summary.run.failures.length)

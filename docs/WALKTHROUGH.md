@@ -1,6 +1,6 @@
 # Walkthrough — explain the code, not just the screen
 
-This document covers implemented Phases 0–1. Later phases extend it with their real paths, flows and tests; no booking/auth behavior is claimed yet.
+This document covers implemented Phases 0–2. Later phases extend it with their real paths, flows and tests; booking behavior remains assigned to Phase 5.
 
 ## L1.7 npm, L2.7 local installs, L2.8 package.json and lockfile
 
@@ -8,7 +8,7 @@ The root `package.json` declares three npm workspaces: `server`, `client` and `s
 
 Each workspace is an ES module package (`type: module`) using plain JavaScript. `@ebd/shared` resolves to `shared/src/index.js`; client and server import the same contracts instead of copying validation rules.
 
-We retain Node's declared course minimum but use the current Node 24 LTS toolchain in `.nvmrc` and CI because current React Router/jsdom require newer minor releases than the original 22.12 floor. ESLint 9 is pinned because the approved React plugin's peer range does not yet include ESLint 10; the approved coverage adapter matches Vitest exactly.
+The root engine floor is Node 24.15.0, matching the actual Node 24 minimum of the pinned jsdom dependency tree; `.nvmrc` and CI use Node 24. ESLint 9 is pinned because the approved React plugin's peer range does not yet include ESLint 10; the approved coverage adapter matches Vitest exactly.
 
 ## L1.8 MERN and L2.6 the HTTP module
 
@@ -34,7 +34,7 @@ Vitest, Supertest, mongodb-memory-server and Newman support tests/development; t
 
 `server/src/config/env.js` parses configuration once and reports invalid field names without echoing values. Development generates missing secrets with warnings; production rejects missing database, stable secrets, public origin or SMTP configuration, while partial Stripe settings fail in every mode.
 
-`server/src/services/platformService.js` exposes only currency, fees, feature eligibility and public provider identifiers. Provider flags describe configuration and do not enable unfinished UI routes; uploads and auth arrive with their owning phases.
+`server/src/services/platformService.js` exposes only currency, fees, feature eligibility and public provider identifiers. Provider flags describe configuration and do not enable unfinished UI routes; uploads arrive in Phase 4; auth is implemented in Phase 2.
 
 ## Middleware and security
 
@@ -56,7 +56,7 @@ Startup installs SIGINT/SIGTERM handlers that stop accepting HTTP traffic, close
 
 `client/src/services/apiClient.js` is the sole HTTP gateway and normalizes transport/API errors, JSON and no-content responses. The config service validates the response; a Query hook caches it and ConfigContext exposes skeleton, retryable failure and success states without baking provider values into the build.
 
-`client/src/router.jsx` uses React Router's data-router API and lazy page imports. The shell renders only Explore and the working About dialog; it does not advertise login, search or booking routes before they exist.
+`client/src/router.jsx` uses React Router's data-router API and lazy page imports. The shell renders Explore, the About dialog and an account menu with working authentication, draft listing and local mailbox destinations.
 
 `Dialog.jsx` uses the native dialog top layer, keyboard Tab wrapping, Escape cancellation and trigger-focus restoration. Unit tests model dialog state in jsdom, while Playwright verifies actual browser focus behavior and axe audits the rendered result.
 
@@ -97,7 +97,7 @@ Run `npm run test:postman` to boot a fresh disposable server and exercise both P
 
 ## Labs 1–4 and Lab → project evolution
 
-The course's JavaScript/npm and HTTP foundations remain visible in the workspace scripts and request/controller boundary. Lab 3's listing array becomes a MongoDB collection through a Mongoose schema; Lab 4's plural REST resource and top-level `pricePerNight` survive, while its authenticated write behavior is implemented next.
+The course's JavaScript/npm and HTTP foundations remain visible in the workspace scripts and request/controller boundary. Lab 3's listing array becomes a MongoDB collection through a Mongoose schema; Lab 4's plural REST resource and top-level `pricePerNight` survive, and Phase 2 adds protected create/update/delete.
 
 The old `Number(req.params.id)` conversion becomes shared ObjectId validation, so `abc` now returns 400 rather than the lab's 404, as Lab 3 anticipated. Prices move from informal numeric amounts to integer cents: a stored 4500 is formatted as USD 45.00 in `client/src/lib/format.js`, while calculations never use formatted strings.
 
@@ -132,3 +132,51 @@ Photos are generic Picsum illustrations with honest captions, not property-speci
 - `e2e/listings.spec.js`: catalogue → filters/pages → detail, recovery/empty/mobile states, photo-provider failure fallback and detail axe audit.
 
 [Faker's official usage guide](https://fakerjs.dev/guide/usage) documents ESM imports and seeded reproducibility; the seed pins the version because generated content can change between releases.
+
+## Phase 2: L3.4 HTTP headers, JWTs, cookies and bcrypt
+
+`authRoutes.js` applies origin, rate, shared validation and authentication middleware before `authController.js` calls one service function. `authService.js` creates/checks accounts and one-time tokens, while `sessionService.js` handles device families, JWTs and rotation; controllers set cookies through `utils/authCookies.js` and return only allowlisted user JSON.
+
+A JWT is a signed claim, not an encrypted user document: ours contains user ID, session family and issuance/expiry information. The browser stores it in an HttpOnly cookie, which accompanies same-origin requests automatically but cannot be read by application JavaScript; SameSite=Lax plus the Origin/Referer check protects mutations.
+
+Bcrypt is intentionally expensive and one-way; cost 12 slows password guessing without storing a reversible password. `shared/src/authSchemas.js` enforces length, the 72-byte bcrypt boundary, email-local-part exclusion and the pinned, licensed common-password list on both client and server; the signup strength meter uses the same rules.
+
+Registration hashes the supplied password even when an account already exists, returns the same 202/message with no cookies, and sends the existing owner a notice instead of changing their account. Verification consumes a 24-hour hashed token and signs in atomically; reset consumes a 30-minute token, changes the password and revokes every session/outstanding token in one replica-set transaction.
+
+## Sessions, revocation and cross-tab refresh
+
+Each device has a stable family identifier; refresh marks the current token record rotated and inserts its replacement within a transaction, retaining the original authenticatedAt. Presenting a rotated token revokes every active record in that family and sends a security email, while every authenticated request uses one indexed active-family lookup and then checks the user's current status, with no session cache.
+
+`client/src/services/apiClient.js` shares a single refresh promise among concurrent failures and takes a Web Lock across tabs. Inside the lock it first probes `/auth/me` to see whether another tab already refreshed, then rotates only if needed; browsers without Web Locks use the same per-tab single-flight/probe logic.
+
+The client also recovers a missing access cookie after its browser Max-Age expires, using the refresh cookie when present. It retries the original request at most once, never refreshes credential-entrypoint failures or revoked sessions, and preserves typed errors and retryAfter countdowns.
+
+## Email adapter and zero-key journeys
+
+`providers/email/index.js` uses Nodemailer SMTP with TLS when configured or delegates local persistence to `services/emailService.js`, the only layer accessing `models/DevEmail.js`. One responsive HTML template escapes text and supplies a plain-text alternative; provider failures emit only a redacted error code, so signup/reset cannot disclose account existence through delivery errors.
+
+The dev mailbox is mounted only outside production and the UI labels its all-account visibility explicitly. HTML renders in a sandbox with no script or same-origin capability, with explicit safe action links, so a student can complete signup/verification and reset without any external keys.
+
+## Full Lab 4 CRUD and draft ownership
+
+`listingWriteService.js` supplies create/update/delete and private own-list reads for verified guests; public Phase 1 list/detail DTOs remain restricted. Shared partial schemas discard explicitly protected fields, strictly validate the rest and merge nested allowlisted changes without replacing siblings or allowing a suspension override.
+
+A draft is usable before a guest becomes a host, through Account → My listings → Create/Edit/Delete. Complete wizard, photo upload and publication remain Phase 4 responsibilities; Phase 2 exposes only working draft actions and displays loading, empty, error, confirmation and retry states.
+
+`models/Booking.js` now defines the complete future booking record, money/policy/booked-location/time snapshots and required indexes, without exposing a booking API early. Deletion guards read fixture-backed requests, holds and confirmed stays using the overridable clock, soft-delete listings with history and leave existing booking snapshots unchanged when listing fields change. Snapshot children and array elements set both Mongoose's query-casting immutable option and document-setter flag. Booked location uses a fresh schema from the shared point definition, avoiding a cloned positional-path cache while leaving listing coordinates editable. Regression tests cover titles, totals, policy, nightly prices, photos, address and coordinates.
+
+## Authentication UI and guards
+
+`AuthContext.jsx` holds the Query-backed safe user, accepts signed-in users and clears account-scoped cached data when identity changes. The lazy auth forms use react-hook-form plus shared zod, remount when their route changes to avoid retaining fields from another strict form, show lockout/resend countdowns and return to a validated local destination after login.
+
+`RequireAuth`, `RequireVerified` and `RequireRole` cover missing sessions, unverified emails and role membership, with waiting/error states. Server guards remain authoritative; the client guards only make navigation understandable, and `listingWriteService.js` separately enforces ownership.
+
+## Phase 2 evidence and references
+
+- `server/test/integration/auth.test.js`: registration anti-enumeration, bcrypt, lockout/IP limits, origin checks, safe DTOs, session/query indexes, immediate revocation, concurrent refresh/verification, clock expiry, resend, reset-all-sessions, role guards, SMTP and production mailbox/cookies.
+- `server/test/integration/listingWrites.test.js`: create/edit/delete status cases, allowlists, ownership, prices, active/history guards and immutable booking snapshots.
+- `client/src/services/apiClient.test.js`: three concurrent 401s → one refresh, independent module instances under Web Locks, no retry loops, normalized errors and aborts.
+- `client/src/components/auth/Guards.test.jsx`: loading/error/auth/verification/role branches and local redirect validation.
+- `e2e/auth.spec.js`: J1, J8, independent draft CRUD, unverified resend/guards/logout, mobile and axe.
+- Postman Auth and listing writes folder: real cookie jar, complete signup/reset flows and HTTP status assertions, cumulative with Platform/Listings.
+- [Nodemailer SMTP documentation](https://nodemailer.com/smtp) and [password-list provenance/license](../shared/src/data/README.md).

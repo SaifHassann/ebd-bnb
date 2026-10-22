@@ -1,3 +1,7 @@
+import { Session } from '../models/Session.js';
+import { AuthToken } from '../models/AuthToken.js';
+import { DevEmail } from '../models/DevEmail.js';
+import { Booking } from '../models/Booking.js';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { User } from '../models/User.js';
@@ -13,7 +17,17 @@ export async function seedDatabase({ privacySecret }) {
   const hashes = await Promise.all(demoAccounts.map(({ password }) => bcrypt.hash(password, 12)));
   for (let index = 0; index < 3; index++) fixtures.users[index].passwordHash = hashes[index];
   await mongoose.connection.dropDatabase();
-  for (const Model of [User, Listing, PriceOverride, ReservedNight]) await Model.createIndexes();
+  for (const Model of [
+    User,
+    Listing,
+    PriceOverride,
+    ReservedNight,
+    Session,
+    AuthToken,
+    DevEmail,
+    Booking,
+  ])
+    await Model.createIndexes();
   await User.insertMany(fixtures.users);
   await promoteAdmin('admin@ebdbnb.test');
   await Listing.insertMany(fixtures.listings);

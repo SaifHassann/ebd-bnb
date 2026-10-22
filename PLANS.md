@@ -20,7 +20,7 @@
 |---|---|---|---|---|
 | 0 | Foundation | P0 | ✅ | `chore(phase-0): monorepo foundation, platform plumbing and app shell` |
 | 1 | Data layer, read-only listings API, seed, pricing | P0 | ✅ | `feat(phase-1): mongoose models, listings read API, deterministic seed, pricing engine` |
-| 2 | Auth core + listing writes | P0 | ☐ | |
+| 2 | Auth core + listing writes | P0 | ✅ | `feat(phase-2): authentication, email verification, password reset, protected listing CRUD` |
 | 3 | Guest browsing and search | P0/P1 | ☐ | |
 | 4 | Hosting: wizard, photos, calendar | P0/P1 | ☐ | |
 | 5 | Bookings, payments, cancellations | P0/P1 | ☐ | |
@@ -168,6 +168,26 @@ No active blocker or new open question. LST-1 and cross-phase criteria remain pa
 - Revoked access tokens fail immediately; cross-tab refresh avoids false reuse; lean responses leak no private fields.
 - **E2E J1, J8** and draft CRUD green.
 - **Commit:** `feat(phase-2): authentication, email verification, password reset, protected listing CRUD`
+
+### Phase 2 verification — 2026-10-22
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Previous phase baseline | PASS | Lint/build, 114 tests, 8 E2E and 30 Postman assertions before any change |
+| Node housekeeping | COMMITTED | `cdd6c31 chore: align Node engine floor`; only AGENTS runtime line changed |
+| Lint / formatting / build | PASS | `npm run lint`, `npm run format:check`, `npm run build`, `git diff --check` |
+| Auth integration | PASS, 23/23 | `server/test/integration/auth.test.js` |
+| Listing writes / booking guards | PASS, 17/17 | Original and expanded nested snapshot assertions pass; listing coordinates remain editable |
+| Cumulative server tests | PASS, 146/146 | Final isolated `npm test` run after the authorized nested snapshot repair |
+| Client tests | PASS, 15/15 | `npm run test -w client`; single-flight/Web Locks and guards |
+| Cumulative Chromium E2E | PASS, 13/13 | Foundation, listing reads, J1, J8, independent draft CRUD, unverified flows and axe |
+| Postman | PASS, 77/77 assertions | 47 cumulative requests, real cookie jar |
+| Production-local | PASS | Health/config/listings smoke 3/3; production login Secure/HttpOnly cookies; mailbox 404; SPA auth/draft routes 200 |
+| Production dependencies | PASS | `npm audit --omit=dev`: zero vulnerabilities |
+| Docs / visuals | PASS | Relative links and all 19 mounted API routes checked; desktop/mobile draft and mobile signup screenshots inspected |
+| Coverage | PASS | Final isolated `npm run test:coverage`: 95.10% server lines / 98.73% service lines; 146/146 server tests |
+
+No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified; AUTH-13 and other multi-phase criteria remain partial until their later dependencies ship. Phase 3 is next and was not started. The local phase commit is identified by its unique subject above; its actual hash is in the handoff report.
 
 ## Phase 3 — Guest browsing and search
 **Goal:** a visitor can find a place for their dates and see an exact, trustworthy price.
@@ -363,6 +383,9 @@ Commit per item: `feat(p2): …`
 
 - 2026-10-22 — Phase 1 complete: User/Listing/PriceOverride/ReservedNight schemas and indexes, public read API, shared integer-cent pricing/date helpers, deterministic 53-listing/45-user seed, auto-seed banner and root seed/admin commands. Basic catalogue/detail UI makes reads reachable; private coordinates/addresses/instructions stay off public responses. All cumulative gates pass: lint/format/build, 114 tests, 8 E2E, 30 Postman assertions, 91.60% overall/100% services coverage, production smoke 3/3 and four inspected screenshots. Docs/matrix updated. Next: Phase 2 auth core and listing writes, on user continuation.
 
+
+- 2026-10-22 — Phase 2 complete: Phase 1 universal baseline reconfirmed; Node floor housekeeping committed separately as `cdd6c31`. Auth core, email adapters/mailbox, draft writes/UI, booking schema/deletion guards, client refresh/guards and cumulative Postman/docs are implemented. Both snapshot regressions were resolved after explicit user-authorized exceptions, preserving original assertions and adding nested-mutation/location-editing checks. Final isolated `npm test` passes 146 server and 15 client tests; cumulative E2E passes 13 journeys and Postman passes 77 assertions. Lint/format/build, production-local smoke 3/3, screenshots/docs and production dependency audit pass. Final coverage is 95.10% server lines / 98.73% service lines. No active blockers or new open questions. Next: Phase 3 guest browsing/search on user continuation; not started here.
+
 ## Decision log
 
 
@@ -460,11 +483,28 @@ User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mec
 - Align the root engine and lockfile metadata with the Node 24 line in `.nvmrc`: `>=24.15.0` is the actual minimum from pinned jsdom 30.1.3 and its dependencies (`^24.15.0`). Update only the runtime line in AGENTS.md and correct the obsolete README explanation. Workspace packages retain their narrower package-level declarations; root installation enforces the project floor.
 - Separate commit: `chore: align Node engine floor`.
 
+### 2026-10-22 — Phase 2 implementation decisions
+
+- Implement cookie auth with stable session families, one indexed lookup per authorized request, immediate HTTP revocation and transactional rotation/token consumption. Socket revocation remains a Phase 5 dependency; AUTH-13 stays partial until then.
+- IP rate windows use the injected clock through an express-rate-limit store; persistent account lockout/resend windows remain on User. SMTP failures log a redacted code after commit while preserving registration/reset anti-enumeration responses. Production mailbox is never mounted.
+- Add `GET /api/hosting/listings/:id` as the private owner/admin editor read supporting the approved draft UI; public listing GET remains a public DTO. Private reads and mutations require verified email; partial nested updates preserve siblings, and server-owned fields are discarded before strict validation.
+- Vendor SecLists/xato top-1000 at immutable revision `c205c36a445bff37f8e58a9ec829105cd4975c58` with MIT license, original bytes and hash. Add `password123` as a documented supplemental rejection without modifying upstream data. The first download used a deleted historical path; inspecting upstream contents resolved the correct revision/path.
+- Approved direct dependencies: jsonwebtoken 9.0.3, express-rate-limit 8.7.1, nodemailer 10.2.1, react-hook-form 7.90.0, @hookform/resolvers 5.9.2 and zod 4.6.7. Resolver 6.0.0 failed on conflicting optional effect peers; the compatible 5.x release installed without force/legacy-peer overrides. Production audit: zero vulnerabilities.
+- Browser verification uses an explicit confirmation button to avoid consuming email tokens during link previews or StrictMode remounts. Auth forms remount on path changes to remove stale strict-schema fields; logout navigates before clearing protected-page identity to avoid redirect races. Tests keep the original assertions; independent draft E2E setup no longer depends on J1.
+- The shared Booking model carries full fields/indexes and price/policy/booked-address/time snapshots. Active request/hold/stay guards and historical soft deletion pass. After the user authorized a third targeted repair, child snapshot paths now set both `options.immutable` (query casting) and `.immutable(true)` (document setters); all 17 listing-write regressions pass without changing assertions.
+- Expanded snapshot review found array-element updates need recursive schema handling. Use public `getEmbeddedSchemaType()` for elements and isolate booked location from the editable Listing point schema. After the user's second targeted exception, build a fresh location schema from the shared point definition instead of cloning Mongoose's separately cached positional paths. All 17 listing-write tests now pass, including unchanged original assertions, nested snapshot mutations and continued editing of listing coordinates.
+- Final verification initially ran unit/integration, coverage, E2E and Postman concurrently. Startup lifecycle tests exceeded their existing 30-second limits under that load; the two redundant heavy runners were stopped. Final server test and coverage gates passed sequentially, without changing timeouts or assertions. E2E and Postman passed all 13 journeys and 77 assertions. Keep database-heavy gate commands sequential on this development machine.
+
 ## Open questions
 None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Record new questions here before changing behavior.
 
 ## Blockers
 <!-- Failure, diagnosis, what was tried (max 2 attempts), what is needed to unblock. -->
+
+- Resolved 2026-10-22 — Original Phase 2 booking snapshot immutability regression: dotted updates bypassed immutable parents, and marking child paths with `.immutable(true)` alone failed a second run. Work paused under the two-attempt guardrail; read-only diagnosis found that Mongoose query casting reads `options.immutable`, while `.immutable(true)` sets the document setter flag. The user explicitly authorized the third targeted repair and verification. Setting both flags passed all 17 original listing-write tests, including unchanged mutation assertions, plus the cumulative suite.
+- Resolved 2026-10-22 — Expanded nested snapshot regression: coordinate-array updates (`bookedTerms.location.coordinates.0`) still mutated booked location after two recursive repair attempts. Work paused under the guardrail; read-only diagnosis found that `pointSchema.clone()` copies its positional-path cache independently of its array element. The user explicitly authorized the targeted third nested repair and final verification. Replacing the clone with `new Schema(pointSchema.obj, { _id: false })` preserves shared validation while building consistent, isolated paths. All 17 listing-write tests pass, including nested immutability and editable listing coordinates. No assertions were weakened or removed.
+
+No active blockers.
 
 ## Route audit (Phase 10)
 | Route | Visitor | Guest | Host | Admin | Empty DB | Notes |
@@ -475,13 +515,13 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 
 | ID | P | Phase | Tests | E2E | Status |
 |---|---|---|---|---|---|
-| AUTH-1 | P0 | 2 | | J1 | ☐ |
-| AUTH-2 | P0 | 2 | | | ☐ |
-| AUTH-3 | P0 | 2 | | | ☐ |
-| AUTH-4 | P0 | 2 | | | ☐ |
-| AUTH-5 | P0 | 2 | | J1 | ☐ |
-| AUTH-6 | P0 | 2 | | J8 | ☐ |
-| AUTH-7 | P0 | 2 | | | ☐ |
+| AUTH-1 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
+| AUTH-2 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
+| AUTH-3 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
+| AUTH-4 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
+| AUTH-5 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
+| AUTH-6 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
+| AUTH-7 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
 | AUTH-8 | P1 | 9 | | | ☐ |
 | AUTH-9 | P1 | 9 | | J10 | ☐ |
 | AUTH-10 | P1 | 9 | | | ☐ |
@@ -491,7 +531,7 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | ACC-2 | P1 | 6 | | | ☐ |
 | ACC-3 | P1 | 6 | | | ☐ |
 | ACC-4 | P2 | 12 | | | ☐ |
-| LST-1 | P0 | 1–2 | `server/test/integration/listings.test.js`: reads, privacy, filters, IDs; writes pending Phase 2 | `e2e/listings.spec.js` | ◐ |
+| LST-1 | P0 | 1–2 | `server/test/integration/listings.test.js`: reads, privacy, filters, IDs; `listingWrites.test.js`: CRUD/ownership/active guards and immutable snapshots | `e2e/listings.spec.js`; `e2e/auth.spec.js`: verified guest draft CRUD | ✅ |
 | LST-2 | P0 | 4 | | J3 | ☐ |
 | LST-3 | P0 | 4 | | J3 | ☐ |
 | LST-4 | P0 | 1/4 | `server/test/unit/pricing.test.js`: shared engine; host settings/preview pending Phase 4 | | ◐ |
@@ -555,11 +595,11 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | ADM-5 | P1 | 8 | | | ☐ |
 | ADM-6 | P1 | 8 | | | ☐ |
 | PLT-1 | P0 | 0 | [platform.test.js](server/test/integration/platform.test.js): readiness, safe config; [env.test.js](server/test/unit/env.test.js) | [foundation.spec.js](e2e/foundation.spec.js): proxy health/config recovery | ✅ |
-| PLT-2 | P0 | 2 | | J1 | ☐ |
+| PLT-2 | P0 | 2 | `auth.test.js`: SMTP adapter, fallback, production 404 | `e2e/auth.spec.js`: sandboxed mailbox J1/J8 | ✅ |
 | PLT-3 | P0 | 5–8 | | | ☐ |
 | PLT-4 | P0 | 0–1 | `startup.test.js`, `listings.test.js`: memory boot/auto-seed/credentials/cleanup; Postman startup banner | `e2e/foundation.spec.js`, `e2e/listings.spec.js` | ✅ |
 | PLT-5 | P1 | 5–8 | | | ☐ |
-| AUTH-13 | P0 | 2 | | | ☐ |
+| AUTH-13 | P0 | 2/5 | `auth.test.js`: indexed lookup/immediate HTTP revocation; `apiClient.test.js`: single-flight/Web Locks; socket dependency pending Phase 5 | `e2e/auth.spec.js`: reset revokes previous device | ◐ |
 | AUTH-14 | P1 | 9 | | | ☐ |
 | BKG-10 | P0 | 5 | | | ☐ |
 | BKG-11 | P0 | 5 | | | ☐ |
@@ -569,8 +609,8 @@ None outstanding from the initial audit. OQ-01–OQ-61 are resolved above. Recor
 | MSG-5 | P2 | 12 | | | ☐ |
 | SRCH-8 | P2 | 12 | | | ☐ |
 | UI-1 | P2 | 12 | | | ☐ |
-| SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; `listings.test.js`: public DTO privacy/operator inputs; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js) | ◐ |
+| SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; `listings.test.js`: public DTO privacy/operator inputs; `auth.test.js`: cookies, tokens, lockout and revocation; `listingWrites.test.js`: ownership/allowlists; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js), [auth.spec.js](e2e/auth.spec.js) | ◐ |
 | REL-1 | P0 | 5–8 | | | ☐ |
-| QA-1 | P0 | 0–11 | Phase 0/1 gate tables; [CI](.github/workflows/ci.yml); remaining phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js): 8/8 cumulative | ◐ |
-| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phase 1 read contracts/course mappings documented | | ◐ |
+| QA-1 | P0 | 0–11 | Phase 0–2 gate tables; [CI](.github/workflows/ci.yml); later phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js), [auth.spec.js](e2e/auth.spec.js): 13/13 cumulative | ◐ |
+| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phase 2 auth, private writes, email setup and course mappings documented | | ◐ |
 | DEP-1 | P0 | 0–11 | [startup.test.js](server/test/integration/startup.test.js), [smoke](scripts/smoke.js); production-local health/config/listings passed, live deployment not performed | [screenshots](docs/screenshots/home-desktop.png) | ◐ |

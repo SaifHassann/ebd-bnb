@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { AvatarMenu } from './components/auth/AvatarMenu.jsx';
+import { UnverifiedBanner } from './components/auth/UnverifiedBanner.jsx';
 import { Link, NavLink, Outlet } from 'react-router';
 import { Compass, Info, Globe2 } from 'lucide-react';
 import { useConfig } from './context/ConfigContext.jsx';
@@ -26,6 +28,7 @@ export function App() {
             </NavLink>
             <button onClick={() => setAboutOpen(true)}>Our story</button>
           </nav>
+          <AvatarMenu />
           <span className="currency" aria-label={`Currency: ${currency}`}>
             <Globe2 size={17} aria-hidden="true" />
             {currency}
@@ -33,6 +36,7 @@ export function App() {
         </div>
       </header>
       <main id="main-content" tabIndex={-1}>
+        <UnverifiedBanner />
         <Outlet />
       </main>
       <footer className="site-footer">

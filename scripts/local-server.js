@@ -56,7 +56,7 @@ export async function startLocalServer({ production = false, port = 0, appUrl } 
       } finally {
         await mongoose.disconnect();
       }
-      // Local-only test configuration; Phase 0 does not send email.
+      // Local-only test configuration; delivery is tested with an injected SMTP transport.
       Object.assign(env, {
         SMTP_HOST: '127.0.0.1',
         SMTP_PORT: '9',

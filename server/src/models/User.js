@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose';
+import { selfUser } from '../utils/userDto.js';
 import { modelOptions } from './modelFields.js';
 
 const userSchema = new Schema(
@@ -17,6 +18,9 @@ const userSchema = new Schema(
     status: { type: String, enum: ['active', 'suspended', 'deleted'], default: 'active' },
     failedLogins: { type: Number, default: 0, select: false },
     lockUntil: { type: Date, select: false },
+    verificationLastSentAt: { type: Date, select: false },
+    verificationWindowAt: { type: Date, select: false },
+    verificationSendCount: { type: Number, default: 0, select: false },
     twoFactor: {
       type: new Schema(
         { enabled: Boolean, secretEnc: String, backupCodeHashes: [String] },
@@ -39,28 +43,7 @@ const userSchema = new Schema(
   {
     ...modelOptions,
     toJSON: {
-      transform: (_doc, value) =>
-        Object.fromEntries(
-          [
-            '_id',
-            'firstName',
-            'lastName',
-            'email',
-            'emailVerifiedAt',
-            'avatar',
-            'bio',
-            'languages',
-            'homeCity',
-            'roles',
-            'status',
-            'notificationPrefs',
-            'hostStats',
-            'createdAt',
-            'updatedAt',
-          ]
-            .filter((key) => value[key] !== undefined)
-            .map((key) => [key, value[key]]),
-        ),
+      transform: (_doc, value) => selfUser(value),
     },
   },
 );

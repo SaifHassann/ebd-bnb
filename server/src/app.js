@@ -1,4 +1,8 @@
 import express from 'express';
+import { createAuthRouter } from './routes/authRoutes.js';
+import { createMailRouter } from './routes/mailRoutes.js';
+import { createEmailProvider } from './providers/email/index.js';
+import { storeDevEmail } from './services/emailService.js';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import pinoHttp from 'pino-http';
@@ -14,10 +18,16 @@ import { errorHandler } from './middleware/errorHandler.js';
 export function createApp({
   env,
   logger,
+  emailTransport,
   clientDirectory = fileURLToPath(new URL('../../client/dist', import.meta.url)),
 }) {
   const app = express();
   app.locals.env = env;
+  app.locals.logger = logger;
+  app.locals.email = createEmailProvider(env, {
+    storeEmail: storeDevEmail,
+    transport: emailTransport,
+  });
   app.disable('x-powered-by');
   if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
   app.use(
@@ -54,6 +64,7 @@ export function createApp({
           fontSrc: ["'self'"],
           connectSrc: ["'self'", 'https://api.stripe.com', 'https://accounts.google.com'],
           frameSrc: [
+            "'self'",
             'https://js.stripe.com',
             'https://hooks.stripe.com',
             'https://accounts.google.com',
@@ -74,6 +85,8 @@ export function createApp({
     next();
   });
   app.use('/api', createPlatformRouter());
+  app.use('/api', createAuthRouter());
+  if (env.NODE_ENV !== 'production') app.use('/api', createMailRouter());
   app.use('/api', createListingRouter());
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {

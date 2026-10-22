@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 1 adds a seeded read-only catalogue, listing details and the shared pricing engine**. Browse 53 fictional stays, filter by text/category and open their details; authentication, listing writes and booking arrive in later phases.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 2 adds secure accounts and protected listing CRUD**. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Full hosting publication and booking arrive in later phases.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ npm run dev
 
 Open [localhost:5173](http://localhost:5173). The API runs on port 3000; Vite proxies `/api` and `/socket.io`. No `.env` or third-party keys are needed: missing secrets are generated with warnings and a disposable MongoDB replica set starts automatically. The first run needs internet to download npm packages and MongoDB; data disappears when this database stops.
 
-The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints these verified demo accounts. Their passwords are bcrypt-hashed at cost 12; the login UI/API arrives in Phase 2.
+The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints these verified demo accounts. Their passwords are bcrypt-hashed at cost 12; sign in from the Account menu.
 
 | Account | Email             | Password      |
 | ------- | ----------------- | ------------- |
@@ -43,6 +43,10 @@ The demo host owns six listings, including **Nile View Apartment**, **Beach Hous
 
 Before browser tests or screenshots, run `npx playwright install chromium`. Build before screenshots or production-local preview. `npm run seed` drops and reseeds the database named by `MONGODB_URI`; `npm run make-admin -- <email>` adds the admin role to an existing active account. Both require an explicit URI and load root `.env`; neither silently creates a throwaway database. Seed and CLI use the same internal promotion service, with no public admin-grant endpoint. Normal startup with an explicit URI never drops or seeds it.
 
+## Try the zero-key account flow
+
+Use Account → Sign up, then Open development mailbox → Verify your email → Open verification link → Verify email. The account menu shows your verified badge and My listings; a verified guest can save a private draft before receiving the host role. Log in → Forgot password sends a reset link to the same mailbox and resets all devices. The mailbox is intentionally local/test-only and unavailable in production.
+
 ## Current screens
 
 ![Desktop home](docs/screenshots/home-desktop.png)
@@ -61,4 +65,4 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phases 2–11 remain unimplemented.
+No remote deployment has been performed. Phases 3–11 remain unimplemented.
