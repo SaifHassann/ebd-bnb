@@ -6,6 +6,8 @@ This document covers implemented Phases 0–2. Later phases extend it with their
 
 The root `package.json` declares three npm workspaces: `server`, `client` and `shared`. `npm install` resolves approved dependencies once into the lockfile, while `npm ci` reproduces that lock in CI; local npm scripts find project tools without global installations.
 
+`scripts/e2e.js` runs each browser spec with a fresh Playwright webServer lifecycle and disposable seeded database, then merges the native reports. This isolates demo-account mutations and IP rate-limit windows across independent specs without disabling the application's real security limits or changing journey assertions; `npm run test:e2e -- e2e/roles.spec.js` selects one spec.
+
 Each workspace is an ES module package (`type: module`) using plain JavaScript. `@ebd/shared` resolves to `shared/src/index.js`; client and server import the same contracts instead of copying validation rules.
 
 The root engine floor is Node 24.15.0, matching the actual Node 24 minimum of the pinned jsdom dependency tree; `.nvmrc` and CI use Node 24. ESLint 9 is pinned because the approved React plugin's peer range does not yet include ESLint 10; the approved coverage adapter matches Vitest exactly.

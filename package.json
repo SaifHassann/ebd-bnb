@@ -15,7 +15,7 @@
     "dev": "concurrently --kill-others --names api,web \"npm run dev -w server\" \"npm run dev -w client\"",
     "test": "npm run test -w server && npm run test -w client",
     "test:coverage": "npm run test:coverage -w server",
-    "test:e2e": "playwright test",
+    "test:e2e": "node scripts/e2e.js",
     "test:postman": "node scripts/postman.js",
     "lint": "eslint .",
     "format": "prettier --write .",
