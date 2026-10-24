@@ -14,9 +14,14 @@ import { ReservedNight } from '../models/ReservedNight.js';
 import { buildFixtures, demoAccounts } from '../../seed/fixtures.js';
 import { promoteAdmin } from './adminService.js';
 import { now } from '../utils/clock.js';
+import { prepareSeedPhotos, listingPhotos } from '../../seed/photos.js';
 
 export async function seedDatabase({ privacySecret }) {
   const fixtures = buildFixtures(now(), privacySecret);
+  const photos = await prepareSeedPhotos();
+  fixtures.listings.forEach((listing, index) => {
+    listing.photos = listingPhotos(photos, listing.propertyType, index);
+  });
   const hashes = await Promise.all(demoAccounts.map(({ password }) => bcrypt.hash(password, 12)));
   for (let index = 0; index < 3; index++) fixtures.users[index].passwordHash = hashes[index];
   await mongoose.connection.dropDatabase();

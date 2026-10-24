@@ -1,5 +1,6 @@
 import { beforeAll, afterAll, expect, it } from 'vitest';
 import request from 'supertest';
+import sharp from 'sharp';
 import bcrypt from 'bcryptjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -58,15 +59,43 @@ it('has deterministic content and explicit clock-relative dates across repeat se
   const after = await Listing.find().sort({ _id: 1 }).lean();
   // Mongo subdocument IDs are implementation-generated; listing IDs/content are stable.
   const content = (rows) =>
-    rows.map(({ _id, title, hostId, pricing, publicLocation }) => ({
+    rows.map(({ _id, title, hostId, pricing, publicLocation, photos }) => ({
       _id,
       title,
       hostId,
       pricing,
       publicLocation,
+      photos,
     }));
   expect(content(after)).toEqual(content(before));
   expect(await User.countDocuments()).toBe(45);
+});
+it('serves reviewed seed photographs locally with responsive widths and public attribution', async () => {
+  const listings = await Listing.find().lean();
+  for (const listing of listings) {
+    expect(listing.photos.length).toBeGreaterThanOrEqual(6);
+    expect(listing.photos.length).toBeLessThanOrEqual(10);
+    expect(new Set(listing.photos.map(({ url }) => url)).size).toBe(listing.photos.length);
+    for (const photo of listing.photos) {
+      expect(photo.url).toMatch(/^\/uploads\/seed-v1-[a-f0-9]+\/\d+\.webp$/);
+      expect(photo.caption).toBeTruthy();
+      expect(Object.keys(photo.widths)).toContain('400');
+      expect(Object.keys(photo.widths)).toContain('800');
+    }
+  }
+  const photo = listings[0].photos[0];
+  for (const [width, url] of Object.entries(photo.widths)) {
+    const response = await request(app)
+      .get(url)
+      .expect(200)
+      .expect('Content-Type', /image\/webp/);
+    const metadata = await sharp(response.body).metadata();
+    expect(metadata.width).toBe(Number(width));
+    expect(metadata.exif).toBeUndefined();
+  }
+  const credits = await request(app).get('/photo-credits').expect(200);
+  expect(credits.text).toContain('Openverse');
+  expect(credits.text).toContain('creativecommons.org');
 });
 it('lists with defaults, bounded pagination, stable pages and text/category filters', async () => {
   const first = (await request(app).get('/api/listings').expect(200)).body;

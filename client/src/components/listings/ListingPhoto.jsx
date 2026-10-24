@@ -1,6 +1,11 @@
 import { useState } from 'react';
 
-export function ListingPhoto({ src, alt }) {
+export function ListingPhoto({
+  src,
+  widths,
+  alt,
+  sizes = '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw',
+}) {
   const [failedSource, setFailedSource] = useState(null);
   if (!src || failedSource === src)
     return (
@@ -16,6 +21,14 @@ export function ListingPhoto({ src, alt }) {
     <img
       className="listing-photo"
       src={src}
+      srcSet={
+        widths
+          ? Object.entries(widths)
+              .map(([width, url]) => `${url} ${width}w`)
+              .join(', ')
+          : undefined
+      }
+      sizes={widths ? sizes : undefined}
       alt={alt}
       loading="lazy"
       width="1200"

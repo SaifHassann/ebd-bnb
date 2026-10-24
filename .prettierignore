@@ -4,6 +4,8 @@ client/dist
 coverage
 playwright-report
 test-results
+.cache
+server/uploads
 AGENTS.md
 SPEC.md
 PLANS.md

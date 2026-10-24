@@ -1,0 +1,1530 @@
+{
+  "accepted": [
+    {
+      "id": "openverse-3c0b0d01-756d-43da-9014-f8b880f3417d",
+      "caption": "Stone bathroom with a walk-in shower",
+      "types": ["apartment", "villa", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-6e1d9f48-2322-4a0f-94e0-81e01f4bacc6",
+      "caption": "Sunlit living room with a sofa and coffee table",
+      "types": ["apartment", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-dfedb089-61f0-4b02-9ce7-baa0f09c5a39",
+      "caption": "Open kitchen and living area",
+      "types": ["apartment", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-4e1dabb0-ea64-4ee4-879b-4e359e9fd614",
+      "caption": "Relaxed living room with large windows",
+      "types": ["apartment", "guesthouse", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-3abef799-09f8-4be9-8fe7-f51a3720a248",
+      "caption": "Mid-century lounge with a reading chair",
+      "types": ["apartment", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-fe114a85-7602-4668-b8d2-00b6b8c04dae",
+      "caption": "A colourful lounge and seating area",
+      "types": ["apartment", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-a8f15b08-202b-409d-b17b-26914dd74458",
+      "caption": "Living room with illuminated shelving",
+      "types": ["apartment", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-2f9a63f0-6b9c-491c-a7f1-f797261d870b",
+      "caption": "Comfortable sofa seating by the window",
+      "types": ["apartment", "house", "guesthouse"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-be7c1c71-480e-4688-9cf5-cff1fa2a10eb",
+      "caption": "Wood-finished kitchen with a breakfast counter",
+      "types": ["apartment", "house", "cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-53fd6780-597f-4d79-97e6-772097658f26",
+      "caption": "Cosy double bedroom with bedside tables",
+      "types": ["apartment", "house", "guesthouse"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-d942c488-7e68-4d64-b6e8-aa072e8e2c01",
+      "caption": "Sunny kitchen and dining corner",
+      "types": ["apartment", "house", "cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-89da0d1f-537c-42e4-af1b-8a63f7fdd4af",
+      "caption": "Double bedroom with a large window",
+      "types": ["apartment", "house", "guesthouse"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-bae61964-3f10-4118-af3a-a6abf5390f00",
+      "caption": "Open-plan kitchen and sofa seating",
+      "types": ["apartment", "house", "cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-2cd8a61b-d6b7-460b-bab5-fecd36681995",
+      "caption": "Cabin with a shaded front porch",
+      "types": ["cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-b2c805a4-3d37-4d31-95ec-04fc9f5cf425",
+      "caption": "Covered porch with outdoor seating",
+      "types": ["cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-132bf45a-998b-4e25-8396-a71a0e5be9aa",
+      "caption": "Sunlit cabin entrance and path",
+      "types": ["cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-f30fdc22-0f94-41b6-9a00-5a1fb962089e",
+      "caption": "Timber porch and cabin exterior",
+      "types": ["cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-91969a91-ce13-4e5d-b08c-db670bdc0568",
+      "caption": "Cabins with private covered porches",
+      "types": ["cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-4f3194c3-47d1-4887-8b9c-e0689539c3d2",
+      "caption": "Galley kitchen with wood cabinets",
+      "types": ["apartment", "house", "cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-2ae63f25-218d-4944-af3b-5cc1d96b08cf",
+      "caption": "Airy timber bedroom with a canopy bed",
+      "types": ["villa", "cabin", "eco_lodge"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-1e2dda41-19cd-4c90-bb89-425b783afca4",
+      "caption": "Private pool and garden after sunset",
+      "types": ["villa"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-13b75b0d-912a-497c-9918-bdb4cdb86696",
+      "caption": "Sea-view terrace with loungers",
+      "types": ["villa", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-deb01043-4a72-4765-a21b-a9d1caf89110",
+      "caption": "Timber bedroom opening onto a terrace",
+      "types": ["villa", "cabin", "eco_lodge"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-256e1ec3-b99e-489b-a923-ad509aad339f",
+      "caption": "Warmly lit bedroom prepared for a stay",
+      "types": ["villa", "guesthouse", "eco_lodge"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-5c523e92-88ba-4c9a-bfe6-cbf1467b50dd",
+      "caption": "A private deck beside the water",
+      "types": ["villa", "cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-04da922a-058c-49a9-91d6-cbd0ecc25bea",
+      "caption": "Light-filled bathroom with a soaking tub",
+      "types": ["villa"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-db12ebad-d560-4963-ae9e-6ccc4136e5f9",
+      "caption": "Sheltered deck looking out to sea",
+      "types": ["villa", "cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-d454e180-8dec-4934-8f98-c1694990a003",
+      "caption": "Waterfront deck with cushioned seating",
+      "types": ["villa", "cabin"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-197d2484-1dfa-41be-ba9d-7b185d237d50",
+      "caption": "Double-basin bathroom with a timber finish",
+      "types": ["villa", "cabin", "eco_lodge"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-fcdffebf-2b60-464c-b9d6-baa6fdc3cdc8",
+      "caption": "Covered terrace with a dining table",
+      "types": ["villa", "house"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-d676dd6a-9331-40f8-af55-f35ac742737e",
+      "caption": "Garden loungers beside a private pool",
+      "types": ["villa"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-d98f4296-9307-49f8-873e-383e7cc4ea2b",
+      "caption": "Pool framed by shaded tropical greenery",
+      "types": ["villa"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-f708016c-d570-4e4b-b390-5415beb3b9cc",
+      "caption": "Pool terrace and garden at sunset",
+      "types": ["villa"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": true
+    },
+    {
+      "id": "openverse-0ff9a8fb-d3f0-487b-933f-bbde0a4fdec2",
+      "caption": "Seating area opening onto the garden",
+      "types": ["villa"],
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality",
+      "cover": false
+    },
+    {
+      "id": "openverse-c126539a-caf9-4f53-b0dc-f451c7736011",
+      "caption": "Apartment building on a leafy Berlin street",
+      "types": ["apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-6b8cebfc-cbff-4094-be6b-624c6b2cfaf3",
+      "caption": "Roof terrace with outdoor seating",
+      "types": ["apartment", "house", "guesthouse"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-5881e364-85b3-4b9d-88ad-248598190deb",
+      "caption": "Private roof terrace overlooking the harbour",
+      "types": ["apartment", "house"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-a7c5b38c-3f94-464d-8bd9-ccb64fea073d",
+      "caption": "Modern apartment building with large windows",
+      "types": ["apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-d457af05-4069-47d1-9212-067e779eb345",
+      "caption": "Leafy balcony with flower planters",
+      "types": ["apartment", "guesthouse", "house"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-43f3c541-50d4-43ca-9606-c2dff8935d34",
+      "caption": "Contemporary waterfront villas",
+      "types": ["villa", "house"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-dee37223-a412-4953-951d-619df24dd9c4",
+      "caption": "Glass-fronted villa beside the water",
+      "types": ["villa", "house"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-a0c25dcc-4a83-4770-b1a2-5fdb3500325d",
+      "caption": "Rooftop dining terrace with city lights",
+      "types": ["apartment", "house"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-abe969c6-6743-4415-9713-ebb4c110f9b6",
+      "caption": "Bright double bedroom with a window-side armchair",
+      "types": ["guesthouse", "apartment", "villa"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-5318e3d2-04b4-4e0e-9d13-b7d8d90ac5c3",
+      "caption": "Traditional bedroom with patterned furnishings",
+      "types": ["guesthouse", "house"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-202f5a3f-77bb-4716-bb1f-4c7000b6827c",
+      "caption": "Guest sitting room with a fireplace and antique furniture",
+      "types": ["guesthouse", "house"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-624fd630-bb61-413c-ac3d-db3ac0c52c5a",
+      "caption": "Timber bunk beds in a simple cabin bedroom",
+      "types": ["cabin", "eco_lodge"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-d6cee763-d103-4a3d-8e0d-7aa70e2a3612",
+      "caption": "Earthen-walled room with woven rugs and cushions",
+      "types": ["eco_lodge"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-9b23ab8c-6d5f-4973-9aca-8787bc3ad767",
+      "caption": "Blue bedroom with a wooden double bed",
+      "types": ["apartment", "house", "guesthouse"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-016b94d1-2459-4bca-9628-37e47b8578b9",
+      "caption": "Blue bedroom with matching bedside lamps",
+      "types": ["apartment", "house", "guesthouse"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-338468a5-9387-4c73-91b2-aec6f0f741d2",
+      "caption": "Bathroom with shower, storage and a wide vanity",
+      "types": ["apartment", "house", "guesthouse"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-2e39318f-c09f-466c-8abe-5b264a837220",
+      "caption": "White bedroom with wooden storage and window light",
+      "types": ["apartment", "house", "guesthouse"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-7989fc1a-0c7c-4f6c-a36b-e3940176fba8",
+      "caption": "Bright white bedroom with bedside lamps",
+      "types": ["apartment", "house", "guesthouse"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-08f523eb-5bf5-41bb-b787-de23da2ce4b2",
+      "caption": "Living room with leather seating and a fireplace",
+      "types": ["house", "apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-82539e2b-c00a-45c0-b608-3f9bddaeeb71",
+      "caption": "Comfortable living room with reading lamps",
+      "types": ["house", "apartment"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-abbb83ac-9f73-48a2-85d7-18b8f94a78ee",
+      "caption": "Open living room leading to a fitted kitchen",
+      "types": ["house", "apartment"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-1c8fdb50-c04a-4702-bf7f-8f4b7ec16955",
+      "caption": "Garden-facing sitting room with a corner sofa",
+      "types": ["house", "apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-1773c6b2-3dbb-43ae-8d8f-1739bffb82af",
+      "caption": "Living and dining room beside a covered porch",
+      "types": ["house", "apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-d06824ba-f75a-4788-8b97-cecdf8fe35d3",
+      "caption": "Sitting room with garden doors and a media cabinet",
+      "types": ["house", "apartment"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-01efc289-2ffa-4031-bfc4-895fd313dee1",
+      "caption": "Covered timber porch with dining and lounge seating",
+      "types": ["house", "cabin"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-d65e1263-ddeb-4ffc-a7d6-8e1561d1c0f2",
+      "caption": "Family living room with woven furnishings",
+      "types": ["house", "apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-cc23cea9-5ccc-4976-9b2a-f11cac9e9c86",
+      "caption": "Open-plan lounge and breakfast bar",
+      "types": ["house", "apartment"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-8b8e0732-ee5f-4daa-95aa-054db0019b18",
+      "caption": "Light living room with matching sofas",
+      "types": ["house", "apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-a933b72e-4b52-49c7-94e4-766bc277b021",
+      "caption": "Bright vaulted living room with timber beams",
+      "types": ["house", "villa", "apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-5bd7140d-b6f1-4e13-9c17-e8949f03a022",
+      "caption": "Vaulted lounge with garden windows and a hanging chair",
+      "types": ["house", "villa", "apartment"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-d78dcd09-43b1-4948-a0a4-5eb317230afd",
+      "caption": "White fitted kitchen with an island and wood flooring",
+      "types": ["house", "villa", "apartment"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-a4d339ac-46c6-4942-9e76-cef26975c84f",
+      "caption": "Illuminated inner courtyard with a small pool",
+      "types": ["guesthouse", "villa"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-66e3e426-de6b-4b70-b08b-a28e48161607",
+      "caption": "Decorative courtyard dining room viewed from above",
+      "types": ["guesthouse", "villa"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-d1813136-a78b-400a-ab4c-e53bf93773f8",
+      "caption": "Courtyard dining room with mosaic tiles and carved arches",
+      "types": ["guesthouse", "villa"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-f2e52f67-8378-47a9-b206-9a02b5a3fd2a",
+      "caption": "Bedroom with a wooden bed and a colourful woven rug",
+      "types": ["house", "apartment", "guesthouse"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-1423f157-dbec-42bb-bfd5-75b9813a0fc1",
+      "caption": "Double bedroom with warm wooden furniture",
+      "types": ["house", "apartment", "guesthouse"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-abd7a15a-db84-4f6f-a18e-1f77167eecb8",
+      "caption": "Twin bedroom with wooden beds",
+      "types": ["house", "apartment", "guesthouse"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-75371df1-d336-4624-8bad-0d2e8590fb0c",
+      "caption": "Traditional bedroom with floral bedding and tall windows",
+      "types": ["house", "guesthouse"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-218837ad-a074-48be-a416-f7395ca7812d",
+      "caption": "Spacious bathroom with a level-access shower",
+      "types": ["house", "guesthouse"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-35776c61-957e-462d-befa-b366a8aa2bbf",
+      "caption": "Bathroom with shower seating and grab rails",
+      "types": ["house", "guesthouse"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-9267ac34-01c6-44a4-9b45-fa551d4a0e3e",
+      "caption": "Blue-and-white guesthouse courtyard with a pool",
+      "types": ["guesthouse", "villa"],
+      "cover": true,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    },
+    {
+      "id": "openverse-5f25f96f-8fca-4899-95f4-08c79e82af1f",
+      "caption": "Blue guest bedroom with carved doors and woven cushions",
+      "types": ["guesthouse", "villa"],
+      "cover": false,
+      "licenseCheckedAtSource": true,
+      "visualReview": "property; no identifiable people; no watermark; good quality"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "openverse-7d888092-4065-488d-9ed1-cf57901d8d30",
+      "reason": "Underexposed interior"
+    },
+    {
+      "id": "openverse-397123f1-2147-426e-84c4-b772a68ad594",
+      "reason": "Archival black-and-white room; unsuitable for the contemporary catalogue"
+    },
+    {
+      "id": "openverse-9f468203-bf0c-4b64-a747-9cedb1f07694",
+      "reason": "Archival black-and-white room; unsuitable for the contemporary catalogue"
+    },
+    {
+      "id": "openverse-e89f7d5b-2467-49aa-969d-017e712767b0",
+      "reason": "Wall texture rather than a property interior"
+    },
+    {
+      "id": "openverse-615684dd-5c3b-4a99-8bad-33c0f04fca3f",
+      "reason": "Rock specimen, not a property"
+    },
+    {
+      "id": "openverse-9674a28e-2699-44ac-86f9-c175e543ce75",
+      "reason": "Religious mural, not a rental interior"
+    },
+    {
+      "id": "openverse-87c2f06a-92bb-4af4-bae4-d1328cc592f5",
+      "reason": "Railway equipment, not a property"
+    },
+    {
+      "id": "openverse-fdb77784-a2d8-484f-9f2a-37d77e05c783",
+      "reason": "Cafe interior with a person; not a rental"
+    },
+    {
+      "id": "openverse-5c30ab6d-22f0-49d8-9f79-42d821de8c36",
+      "reason": "Cafe interior with a person; not a rental"
+    },
+    {
+      "id": "openverse-bd036dd0-7eb6-4dca-9591-7920f2b43df4",
+      "reason": "Chapel, not a rental"
+    },
+    {
+      "id": "openverse-4592f1c2-c707-4872-a347-2d7ec2c6b0f3",
+      "reason": "Church, not a rental"
+    },
+    {
+      "id": "openverse-bd52da47-03b1-4ea6-855f-3ed0e8f640ff",
+      "reason": "Church, not a rental"
+    },
+    {
+      "id": "openverse-c70eb126-5ae7-4144-a55c-0ed6fc8bcb21",
+      "reason": "Unfurnished renovation interior"
+    },
+    {
+      "id": "openverse-8f08f35b-6730-48a1-bdd2-d914dd806756",
+      "reason": "Unfurnished renovation interior"
+    },
+    {
+      "id": "openverse-c10c5c52-6178-4a93-b474-4096c301f6da",
+      "reason": "Identifiable people and archival black-and-white image"
+    },
+    {
+      "id": "openverse-9aad849b-39c7-4c43-82cb-ffe3c5269a9b",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-b0e448d9-ee24-4dc1-ab5d-0f07547d2a20",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-acfa8153-6263-4b46-8311-6dba40573421",
+      "reason": "Snow-cabin furnishings do not match the Egypt/Berlin property catalogue"
+    },
+    {
+      "id": "openverse-0276298b-ea39-45a5-b5bd-9a06344d5341",
+      "reason": "Snow-cabin furnishings and stacked chairs do not match the catalogue"
+    },
+    {
+      "id": "openverse-3a3d1ef3-85b9-4f01-8bd7-21e8ac879ffc",
+      "reason": "Rendered virtual scene, not real property photography"
+    },
+    {
+      "id": "openverse-598332e5-d34d-478d-a276-5f21dfb86e32",
+      "reason": "Derelict building, not a habitable rental"
+    },
+    {
+      "id": "openverse-8bc3654d-7fef-40c4-a8bd-40c17fdf3cac",
+      "reason": "Wallpaper detail, not a property interior"
+    },
+    {
+      "id": "openverse-9112bf71-ee4d-40c2-ad1f-99af8b47cdfe",
+      "reason": "Rendered and underexposed scene"
+    },
+    {
+      "id": "openverse-b1214ad2-e151-44c7-9e23-194600a5d4ab",
+      "reason": "Severely overexposed and blurred"
+    },
+    {
+      "id": "openverse-d653c3fd-40c7-4ba8-a455-fa34d1dc8f79",
+      "reason": "Archival black-and-white room"
+    },
+    {
+      "id": "openverse-43437c83-4bc5-487e-865e-6a4328d64fa6",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-ef36bffc-9e91-47e6-851e-fe4bc7ae9772",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-0ed45266-12c5-45fa-8ac1-dae67c9bbeec",
+      "reason": "Person/virtual portrait rather than property"
+    },
+    {
+      "id": "openverse-cde8d502-7e3d-4bb8-9e22-793e770d1189",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-569380f7-fb53-49f0-bd55-7e675b7f7eec",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-4eff216d-891e-41c4-84fe-9ad06c77e33a",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-b4cb6f0a-d5c3-4b73-9747-65c522ace037",
+      "reason": "Unfurnished room"
+    },
+    {
+      "id": "openverse-767cf8f0-6bb9-480e-ba44-6c0ea5147c96",
+      "reason": "North American suburban exterior does not match the catalogue"
+    },
+    {
+      "id": "openverse-5912c008-6daf-4c74-ab47-ea30360f9f3c",
+      "reason": "Historic museum kitchen, not a modern stay"
+    },
+    {
+      "id": "openverse-2966b2fb-119b-4aa2-8bc0-9d4ac845bf92",
+      "reason": "Unfinished construction interior"
+    },
+    {
+      "id": "openverse-159abfea-fc4b-4e42-8e22-e4c833b4e699",
+      "reason": "Seascape rather than a clear property interior/exterior"
+    },
+    {
+      "id": "openverse-42856d2e-a369-4572-a498-ab896eea233a",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-5d1ce77f-6c00-4c54-9a70-5604a0e3bbf2",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-2bf0a695-74e1-4791-9253-69f8164dc8e0",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-8b301d3d-e8e1-4e6b-8641-c874227aa71c",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-490ed240-4f08-4490-85ae-da5812fb7c94",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-28e28e2e-819e-4506-90c6-9a54f52d2fc7",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-86104c32-21f3-4ed1-9b3f-2fd23c244e67",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-8197347f-6018-4997-882e-de7dda7c0ac9",
+      "reason": "People visible in the property photograph"
+    },
+    {
+      "id": "openverse-b4c502ed-3f33-4f8b-a282-4ed739f709a9",
+      "reason": "Identifiable child at the pool"
+    },
+    {
+      "id": "openverse-680baece-f921-4234-aefd-e341074326c1",
+      "reason": "Food close-up, not property photography"
+    },
+    {
+      "id": "openverse-870fd139-fea9-444b-922f-32f56033a486",
+      "reason": "Animal close-up, not property photography"
+    },
+    {
+      "id": "openverse-8266a211-cc22-40d1-961e-64c4f0c84510",
+      "reason": "Identifiable people at the pool"
+    },
+    {
+      "id": "openverse-b4fd04d0-6e67-47a5-a695-74392ee7b880",
+      "reason": "Landscape rather than property interior/exterior"
+    },
+    {
+      "id": "openverse-5a5e61d8-6fac-4db0-adfb-ea1a463848ad",
+      "reason": "Food close-up, not property photography"
+    },
+    {
+      "id": "openverse-1dfd07a8-fe93-4be3-bb69-fff9462cec59",
+      "reason": "Identifiable children at the pool"
+    },
+    {
+      "id": "openverse-a3c3728b-5426-4c6d-8666-505c4b29040e",
+      "reason": "Museum courtyard with visitors, not a rental"
+    },
+    {
+      "id": "openverse-432be022-e142-40af-a882-cd550ab8e833",
+      "reason": "Full-resolution inspection reveals a person at the far left edge"
+    },
+    {
+      "id": "openverse-0b7752db-118f-471a-8b6b-99f11385ffbc",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-54532b8a-6ebe-47c6-ad87-0a4a93c8cc1c",
+      "reason": "Temporary picnic equipment, not accommodation"
+    },
+    {
+      "id": "openverse-765fd684-1f61-464c-87e3-d9bf8f5ab942",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-1ba0e6c9-b53d-43af-b9cb-254dbece34b8",
+      "reason": "Underexposed vehicle campsite, not a rental property"
+    },
+    {
+      "id": "openverse-ebc86f2e-dcbc-4f49-b418-b6e736f9def5",
+      "reason": "Archival scene, not contemporary accommodation"
+    },
+    {
+      "id": "openverse-cb852646-785b-4231-9a6d-7afd0105ec7a",
+      "reason": "Archival scene, not contemporary accommodation"
+    },
+    {
+      "id": "openverse-36dc35de-b4ee-4171-ac4e-ddc865f52ec9",
+      "reason": "Archival scene, not contemporary accommodation"
+    },
+    {
+      "id": "openverse-1d545fb2-3bdc-4f39-9f2a-10ed01549647",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-bc6b6a2b-cbcc-4a36-a1d5-440b0d884107",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-2b8585d0-d40a-4635-98b3-f86a9183f019",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-d6d524c3-184c-4773-a6c3-f73c4f54cd07",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-7f1d645f-636b-4098-97fc-1d7b0dce304f",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-10b44db3-8e5c-4fa6-9149-9e95ee9dec6a",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-cee4cd2e-5969-4a8c-acd4-c6bde10024ec",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-ad173fbd-8c19-4989-b75a-6de3f66d09a1",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-498d11a2-b137-4104-a740-bb6d9e61fa64",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-3c3ffa2f-d7f3-460d-bb7d-ba600143f4ac",
+      "reason": "People are the subject"
+    },
+    {
+      "id": "openverse-4ce44909-934b-4acb-9a7a-db9526c6e1a8",
+      "reason": "Landscape or signage, not a property interior/exterior"
+    },
+    {
+      "id": "openverse-b6fb49ae-c2d9-4e0f-8d74-6f17b36327e7",
+      "reason": "Fish-cleaning station, not accommodation"
+    },
+    {
+      "id": "openverse-2e2da737-4cbf-4126-9cd1-af8940179f65",
+      "reason": "Bunker/exhibition, not a rental"
+    },
+    {
+      "id": "openverse-04f40a78-d6e1-43b4-9aa6-e1abab794792",
+      "reason": "Discarded appliances, not a property interior"
+    },
+    {
+      "id": "openverse-bc7b8113-f8f3-4465-a40d-c0cd0c2a6d10",
+      "reason": "Artifact close-up, not a property"
+    },
+    {
+      "id": "openverse-fb05b76b-c542-4f16-868f-152759ffa64a",
+      "reason": "Civic/commercial building or cityscape, not a rental"
+    },
+    {
+      "id": "openverse-e5140e27-faa4-49fe-8a33-3afef18ce826",
+      "reason": "Civic/commercial building or cityscape, not a rental"
+    },
+    {
+      "id": "openverse-7bef0385-60b7-40bd-b346-3e461633792b",
+      "reason": "Civic/commercial building or cityscape, not a rental"
+    },
+    {
+      "id": "openverse-ce5a7b24-6bf4-4003-a97b-f6b170528474",
+      "reason": "Public bar/market with people"
+    },
+    {
+      "id": "openverse-13e7afe1-cdc3-4ea9-8007-6dbb3b65d335",
+      "reason": "Public bar/market with people"
+    },
+    {
+      "id": "openverse-ddfd78dc-b966-4e61-812d-b004b71815d3",
+      "reason": "Laundry detail rather than a clear rental"
+    },
+    {
+      "id": "openverse-e5709eab-c6f5-4103-a0cb-497a9db546c8",
+      "reason": "Civic/commercial building or cityscape, not a rental"
+    },
+    {
+      "id": "openverse-2bf8fa9f-6d66-4a75-86c4-8963f03bd355",
+      "reason": "Broad street scene with people"
+    },
+    {
+      "id": "openverse-7cf230c8-3e29-4d1e-97c8-baac4228f41a",
+      "reason": "Civic/commercial building or cityscape, not a rental"
+    },
+    {
+      "id": "openverse-23cd4a10-eac0-457d-8fd7-f4a2474dd9ff",
+      "reason": "Civic/commercial building or cityscape, not a rental"
+    },
+    {
+      "id": "openverse-1a919d1c-9149-42e3-b613-c6aa8f2ecfbd",
+      "reason": "Weather/sky rather than a property"
+    },
+    {
+      "id": "openverse-2e6d7740-11c8-428e-b2e6-fc0f5b615078",
+      "reason": "Blurred night view, low quality"
+    },
+    {
+      "id": "openverse-dcc8c80c-2157-4bb3-aa80-fa596de27fdc",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-6515e1ab-f6f0-4f9f-ac9b-70609fdc5302",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-598017d3-421e-4a45-9b71-f6a3db9a3e2a",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-16f55071-4d1f-4d7d-9ee4-757635837b19",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-7c638c59-fc2c-4c28-ba02-9eb8c98dceb9",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-83732502-9cb2-4f65-919b-578a69071063",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-f27150d9-5262-447f-8673-8668ec8b9d98",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-f92b8595-a599-46e9-bb16-6ba1c70c08f9",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-e0f2ba9d-5dd5-48b2-ba1f-7f59abb8fdca",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-8bcf9bb1-0bf7-4067-8692-619a47034482",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-4c347467-33a4-4ee9-8f61-02276bf2dad7",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-83374882-e7d8-4045-8318-8a76ee23000d",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-8ffb52d3-a460-4565-8968-be1c18412858",
+      "reason": "Institutional building rather than rental accommodation"
+    },
+    {
+      "id": "openverse-ba857d9d-e1dc-4ee8-9e79-6cca1cff3ec9",
+      "reason": "Institutional building rather than rental accommodation"
+    },
+    {
+      "id": "openverse-6f45073b-f81a-46d0-bbbf-6f3b600cb919",
+      "reason": "Person and vehicle, not accommodation"
+    },
+    {
+      "id": "openverse-4f1f69bc-3342-4be1-9015-18754743990a",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-c6b937e6-3f43-4dd4-8ea5-771017cd85d2",
+      "reason": "Watermarked or landmark/commercial exterior, unsuitable for the rental catalogue"
+    },
+    {
+      "id": "openverse-a684c967-a66e-4fec-8849-8d9301ccb615",
+      "reason": "Bird, not accommodation"
+    },
+    {
+      "id": "openverse-fed75699-9a85-4009-9d82-9cb843a84b91",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-52656935-6505-4fbd-af80-ac27949cc751",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-8f14f526-558a-4a28-813d-250b0943ea8f",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-7f195eb2-412b-4fac-a1b0-872c2a02ec7f",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-c1782ec7-f355-4bcf-9582-da3ea4bc4e30",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-ae2a75ca-c36e-478c-a12f-98faf2217716",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-1ee7b483-9400-4623-950b-5da69d8f7078",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-93f0bdec-21f3-4ee7-987c-b87c6db05f9d",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-8470f9bb-e8a0-4945-a1db-6aaf8483cc65",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-d65faf02-4fed-4757-89da-c87470fcedc8",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-24c505c0-aba5-4d9a-83b5-0423430513d1",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-a90c1ac9-1b8d-418c-86bb-58283d876d54",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-e4dca469-d673-4e3c-8c28-1adefd8d8918",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-14b8dd9a-d2c4-46c4-8eb1-7baf03fa8151",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-c5e23a78-566e-4568-9122-e3af901fea32",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-d8c3285a-0ef2-44f7-9844-6c5a1a89519a",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-b70ad7bd-f5a5-48fd-a75e-9950c0130e91",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-405ae372-9bdd-48a8-aa01-94b6f0f4ab87",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-25055f59-a8b8-4e38-9946-d3daa4304b88",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-ee6815b3-e634-41e1-b2c1-6baf34f52dc1",
+      "reason": "Moth close-up, not accommodation"
+    },
+    {
+      "id": "openverse-f4fcfae5-dbcf-4615-bba0-5cd69ec14c9e",
+      "reason": "Identifiable people"
+    },
+    {
+      "id": "openverse-e395dbb7-22ab-431f-94cd-06e25f814a91",
+      "reason": "Identifiable people"
+    },
+    {
+      "id": "openverse-02adde31-1df2-40e5-9296-d7baaac062a7",
+      "reason": "Identifiable people"
+    },
+    {
+      "id": "openverse-d7d54cf0-5b03-4711-ad69-f5a9d305a642",
+      "reason": "Faded archival interior, insufficient photo quality"
+    },
+    {
+      "id": "openverse-2a08cadd-c223-494f-92c4-f43ff23dab31",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-fa75002b-6505-4c7a-b5ed-22fd712dd1ca",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-ae102b51-17cb-47d8-88f8-10bb2f1f1d0a",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-413e355e-9d75-447d-aafc-504f34458f5d",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-54e1d65d-410f-4765-9694-1f6d70fe3651",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-95a4e22c-1127-4094-8e40-0ea1252cc440",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-17b71ff8-f8ac-4e32-9508-fe2168945ae5",
+      "reason": "Pet-focused image with person visible outside"
+    },
+    {
+      "id": "openverse-f1be856b-5286-49bb-b35d-d0459668e6ea",
+      "reason": "Identifiable people"
+    },
+    {
+      "id": "openverse-0a608c94-958b-4e58-86ee-795ff070c414",
+      "reason": "Identifiable people"
+    },
+    {
+      "id": "openverse-feede294-fa9b-4389-90ff-544be66c2855",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-dcb65452-300d-4b31-b9fd-3ca78ed05414",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-81a80be9-dc12-4b44-a928-b67b34976bf0",
+      "reason": "City or landscape panorama rather than accommodation"
+    },
+    {
+      "id": "openverse-875d3b78-5dd1-4cb7-acc8-d160d84c79d0",
+      "reason": "Empty unfurnished room, unsuitable for short stays"
+    },
+    {
+      "id": "openverse-39a5e979-94a6-4f28-81db-e8ceeaca7ee7",
+      "reason": "Empty unfurnished room, unsuitable for short stays"
+    },
+    {
+      "id": "openverse-8e28dad2-1863-4d53-ba24-2784b6fb2159",
+      "reason": "Empty unfurnished room, unsuitable for short stays"
+    },
+    {
+      "id": "openverse-6a94f5bd-4e36-4ff1-8915-6de822c9d2a9",
+      "reason": "Empty unfurnished room, unsuitable for short stays"
+    },
+    {
+      "id": "openverse-35ad9f60-454a-48a8-90c1-527a654d839b",
+      "reason": "Empty unfurnished room, unsuitable for short stays"
+    },
+    {
+      "id": "openverse-a2234266-7f2f-4377-b9aa-4eaad5d2ed57",
+      "reason": "Identifiable people"
+    },
+    {
+      "id": "openverse-50bcbb07-b2c9-42e8-9930-57d25526ba00",
+      "reason": "Heavily personalized room with prominent character posters"
+    },
+    {
+      "id": "openverse-4bbec6a7-ba36-4bc4-bc89-4595cb5977c9",
+      "reason": "Artistic close-up rather than usable interior"
+    },
+    {
+      "id": "openverse-73715157-6e93-44e5-9262-0fe9c088472c",
+      "reason": "Identifiable people"
+    },
+    {
+      "id": "openverse-421bfc18-ae5c-4bca-9ab8-b7fd361f7552",
+      "reason": "Historic museum bedroom with display signage"
+    },
+    {
+      "id": "openverse-122b07f7-9142-44dc-9b01-6a99da0a74eb",
+      "reason": "Film set with suspended letters, not rental accommodation"
+    },
+    {
+      "id": "openverse-26f6ed23-7cdd-4575-9f13-62e656088814",
+      "reason": "Dim detail photograph, room not clearly visible"
+    },
+    {
+      "id": "openverse-95cea25e-ef37-454f-aa72-3bbb1a9b66d5",
+      "reason": "Personalized room with prominent family-photo display"
+    },
+    {
+      "id": "openverse-01be1838-f651-4edf-9b8e-9f24e123dcfd",
+      "reason": "Cat portrait, not accommodation"
+    },
+    {
+      "id": "openverse-7136dcc3-dbb8-421c-b331-f5108d74d7c0",
+      "reason": "Cinema exterior, not accommodation"
+    },
+    {
+      "id": "openverse-d5a3cecd-0555-4b4f-9431-f534eea71782",
+      "reason": "Mountain landscape dominates, unsuitable for the oasis catalogue"
+    },
+    {
+      "id": "openverse-86b7d9ca-4a93-4871-b9af-256502204c17",
+      "reason": "Dark path; accommodation not clearly visible"
+    },
+    {
+      "id": "openverse-abdbfbfc-1730-4b37-b8b2-f7bc72f4afcd",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-ce56eef7-a079-4c28-bfd3-a245717d9006",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-579f0f7f-a0f9-424d-ad8c-75225b7d5e14",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-595df63c-2c00-4805-a0e2-88b96182c0f0",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-15ddcfb4-979c-4da7-a447-daeb328f86fa",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-ee0f3894-c559-47f6-bdb2-c6d7b8136429",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-fa303187-31c6-440d-b67e-c329b00df8a4",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-e7eb3510-937e-480b-ac71-f70df5b0f881",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-5b2d9226-d943-4cfc-ae55-fcc4e631342c",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-164fafd6-eb6f-4718-9bef-d33106b22196",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-d51b2a34-754a-4424-b31b-ecff8b710a49",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-9d338d6c-8335-407e-877c-380aa2f1ec87",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-bda118b9-311b-4628-aa90-f6f239b2baa7",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-2ea37f4e-10ac-4246-a646-e11d05815c0e",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-175f98b4-570d-4558-a983-c08966870406",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-e896eff7-4dc8-4be6-a0f8-62d15425367d",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-d3ebb897-c6d8-4be3-94a9-8ba3e0110a58",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-d63b2e13-aeb2-49de-acc2-9f6b70c04a6a",
+      "reason": "Safari excursion, vehicles and/or identifiable people rather than accommodation"
+    },
+    {
+      "id": "openverse-9bd35162-f869-4de8-ba85-4d9c421ddf91",
+      "reason": "Display/tourist attraction rather than a stay interior"
+    },
+    {
+      "id": "openverse-4efa79d2-4d34-4e67-995a-b224fe170088",
+      "reason": "Archival stereograph, low-quality reproduction and/or identifiable people"
+    },
+    {
+      "id": "openverse-79d35bea-1092-464d-9bcb-499ebde3321d",
+      "reason": "Archival stereograph, low-quality reproduction and/or identifiable people"
+    },
+    {
+      "id": "openverse-923051ce-2c15-4cee-8020-8738fd7667e7",
+      "reason": "Archival stereograph, low-quality reproduction and/or identifiable people"
+    },
+    {
+      "id": "openverse-795ef219-65eb-4ae5-9f5e-c8e13f08883b",
+      "reason": "Archival stereograph, low-quality reproduction and/or identifiable people"
+    },
+    {
+      "id": "openverse-bc7b1d49-7110-4f8f-8341-6e778ea3dcd7",
+      "reason": "Archival stereograph, low-quality reproduction and/or identifiable people"
+    },
+    {
+      "id": "openverse-7f9b4406-29ce-4a7f-a751-d93de52165f8",
+      "reason": "Person or people visible in the property image"
+    },
+    {
+      "id": "openverse-ca439a96-fb33-4ea8-8369-0dbc8ad465bf",
+      "reason": "Person or people visible in the property image"
+    },
+    {
+      "id": "openverse-3f884faa-11c7-448f-8294-b05a139eebf3",
+      "reason": "Person or people visible in the property image"
+    },
+    {
+      "id": "openverse-737fe73c-6f04-48d3-a03f-5ff1cfc67c1e",
+      "reason": "Person or people visible in the property image"
+    },
+    {
+      "id": "openverse-1e6bf94d-85eb-4902-80dd-6a42bfcff9b1",
+      "reason": "Person or people visible in the property image"
+    },
+    {
+      "id": "openverse-721ff6e4-d5f7-4595-a7da-7bd5f65ac74f",
+      "reason": "Person or people visible in the property image"
+    },
+    {
+      "id": "openverse-d56933ce-6061-4e6c-b3c1-829fa33c0d1f",
+      "reason": "Blurry city panorama, not accommodation"
+    },
+    {
+      "id": "openverse-b511cd26-a452-4554-ab88-2d3eaed27b4b",
+      "reason": "Person or people visible in the property image"
+    },
+    {
+      "id": "openverse-15ab7333-dca0-4e1d-8897-730ad89cea49",
+      "reason": "Embedded watermark visible at lower-left edge"
+    },
+    {
+      "id": "openverse-67a08c77-d1b5-47ae-997b-8bfc86a5ede4",
+      "reason": "People visible in the background garden"
+    },
+    {
+      "id": "openverse-683a43a4-2bfb-4dc0-8f8a-f0e91dbbd37c",
+      "reason": "Embedded camera/date watermark at lower left"
+    },
+    {
+      "id": "openverse-fd448e0e-b51f-453d-8211-db9244fda4b6",
+      "reason": "Original Flickr source does not confirm indexed Public Domain license; source page shows All rights reserved"
+    },
+    {
+      "id": "openverse-de0faa0f-d396-49ff-a989-bd4577c1f8b2",
+      "reason": "Original Flickr source does not confirm indexed Public Domain license; source page shows All rights reserved"
+    },
+    {
+      "id": "openverse-b309198b-303d-4b33-82a7-482f13fb02b1",
+      "reason": "Original Flickr source does not confirm indexed Public Domain license; source page shows All rights reserved"
+    },
+    {
+      "id": "openverse-5554eb0c-2d5d-47e5-a0b0-023da8abf34e",
+      "reason": "Original Flickr source does not confirm indexed Public Domain license; source page shows All rights reserved"
+    },
+    {
+      "id": "openverse-7a2d7977-f39b-497f-abca-5017451e15cf",
+      "reason": "Original Flickr source does not confirm indexed Public Domain license; source page shows All rights reserved"
+    },
+    {
+      "id": "openverse-95ef9356-3b7e-464f-9fad-82216b912222",
+      "reason": "Original Flickr source does not confirm indexed Public Domain license; source page shows All rights reserved"
+    },
+    {
+      "id": "openverse-96a2bd5e-3f30-4bd3-b54a-18af1a3e5856",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-4686dc92-03f0-4a9c-a1fe-e92934c41aa2",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-c6075607-daca-4074-8345-f434e95a3e55",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-24735070-f4a6-4fa8-ab92-3784afb44138",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-bf8b278d-8bef-4d21-ae22-9f3db00eacb9",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-4ba6c2cd-f23f-4c92-badb-532c952ad2ea",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-c6e2f76d-6cce-438c-ab5e-d2af48380871",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-a8355fb9-aaa0-4c6c-92a8-67f3fb7cc1cb",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-badeb0f0-9561-439f-aeb9-c72c0d651208",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-b30122d1-d8a6-46d9-a10c-5a1db9f96a43",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-e8b6427a-dd82-4dd7-b165-685f0a23a099",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-2a4102d7-50ab-4993-8820-c3d71d54e614",
+      "reason": "Museum, artwork, display, street scene or purpose-built care room, unsuitable for this stay catalogue"
+    },
+    {
+      "id": "openverse-d16afe0d-d194-44df-9d12-0415a1f277ff",
+      "reason": "Original source license not confirmed; author has changed indexed public-domain photos to All rights reserved"
+    },
+    {
+      "id": "openverse-a2223aef-d23e-449f-8848-47de466c012b",
+      "reason": "Original source license not confirmed; author has changed indexed public-domain photos to All rights reserved"
+    },
+    {
+      "id": "openverse-7339e176-bf70-4d7e-b777-b71969300a28",
+      "reason": "Original source license not confirmed; author has changed indexed public-domain photos to All rights reserved"
+    },
+    {
+      "id": "openverse-c9d38650-b4a5-4d2a-96fa-7f8b98fa8e49",
+      "reason": "Original source license not confirmed; author has changed indexed public-domain photos to All rights reserved"
+    },
+    {
+      "id": "openverse-ef9adcac-2ff7-4481-9aa2-bee665eb6a90",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-fa2aa002-a672-47f4-86d4-a2be721501c7",
+      "reason": "Decorative detail, duplicate view or architectural fragment rather than a usable accommodation photograph"
+    },
+    {
+      "id": "openverse-6eaf2868-5954-4801-8c68-a75da5a38468",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-89af8023-1931-4d9b-8a54-31565ab9050f",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-f97ed295-70b8-45d1-90b0-540c1b78507b",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-e92dda3c-d2d5-44b1-a0e0-aa976fa38bdf",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-16b9ca58-61f4-4692-99c5-e7a2122980e9",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-0ed539df-5736-4a3f-bf60-64ea109ea8eb",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-41ad2bad-b4cf-41ae-84f4-6b4c9340b4f2",
+      "reason": "Decorative detail, duplicate view or architectural fragment rather than a usable accommodation photograph"
+    },
+    {
+      "id": "openverse-f2de6657-164b-4145-b001-b71c4ebb4bb4",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-9bfc9025-1c01-42bb-be04-62a17c4e52b5",
+      "reason": "Identifiable people or public event, not accommodation"
+    },
+    {
+      "id": "openverse-ef3bc798-655b-4b40-849f-fbf3fa4256f3",
+      "reason": "Decorative detail, duplicate view or architectural fragment rather than a usable accommodation photograph"
+    },
+    {
+      "id": "openverse-69baa6a9-3b2c-40c0-922a-a705693abc4f",
+      "reason": "Decorative detail, duplicate view or architectural fragment rather than a usable accommodation photograph"
+    },
+    {
+      "id": "openverse-b20afda1-f756-4076-89e8-b9678a37b645",
+      "reason": "Decorative detail, duplicate view or architectural fragment rather than a usable accommodation photograph"
+    }
+  ]
+}

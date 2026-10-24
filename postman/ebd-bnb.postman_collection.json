@@ -107,7 +107,8 @@
                   "pm.test('seeded listings', () => pm.expect(pm.response.json().total).to.eql(53));",
                   "pm.test('twenty per page', () => pm.expect(pm.response.json().data).to.have.length(20));",
                   "pm.collectionVariables.set('listingId', pm.response.json().data[0]._id);",
-                  "pm.test('public privacy', () => pm.response.json().data.forEach(x => {pm.expect(x).not.to.have.property('location');pm.expect(x).not.to.have.property('checkInInstructions');pm.expect(x.address).not.to.have.property('line1');pm.expect(x.address).not.to.have.property('postalCode');}));"
+                  "pm.test('public privacy', () => pm.response.json().data.forEach(x => {pm.expect(x).not.to.have.property('location');pm.expect(x).not.to.have.property('checkInInstructions');pm.expect(x.address).not.to.have.property('line1');pm.expect(x.address).not.to.have.property('postalCode');}));",
+                  "pm.collectionVariables.set('seedPhotoUrl', pm.response.json().data[0].photos[0].widths['400']);"
                 ]
               }
             }
@@ -256,6 +257,60 @@
               "script": {
                 "type": "text/javascript",
                 "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bundled responsive photo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}{{seedPhotoUrl}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('WebP image', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('image/webp'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Photo attribution",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/photo-credits"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('attributed provider and licenses', () => {pm.expect(pm.response.text()).to.include('Openverse');pm.expect(pm.response.text()).to.include('creativecommons.org');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing local photo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/uploads/does-not-exist/400.webp"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
               }
             }
           ]

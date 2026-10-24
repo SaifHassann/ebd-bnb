@@ -241,10 +241,6 @@ p {
   letter-spacing: -0.7px;
   margin-bottom: 0;
 }
-.section-flourish {
-  font-size: 36px;
-  color: var(--color-brand);
-}
 .empty-state {
   margin-top: 26px;
   text-align: center;
@@ -503,9 +499,6 @@ p {
   .section-heading h2 {
     font-size: 20px;
   }
-  .section-flourish {
-    display: none;
-  }
   .empty-state {
     padding: 28px 18px;
   }
@@ -637,8 +630,8 @@ p {
 }
 .listing-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
   margin-top: 2rem;
 }
 .listing-gallery .listing-photo {
@@ -652,6 +645,19 @@ p {
   grid-column: span 2;
   grid-row: span 2;
   height: 100%;
+}
+.amenity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.amenity-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 .listing-description {
   max-width: 75ch;

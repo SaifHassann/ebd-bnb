@@ -51,6 +51,7 @@ export function App() {
         <div>
           <Wordmark />
           <p>A place to arrive. A place to belong.</p>
+          <a href="/photo-credits">Photos via Openverse · Credits</a>
         </div>
         <button onClick={() => setAboutOpen(true)}>
           About ebd bn’b <span aria-hidden="true">↗</span>

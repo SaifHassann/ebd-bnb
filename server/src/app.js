@@ -15,6 +15,7 @@ import { createListingRouter } from './routes/listingRoutes.js';
 import { originCheck } from './middleware/originCheck.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { uploadsDirectory } from './providers/storage/local.js';
 
 export function createApp({
   env,
@@ -58,8 +59,6 @@ export function createApp({
             'data:',
             'blob:',
             'https://*.tile.openstreetmap.org',
-            'https://picsum.photos',
-            'https://fastly.picsum.photos',
             'https://res.cloudinary.com',
           ],
           fontSrc: ["'self'"],
@@ -91,6 +90,10 @@ export function createApp({
   app.use('/api', createListingRouter());
   app.use('/api', createAdminRouter());
   app.use('/api', notFound);
+  app.use('/uploads', express.static(uploadsDirectory, { immutable: true, maxAge: '1y' }));
+  app.get('/photo-credits', (_req, res) => {
+    res.type('text/plain').sendFile(fileURLToPath(new URL('../../CREDITS.md', import.meta.url)));
+  });
   if (env.NODE_ENV === 'production') {
     app.use(express.static(clientDirectory, { index: false }));
     app.get('/{*splat}', (req, res, next) => {

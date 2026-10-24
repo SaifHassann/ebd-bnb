@@ -6,6 +6,7 @@ import { parseEnv, EnvironmentError } from './config/env.js';
 import { createLogger } from './config/logger.js';
 import { connectDatabase } from './config/database.js';
 import { createApp } from './app.js';
+import { prepareSeedPhotos } from '../seed/photos.js';
 
 export async function startServer(source = process.env) {
   const env = parseEnv(source);
@@ -24,6 +25,8 @@ export async function startServer(source = process.env) {
     })());
   try {
     closeDatabase = await connectDatabase(env, logger);
+    // Bundled seed photos survive ephemeral deployments without reseeding a persistent database.
+    await prepareSeedPhotos();
     // L2.6: a real HTTP server gives Socket.IO an attachment point in Phase 5.
     server = createServer(createApp({ env, logger }));
     await new Promise((resolve, reject) => {

@@ -22,6 +22,7 @@
 | 1 | Data layer, read-only listings API, seed, pricing | P0 | ✅ | `feat(phase-1): mongoose models, listings read API, deterministic seed, pricing engine` |
 | 2 | Auth core + listing writes | P0 | ✅ | `feat(phase-2): authentication, email verification, password reset, protected listing CRUD` |
 | 2b | Role shells and admin foundation | P0/P1 | ✅ | `feat(phase-2b): role shells and admin foundation` |
+| — | Requested seed photography/catalogue review before Phase 3 | P0 | ✅ | `feat(seed): real property photography and realistic catalogue` |
 | 3 | Guest browsing and search | P0/P1 | ☐ | |
 | 4 | Hosting: wizard, photos, calendar | P0/P1 | ☐ | |
 | 5 | Bookings, payments, cancellations | P0/P1 | ☐ | |
@@ -74,8 +75,9 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 
 | Capability / complete planned route or action set | Visitor | Unverified guest | Verified guest | Host | Admin |
 |---|---|---|---|---|---|
-| Basic catalogue/detail (`/`, `/rooms/:id`, LST-1 reads) | built | built | built | built | built |
+| Basic catalogue/detail (`/`, `/rooms/:id`, LST-1 reads); realistic names/prices/types, labelled amenities, singular counts and bundled reviewed property photographs | built | built | built | built | built |
 | Full browsing/search (`/s`, SRCH-1–7, LST-7/9, CAL-2/3): dates/guests, filters, sorts, map, gallery, calendar, server quote, copy share link, view counts | planned (3) | planned (3) | planned (3) | planned (3) | planned (3) |
+| Photo attribution (`/photo-credits`, linked from the marketplace footer) | built | built | built | built | built |
 | Signup/login/verify/reset (AUTH-1/2/5/6) | built | built | built | built | built |
 | Self session/me/logout (AUTH-3/4/7/13 HTTP) | forbidden | built | built | built | built |
 | Google, TOTP, devices/revoke, password/link changes, recent reauthentication (AUTH-8–11/14; `/account/login-security`) | planned (9), sign-in only | planned (9), TOTP forbidden until verified | planned (9), self | planned (9), self | planned (9), self |
@@ -142,6 +144,8 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 New current routes are `/hosting` → listings, `/admin` → users, `/admin/users`, `/admin/users/:id`, `/admin/listings`, `/admin/audit`, `/admin/settings`, `/verify-required` and `/access-denied`. Existing public/auth/mail/draft routes from the baseline remain built; the draft list/editor now live inside HostLayout. User 360 includes only currently implemented profile/roles, sessions, listings and notes. Settings has fees/tax/banner; approval controls are not present. The draft editor has date inputs and an effective-fee preview (guest total, host net, line items) with empty/invalid-date states. Admin lists have pagination, filters, loading, empty and retry states; mutations have confirmation/reason, pending/error/success feedback.
 
 G1–G5 are resolved for the approved Phase 2b scope: independent shells, admin entry/badge/routes, focused hosting workspace, verified-only hosting entry and discoverable audited moderation. G6 now has real role distinctions; future traveling/hosting operations remain explicitly planned in the matrix, not placeholder navigation. ROLE-1/2 remain ongoing universal obligations as later phases add destinations.
+
+**2026-10-24 continuation:** all five roles retain these routes, menus and permissions; the full seven-role E2E suite passed with bundled seed photography. Public catalogue cards/detail use responsive local photos and a footer attribution link for every identity. `/s`, maps, full galleries, public calendars and quotes remain planned Phase 3; no future role destinations are linked.
 
 ---
 
@@ -344,6 +348,35 @@ No active blocker or new open question. AUTH-1–7, LST-1 and PLT-2 are verified
 
 Phase 3 remains unstarted. ADM-3 booking flags/in-app notifications, ADM-7 approval toggle, ADM-9 bookings/reports and later ROLE-1 destinations remain explicitly partial/planned. The local commit is identified by its exact subject above; no push or remote deployment is part of this phase.
 
+### Requested seed review verification — 2026-10-23 (historical partial state; superseded below)
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Baseline repair | COMMITTED | `218400c test: isolate E2E specs from shared rate-limit windows`; assertions and real limits unchanged |
+| Current lint / format / build | PASS | `npm run lint`, `npm run format:check`, `npm run build`, `git diff --check` |
+| Current unit / integration / client | PASS, 179/179 | 162 server + 17 client; three photo curation checks use fixtures, not live provider claims |
+| Current cumulative E2E / role matrix | PASS, 24/24 | Seven `roles.spec.js` tests; every existing browser spec gets its own seeded server and results merge into one report |
+| Current Postman | PASS | 79 requests / 118 assertions; no endpoints added or changed |
+| Catalogue data | PASS | 53 unique names, no numbered titles, all shared draft schemas validate, six property types, $36–$294 prices; lab titles/geography/first price preserved |
+| Production / dependencies / screenshots | PASS for current UI | Smoke 3/3, production audit 0 vulnerabilities, `npm run screenshots`; home/detail visually inspected, still legacy Picsum |
+| Real photos / offline storage / credits / footer | BLOCKED | Openverse timed out twice; user chose to wait. 0 accepted masters / 0 photo asset bytes. No fabricated visual review or attribution |
+| Required seed commit / Phase 3 | PENDING | Keep prepared review changes uncommitted until photography is complete. No `/s`, Phase 3 commit or map screenshot exists yet |
+
+### Completed seed review verification — 2026-10-24
+
+| Gate | Result | Evidence |
+|---|---|---|
+| lint / format / build | PASS | Root commands; final production build includes responsive image URLs and footer attribution |
+| Unit / integration / client | PASS | 167 server + 17 client in full `npm test`; subsequent startup suite 4/4 adds the production regeneration/persistent-data regression (168 server total) |
+| Cumulative Chromium E2E / roles | PASS | 24/24 including all seven `roles.spec.js` checks; listing suite rechecked 4/4 after final overview mosaic adjustment; checked axe screens have no serious/critical violations |
+| Postman | PASS | 82 requests / 123 assertions; adds local WebP, attribution and missing-image 404 checks |
+| Reviewed assets | PASS | 305 candidate decisions; 76 masters, 6,659,482 bytes; 54 CC BY 2.0 / 18 PDM 1.0 / 4 CC0 1.0, original sources verified; all six types have ≥6 photos and a cover |
+| Offline pipeline | PASS | Cold seed derivatives, actual responsive widths, stripped EXIF/GPS, deterministic repeat assignments; startup regenerates missing files without dropping/reseeding persistent data |
+| Production / screenshots | PASS | Production smoke 3/3; `npm run screenshots`; desktop/mobile home, listing and role workspace captures, home/detail visually inspected |
+| Documentation / role matrix | PASS | API, Postman, walkthrough, setup, README, credits, current role inventory, decision/progress/verification logs updated |
+
+Phase 3 and Phase 4 remain unstarted at this seed commit. The user authorized completing them in order after this prerequisite.
+
 ## Phase 3 — Guest browsing and search
 **Goal:** a visitor can find a place for their dates and see an exact, trustworthy price.
 **SPEC:** SRCH-1…7, CAL-2, CAL-3, LST-7, LST-9.
@@ -536,6 +569,12 @@ Commit per item: `feat(p2): …`
 
 ## Progress log
 
+- 2026-10-24 — Seed review completed: 76 reviewed/licensed local masters replace Picsum across 53 deterministic listings; one sharp processor is shared with the planned Phase 4 upload path. Universal gates passed (184 tests plus the new startup regression, 24 E2E including roles, 123 Postman assertions, lint/format/build), production smoke and refreshed screenshots passed. The final listing recheck passed 4/4; source-license discrepancies and rejected images are recorded. Local commit subject: `feat(seed): real property photography and realistic catalogue`. Phase 3 is next, then Phase 4 under the user’s explicit authorization.
+
+- 2026-10-24 — Phase 4 continuation baseline: the current checkout is `218400c`, and the prior photography chat explicitly ended with Phase 3 pending. Confirmed no Phase 3 branch/worktree, `/s`, calendar/quote endpoints or seed storage integration. Re-ran all existing universal gates: lint/format/build, 162 server + 17 client tests, 24 E2E including all seven role checks, and 118 Postman assertions/79 requests passed. Initial sandbox listener EPERM was resolved by authorized local execution without changing tests. The user explicitly authorized rechecking Openverse and completing seed photography, Phase 3 and Phase 4 in order. Openverse access succeeded; fixed the prepared downloader's anonymous page size from 30 (HTTP 401) to the documented maximum 20, with a regression assertion. Candidate visual/source-license review is in progress. Added a shared sharp processor and local storage adapter for the seed and later host uploads; six focused processor/curation tests pass, including EXIF/GPS removal, MIME decoding, byte bounds and actual responsive widths. Phase 3/4 remain unstarted; no phase commit or finished-photo claim yet.
+
+- 2026-10-23 — Seed review prepared, blocked on photographs: added the two-provider `photos:fetch`/manual-review tool and sharp 0.35.5, realistic 53-listing catalogue and requested copy/layout/amenity fixes. The user chose to wait for Openverse access (OQ-67); no alternate provider was used, no photo was accepted, and assets/credits/derivatives/storage/6–10-photo assignments/footer remain outstanding. Final current-tree verification: lint/format/build pass; 162 server + 17 client tests; 24 E2E (all seven role tests); 118 Postman assertions/79 requests; production smoke 3/3; production audit zero vulnerabilities. `npm run screenshots` succeeded; refreshed home desktop/mobile, detail desktop and hosting catalogue screenshots, with home/detail visually checked. Screenshots still show legacy Picsum illustrations. Baseline runner repair is committed as `218400c`; all seed-review changes are intentionally uncommitted for the required combined seed commit after acquisition. Role matrix remains current; `/s` and Phase 3 have not started. Resume by completing photo acquisition/review/storage and the separate seed commit, then follow Phase 3 steps/gates and final three-screen report.
+
 - 2026-10-23 — Continuation baseline: lint and all 159 server/17 client tests passed. The first cumulative browser run passed 23/24 (including all seven role tests); the final auth accessibility journey hit the genuine 10-login/minute IP limit because earlier spec files shared the same server. Repaired the runner to boot a fresh server/database per spec and merge native Playwright reports, preserving every assertion and production limit. Re-verification passed all 24 browser journeys (including seven role tests), all 118 Postman assertions/79 requests and the production build. The requested seed photography review precedes Phase 3; no Phase 3 changes have started.
 
 - 2026-10-23 — Phase 2b complete: audited all five identities before code and preserved the full baseline/current role matrix; added the 15 approved ROLE/HST/ADM requirements and later-phase steps/gates. Built separate traveling/hosting/admin shells, per-user saved mode (including admin choices), draft pricing preview, users/User 360, immediate session revocation, listing moderation/email, transactional audit history and effective fees/banner. Final gates: 159 server + 17 client tests; 24 cumulative E2E; 118 Postman assertions / 79 requests; lint/format/build; 96.07% server and 99.14% services line coverage; production smoke 3/3, production role login/navigation and inspected desktop/mobile screenshots. No new dependencies or AGENTS.md changes. Multi-phase rows remain partial, OQ-63–66 contain unbuilt role-feature recommendations with cost estimates, and there are no active blockers. Next: Phase 3 on user continuation; not started here. Local phase commit uses the exact subject in the status table; its hash is in the handoff report.
@@ -553,10 +592,25 @@ Commit per item: `feat(p2): …`
 
 ## Decision log
 
+### 2026-10-24 — Ordered continuation and photography recovery
+
+- User authorized retrying Openverse after the earlier wait and completing the missing seed review and Phase 3 before Phase 4. Existing role capabilities remain exactly Phase 2b; a green cumulative baseline must not be labelled Phase 3 verification when those features are absent.
+- Openverse anonymous access permits at most 20 results per page; the prior prepared `page_size=30` returns 401. Corrected it using the [official pagination explanation](https://make.wordpress.org/openverse/2022/06/17/mitigating-out-of-terms-api-usage/). Search licenses remain CC0/PDM/CC BY with commercial/modification filters. A transient kitchen-query timeout succeeded on its single retry. Original-source license checks and explicit per-image visual decisions are required before publication; no new provider or generated photography is used.
+- `server/src/providers/storage/images.js` owns sharp decoding, auto-orientation, 400/800/1600 maximum widths, quality-75 WebP encoding and metadata removal. Both curation masters and seed derivatives use it; host uploads will reuse it in Phase 4. Small inputs are never enlarged and their actual pixel widths drive `srcset`. The local adapter uses validated storage keys and keeps generated files in ignored `server/uploads/`.
+
+### 2026-10-24 — Completed photo review and offline seed integration
+
+- Reviewed all **305** downloaded candidates: **76 accepted**, **229 rejected**, with decisions preserved in `server/seed/assets/photos/review.json`. All accepted sources are Flickr photographs discovered via Openverse. Source pages confirmed **54 CC BY 2.0, 18 Public Domain Mark 1.0 and 4 CC0 1.0** licenses; root `CREDITS.md` records author, original page, exact license and conversion changes. No identifiable people or watermarks were accepted. Rejected a batch whose current Flickr pages say All rights reserved despite stale Openverse Public Domain metadata; four allowed-license discrepancies were reconciled to the original source declarations.
+- Committed-asset target is **6,659,482 bytes (6.35 MiB)** for the 76 quality-75 WebP masters; generated derivatives stay ignored. The manifest includes per-image source verification times and visual/type/cover decisions. Seeding regenerates 400/800/1600 maximum-width variants locally using the same sharp module planned for host uploads, with actual widths and no enlargement. Each of 53 deterministic listings gets 6–10 unique type-matched photos and a reviewed cover. Normal seed/photo delivery needs no image-provider network access; package and Mongo binary downloads/map tiles remain separate network needs.
+- Public cards/details use `srcset`; `/uploads` and `/photo-credits` work through both Vite and Express production serving. Footer attribution is available to every role. Existing navigation and authorization are unchanged. Replaced the E2E external-provider mock with real bundled photos, retaining the explicit failed-image fallback test. Added offline delivery, attribution, derivative metadata, unique-master, license-review and repeat-seed photo assertions. Exclude ignored scratch curation scripts and generated uploads from formatting/lint scans.
+- Focused seed/image gate: 27/27 tests pass. Universal gates passed: lint/format/build; 167 server + 17 client tests; 24 Chromium E2E including all seven roles; 123 Postman assertions across 82 requests; production smoke 3/3 and screenshots. Visual inspection caught an extra-row gap after increasing listing photo counts; the overview remains a complete five-image mosaic, with the full gallery still owned by Phase 3. Added startup regeneration of missing bundled derivatives for ephemeral deployments, verified by four startup tests including an explicit production database-preservation regression. Touched listing journey rechecked 4/4; final capture refreshed before the seed commit.
+
 ### 2026-10-23 — Continuation baseline and seed review
 
 - Isolate E2E spec files using separate Playwright webServer lifecycles. This prevents unrelated specs sharing IP-rate windows and mutable seeded users; server integration tests still enforce the real 10-login/minute limit. No application security limit, assertion or timeout was weakened.
 - User-requested photography replaces SPEC §8's explicitly replaceable Picsum source. Keep SPEC unchanged; the authorized review is recorded here. Verified current [Openverse API parameters](https://api.openverse.org/v1/): `license=cc0,pdm,by`, `license_type=commercial,modification`, `aspect_ratio=wide`, `category=photograph`; validate each returned license again before import. [Pixabay](https://pixabay.com/api/docs/) is selected only when the local key exists. No key is configured now; no photo has yet been accepted or licensed for this repository.
+- Prepared `photos:fetch` with cached two-provider discovery, bounded downloads, quality-75 WebP conversion and an explicit accept/reject record for every downloaded candidate before asset/credit publication. Three unit tests cover provider parameters, license rejection, key-free metadata and required visual/source review. This is tooling verification, not evidence of live acquisition or accepted photographs. Approved dependency: sharp 0.35.5; production audit reports zero vulnerabilities. Photo repository impact: **0 bytes / 0 accepted masters** so far; actual licenses, asset bytes, offline seed derivatives/storage, assignments and provider footer remain incomplete until acquisition resumes.
+- Prepared 53 unique unnumbered listing names, six property types, explicit area/type/size-sensitive prices ($36–$294), varied capacity/amenities and type-specific descriptions. Preserved lab titles, first-listing $45 contract, deterministic IDs and Egypt/Berlin distribution. Removed description disclaimers, retained one detail demo caption, fixed singular counts, rendered amenity labels/icons, filled the five-photo gallery mosaic and removed the unused home flourish. Existing Picsum photos remain visibly illustrative until the required asset replacement is complete. Keep these changes uncommitted for the requested combined `feat(seed): real property photography and realistic catalogue` commit.
 
 ### 2026-10-23 — Approved role experience upgrade
 
@@ -686,15 +740,19 @@ OQ-01–OQ-61 and the 2026-10-23 role upgrade are approved. Further recommendati
 - OQ-65 — **Admin saved views**: personal saved user/listing/report filters with named views, so recurring support queues are one click away. Recommend after Phase 8. Estimated 1–2 developer days; no external service cost. Unapproved/unbuilt.
 - OQ-66 — **Admin change comparison**: a readable field-by-field audit diff and a reason template picker for routine moderation, without bulk actions or impersonation. Estimated 1–2 developer days; no external service cost. Unapproved/unbuilt.
 
+- OQ-67 resolved 2026-10-23 — **Photo-source access:** the user chose “Wait until Openverse access is restored.” Keep the requested Pixabay/Openverse provider order; no Wikimedia fallback, additional provider attempt or automatic monitor is authorized by this choice. Resume acquisition after restored access is confirmed. Phase 3 remains unstarted until the required seed review is complete.
+
 Estimates assume one developer, existing components and automated tests; they are planning ranges, not delivery commitments. None of OQ-63–66 is included in Phase 2b or implemented.
 
 ## Blockers
 <!-- Failure, diagnosis, what was tried (max 2 attempts), what is needed to unblock. -->
 
+- Resolved by independent queries 2026-10-24 — The specific Openverse `country cottage` query timed out twice with zero response bytes after 30 seconds, including a curl retry. Do not retry this query. Other property searches and Flickr source-license reads succeeded; continue independent lodging/property queries and keep all cached candidates/review decisions. The completed 76-photo set meets the count and type-coverage gates without this optional query; no further retry is needed.
+
 - Resolved 2026-10-22 — Original Phase 2 booking snapshot immutability regression: dotted updates bypassed immutable parents, and marking child paths with `.immutable(true)` alone failed a second run. Work paused under the two-attempt guardrail; read-only diagnosis found that Mongoose query casting reads `options.immutable`, while `.immutable(true)` sets the document setter flag. The user explicitly authorized the third targeted repair and verification. Setting both flags passed all 17 original listing-write tests, including unchanged mutation assertions, plus the cumulative suite.
 - Resolved 2026-10-22 — Expanded nested snapshot regression: coordinate-array updates (`bookedTerms.location.coordinates.0`) still mutated booked location after two recursive repair attempts. Work paused under the guardrail; read-only diagnosis found that `pointSchema.clone()` copies its positional-path cache independently of its array element. The user explicitly authorized the targeted third nested repair and final verification. Replacing the clone with `new Schema(pointSchema.obj, { _id: false })` preserves shared validation while building consistent, isolated paths. All 17 listing-write tests pass, including nested immutability and editable listing coordinates. No assertions were weakened or removed.
 
-- Active 2026-10-23 — Anonymous Openverse acquisition: both permitted unsandboxed HTTPS attempts timed out after 30 seconds with zero response bytes, including an IPv4 retry. The sandbox's earlier DNS denial was an environment restriction, not a provider response. Stop retries under the two-attempt rule. No Pixabay key is configured. Await restored Openverse access, a locally configured Pixabay key, or user approval for direct Wikimedia Commons sourcing with the same license/visual checks. Wikimedia's API is reachable (read-only connectivity check). Continue only independent baseline/catalogue/UI work; do not claim the seed commit or advance Phase 3 with required photography missing.
+- Resolved 2026-10-24 — Anonymous Openverse acquisition: the original two HTTPS attempts timed out on 2026-10-23 and the user chose to wait. On 2026-10-24 the user explicitly authorized rechecking access and finishing in order; the API returned results and downloads succeeded. The prepared downloader's separate 401 was diagnosed as its unsupported anonymous page size and fixed to 20. Photography review/assets/credits/storage integration is complete and verified in the seed review table above; Phase 3/4 still require their own implementation and gates.
 
 ## Route audit (Phase 10)
 | Route | Visitor | Guest | Host | Admin | Empty DB | Notes |

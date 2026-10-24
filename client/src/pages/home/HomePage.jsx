@@ -37,9 +37,6 @@ export function HomePage() {
             <p className="eyebrow">ROOM FOR POSSIBILITY</p>
             <h2>Your next change of scenery</h2>
           </div>
-          <span className="section-flourish" aria-hidden="true">
-            ↗
-          </span>
         </div>
         <ListingBrowser />
       </section>

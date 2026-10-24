@@ -22,24 +22,25 @@ The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints 
 | Host    | host@ebdbnb.test  | Cedar!Home602 |
 | Admin   | admin@ebdbnb.test | Atlas!Desk602 |
 
-The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. Photos use seeded Picsum URLs and are generic, replaceable illustrations, not property photographs. Ratings remain empty until legitimate booking/review fixtures arrive in their owning phases.
+The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. The reviewed property photographs are bundled as WebP masters and credited in [CREDITS.md](CREDITS.md). They illustrate fictional listings, rather than the advertised addresses. Seeding and startup regenerate missing responsive derivatives locally without changing a persistent database; browsing these photos needs no external image service. Ratings remain empty until legitimate booking/review fixtures arrive in their owning phases.
 
 ## Commands available now
 
-| Command                                        | Purpose                                                                     |
-| ---------------------------------------------- | --------------------------------------------------------------------------- |
-| `npm run dev`                                  | API watch process + Vite client                                             |
-| `npm test`                                     | Server unit/integration and client tests                                    |
-| `npm run lint`                                 | ESLint flat-config checks                                                   |
-| `npm run format` / `npm run format:check`      | Prettier; preserves the three authored planning files                       |
-| `npm run build`                                | Build `client/dist`                                                         |
-| `npm start`                                    | Production server; requires valid production environment and a built client |
-| `npm run prod:local`                           | Production server with isolated disposable DB/dummy secrets                 |
-| `npm run test:e2e`                             | Chromium checks with fresh DB and isolated ports 3100/5273                  |
-| `npm run test:postman`                         | Newman with fresh DB and an ephemeral API port                              |
-| `npm run test:coverage`                        | Server V8 coverage report and configured thresholds                         |
-| `npm run smoke -- --url http://localhost:3000` | Health/config/listings contract checks                                      |
-| `npm run screenshots`                          | Built production-local screenshots into `docs/screenshots`                  |
+| Command                                        | Purpose                                                                       |
+| ---------------------------------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`                                  | API watch process + Vite client                                               |
+| `npm test`                                     | Server unit/integration and client tests                                      |
+| `npm run lint`                                 | ESLint flat-config checks                                                     |
+| `npm run format` / `npm run format:check`      | Prettier; preserves the three authored planning files                         |
+| `npm run build`                                | Build `client/dist`                                                           |
+| `npm start`                                    | Production server; requires valid production environment and a built client   |
+| `npm run prod:local`                           | Production server with isolated disposable DB/dummy secrets                   |
+| `npm run test:e2e`                             | Chromium checks with fresh DB and isolated ports 3100/5273                    |
+| `npm run test:postman`                         | Newman with fresh DB and an ephemeral API port                                |
+| `npm run test:coverage`                        | Server V8 coverage report and configured thresholds                           |
+| `npm run smoke -- --url http://localhost:3000` | Health/config/listings contract checks                                        |
+| `npm run screenshots`                          | Built production-local screenshots into `docs/screenshots`                    |
+| `npm run photos:fetch`                         | One-time optional property-photo discovery and explicit visual/license review |
 
 Before browser tests or screenshots, run `npx playwright install chromium`. Build before screenshots or production-local preview. `npm run seed` drops and reseeds the database named by `MONGODB_URI`; `npm run make-admin -- <email>` adds the admin role to an existing active account. Both require an explicit URI and load root `.env`; neither silently creates a throwaway database. Seed and CLI use the same internal promotion service, with no public admin-grant endpoint. Normal startup with an explicit URI never drops or seeds it.
 

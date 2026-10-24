@@ -1,6 +1,8 @@
 # Walkthrough — explain the code, not just the screen
 
-This document covers implemented Phases 0–2. Later phases extend it with their real paths, flows and tests; booking behavior remains assigned to Phase 5.
+This document covers implemented Phases 0–2b. Later phases extend it with their real paths, flows and tests; booking behavior remains assigned to Phase 5.
+
+The seed review moves catalogue copy into `server/seed/catalogue.js`: 53 named properties have explicit location-appropriate prices and property types, with descriptions, capacities and amenities derived from those curated entries. `fixtures.js` retains deterministic IDs, geographic distribution and the three original lab listings. `Amenities.jsx` renders labels and decorative icons, while `format.js` handles singular/plural counts. The gallery uses four columns with a two-column cover to fill its five-photo mosaic; one detail-page caption identifies the demo listing. `server/seed/photos.js` assigns reviewed photographs by property type and cover suitability. The shared sharp processor creates 400/800/1600 maximum-width WebP variants, removes metadata, and reports actual widths for responsive `srcset`. Content-addressed local storage makes repeat seeds deterministic; startup rebuilds missing bundled derivatives without reseeding persistent data; only reviewed masters are tracked in Git. Acquisition licenses and review evidence are in CREDITS and the asset manifest; verification is recorded in PLANS.
 
 ## L1.7 npm, L2.7 local installs, L2.8 package.json and lockfile
 
@@ -123,7 +125,7 @@ The listing service uses lean reads, positive projections and an allowlisted DTO
 
 `npm run seed` explicitly targets MONGODB_URI, while memory startup automatically invokes the same service only for the fresh database it owns. `npm run make-admin -- <email>` and seed both call `services/adminService.js` for an idempotent active-account promotion; no HTTP route can grant admin.
 
-Photos are generic Picsum illustrations with honest captions, not property-specific images. Ratings stay zero until real supporting review fixtures are introduced, so no invented ratings appear in the catalogue.
+Photos are reviewed, locally bundled property photographs illustrating fictional listings. The footer links to provider/author/source/license credits; seed startup and photo delivery do not call third-party image services. Ratings stay zero until real supporting review fixtures are introduced, so no invented ratings appear in the catalogue.
 
 ## Phase 1 evidence
 
@@ -131,7 +133,7 @@ Photos are generic Picsum illustrations with honest captions, not property-speci
 - `server/test/unit/dates.test.js`: leap years, checkout exclusion, back-to-back dates, Fri/Sat, Berlin/Cairo DST and invalid wall times.
 - `server/test/unit/publicLocation.test.js`: stable secret-derived distance bounds.
 - `server/test/integration/listings.test.js`: seeded counts/credentials, repeatability, reads, validation/privacy, visibility, indexes, admin promotion, CLI and empty data.
-- `e2e/listings.spec.js`: catalogue → filters/pages → detail, recovery/empty/mobile states, photo-provider failure fallback and detail axe audit.
+- `e2e/listings.spec.js`: catalogue → filters/pages → detail, recovery/empty/mobile states, photo failure fallback and detail axe audit.
 
 [Faker's official usage guide](https://fakerjs.dev/guide/usage) documents ESM imports and seeded reproducibility; the seed pins the version because generated content can change between releases.
 

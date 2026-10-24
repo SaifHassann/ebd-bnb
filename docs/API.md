@@ -1,6 +1,6 @@
 # API reference
 
-Phases 0–2b expose platform/listing reads, authentication, the dev mailbox, protected listing writes and the admin foundation below. All paths begin with `/api`; later phase routes are described in SPEC.md but are **not mounted yet**. The mounted route metadata is in `server/src/routes/platformRoutes.js`, `listingRoutes.js`, `authRoutes.js`, `mailRoutes.js` and `adminRoutes.js`.
+Phases 0–2b expose platform/listing reads, authentication, the dev mailbox, protected listing writes and the admin foundation below. Resource API paths begin with `/api`; later phase routes are described in SPEC.md but are **not mounted yet**. The mounted route metadata is in `server/src/routes/platformRoutes.js`, `listingRoutes.js`, `authRoutes.js`, `mailRoutes.js` and `adminRoutes.js`.
 
 ## GET /api/health
 
@@ -69,9 +69,9 @@ Example: `/api/listings?q=Berlin&category=City&page=1&limit=20`:
   "data": [
     {
       "_id": "000000000000000000000416",
-      "title": "Kreuzberg Retreat 46",
+      "title": "Kreuzberg Canal Loft",
       "address": { "city": "Berlin", "region": "Berlin", "country": "Germany" },
-      "pricePerNight": 15750
+      "pricePerNight": 11600
     }
   ],
   "page": 1,
@@ -81,6 +81,8 @@ Example: `/api/listings?q=Berlin&category=City&page=1&limit=20`:
 ```
 
 The example abbreviates `data`; the complete public listing also includes hostId, description, property/room type, categories, capacity, amenities, neighbourhood, approximate publicLocation, timezone, public photos, pricing, settings, houseRules, safety, ratingSummary and publishedAt. Photos contain url/widths/caption/order, never provider storage IDs. Lists contain only listed, undeleted properties belonging to active hosts; the same visibility rule applies to detail reads. No matches or an out-of-range page gives `data: []` with the correct total.
+
+Seed photo URLs are same-origin `/uploads/seed-v1-<content-hash>/<width>.webp` files. `widths` maps actual pixel widths to URLs (400, 800 and a maximum of 1600; smaller originals are not enlarged). `GET /photo-credits` serves the bundled attribution as plain text. Both routes return 200 for bundled resources; unknown upload files return 404. Normal seed startup and image delivery require no photo-provider request.
 
 **Price migration from the lab:** top-level `pricePerNight` is preserved but now always integer minor units (4500 = USD 45.00). It equals `pricing.pricePerNight`; the UI alone formats currency. This endpoint provides base prices, not date-specific quotes; the quote endpoint arrives in Phase 3.
 

@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { catalogueDetails } from './catalogue.js';
 import { addDays, dateInTimezone } from '@ebd/shared';
 import { offsetLocation } from '../src/utils/publicLocation.js';
 
@@ -85,10 +86,8 @@ export function buildFixtures(instant, privacySecret) {
         ]
       : places[index % places.length];
     const id = fixtureId(1001 + index);
-    const title =
-      ['Nile View Apartment', 'Beach House', 'Desert Eco-Lodge'][index] ??
-      `${neighbourhood} ${['Retreat', 'Hideaway', 'Home'][index % 3]} ${index + 1}`;
-    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const details = catalogueDetails(index, neighbourhood, city);
+    const { title } = details;
     const coordinates = [
       lon + faker.number.float({ min: -0.002, max: 0.002 }),
       lat + faker.number.float({ min: -0.002, max: 0.002 }),
@@ -98,31 +97,8 @@ export function buildFixtures(instant, privacySecret) {
       hostId: index < 6 ? fixtureId(2) : fixtureId(4 + ((index - 6) % 12)),
       status: 'listed',
       title,
-      description: `Settle into a relaxed stay in ${neighbourhood}, ${city}. Enjoy a comfortable living space, a well-equipped kitchen and a quiet place to rest after exploring the neighbourhood. This is a fictional university-project listing; the photographs are generic demo images.`,
-      propertyType:
-        index === 2
-          ? 'eco_lodge'
-          : city === 'Aswan'
-            ? 'guesthouse'
-            : index === 1
-              ? 'house'
-              : 'apartment',
-      roomType: 'entire',
+      ...details,
       categories: [category, ...(index % 7 === 0 ? ['Trending'] : [])],
-      capacity: {
-        guests: 2 + (index % 5),
-        bedrooms: 1 + (index % 3),
-        beds: 2 + (index % 3),
-        bathrooms: 1 + (index % 2),
-      },
-      amenities: [
-        'wifi',
-        'kitchen',
-        'air_conditioning',
-        'smoke_alarm',
-        'first_aid_kit',
-        ...(index % 3 === 0 ? ['balcony'] : []),
-      ],
       address: {
         line1: `${10 + index} Demo Lane`,
         city,
@@ -134,19 +110,7 @@ export function buildFixtures(instant, privacySecret) {
       location: { type: 'Point', coordinates },
       publicLocation: offsetLocation(id, coordinates, privacySecret),
       timezone: isBerlin ? 'Europe/Berlin' : 'Africa/Cairo',
-      photos: Array.from({ length: 5 }, (_, photo) => ({
-        _id: fixtureId(10000 + index * 5 + photo),
-        url: `https://picsum.photos/seed/${slug}-${photo + 1}/1200/800`,
-        caption: `Illustrative demo photograph ${photo + 1} for ${title}`,
-        order: photo,
-      })),
-      pricing: {
-        pricePerNight: 4500 + index * 250,
-        weekendPrice: 5500 + index * 250,
-        cleaningFee: 2000,
-        weeklyDiscountBps: 1000,
-        monthlyDiscountBps: 2000,
-      },
+      photos: [],
       settings: {
         instantBook: index % 3 !== 2,
         minNights: 2,
@@ -167,7 +131,7 @@ export function buildFixtures(instant, privacySecret) {
       },
       safety: {
         smokeAlarm: true,
-        carbonMonoxideAlarm: false,
+        carbonMonoxideAlarm: details.amenities.includes('carbon_monoxide_alarm'),
         exteriorCamera: false,
         cameraDetails: '',
       },

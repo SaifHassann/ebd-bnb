@@ -1,16 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test.beforeEach(async ({ page }) => {
-  // Provider-independent browser assertions; the live photo URLs remain in seed data.
-  await page.route('https://picsum.photos/**', (route) =>
-    route.fulfill({
-      contentType: 'image/svg+xml',
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="1200" height="800" fill="#faf7f2"/></svg>',
-    }),
-  );
-});
-
 test('seeded catalogue pagination, text/category filtering and detail through normal navigation', async ({
   page,
 }) => {
@@ -87,10 +77,10 @@ test('detail handles missing listings and recoverable errors', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'Nile View Apartment' })).toBeVisible();
 });
 
-test('failed external photographs have an explicit fallback without blocking listing details', async ({
+test('failed photographs have an explicit fallback without blocking listing details', async ({
   page,
 }) => {
-  await page.route('https://picsum.photos/**', (route) => route.abort('failed'));
+  await page.route('**/uploads/**', (route) => route.abort('failed'));
   await page.goto('/rooms/0000000000000000000003e9');
   await expect(page.getByRole('heading', { name: 'Nile View Apartment' })).toBeVisible();
   await expect(page.getByText('Photo unavailable').first()).toBeVisible();

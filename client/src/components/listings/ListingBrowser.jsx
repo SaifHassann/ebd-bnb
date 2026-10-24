@@ -62,7 +62,7 @@ export function ListingBrowser() {
       ) : (
         <>
           <p role="status" className="muted">
-            {query.data.total} places to explore · Photos are illustrative demo images.
+            {query.data.total} places to explore
           </p>
           <div className="listing-grid">
             {query.data.data.map((listing) => (
@@ -70,6 +70,7 @@ export function ListingBrowser() {
                 <Link to={`/rooms/${listing._id}`}>
                   <ListingPhoto
                     src={listing.photos[0]?.url}
+                    widths={listing.photos[0]?.widths}
                     alt={listing.photos[0]?.caption ?? listing.title}
                   />
                   <h3>{listing.title}</h3>

@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router';
 import { useListing } from '../../hooks/useListings.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, plural } from '../../lib/format.js';
+import { Amenities } from '../../components/listings/Amenities.jsx';
 import { ErrorState } from '../../components/ui/ErrorState.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
@@ -37,17 +38,23 @@ export function ListingPage() {
           </p>
           <h1>{query.data.title}</h1>
           <p>
-            {query.data.capacity.guests} guests · {query.data.capacity.bedrooms} bedrooms ·{' '}
-            {query.data.capacity.beds} beds · {query.data.capacity.bathrooms} bathrooms
+            {plural(query.data.capacity.guests, 'guest')} ·{' '}
+            {plural(query.data.capacity.bedrooms, 'bedroom')} ·{' '}
+            {plural(query.data.capacity.beds, 'bed')} ·{' '}
+            {plural(query.data.capacity.bathrooms, 'bathroom')}
           </p>
           <div className="listing-gallery">
-            {query.data.photos.map((photo) => (
-              <ListingPhoto key={photo.url} src={photo.url} alt={photo.caption} />
+            {query.data.photos.slice(0, 5).map((photo) => (
+              <ListingPhoto
+                key={photo.url}
+                src={photo.url}
+                widths={photo.widths}
+                alt={photo.caption}
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
             ))}
           </div>
-          <p className="muted">
-            Illustrative demo photographs; these are not photographs of the property.
-          </p>
+          <p className="muted">Demo listing · Photographs are illustrative.</p>
           <p className="listing-description">{query.data.description}</p>
           <h2>About your stay</h2>
           <p>
@@ -55,7 +62,7 @@ export function ListingPage() {
             Cleaning fee: {formatMoney(query.data.pricing.cleaningFee, currency)}. Weekend rates,
             length discounts, service fees and taxes may apply.
           </p>
-          <p>{query.data.amenities.map((amenity) => amenity.replaceAll('_', ' ')).join(' · ')}</p>
+          <Amenities items={query.data.amenities} />
           <p>
             Check-in: {query.data.settings.checkInFrom}–{query.data.settings.checkInTo}. Checkout:{' '}
             {query.data.settings.checkOut} ({query.data.timezone}).

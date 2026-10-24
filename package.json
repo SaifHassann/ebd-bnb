@@ -26,6 +26,7 @@
     "smoke": "node scripts/smoke.js",
     "screenshots": "node scripts/screenshots.js",
     "seed": "node scripts/database-command.js seed",
+    "photos:fetch": "node scripts/photos-fetch.js",
     "make-admin": "node scripts/database-command.js make-admin"
   },
   "devDependencies": {

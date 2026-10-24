@@ -2,10 +2,15 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
+import { readFile, rm, access } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { expect, it } from 'vitest';
 import mongoose from 'mongoose';
 import { startServer } from '../../src/server.js';
-import { testEnv } from '../helpers.js';
+import { testEnv, productionSource } from '../helpers.js';
+import { uploadsDirectory } from '../../src/providers/storage/local.js';
 
 it('boots a real HTTP listener and closes HTTP/database idempotently', async () => {
   const running = await startServer({ ...testEnv(), PORT: 0 });
@@ -52,4 +57,41 @@ it('masks malformed database credentials in startup failure output', async () =>
     expect(error.stderr).not.toContain('do-not-echo');
     expect(error.stdout).not.toContain('do-not-echo');
   });
+});
+
+it('regenerates missing bundled images in production without reseeding a persistent database', async () => {
+  const memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+  let running;
+  try {
+    await mongoose.connect(memory.getUri());
+    await mongoose.connection.collection('preserved').insertOne({ value: 'keep' });
+    await mongoose.disconnect();
+    const assets = new URL('../../seed/assets/photos/', import.meta.url);
+    const [photo] = JSON.parse(await readFile(new URL('manifest.json', assets), 'utf8'));
+    const digest = createHash('sha256')
+      .update(await readFile(new URL(photo.file, assets)))
+      .digest('hex')
+      .slice(0, 24);
+    const filename = resolve(uploadsDirectory, `seed-v1-${digest}`, '400.webp');
+    await rm(filename, { force: true });
+    running = await startServer({
+      ...testEnv(productionSource),
+      MONGODB_URI: memory.getUri(),
+      PORT: 0,
+    });
+    await access(filename);
+    expect(await mongoose.connection.collection('preserved').findOne()).toMatchObject({
+      value: 'keep',
+    });
+    expect(await mongoose.connection.collection('listings').countDocuments()).toBe(0);
+    const response = await fetch(
+      `http://127.0.0.1:${running.server.address().port}/uploads/seed-v1-${digest}/400.webp`,
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toContain('image/webp');
+  } finally {
+    await running?.close();
+    await mongoose.disconnect();
+    await memory.stop();
+  }
 });
