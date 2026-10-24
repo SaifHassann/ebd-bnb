@@ -23,7 +23,7 @@
 | 2 | Auth core + listing writes | P0 | ✅ | `feat(phase-2): authentication, email verification, password reset, protected listing CRUD` |
 | 2b | Role shells and admin foundation | P0/P1 | ✅ | `feat(phase-2b): role shells and admin foundation` |
 | — | Requested seed photography/catalogue review before Phase 3 | P0 | ✅ | `feat(seed): real property photography and realistic catalogue` |
-| 3 | Guest browsing and search | P0/P1 | ☐ | |
+| 3 | Guest browsing and search | P0/P1 | ✅ | `feat(phase-3): search, filters, map, listing detail and quotes` |
 | 4 | Hosting: wizard, photos, calendar | P0/P1 | ☐ | |
 | 5 | Bookings, payments, cancellations | P0/P1 | ☐ | |
 | 6 | Reviews, wishlists, profiles, account | P0/P1 | ☐ | |
@@ -76,7 +76,7 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 | Capability / complete planned route or action set | Visitor | Unverified guest | Verified guest | Host | Admin |
 |---|---|---|---|---|---|
 | Basic catalogue/detail (`/`, `/rooms/:id`, LST-1 reads); realistic names/prices/types, labelled amenities, singular counts and bundled reviewed property photographs | built | built | built | built | built |
-| Full browsing/search (`/s`, SRCH-1–7, LST-7/9, CAL-2/3): dates/guests, filters, sorts, map, gallery, calendar, server quote, copy share link, view counts | planned (3) | planned (3) | planned (3) | planned (3) | planned (3) |
+| Phase 3 browsing (`/s`, SRCH-1–7, LST-7/9, CAL-2/3): dates/guests, filters, sorts, map, gallery, calendar, server quote, copy link, view counts; save/reviews/booking/contact remain in their separate later rows | built | built | built | built | built |
 | Photo attribution (`/photo-credits`, linked from the marketplace footer) | built | built | built | built | built |
 | Signup/login/verify/reset (AUTH-1/2/5/6) | built | built | built | built | built |
 | Self session/me/logout (AUTH-3/4/7/13 HTTP) | forbidden | built | built | built | built |
@@ -145,7 +145,7 @@ New current routes are `/hosting` → listings, `/admin` → users, `/admin/user
 
 G1–G5 are resolved for the approved Phase 2b scope: independent shells, admin entry/badge/routes, focused hosting workspace, verified-only hosting entry and discoverable audited moderation. G6 now has real role distinctions; future traveling/hosting operations remain explicitly planned in the matrix, not placeholder navigation. ROLE-1/2 remain ongoing universal obligations as later phases add destinations.
 
-**2026-10-24 continuation:** all five roles retain these routes, menus and permissions; the full seven-role E2E suite passed with bundled seed photography. Public catalogue cards/detail use responsive local photos and a footer attribution link for every identity. `/s`, maps, full galleries, public calendars and quotes remain planned Phase 3; no future role destinations are linked.
+**2026-10-24 continuation:** all five roles retain these routes, menus and permissions; the full seven-role E2E suite passed with bundled seed photography. Public catalogue cards/detail use responsive local photos and a footer attribution link for every identity. Phase 3 now adds `/s`, URL filters, maps, full galleries, public calendars and quotes for all five identities; role navigation remains unchanged and no future destinations are linked. The role suite checks Berlin search and destinations for every identity.
 
 ---
 
@@ -403,6 +403,24 @@ Phase 3 and Phase 4 remain unstarted at this seed commit. The user authorized co
 - E2E: first half of J2 (search → filter → detail → quote visible). axe on home, `/s` and `/rooms/:id`: no serious/critical issues.
 - **Commit:** `feat(phase-3): search, filters, map, listing detail and quotes`
 
+### Phase 3 verification — 2026-10-24 (complete)
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Lint / format / build | PASS | Root commands; final calendar accessibility label change rebuilt |
+| Cumulative unit / integration / client | PASS | `npm test`: 177 server + 19 client = 196 tests |
+| Availability / quote / privacy | PASS | Nine `search.test.js` integration cases: overlap/back-to-back/expired holds; all seven typed errors; capacity/pets; indexed public bbox; integer prices; suggestions; concurrent anonymous dedup |
+| Search performance | PASS | 50 sequential seeded dated searches; p95 **34.20 ms** in the normal run, **46.34 ms** with coverage instrumentation (≤300 ms); latest result `/tmp/ebd-phase3-search-perf.json` |
+| Client URL / quote | PASS | `search.test.jsx`: URL round trip and exact server breakdown rendering |
+| J2 browser flow | PASS | User authorized the confirmed label repair; explicit label/select associations pass the unchanged J2 test, including filters, map, gallery, exact quote and axe |
+| Existing listing browser flow | PASS | Four listing journeys; exact base-price assertion scoped to detail; calendar labels include the visible number, axe assertions unchanged |
+| Cumulative role / other E2E | PASS | 26/26 cumulative E2E, including both new search journeys and all seven role tests; public Berlin search/destinations verified for all five identities. |
+| Postman | PASS | 90 requests / 136 assertions across all cumulative endpoints |
+| Coverage | PASS | 177 server tests; **96.62% overall lines / 99.11% service lines** |
+| Production captures / smoke | PASS | `npm run screenshots`; health/config/listings 3/3; home desktop/mobile, search map and detail gallery/calendar/quote/map visually checked; existing role captures preserved |
+
+Phase 3 is complete with all gates green. Phase 4 follows under the user’s ordered-continuation authorization.
+
 ## Phase 4 — Hosting: wizard, photos, calendar
 **Goal:** any verified user can become a host and publish a high-quality listing.
 **SPEC:** LST-2…6, LST-8, CAL-1, CAL-4, HST-6/10, ADM-8, ADM-7 approval toggle, storage adapter, geocoding proxy.
@@ -569,6 +587,10 @@ Commit per item: `feat(p2): …`
 
 ## Progress log
 
+- 2026-10-24 — Phase 3 completed after the user-authorized explicit filter-label repair. All 26 E2E tests, including J2 and seven role tests, pass; prior server, Postman, coverage and production evidence remains green. Final lint/build/client tests rerun. Matrix, documentation and screenshot evidence are current. Local phase commit: `feat(phase-3): search, filters, map, listing detail and quotes`. Phase 4 begins next.
+
+- 2026-10-24 — Phase 3 implemented but blocked before commit: full server search/quotes/calendar, daily anonymous views, URL filters/maps/infinite cards, gallery, two-month availability and server-priced widget. Passed lint/format/build, 177 server + 19 client tests, 96.62% server/99.11% service line coverage, 90 Postman requests/136 assertions, all 24 existing E2E including seven role checks, plus the new mobile search journey. Search p95 is 34.20 ms (46.34 ms instrumented). J2 twice failed at an exact wrapping-label lookup; minimal Chromium diagnosis confirms it. A patch adding explicit label/select associations is prepared in `.cache/phase3-filter-label-fix.patch`; the unchanged J2 test awaits user authorization for a third repair/verification under AGENTS/OQ-09. Separate calendar accessibility and gallery-spacing issues were repaired without weakening tests. Final production smoke/captures passed and were visually checked. The two affected unblocked browser journeys passed again after gallery/layout and selected-month calendar fixes. Role matrix and API/Postman/walkthrough/architecture/README are current. Phase 3 remains uncommitted and Phase 4 unstarted.
+
 - 2026-10-24 — Seed review completed: 76 reviewed/licensed local masters replace Picsum across 53 deterministic listings; one sharp processor is shared with the planned Phase 4 upload path. Universal gates passed (184 tests plus the new startup regression, 24 E2E including roles, 123 Postman assertions, lint/format/build), production smoke and refreshed screenshots passed. The final listing recheck passed 4/4; source-license discrepancies and rejected images are recorded. Local commit subject: `feat(seed): real property photography and realistic catalogue`. Phase 3 is next, then Phase 4 under the user’s explicit authorization.
 
 - 2026-10-24 — Phase 4 continuation baseline: the current checkout is `218400c`, and the prior photography chat explicitly ended with Phase 3 pending. Confirmed no Phase 3 branch/worktree, `/s`, calendar/quote endpoints or seed storage integration. Re-ran all existing universal gates: lint/format/build, 162 server + 17 client tests, 24 E2E including all seven role checks, and 118 Postman assertions/79 requests passed. Initial sandbox listener EPERM was resolved by authorized local execution without changing tests. The user explicitly authorized rechecking Openverse and completing seed photography, Phase 3 and Phase 4 in order. Openverse access succeeded; fixed the prepared downloader's anonymous page size from 30 (HTTP 401) to the documented maximum 20, with a regression assertion. Candidate visual/source-license review is in progress. Added a shared sharp processor and local storage adapter for the seed and later host uploads; six focused processor/curation tests pass, including EXIF/GPS removal, MIME decoding, byte bounds and actual responsive widths. Phase 3/4 remain unstarted; no phase commit or finished-photo claim yet.
@@ -591,6 +613,13 @@ Commit per item: `feat(p2): …`
 - 2026-10-22 — Phase 2 complete: Phase 1 universal baseline reconfirmed; Node floor housekeeping committed separately as `cdd6c31`. Auth core, email adapters/mailbox, draft writes/UI, booking schema/deletion guards, client refresh/guards and cumulative Postman/docs are implemented. Both snapshot regressions were resolved after explicit user-authorized exceptions, preserving original assertions and adding nested-mutation/location-editing checks. Final isolated `npm test` passes 146 server and 15 client tests; cumulative E2E passes 13 journeys and Postman passes 77 assertions. Lint/format/build, production-local smoke 3/3, screenshots/docs and production dependency audit pass. Final coverage is 95.10% server lines / 98.73% service lines. No active blockers or new open questions. Next: Phase 3 guest browsing/search on user continuation; not started here.
 
 ## Decision log
+
+### 2026-10-24 — Phase 3 discovery
+
+- Search uses OQ-18 exactly: dated price filtering/sorting uses discounted accommodation/night and cards show all-in totals. Guest capacity counts adults+children; infants/pets have independent limits. Calendar and quote share one availability service; booking windows use clamped calendar months in the listing timezone, including the boundary night and checkout-exclusive stays.
+- Approved Leaflet 1.9.4/react-leaflet 5.0.0 are lazy-loaded; price pins query only the existing 2dsphere public-offset index. Native date inputs keep search ranges unrestricted. The two-month detail calendar shows listing availability, with checkout permitted on an occupied night. Provider tile errors retain a usable list and clear fallback.
+- View deduplication uses an anonymous HttpOnly cookie, keyed hash, three-day TTL and transactionally persisted daily aggregate. Daily statistics have no TTL. No raw cookie identifier or private host/location fields appear in API responses.
+- Save/wishlist, reviews/profile, reserve and contact-host controls remain assigned to Phases 5–7 per OQ-02. SRCH-3/6 and LST-7 remain partial even when this phase's scope passes. No fake ratings or dead controls were added.
 
 ### 2026-10-24 — Ordered continuation and photography recovery
 
@@ -745,6 +774,8 @@ OQ-01–OQ-61 and the 2026-10-23 role upgrade are approved. Further recommendati
 Estimates assume one developer, existing components and automated tests; they are planning ranges, not delivery commitments. None of OQ-63–66 is included in Phase 2b or implemented.
 
 ## Blockers
+
+- Resolved 2026-10-24 — Phase 3 J2 exact filter-label lookup: after two failures, the user explicitly authorized applying the confirmed repair and continuing in order. Separate label/select associations fixed the unchanged test. The cumulative 26-test E2E suite, including all seven role tests, is green. No test assertions were weakened.
 <!-- Failure, diagnosis, what was tried (max 2 attempts), what is needed to unblock. -->
 
 - Resolved by independent queries 2026-10-24 — The specific Openverse `country cottage` query timed out twice with zero response bytes after 30 seconds, including a curl retry. Do not retry this query. Other property searches and Flickr source-license reads succeeded; continue independent lodging/property queries and keep all cached candidates/review decisions. The completed 76-photo set meets the count and type-coverage gates without this optional query; no further retry is needed.
@@ -802,18 +833,18 @@ Estimates assume one developer, existing components and automated tests; they ar
 | LST-6 | P0 | 4 | | J3 | ☐ |
 | LST-7 | P0 | 1/3–5 | `publicLocation.test.js`, `listings.test.js`: deterministic offset/public exclusions; authorized exact-location flows pending | `e2e/listings.spec.js` | ◐ |
 | LST-8 | P0 | 4 | | | ☐ |
-| LST-9 | P1 | 3 | | | ☐ |
+| LST-9 | P1 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | CAL-1 | P0 | 4–5 | | | ☐ |
-| CAL-2 | P0 | 3 | | | ☐ |
-| CAL-3 | P0 | 3 | | | ☐ |
+| CAL-2 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
+| CAL-3 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | CAL-4 | P1 | 4 | | | ☐ |
-| SRCH-1 | P0 | 3 | | J2 | ☐ |
-| SRCH-2 | P0 | 3 | | J2 | ☐ |
-| SRCH-3 | P0 | 3 | | J2 | ☐ |
-| SRCH-4 | P0 | 3 | | J2 | ☐ |
-| SRCH-5 | P1 | 3 | | | ☐ |
-| SRCH-6 | P0 | 3–7 | | J2 | ☐ |
-| SRCH-7 | P0 | 3 | | | ☐ |
+| SRCH-1 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
+| SRCH-2 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
+| SRCH-3 | P0 | 3 | Search/detail/quote built; wishlist/reviews/booking/contact controls await Phases 5–7 | `e2e/search.spec.js` | ◐ |
+| SRCH-4 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
+| SRCH-5 | P1 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
+| SRCH-6 | P0 | 3–7 | Search/detail/quote built; wishlist/reviews/booking/contact controls await Phases 5–7 | `e2e/search.spec.js` | ◐ |
+| SRCH-7 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | BKG-1 | P0 | 5 | | J2 | ☐ |
 | BKG-2 | P0 | 5 | | J2 | ☐ |
 | BKG-3 | P0 | 5 | | J4 | ☐ |

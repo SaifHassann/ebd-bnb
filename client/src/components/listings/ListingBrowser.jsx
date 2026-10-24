@@ -1,45 +1,112 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import { useSearchParams } from 'react-router';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { CATEGORIES } from '@ebd/shared';
-import { useListings } from '../../hooks/useListings.js';
-import { useConfig } from '../../context/ConfigContext.jsx';
-import { formatMoney } from '../../lib/format.js';
-import { Input } from '../ui/Input.jsx';
+import { listListings } from '../../services/listingService.js';
+import { readSearch, searchParams } from '../../lib/search.js';
 import { Button } from '../ui/Button.jsx';
 import { Skeleton } from '../ui/Skeleton.jsx';
 import { ErrorState } from '../ui/ErrorState.jsx';
 import { EmptyState } from '../ui/EmptyState.jsx';
-import { ListingPhoto } from './ListingPhoto.jsx';
-
-export function ListingBrowser() {
-  const [filters, setFilters] = useState({ q: '', category: '', page: 1, limit: 12 });
-  const query = useListings(filters);
-  const { currency } = useConfig();
-  function search(event) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    setFilters({ q: form.get('q'), category: form.get('category'), page: 1, limit: 12 });
+import { SearchPill } from './SearchPill.jsx';
+import { ListingCard } from './ListingCard.jsx';
+import { Filters } from './Filters.jsx';
+const ListingMap = lazy(() => import('./ListingMap.jsx').then((m) => ({ default: m.ListingMap })));
+export function ListingBrowser({ results = false }) {
+  const [params, setParams] = useSearchParams();
+  const values = readSearch(params);
+  const [filters, setFilters] = useState(false);
+  const [mobileMap, setMobileMap] = useState(false);
+  const [move, setMove] = useState(false);
+  const [active, setActive] = useState(null);
+  const sentinel = useRef(null);
+  const query = useInfiniteQuery({
+    queryKey: ['listings-infinite', values],
+    initialPageParam: 1,
+    queryFn: ({ pageParam, signal }) =>
+      listListings({ ...values, page: pageParam, limit: 12 }, signal),
+    getNextPageParam: (last) => (last.page * last.limit < last.total ? last.page + 1 : undefined),
+    retry: 1,
+  });
+  const { fetchNextPage, hasNextPage, isFetchingNextPage } = query;
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) fetchNextPage();
+      },
+      { rootMargin: '120px' },
+    );
+    if (sentinel.current) observer.observe(sentinel.current);
+    return () => observer.disconnect();
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+  const listings = query.data?.pages.flatMap((p) => p.data) ?? [];
+  const total = query.data?.pages[0].total ?? 0;
+  function apply(next) {
+    setParams(searchParams({ ...next, page: undefined, limit: undefined }));
+    setFilters(false);
   }
   return (
     <>
-      <form className="listing-search" onSubmit={search} role="search" aria-label="Find stays">
-        <Input
-          label="City or listing name"
-          name="q"
-          maxLength={100}
-          placeholder="Try Cairo or Nile"
-        />
-        <div className="field">
-          <label htmlFor="category">Category</label>
-          <select id="category" name="category">
-            <option value="">All categories</option>
-            {CATEGORIES.map((category) => (
-              <option key={category}>{category}</option>
+      <SearchPill />
+      <div className="category-chips" aria-label="Stay categories">
+        <button aria-pressed={!values.category} onClick={() => apply({ ...values, category: '' })}>
+          All stays
+        </button>
+        {CATEGORIES.map((c) => (
+          <button
+            key={c}
+            aria-pressed={values.category === c}
+            onClick={() => apply({ ...values, category: c })}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+      <div className="results-toolbar">
+        <Button variant="secondary" onClick={() => setFilters(true)}>
+          Filters
+        </Button>
+        <label>
+          Sort by{' '}
+          <select
+            value={values.sort ?? 'recommended'}
+            onChange={(e) => apply({ ...values, sort: e.target.value })}
+          >
+            {[
+              ['recommended', 'Recommended'],
+              ['price_asc', 'Price: low to high'],
+              ['price_desc', 'Price: high to low'],
+              ['rating', 'Rating'],
+              ['newest', 'Newest'],
+            ].map(([value, title]) => (
+              <option key={value} value={value}>
+                {title}
+              </option>
             ))}
           </select>
-        </div>
-        <Button type="submit">Find stays</Button>
-      </form>
+        </label>
+        {results && (
+          <>
+            <Button
+              variant="secondary"
+              className="mobile-map-toggle"
+              onClick={() => setMobileMap(!mobileMap)}
+            >
+              {mobileMap ? 'List' : 'Map'}
+            </Button>
+            <label>
+              <input type="checkbox" checked={move} onChange={(e) => setMove(e.target.checked)} />{' '}
+              Search as I move the map
+            </label>
+            {values.bbox && (
+              <Button variant="secondary" onClick={() => apply({ ...values, bbox: '' })}>
+                Clear map area
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+      {filters && <Filters values={values} onClose={() => setFilters(false)} onApply={apply} />}
       {query.isPending ? (
         <div role="status" aria-label="Loading stays">
           <p>Loading stays…</p>
@@ -55,54 +122,56 @@ export function ListingBrowser() {
           message={query.error.message}
           onRetry={() => query.refetch()}
         />
-      ) : !query.data.total ? (
+      ) : !total ? (
         <EmptyState title="No stays to show">
-          There are no published stays matching your search. Try another city or category.
+          There are no published stays matching your search. Try other dates, a city or category.
         </EmptyState>
       ) : (
         <>
           <p role="status" className="muted">
-            {query.data.total} places to explore
+            {total} places to explore
           </p>
-          <div className="listing-grid">
-            {query.data.data.map((listing) => (
-              <article className="listing-card" key={listing._id}>
-                <Link to={`/rooms/${listing._id}`}>
-                  <ListingPhoto
-                    src={listing.photos[0]?.url}
-                    widths={listing.photos[0]?.widths}
-                    alt={listing.photos[0]?.caption ?? listing.title}
+          <div className={results ? `search-split ${mobileMap ? 'show-map' : ''}` : ''}>
+            <div className="results-list">
+              <div className="listing-grid">
+                {listings.map((listing) => (
+                  <ListingCard
+                    key={listing._id}
+                    listing={listing}
+                    values={values}
+                    onHover={setActive}
                   />
-                  <h3>{listing.title}</h3>
-                </Link>
-                <p className="muted">
-                  {listing.neighbourhood}, {listing.address.city}
-                </p>
+                ))}
+              </div>
+              <div ref={sentinel} className="load-more">
+                {hasNextPage && (
+                  <Button
+                    variant="secondary"
+                    disabled={isFetchingNextPage}
+                    onClick={() => fetchNextPage()}
+                  >
+                    {isFetchingNextPage ? 'Loading more…' : 'Load more stays'}
+                  </Button>
+                )}
                 <p>
-                  <strong>{formatMoney(listing.pricePerNight, currency)}</strong> / night
+                  Showing {listings.length} of {total} stays
                 </p>
-              </article>
-            ))}
+              </div>
+            </div>
+            {results && (
+              <aside className="results-map">
+                <Suspense fallback={<Skeleton className="listing-skeleton" />}>
+                  <ListingMap
+                    key={values.q ?? ''}
+                    listings={listings}
+                    values={values}
+                    active={active}
+                    onBounds={move ? (bbox) => apply({ ...values, bbox }) : undefined}
+                  />
+                </Suspense>
+              </aside>
+            )}
           </div>
-          <nav className="listing-pagination" aria-label="Listing pages">
-            <Button
-              variant="secondary"
-              disabled={filters.page === 1}
-              onClick={() => setFilters({ ...filters, page: filters.page - 1 })}
-            >
-              Previous
-            </Button>
-            <span>
-              Page {filters.page} of {Math.max(1, Math.ceil(query.data.total / filters.limit))}
-            </span>
-            <Button
-              variant="secondary"
-              disabled={filters.page * filters.limit >= query.data.total}
-              onClick={() => setFilters({ ...filters, page: filters.page + 1 })}
-            >
-              Next
-            </Button>
-          </nav>
         </>
       )}
     </>

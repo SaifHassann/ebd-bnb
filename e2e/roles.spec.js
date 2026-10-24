@@ -144,6 +144,9 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
           ).status(),
         ).toBe(identity === 'visitor' ? 401 : 403);
     }
+    await page.goto('/s?q=Berlin');
+    await expect(page.getByRole('status').filter({ hasText: '8 places' })).toBeVisible();
+    expect((await page.request.get('/api/listings/destinations?q=ber')).status()).toBe(200);
     if (identity === 'verified')
       expect((await page.request.get(`/api/hosting/listings/${foreignListing}`)).status()).toBe(
         403,

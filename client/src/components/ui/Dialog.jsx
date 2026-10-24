@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { IconButton } from './IconButton.jsx';
 const focusableSelector =
   'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
-export function Dialog({ open, onClose, title, children }) {
+export function Dialog({ open, onClose, title, children, className = '' }) {
   const ref = useRef(null);
   const titleId = useId();
   useEffect(() => {
@@ -33,8 +33,8 @@ export function Dialog({ open, onClose, title, children }) {
   return (
     <dialog
       ref={ref}
-      aria-labelledby={titleId}
-      className="dialog"
+      aria-label={title}
+      className={`dialog ${className}`}
       onKeyDown={trapFocus}
       onCancel={(event) => {
         event.preventDefault();

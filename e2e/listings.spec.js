@@ -1,26 +1,28 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('seeded catalogue pagination, text/category filtering and detail through normal navigation', async ({
+test('seeded catalogue infinite loading, URL text/category filtering and detail through normal navigation', async ({
   page,
 }) => {
   await page.goto('/');
   await expect(page.getByRole('status').filter({ hasText: '53 places' })).toBeVisible();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.getByText('Page 2 of 5')).toBeVisible();
-  await page.getByRole('button', { name: 'Previous', exact: true }).click();
+  await page.getByRole('button', { name: 'Load more stays' }).scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator('.listing-card').count()).toBeGreaterThanOrEqual(24);
+  await page.getByRole('heading', { name: /A little closer/ }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('link', { name: /Nile View Apartment/ })).toBeVisible();
+  await page.getByRole('button', { name: 'City', exact: true }).click();
   await page.getByLabel('City or listing name').fill('Berlin');
-  await page.getByLabel('Category', { exact: true }).selectOption('City');
   await page.getByRole('button', { name: 'Find stays' }).click();
   await expect(page.getByRole('status').filter({ hasText: '8 places' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Load more stays' })).toHaveCount(0);
+  await expect(page).toHaveURL(/\/s\?.*q=Berlin/);
+  await expect(page.locator('.listing-card')).toHaveCount(8);
+  await page.getByRole('button', { name: 'All stays', exact: true }).click();
   await page.getByLabel('City or listing name').fill('Nile');
-  await page.getByLabel('Category', { exact: true }).selectOption('');
   await page.getByRole('button', { name: 'Find stays' }).click();
   await page.getByRole('link', { name: /Nile View Apartment/ }).click();
   await expect(page.getByRole('heading', { name: 'Nile View Apartment' })).toBeVisible();
-  await expect(page.getByText('$45.00', { exact: true })).toBeVisible();
+  await expect(page.locator('.listing-detail strong').filter({ hasText: '$45.00' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'About your stay' })).toBeVisible();
   await expect(page.getByText('Private demo instructions', { exact: false })).toHaveCount(0);
   const { violations } = await new AxeBuilder({ page }).analyze();

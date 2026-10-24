@@ -1,3 +1,4 @@
+import { addDays } from '../shared/src/dates.js';
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:net';
 import { smoke } from './smoke.js';
@@ -41,10 +42,24 @@ try {
     await waitForPhotos(page);
     await page.screenshot({ path: `${directory}home-${name}.png`, fullPage: true });
     if (name === 'desktop') {
+      const today = new Date().toISOString().slice(0, 10);
       await page.getByRole('link', { name: /Nile View Apartment/ }).click();
       await page.getByRole('heading', { name: 'Nile View Apartment' }).waitFor();
+      await page.locator('.listing-detail .leaflet-container').waitFor();
+      await page.getByLabel('Check-in', { exact: true }).fill(addDays(today, 60));
+      await page.getByLabel('Checkout', { exact: true }).fill(addDays(today, 63));
+      await page.getByText('Total', { exact: true }).waitFor();
+      await page.locator('main').focus();
+      await page.evaluate(() => window.scrollTo(0, 0));
       await waitForPhotos(page);
       await page.screenshot({ path: `${directory}listing-desktop.png`, fullPage: true });
+      await page.goto(
+        `${server.url}/s?q=Cairo&checkIn=${addDays(today, 60)}&checkOut=${addDays(today, 63)}`,
+      );
+      await page.getByRole('status').filter({ hasText: 'places to explore' }).waitFor();
+      await page.locator('.results-map .leaflet-container').waitFor();
+      await waitForPhotos(page);
+      await page.screenshot({ path: `${directory}search-map-desktop.png`, fullPage: true });
       await page.goto(`${server.url}/nope`);
       await page.getByRole('heading', { name: 'This place is off the map.' }).waitFor();
       await page.screenshot({ path: `${directory}not-found.png`, fullPage: true });

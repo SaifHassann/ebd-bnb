@@ -1,3 +1,4 @@
+import { ListingView, ListingStatsDaily } from '../models/ListingView.js';
 import { AuditLog } from '../models/AuditLog.js';
 import { AdminNote } from '../models/AdminNote.js';
 import { PlatformSettings } from '../models/PlatformSettings.js';
@@ -26,6 +27,8 @@ export async function seedDatabase({ privacySecret }) {
   for (let index = 0; index < 3; index++) fixtures.users[index].passwordHash = hashes[index];
   await mongoose.connection.dropDatabase();
   for (const Model of [
+    ListingView,
+    ListingStatsDaily,
     User,
     Listing,
     PriceOverride,

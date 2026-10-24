@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
 import { Listing } from '../models/Listing.js';
 import { User } from '../models/User.js';
+import { calculatePrice } from '@ebd/shared';
+import { inventoryFor, stayError, quoteFor, calendarFor } from './availabilityService.js';
+import { effectiveSettings } from './settingsService.js';
+import { countListingView } from './listingViewService.js';
 import { AppError } from '../utils/AppError.js';
 
 const projection =
@@ -50,27 +54,157 @@ async function publicFilter() {
   };
 }
 
-export async function listListings({ q, category, page, limit }) {
+export async function listListings(input, env) {
+  const { q, category, page, limit } = input;
   const filter = await publicFilter();
-  // Only this server-constructed operator is trusted; q has already been parsed as a string.
   if (q) filter.$text = mongoose.trusted({ $search: q });
   if (category) filter.categories = category;
-  const [listings, total] = await Promise.all([
-    Listing.find(filter)
-      .select(projection)
-      .sort({ publishedAt: -1, _id: 1 })
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .lean(),
-    Listing.countDocuments(filter),
-  ]);
-  return { data: listings.map(publicListing), page, limit, total };
+  for (const key of ['propertyType', 'roomType']) if (input[key]) filter[key] = input[key];
+  for (const key of ['bedrooms', 'beds', 'bathrooms'])
+    if (input[key]) filter[`capacity.${key}`] = mongoose.trusted({ $gte: input[key] });
+  filter['capacity.guests'] = mongoose.trusted({
+    $gte: (input.adults ?? 1) + (input.children ?? 0),
+  });
+  if (input.pets) filter['houseRules.pets'] = true;
+  if (input.instantBook !== undefined) filter['settings.instantBook'] = input.instantBook;
+  if (input.amenities?.length) filter.amenities = mongoose.trusted({ $all: input.amenities });
+  if (input.superhost !== undefined) {
+    const hosts = await User.find({ status: 'active', 'hostStats.superhost': input.superhost })
+      .select('_id')
+      .lean();
+    filter.hostId = mongoose.trusted({ $in: hosts.map((h) => h._id) });
+  }
+  if (input.bbox) {
+    const [west, south, east, north] = input.bbox;
+    filter.publicLocation = mongoose.trusted({
+      $geoWithin: {
+        $geometry: {
+          type: 'Polygon',
+          coordinates: [
+            [
+              [west, south],
+              [east, south],
+              [east, north],
+              [west, north],
+              [west, south],
+            ],
+          ],
+        },
+      },
+    });
+  }
+  const candidates = await Listing.find(filter).select(projection).lean();
+  const inventory = input.checkIn
+    ? await inventoryFor(candidates, input.checkIn, input.checkOut)
+    : null;
+  const fees = input.checkIn ? (await effectiveSettings(env)).fees : undefined;
+  const rows = [];
+  for (const listing of candidates) {
+    let quote;
+    if (inventory) {
+      const nights = inventory.get(String(listing._id));
+      if (stayError(listing, input, nights)) continue;
+      quote = calculatePrice({
+        ...input,
+        pricing: listing.pricing,
+        overrides: nights.overrides,
+        fees,
+      });
+    }
+    const nightly = quote ? quote.discounted / quote.nights : listing.pricing.pricePerNight;
+    if (
+      (input.minPrice !== undefined && nightly < input.minPrice) ||
+      (input.maxPrice !== undefined && nightly > input.maxPrice)
+    )
+      continue;
+    rows.push({ ...publicListing(listing), ...(quote ? { quote } : {}), nightly });
+  }
+  const recommended = (l) => (l.ratingSummary?.avg ?? 0) * Math.log1p(l.ratingSummary?.count ?? 0);
+  rows.sort((a, b) => {
+    const tie =
+      new Date(b.publishedAt) - new Date(a.publishedAt) ||
+      String(a._id).localeCompare(String(b._id));
+    switch (input.sort) {
+      case 'price_asc':
+        return a.nightly - b.nightly || tie;
+      case 'price_desc':
+        return b.nightly - a.nightly || tie;
+      case 'rating':
+        return (b.ratingSummary?.avg ?? 0) - (a.ratingSummary?.avg ?? 0) || tie;
+      case 'newest':
+        return tie;
+      default:
+        return recommended(b) - recommended(a) || tie;
+    }
+  });
+  return {
+    data: rows.slice((page - 1) * limit, page * limit).map(({ nightly: _nightly, ...row }) => row),
+    page,
+    limit,
+    total: rows.length,
+  };
 }
-
-export async function getListing(id) {
+export async function publicDocument(id) {
   const listing = await Listing.findOne({ ...(await publicFilter()), _id: id })
     .select(projection)
     .lean();
   if (!listing) throw new AppError(404, 'LISTING_NOT_FOUND', 'Listing not found');
-  return publicListing(listing);
+  return listing;
+}
+export async function getListing(id) {
+  const listing = await publicDocument(id);
+  const host = await User.findById(listing.hostId)
+    .select('firstName avatar.url createdAt hostStats.superhost hostStats.responseRate')
+    .lean();
+  const first = await Listing.findOne({
+    hostId: listing.hostId,
+    publishedAt: mongoose.trusted({ $ne: null }),
+  })
+    .select('publishedAt')
+    .sort({ publishedAt: 1 })
+    .lean();
+  return {
+    ...publicListing(listing),
+    host: {
+      firstName: host.firstName,
+      avatar: host.avatar?.url,
+      joinedAt: host.createdAt,
+      hostingSince: first?.publishedAt,
+      superhost: host.hostStats?.superhost ?? false,
+      responseRate: host.hostStats?.responseRate ?? null,
+    },
+  };
+}
+export async function viewedListing(id, cookie, secret) {
+  const listing = await getListing(id);
+  const visitor = await countListingView(id, cookie, secret);
+  return { listing, visitor };
+}
+export async function listingDestinations({ q }) {
+  const listings = await Listing.find(await publicFilter())
+    .select('address.city address.region address.country')
+    .lean();
+  return {
+    data: [
+      ...new Set(
+        listings
+          .flatMap((l) => Object.values(l.address ?? {}))
+          .filter((v) => typeof v === 'string' && v.toLowerCase().includes(q.toLowerCase())),
+      ),
+    ].sort(),
+  };
+}
+export async function listingCalendar(id, input) {
+  const listing = await publicDocument(id);
+  const inventory = await inventoryFor([listing], input.from, input.to);
+  return {
+    from: input.from,
+    to: input.to,
+    data: calendarFor(listing, input, inventory.get(String(id))),
+  };
+}
+export async function listingQuote(id, input, env) {
+  const listing = await publicDocument(id);
+  const inventory = await inventoryFor([listing], input.checkIn, input.checkOut);
+  return quoteFor(listing, input, inventory.get(String(id)), (await effectiveSettings(env)).fees);
 }

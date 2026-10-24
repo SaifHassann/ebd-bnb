@@ -16,3 +16,26 @@ export function useListing(id) {
     retry: false,
   });
 }
+export function useDestinations(q) {
+  return useQuery({
+    queryKey: ['destinations', q],
+    queryFn: ({ signal }) => listings.getDestinations(q, signal),
+    staleTime: 60000,
+  });
+}
+export function useCalendar(id, range) {
+  return useQuery({
+    queryKey: ['calendar', id, range],
+    queryFn: ({ signal }) => listings.getCalendar(id, range, signal),
+    retry: false,
+  });
+}
+export function useQuote(id, trip) {
+  return useQuery({
+    queryKey: ['quote', id, trip],
+    queryFn: ({ signal }) => listings.getQuote(id, trip, signal),
+    enabled: Boolean(trip.checkIn && trip.checkOut),
+    retry: false,
+    staleTime: 0,
+  });
+}

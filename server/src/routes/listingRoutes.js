@@ -1,5 +1,8 @@
 import { Router } from 'express';
 import {
+  quoteQuerySchema,
+  calendarQuerySchema,
+  destinationsQuerySchema,
   emptyQuerySchema,
   listingQuerySchema,
   listingIdParamsSchema,
@@ -10,6 +13,9 @@ import {
 import { validate } from '../middleware/validate.js';
 import { auth, requireVerified } from '../middleware/auth.js';
 import {
+  destinations,
+  calendar,
+  quote,
   list,
   detail,
   create,
@@ -59,6 +65,26 @@ export const listingRoutes = [
     params: listingIdParamsSchema,
     controller: ownDetail,
     protected: true,
+  },
+  {
+    method: 'get',
+    path: '/listings/destinations',
+    query: destinationsQuerySchema,
+    controller: destinations,
+  },
+  {
+    method: 'get',
+    path: '/listings/:id/calendar',
+    query: calendarQuerySchema,
+    params: listingIdParamsSchema,
+    controller: calendar,
+  },
+  {
+    method: 'get',
+    path: '/listings/:id/quote',
+    query: quoteQuerySchema,
+    params: listingIdParamsSchema,
+    controller: quote,
   },
   { method: 'get', path: '/listings', query: listingQuerySchema, controller: list },
   {

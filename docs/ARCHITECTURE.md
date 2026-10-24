@@ -29,7 +29,7 @@ Secrets and environment-specific provider settings stay on the server. The DTO r
 
 Booking/payment sequence diagrams will be documented against their actual implementations in their owning phases; the specification remains the behavioral contract for those features.
 
-Phase 1 listing reads flow from `ListingBrowser` / `ListingPage` → Query hooks → HTTP service → listing router → controller → listing service → Mongoose. `shared/src/pricing.js` and `shared/src/dates.js` are pure shared modules ready for server quotes and host previews.
+Phase 1 listing reads flow from `ListingBrowser` / `ListingPage` → Query hooks → HTTP service → listing router → controller → listing service → Mongoose. `shared/src/pricing.js` and `shared/src/dates.js` are pure shared modules used by server quotes and host previews.
 
 Listing belongs to User through hostId. PriceOverride and ReservedNight each belong to Listing and enforce a unique listing/date index. ReservedNight has optional bookingId, expiresAt and attemptId fields for later inventory transitions; no booking behavior is claimed yet.
 
@@ -68,3 +68,9 @@ The browser has separate traveling, hosting and administration layout roots. Aut
 The admin router applies authentication, exact admin role and verification to the entire namespace before per-route shared validation. Services provide positive DTO allowlists. User suspension and session revocation, listing state restoration, internal-note creation, reset-token issuance and platform-setting writes all commit with an append-only audit entry. Failure of the audit write rolls back the mutation. Auth secrets and reset tokens never enter audit metadata. Post-commit email uses the existing SMTP/development adapter.
 
 PlatformSettings is a MongoDB singleton, resolved per request with environment defaults. `/api/config` supplies effective fees and an announcement to every shell; client polling/focus refresh updates already-open pricing previews. The pricing function remains pure with explicit fees, and Booking snapshots remain immutable. Suspension is composed at public-read time: listing status plus owner status, preserving independent moderation and the previous publication state.
+
+## Phase 3 discovery reads
+
+Strict shared query schemas feed listing controllers and listing/availability services. Public search first limits active listed properties by active host and scalar filters (including the indexed public-coordinate bbox), then batches inventory and overrides to filter and price the stay before sorting/pagination. Calendar and quote use the same eligibility rules and pricing engine. Public detail joins only the safe host summary. Anonymous daily view deduplication and aggregate increment share a MongoDB transaction; three-day hash TTL records are separate from permanent daily counts.
+
+The browser encodes discovery state in URL parameters. TanStack Query handles cancellation, stale reads, retries and incremental pages. Leaflet is a lazy public-location-only enhancement with visible provider-failure feedback; all navigation and pricing remain usable independently of tiles.

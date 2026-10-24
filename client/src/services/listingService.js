@@ -1,8 +1,19 @@
 import { apiClient } from './apiClient.js';
+import { searchParams } from '../lib/search.js';
 export function listListings(filters, signal) {
-  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== ''));
-  return apiClient(`/listings?${query}`, { signal });
+  return apiClient(`/listings?${searchParams(filters)}`, { signal });
 }
 export function getListing(id, signal) {
   return apiClient(`/listings/${encodeURIComponent(id)}`, { signal });
+}
+export function getDestinations(q, signal) {
+  return apiClient(`/listings/destinations?${searchParams({ q })}`, { signal });
+}
+export function getCalendar(id, range, signal) {
+  return apiClient(`/listings/${encodeURIComponent(id)}/calendar?${searchParams(range)}`, {
+    signal,
+  });
+}
+export function getQuote(id, trip, signal) {
+  return apiClient(`/listings/${encodeURIComponent(id)}/quote?${searchParams(trip)}`, { signal });
 }

@@ -318,6 +318,164 @@
       ]
     },
     {
+      "name": "Search and availability",
+      "item": [
+        {
+          "name": "Destinations from listed stays",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/destinations?q=ber"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = n => new Date(Date.now()+n*86400000).toISOString().slice(0,10);",
+                  "pm.collectionVariables.set('searchIn',day(60)); pm.collectionVariables.set('searchOut',day(63));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('distinct destination', () => pm.expect(pm.response.json().data).to.eql(['Berlin']));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public availability calendar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/calendar?from={{searchIn}}&to={{searchOut}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('bounded nights and safe response', () => { const b=pm.response.json(); pm.expect(b.data).to.have.length(3); b.data.forEach(d=>pm.expect(d).to.have.all.keys('date','available','price')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Server quote",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/quote?checkIn={{searchIn}}&checkOut={{searchOut}}&adults=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('full integer-cent quote',()=>{const b=pm.response.json();pm.expect(b.nights).to.eql(3);pm.expect(Number.isInteger(b.total)).to.eql(true);pm.expect(b.perNight).to.have.length(3);pm.expect(b.total).to.eql(b.discounted+b.cleaningFee+b.guestServiceFee+b.taxes);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dated sorted search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?checkIn={{searchIn}}&checkOut={{searchOut}}&adults=2&sort=price_asc&amenities=wifi"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('quoted results',()=>pm.response.json().data.forEach(l=>{pm.expect(l.quote.total).to.be.a('number');pm.expect(l.capacity.guests).to.be.at.least(2);pm.expect(l).not.to.have.property('location');}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Capacity quote error",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/quote?checkIn={{searchIn}}&checkOut={{searchOut}}&adults=16"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('typed capacity error',()=>pm.expect(pm.response.json().code).to.eql('CAPACITY_EXCEEDED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid calendar range",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/calendar?from={{searchOut}}&to={{searchIn}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing quote listing",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/00000000000000000000270f/quote?checkIn={{searchIn}}&checkOut={{searchOut}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid bounding box",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?bbox=10,5,0,4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Auth and listing writes",
       "item": [
         {

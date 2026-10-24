@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 2b adds distinct traveling/hosting/admin workspaces and an audited admin foundation**. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Full hosting publication and booking arrive in later phases.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Full hosting publication and booking arrive in later phases. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
 
 ## Run locally
 
@@ -66,7 +66,7 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phases 3–11 remain unimplemented.
+No remote deployment has been performed. Phase 3 is complete and all cumulative gates are green; see PLANS.md for verification evidence. Phase 4 is next.
 
 ### Role workspaces (Phase 2b)
 
@@ -75,3 +75,7 @@ No remote deployment has been performed. Phases 3–11 remain unimplemented.
 - Admin: avatar → **Admin console** (admins only), or the demo admin's default landing page. **Users**, **Listings**, **Audit log**, **Settings** are working destinations with search, moderation, session controls and audited fees/banner changes.
 
 Future tabs appear only when their features ship. The complete current/planned/forbidden role matrix is in [PLANS.md](PLANS.md). Run `npm run test:e2e -- e2e/roles.spec.js` for the five-role navigation/access gate; the cumulative server suite includes the API authorization table and transaction/snapshot tests. Do not run database-heavy suites simultaneously on the development laptop.
+
+### Guest discovery (Phase 3)
+
+Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Wishlist, reviews, booking and messaging controls join the interface only when their owning phases are complete.
