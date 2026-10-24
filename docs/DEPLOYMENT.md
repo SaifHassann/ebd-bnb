@@ -30,3 +30,5 @@ A deployed APP_URL must use HTTPS. Use a persistent MongoDB replica set; local-d
 ## CI and reproducibility
 
 `.github/workflows/ci.yml` runs clean install, lint, server/client tests, Postman, build and Chromium E2E on Node 24. Browser artifacts are retained on failure; tests own fresh databases and never reuse a developer's configured MongoDB URI.
+
+Phase 4 adds Cloudinary-backed host uploads and a listing approval toggle under Admin → Settings. Local production smoke retains the upload-disabled message unless Cloudinary is configured. After configuration, verify one upload and its 400/800/1600 maximum-width variants; seed and host uploads use the same metadata-stripping sharp module. Review-queue submissions remain private until approval. iCal links are bearer secrets: the app stores only hashes, logs only request paths, and sends `Cache-Control: no-store`. Rotating a link revokes its previous token immediately. Geocoding is serialized in the supported single server process; do not horizontally duplicate that queue without a shared rate limiter.

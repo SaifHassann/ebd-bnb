@@ -21,6 +21,7 @@ Public runtime settings; no parameters. **200**, default development configurati
   "currency": "USD",
   "fees": { "guestBps": 1200, "hostBps": 300, "taxBps": 0 },
   "announcement": { "enabled": false, "text": "" },
+  "approvalRequired": false,
   "features": {
     "stripe": false,
     "cloudinary": false,
@@ -34,7 +35,7 @@ Public runtime settings; no parameters. **200**, default development configurati
 }
 ```
 
-Feature flags describe provider configuration, not the completion of future feature endpoints. Uploads reflect environment eligibility (development local storage or production Cloudinary); the upload UI/API arrives in Phase 4. Only public Stripe/Google identifiers may be returned; secret keys, database URIs and SMTP credentials never appear.
+Feature flags describe provider configuration, not the completion of future feature endpoints. Uploads reflect environment eligibility (development local storage or production Cloudinary); the upload UI/API is available in Phase 4. Only public Stripe/Google identifiers may be returned; secret keys, database URIs and SMTP credentials never appear.
 
 ## Validation and errors
 
@@ -118,7 +119,7 @@ Verification links expire after 24 hours; reset links after 30 minutes. They are
 
 ## Draft listing writes and private reads
 
-Verified guests can use these endpoints before receiving the host role. Ownership is enforced in the service; admin can read/edit/delete a specific listing. The host role is granted only by publication in Phase 4.
+Verified guests can use these endpoints before receiving the host role. Ownership is enforced in the service; admin can read/edit/delete a specific listing. The host role is granted by direct publication or the first approved publication (Phase 4).
 
 | Method and path               | Input / result                                                                   | Status and errors                                                                      |
 | ----------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -142,26 +143,26 @@ Development/test only; production returns 404 and never falls back to this stora
 
 `PATCH /api/users/me/mode` accepts `{ "mode": "traveling" | "hosting" }` and returns `{user}` including `preferredMode` and its explicit choice timestamp `modeChosenAt`. Authentication is required (401); hosting also requires verified email (403). It never grants a role. The saved mode is per user; an explicit safe return URL takes precedence at login. Admins without an explicit saved choice land on `/admin/users`; their saved traveling/hosting choice otherwise wins.
 
-Every `/api/admin/*` request, including an unknown sub-route, requires an active authenticated admin (401 logged out/revoked; 403 wrong role) and verified email. All mutations require the normal Origin check. IDs and all body/query fields are strictly validated: malformed IDs → 400 INVALID_ID, missing resources → 404, conflicting states → 409. No API grants roles. Admins cannot suspend/reactivate themselves or another admin (403 ADMIN_PROTECTED); deleted accounts cannot change status (409 INVALID_USER_STATE).
+Every `/api/admin/*` request, including an unknown sub-route, requires an active authenticated admin (401 logged out/revoked; 403 wrong role) and verified email. All mutations require the normal Origin check. IDs and all body/query fields are strictly validated: malformed IDs → 400 INVALID_ID, missing resources → 404, conflicting states → 409. There is no arbitrary role-assignment API: direct or approved publication grants host, while only the CLI grants admin. Admins cannot suspend/reactivate themselves or another admin (403 ADMIN_PROTECTED); deleted accounts cannot change status (409 INVALID_USER_STATE).
 
-| Method and path                                 | Input / result                                                                                          | Success                                 |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| GET /api/admin/users                            | `q` literal name/email search, `role`, `status`, `page`, `limit`; safe user list                        | 200                                     |
-| GET /api/admin/users/:id                        | Profile/roles, verification, status and suspension reason; no auth secrets                              | 200                                     |
-| PATCH /api/admin/users/:id                      | `{status:"active"                                                                                       | "suspended",reason}`; safe updated user | 200 |
-| GET /api/admin/users/:id/sessions               | `page,limit`; active sessions with ID, user agent and timestamps; no IP, hash or family credentials     | 200                                     |
-| DELETE /api/admin/users/:id/sessions            | `{reason}`; revoke all active sessions, empty response                                                  | 204                                     |
-| DELETE /api/admin/users/:id/sessions/:sessionId | `{reason}`; revoke that user's device family; wrong-user/missing session → 404                          | 204                                     |
-| GET /api/admin/users/:id/notes                  | `page,limit`; private notes with text, actor ID and timestamp                                           | 200                                     |
-| POST /api/admin/users/:id/notes                 | `{text}` (trimmed, 1–2,000 chars); returns created note                                                 | 201                                     |
-| POST /api/admin/users/:id/password-reset        | `{reason}`; existing single-use email flow, no token in response; inactive account → 409                | 200                                     |
-| GET /api/admin/listings                         | `q` literal title search, `status`, `hostId`, `page`, `limit`; non-deleted listing moderation summaries | 200                                     |
-| PATCH /api/admin/listings/:id                   | `{suspended:boolean,reason}`; returns ID/title/resulting status                                         | 200                                     |
-| GET /api/admin/audit-logs                       | `action,targetType,targetId,actorId,page,limit`; immutable administrative history                       | 200                                     |
-| GET /api/admin/settings                         | Effective `{fees:{guestBps,hostBps,taxBps},announcement:{enabled,text}}`                                | 200                                     |
-| PATCH /api/admin/settings                       | Complete fees/announcement plus `reason`; returns effective settings                                    | 200                                     |
+| Method and path                                 | Input / result                                                                                          | Success |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------- |
+| GET /api/admin/users                            | `q` literal name/email search, `role`, `status`, `page`, `limit`; safe user list                        | 200     |
+| GET /api/admin/users/:id                        | Profile/roles, verification, status and suspension reason; no auth secrets                              | 200     |
+| PATCH /api/admin/users/:id                      | `{status,reason}`; status is `active` or `suspended`; safe updated user                                 | 200     |
+| GET /api/admin/users/:id/sessions               | `page,limit`; active sessions with ID, user agent and timestamps; no IP, hash or family credentials     | 200     |
+| DELETE /api/admin/users/:id/sessions            | `{reason}`; revoke all active sessions, empty response                                                  | 204     |
+| DELETE /api/admin/users/:id/sessions/:sessionId | `{reason}`; revoke that user's device family; wrong-user/missing session → 404                          | 204     |
+| GET /api/admin/users/:id/notes                  | `page,limit`; private notes with text, actor ID and timestamp                                           | 200     |
+| POST /api/admin/users/:id/notes                 | `{text}` (trimmed, 1–2,000 chars); returns created note                                                 | 201     |
+| POST /api/admin/users/:id/password-reset        | `{reason}`; existing single-use email flow, no token in response; inactive account → 409                | 200     |
+| GET /api/admin/listings                         | `q` literal title search, `status`, `hostId`, `page`, `limit`; non-deleted listing moderation summaries | 200     |
+| PATCH /api/admin/listings/:id                   | `{suspended:boolean,reason}`; returns ID/title/resulting status                                         | 200     |
+| GET /api/admin/audit-logs                       | `action,targetType,targetId,actorId,page,limit`; immutable administrative history                       | 200     |
+| GET /api/admin/settings                         | Effective `{fees:{guestBps,hostBps,taxBps},announcement:{enabled,text},approvalRequired}`               | 200     |
+| PATCH /api/admin/settings                       | Complete fees/announcement plus `reason`; returns effective settings                                    | 200     |
 
-All lists use `{data,page,limit,total}`, default 20/max 50, sorted newest first with stable ID tie-break. Reasons are trimmed 3–500 characters. Fees are integer basis points in 0–10,000. Announcement text is plain text up to 500 characters and cannot be empty while enabled. The listing approval toggle is not accepted until Phase 4.
+All lists use `{data,page,limit,total}`, default 20/max 50, sorted newest first with stable ID tie-break. Reasons are trimmed 3–500 characters. Fees are integer basis points in 0–10,000. Announcement text is plain text up to 500 characters and cannot be empty while enabled. Phase 4 also accepts the boolean `approvalRequired` toggle; omitting it preserves the current setting.
 
 User suspension revokes sessions in the same transaction as the status and audit entry. Old access and refresh credentials fail immediately; reactivation allows new logins without reviving sessions. Public listing reads require both a listed, undeleted listing and an active host. Listing suspension remembers/restores the previous state independently of host suspension; it sends a host email after commit. Booking records/snapshots are unchanged. Booking flags and in-app notification completion remain later-phase work.
 
@@ -181,3 +182,26 @@ All four endpoints below are public for every identity. Active listed properties
 Quote errors: `409 DATES_UNAVAILABLE`; `400 MIN_NIGHTS`, `MAX_NIGHTS`, `CAPACITY_EXCEEDED`, `PETS_NOT_ALLOWED`, `ADVANCE_NOTICE`, `OUTSIDE_BOOKING_WINDOW`. Invalid/partial/reversed/>366-night ranges, unknown filters and malformed bbox are `400 VALIDATION_ERROR`; malformed IDs are `400 INVALID_ID`, missing/nonpublic IDs `404 LISTING_NOT_FOUND`. Errors have the standard `{error,code}` body, with `details` only for schema validation.
 
 Detail reads additionally return an allowlisted `host` summary (firstName, avatar URL, joinedAt, hostingSince, superhost, responseRate or null). A successful detail read sets anonymous `ebd_visitor` (HttpOnly, SameSite=Lax, Secure in production); its keyed hash, never its raw value, deduplicates one view per listing/UTC day. Hash records expire after three days; daily aggregate counts persist. Neither collection is a public endpoint.
+
+### Phase 4 hosting, photos and availability
+
+All writes use shared strict zod schemas. Listing ownership is checked in services; verified admins can perform audited overrides. Draft onboarding, photos, publication and token generation permit verified owners who have never hosted. Calendar management additionally requires host/admin. Every response is `no-store`; token query strings are excluded from request logs.
+
+| Method and resource                            | Input / result                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/listings/:id/photos`                | Multipart field `photo`, one JPEG/PNG/WebP ≤8 MiB; 201 owner listing. At most 30 photos. Actual sharp decoding rejects spoofed formats, animation and excessive pixel dimensions; all derivatives have metadata stripped. 400 `INVALID_PHOTO`/`PHOTO_LIMIT`, 403 `UPLOADS_DISABLED` in production without Cloudinary. |
+| `PATCH /api/listings/:id/photos`               | `{photos:[{id,caption}]}` includes every existing photo exactly once; first is cover; 200 owner listing. 400 `INVALID_PHOTO_ORDER`.                                                                                                                                                                                   |
+| `DELETE /api/listings/:id/photos/:photoId`     | 204 with no body; 404 `PHOTO_NOT_FOUND`. Published listings retain ≥5 photos. Shared seed assets are never removed.                                                                                                                                                                                                   |
+| `POST /api/listings/:id/publication`           | Empty body; 201 `{listing,user}`. 400 `LISTING_INCOMPLETE` includes all missing `{step,path,message}` entries. Direct publication grants host and saves hosting mode; approval-required publication becomes private `pending_review` until approval. 409 for already submitted/published or suspended listings.       |
+| `DELETE /api/listings/:id/publication`         | Empty body; 204 with no body; changes status to `unlisted`; existing bookings are retained. Suspensions require admin restoration.                                                                                                                                                                                    |
+| `GET /api/hosting/listings/:id/calendar`       | `start,end` date-only, checkout-exclusive, 1–366 nights. Owner/admin only plus host role (admins exempt). Returns title, listingId, local today and nights with kind, price, customPrice, readOnly and booked guest first name.                                                                                       |
+| `PUT /api/listings/:id/calendar`               | `{start,end,action,price?}`; action `block`, `unblock`, `price`, `reset_price`; price integer cents. 200 updated range; 400 past/invalid range, 409 booked/live-held nights. No past inventory or booking snapshots are edited.                                                                                       |
+| `GET /api/hosting/calendar`                    | Same range plus standard page/limit; host/admin own listings only, paginated rows.                                                                                                                                                                                                                                    |
+| `POST /api/listings/:id/calendar-token`        | Empty body; 201 `{url}`. Generates 32 random bytes, stores SHA-256 only, revokes the old token immediately. Owner/admin, including verified draft owners.                                                                                                                                                             |
+| `GET /api/listings/:id/calendar.ics?token=…`   | No session required; exact 64-character hex token. 200 `text/calendar`, one stable all-day event per booked/blocked night, exclusive DTEND. No holds, identities, exact address or instructions. Missing/malformed token 400; invalid/revoked/deleted listing 404.                                                    |
+| `GET /api/geocode?q=…`                         | Verified user; 3–250 characters; explicit Find on map only. Returns `{label,latitude,longitude}[]`. Cached, serialized to ≤1 upstream request/sec with configured contact User-Agent. 503 disabled/unavailable retains manual pin fallback.                                                                           |
+| `GET /api/admin/listing-reviews`               | Admin only; standard pagination; pending listings with private review details.                                                                                                                                                                                                                                        |
+| `POST /api/admin/listing-reviews/:id/decision` | `{decision:"approve"                                                                                                                                                                                                                                                                                                  | "reject",reason}` (3–500 characters), 200 owner-format listing. Approve revalidates and grants host/hosting mode transactionally; reject returns draft and visible feedback. 409 stale review/inactive owner. Every decision is audited in the same transaction. |
+| `PATCH /api/admin/settings`                    | Existing fees/announcement/reason plus optional boolean `approvalRequired`; omitted toggle preserves current setting. Public config includes the effective flag; default false.                                                                                                                                       |
+
+Owner listings include photo IDs, `quality:{score,checklist}`, `missingSteps` and review feedback, never storage IDs or calendar hashes. Editing a pending submission withdraws it to draft so the changed content must be resubmitted. Listed edits must preserve completeness. Amenities/categories are optional; categories are capped at three. Completeness requires property/room type, exact address+pin+timezone, capacity, five photos, title/description, positive nightly price, rules and safety declarations. Empty required fields return links to the corresponding wizard step. Quality recommendations use the documented shared weights and do not change publication requirements.

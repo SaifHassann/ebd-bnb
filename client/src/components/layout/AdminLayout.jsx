@@ -18,6 +18,7 @@ export function AdminLayout() {
           {[
             ['users', 'Users'],
             ['listings', 'Listings'],
+            ['listing-reviews', 'Review queue'],
             ['audit', 'Audit log'],
             ['settings', 'Settings'],
           ].map(([path, label]) => (

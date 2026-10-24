@@ -107,6 +107,11 @@ test('admin listing moderation hides public detail immediately and restores it',
     .click();
   await page.getByLabel('Search listings').fill(listing.title);
   await page.getByRole('button', { name: 'Apply filters' }).click();
+  const filteredRows = page
+    .getByRole('table', { name: 'Listings and moderation' })
+    .locator('tbody tr');
+  await expect(filteredRows).toHaveCount(1);
+  await expect(filteredRows).toContainText(listing.title);
   await confirm(page, 'Suspend listing', 'Listing needs a standards review');
   expect((await request.get(`/api/listings/${listing._id}`)).status()).toBe(404);
   await confirm(page, 'Restore listing', 'Standards review completed');
@@ -128,6 +133,8 @@ test('admin settings update config, announcement and an open host pricing previe
       fullPage: true,
     });
     await host.getByRole('link', { name: 'Create a listing' }).click();
+    await host.getByRole('button', { name: 'Save and continue', exact: true }).click();
+    await host.getByRole('button', { name: '7. Pricing', exact: true }).click();
     await host.getByLabel('Nightly price (USD)').fill('100');
     await host.getByLabel('Preview check-in').fill('2028-06-10');
     await host.getByLabel('Preview check-out').fill('2028-06-12');

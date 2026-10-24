@@ -1,3 +1,5 @@
+import { listingReviewSchema } from '@ebd/shared';
+import { reviews, review } from '../controllers/hostingController.js';
 import { Router } from 'express';
 import {
   adminListingsQuerySchema,
@@ -17,6 +19,22 @@ import * as controller from '../controllers/adminController.js';
 import { auth, requireRole, requireVerified } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 export const adminRoutes = [
+  {
+    method: 'get',
+    path: '/admin/listing-reviews',
+    role: 'admin',
+    query: paginationSchema,
+    controller: reviews,
+  },
+  {
+    method: 'post',
+    path: '/admin/listing-reviews/:id/decision',
+    role: 'admin',
+    query: emptyQuerySchema,
+    params: listingIdParamsSchema,
+    body: listingReviewSchema,
+    controller: review,
+  },
   {
     method: 'get',
     path: '/admin/users',

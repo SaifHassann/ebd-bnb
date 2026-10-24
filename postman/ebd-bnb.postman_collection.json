@@ -40,7 +40,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "pm.test('safe config', () => pm.expect(pm.response.json()).to.have.all.keys('currency','announcement','fees','features','stripePublishableKey','googleClientId'));",
+                  "pm.test('safe config', () => pm.expect(pm.response.json()).to.have.all.keys('currency','announcement','approvalRequired','fees','features','stripePublishableKey','googleClientId'));",
                   "pm.test('zero-key mode', () => pm.expect(pm.response.json().features.stripe).to.eql(false));"
                 ]
               }
@@ -2351,6 +2351,1021 @@
               "script": {
                 "type": "text/javascript",
                 "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hosting wizard, photos, calendars and approval",
+      "item": [
+        {
+          "name": "Host login for hosting operations",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"host@ebdbnb.test\",\"password\":\"Cedar!Home602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create empty draft",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('hostingId',pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publication reports all missing steps",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/publication",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('all missing steps',()=>pm.expect(pm.response.json().details.map(d=>d.step)).to.eql(['property','location','capacity','photos','basics','pricing','settings']));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save complete listing fields",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Postman garden retreat\",\"description\":\"A private peaceful apartment for local verification.\",\"propertyType\":\"apartment\",\"roomType\":\"entire\",\"address\":{\"line1\":\"Private garden road\",\"city\":\"Cairo\",\"country\":\"Egypt\"},\"location\":{\"type\":\"Point\",\"coordinates\":[31.24,30.04]},\"timezone\":\"Africa/Cairo\",\"capacity\":{\"guests\":2,\"bedrooms\":1,\"beds\":1,\"bathrooms\":1},\"pricing\":{\"pricePerNight\":9000},\"houseRules\":{\"pets\":false,\"smoking\":false,\"events\":false},\"safety\":{\"smokeAlarm\":true,\"carbonMonoxideAlarm\":false,\"exteriorCamera\":false}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload processed photo 1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/photos",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "e2e/fixtures/hosting-1.webp"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('hostingPhotos',JSON.stringify(pm.response.json().photos.map(p=>({id:p._id,caption:'Garden view'}))));",
+                  "pm.test('quality and responsive photos',()=>{pm.expect(pm.response.json().quality.score).to.be.a('number');pm.expect(pm.response.json().photos[0]).to.have.property('widths');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload processed photo 2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/photos",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "e2e/fixtures/hosting-1.webp"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('hostingPhotos',JSON.stringify(pm.response.json().photos.map(p=>({id:p._id,caption:'Garden view'}))));",
+                  "pm.test('quality and responsive photos',()=>{pm.expect(pm.response.json().quality.score).to.be.a('number');pm.expect(pm.response.json().photos[0]).to.have.property('widths');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload processed photo 3",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/photos",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "e2e/fixtures/hosting-1.webp"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('hostingPhotos',JSON.stringify(pm.response.json().photos.map(p=>({id:p._id,caption:'Garden view'}))));",
+                  "pm.test('quality and responsive photos',()=>{pm.expect(pm.response.json().quality.score).to.be.a('number');pm.expect(pm.response.json().photos[0]).to.have.property('widths');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload processed photo 4",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/photos",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "e2e/fixtures/hosting-1.webp"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('hostingPhotos',JSON.stringify(pm.response.json().photos.map(p=>({id:p._id,caption:'Garden view'}))));",
+                  "pm.test('quality and responsive photos',()=>{pm.expect(pm.response.json().quality.score).to.be.a('number');pm.expect(pm.response.json().photos[0]).to.have.property('widths');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload processed photo 5",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/photos",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "e2e/fixtures/hosting-1.webp"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('hostingPhotos',JSON.stringify(pm.response.json().photos.map(p=>({id:p._id,caption:'Garden view'}))));",
+                  "pm.test('quality and responsive photos',()=>{pm.expect(pm.response.json().quality.score).to.be.a('number');pm.expect(pm.response.json().photos[0]).to.have.property('widths');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reorder and caption photos",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/photos",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"photos\":{{hostingPhotos}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject invalid photo deletion id",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/photos/bad",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publish complete listing",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/publication",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('host mode persisted',()=>pm.expect(pm.response.json().user.preferredMode).to.eql('hosting'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Published listing visible",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const start=new Date();start.setUTCDate(start.getUTCDate()+60);const end=new Date(start);end.setUTCDate(end.getUTCDate()+2);pm.collectionVariables.set('hostStart',start.toISOString().slice(0,10));pm.collectionVariables.set('hostEnd',end.toISOString().slice(0,10));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Block host calendar range",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/calendar",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"start\":\"{{hostStart}}\",\"end\":\"{{hostEnd}}\",\"action\":\"block\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Own calendar with block",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/listings/{{hostingId}}/calendar?start={{hostStart}}&end={{hostEnd}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('blocked nights',()=>pm.expect(pm.response.json().nights.every(n=>n.kind==='block')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Block excludes guest quote",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/quote?checkIn={{hostStart}}&checkOut={{hostEnd}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409',()=>pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Multi-listing calendar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/calendar?start={{hostStart}}&end={{hostEnd}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Generate secret calendar link",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/calendar-token",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('calendarQuery',pm.response.json().url.split('?')[1]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read secret all-day feed",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/calendar.ics?{{calendarQuery}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('private all-day feed',()=>{pm.expect(pm.response.text()).to.include('DTEND;VALUE=DATE:');pm.expect(pm.response.text()).not.to.include('Private garden road');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rotate calendar access",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/calendar-token",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201',()=>pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Old calendar link revoked",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/calendar.ics?{{calendarQuery}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unblock host nights",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/calendar",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"start\":\"{{hostStart}}\",\"end\":\"{{hostEnd}}\",\"action\":\"unblock\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manual geocode fallback",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/geocode?q=Cairo",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 503',()=>pm.response.to.have.status(503));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unlist own listing",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/publication",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204 with no body',()=>{pm.response.to.have.status(204);pm.expect(pm.response.text()).to.eql('');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin login to review settings",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@ebdbnb.test\",\"password\":\"Atlas!Desk602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Enable review queue",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/settings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fees\":{\"guestBps\":1200,\"hostBps\":300,\"taxBps\":0},\"announcement\":{\"enabled\":false,\"text\":\"\"},\"approvalRequired\":true,\"reason\":\"Test listing review workflow\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit listing to review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/publication",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('awaiting review',()=>pm.expect(pm.response.json().listing.status).to.eql('pending_review'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read admin review queue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/listing-reviews",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('submitted listing in queue',()=>pm.expect(pm.response.json().data.map(l=>l._id)).to.include(pm.collectionVariables.get('hostingId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject with feedback",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/listing-reviews/{{hostingId}}/decision",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"decision\":\"reject\",\"reason\":\"Please clarify the title\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('draft with feedback',()=>{pm.expect(pm.response.json().status).to.eql('draft');pm.expect(pm.response.json().reviewFeedback).to.eql('Please clarify the title');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Correct listing title",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Reviewed Postman retreat\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resubmit listing",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}/publication",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201',()=>pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve complete listing",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/listing-reviews/{{hostingId}}/decision",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"decision\":\"approve\",\"reason\":\"Title corrected and listing ready\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Disable review queue",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/settings",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fees\":{\"guestBps\":1200,\"hostBps\":300,\"taxBps\":0},\"announcement\":{\"enabled\":false,\"text\":\"\"},\"approvalRequired\":false,\"reason\":\"Restore test defaults\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete test listing",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/listings/{{hostingId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
               }
             }
           ]

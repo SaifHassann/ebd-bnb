@@ -11,7 +11,11 @@ export function requireVerified(req, _res, next) {
 }
 export function requireRole(role) {
   return (req, _res, next) => {
-    if (!req.auth.user.roles.includes(role))
+    if (
+      !(Array.isArray(role) ? role : [role]).some((allowed) =>
+        req.auth.user.roles.includes(allowed),
+      )
+    )
       throw new AppError(403, 'FORBIDDEN', 'You do not have access to this page');
     next();
   };

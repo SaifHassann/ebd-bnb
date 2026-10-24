@@ -38,7 +38,7 @@ Vitest, Supertest, mongodb-memory-server and Newman support tests/development; t
 
 `server/src/config/env.js` parses configuration once and reports invalid field names without echoing values. Development generates missing secrets with warnings; production rejects missing database, stable secrets, public origin or SMTP configuration, while partial Stripe settings fail in every mode.
 
-`server/src/services/platformService.js` exposes only currency, fees, feature eligibility and public provider identifiers. Provider flags describe configuration and do not enable unfinished UI routes; uploads arrive in Phase 4; auth is implemented in Phase 2.
+`server/src/services/platformService.js` exposes only currency, fees, feature eligibility and public provider identifiers. Provider flags describe configuration and do not enable unfinished UI routes; uploads are implemented in Phase 4 and auth in Phase 2.
 
 ## Middleware and security
 
@@ -210,3 +210,15 @@ The shared strict search schemas parse query strings once, including explicit tr
 `ListingView` has a unique (listingId,date,visitorHash) index and a three-day TTL. `listingViewService` HMACs a first-party anonymous cookie with the privacy secret and transactionally inserts the dedup record plus increments `ListingStatsDaily` only for a new daily visitor. Daily aggregates have no TTL; raw visitor identifiers never enter MongoDB or public responses. This direct transaction is small enough to explain without an event bus or availability snapshots.
 
 Verification: `search.test.js` integration covers overlapping/expired/back-to-back nights, every quote error, capacity/pets, public bbox index use, full shared pricing, filters/sorts, suggestions, private field exclusions, concurrent view deduplication and 50 sequential searches with p95 ≤300 ms. Client tests round-trip URLs and render a deliberately irregular server quote; E2E J2 follows normal search/filter/detail/quote navigation and checks accessibility.
+
+### Phase 4 — from verified guest to host
+
+The nine-step wizard saves shared-schema draft fields and resumes through `/hosting/listings/:id/edit/:step`. The final publication response includes the refreshed self-user DTO; AuthContext adopts it immediately so a verified guest gains host navigation and hosting mode without signing out. With approval enabled, the submitted listing stays private; the admin queue can return feedback or approve it. Approval, role changes and audit entries commit together. Editing pending content withdraws the submission, preventing approval of a silently changed draft.
+
+**L3.8 multipart body parsing:** photo bodies are multipart, not JSON. `middleware/upload.js` uses multer to bound a single file to 8 MiB. `photoService` passes its bytes to the exact `providers/storage/images.js` processor used for seed photographs: actual decode, size/pixel/format validation, auto-orientation, WebP variants, and EXIF/GPS removal. Storage adapters only persist these processed buffers. The local adapter supports zero-key development; Cloudinary stores the same variants; production without Cloudinary exposes a clear disabled-upload state. Seed keys are shared and cannot be deleted by a listing edit.
+
+Shared `hosting.js` computes both the publication checklist and quality recommendations. Quality weights: ≥8 photos **20**, first photo as cover **10**, description ≥300 characters **25**, ≥10 distinct amenities **15**, explicit pets/smoking/events rules **15**, positive nightly price **15**. Total **100**. The publish minimum remains five photos. Cards and wizard call this same scoring function.
+
+Calendar range mutations operate on date-only `[start,end)` nights in a transaction and reject past or booked/live-held dates. Availability reads, quotes and search consume the same reserved-night/override collections. The calendar shows booked first names only to the owner/admin. Reservation links belong to Phase 5. Deletion retains historical reserved nights. iCal uses stable listing/date UIDs and exclusive all-day ends; only a SHA-256 token hash is stored and query strings are omitted from logs. No guest name, address or instructions enter the feed.
+
+Geocoding runs only after Find on map: one server queue, normalized query cache and contact User-Agent. Manual coordinates and a draggable/clickable pin work with no provider configuration. The configurable endpoint and restrictions follow the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/): no autocomplete, at most one request per second, attribution and caching.

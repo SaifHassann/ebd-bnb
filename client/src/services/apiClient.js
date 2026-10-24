@@ -16,12 +16,14 @@ async function request(path, { method = 'GET', body, signal } = {}) {
       credentials: 'same-origin',
       headers: {
         Accept: 'application/json',
-        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...(body === undefined || body instanceof FormData
+          ? {}
+          : { 'Content-Type': 'application/json' }),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
       signal: signal
-        ? AbortSignal.any([signal, AbortSignal.timeout(10000)])
-        : AbortSignal.timeout(10000),
+        ? AbortSignal.any([signal, AbortSignal.timeout(body instanceof FormData ? 60000 : 10000)])
+        : AbortSignal.timeout(body instanceof FormData ? 60000 : 10000),
     });
   } catch (error) {
     if (signal?.aborted) throw error;

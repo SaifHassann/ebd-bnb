@@ -311,7 +311,7 @@ it('settings persist, fall back to env, update config/quotes, and never alter bo
     ...changed,
     announcement: { enabled: true, text: '' },
   }).expect(400);
-  await send('patch', '/admin/settings', { ...changed, approvalRequired: true }).expect(400);
+  await send('patch', '/admin/settings', { ...changed, approvalRequired: 'true' }).expect(400);
   expect(await AuditLog.countDocuments()).toBe(1);
   vi.spyOn(AuditLog, 'create').mockRejectedValueOnce(new Error('Audit failed'));
   await send('patch', '/admin/settings', { ...changed, fees: defaults.fees }).expect(500);

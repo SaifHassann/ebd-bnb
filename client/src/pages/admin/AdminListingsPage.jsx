@@ -1,3 +1,4 @@
+import { LISTING_STATUSES } from '@ebd/shared';
 import { useAdminRead } from '../../hooks/useAdmin.js';
 import { QueryView, Pager, useFilters, SelectFilter } from '../../components/admin/AdminTools.jsx';
 import { ListingTable } from '../../components/admin/AdminListings.jsx';
@@ -21,7 +22,7 @@ export function AdminListingsPage() {
         <SelectFilter
           name="status"
           label="Status"
-          values={['draft', 'listed', 'unlisted', 'suspended']}
+          values={LISTING_STATUSES}
           value={filters.query.status}
         />
         <Button type="submit">Apply filters</Button>

@@ -88,7 +88,11 @@ try {
       });
       if (role === 'hosting' && name === 'mobile') {
         await workspace.getByRole('link', { name: 'Create a listing' }).click();
+        await workspace.getByRole('button', { name: 'Save and continue', exact: true }).click();
+        await workspace.getByRole('button', { name: '7. Pricing', exact: true }).click();
         await workspace.getByLabel('Nightly price (USD)').fill('100');
+        await workspace.getByText('All changes saved', { exact: true }).waitFor();
+        await workspace.getByText('15/100', { exact: true }).waitFor();
         await workspace.locator('main').focus();
         await workspace.evaluate(() => window.scrollTo(0, 0));
         await workspace.screenshot({

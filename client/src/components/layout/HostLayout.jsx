@@ -1,9 +1,11 @@
+import { useAuth } from '../../context/AuthContext.jsx';
 import { Link, NavLink, Outlet } from 'react-router';
 import { AvatarMenu } from '../auth/AvatarMenu.jsx';
 import { ModeSwitch } from './ModeSwitch.jsx';
 import { Announcement } from './Announcement.jsx';
 import { Toast } from '../ui/Toast.jsx';
 export function HostLayout() {
+  const { user } = useAuth();
   return (
     <div className="host-shell">
       <a className="skip-link" href="#main-content">
@@ -15,6 +17,9 @@ export function HostLayout() {
         </Link>
         <nav aria-label="Hosting navigation">
           <NavLink to="/hosting/listings">Listings</NavLink>
+          {user?.roles.some((r) => ['host', 'admin'].includes(r)) && (
+            <NavLink to="/hosting/calendar">Calendar</NavLink>
+          )}
         </nav>
         <ModeSwitch mode="traveling" />
         <AvatarMenu />

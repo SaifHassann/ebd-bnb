@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Full hosting publication and booking arrive in later phases. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Booking arrives in Phase 5. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
 
 ## Run locally
 
@@ -66,7 +66,7 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phase 3 is complete and all cumulative gates are green; see PLANS.md for verification evidence. Phase 4 is next.
+No remote deployment has been performed. Phase 4 is complete and all cumulative gates are green; see PLANS.md for verification evidence. Phase 5 (bookings/payments/cancellations) is next.
 
 ### Role workspaces (Phase 2b)
 
@@ -79,3 +79,9 @@ Future tabs appear only when their features ship. The complete current/planned/f
 ### Guest discovery (Phase 3)
 
 Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Wishlist, reviews, booking and messaging controls join the interface only when their owning phases are complete.
+
+### Hosting (Phase 4)
+
+Any verified guest can open My listings → Create a listing, save each step, upload five photos and publish. Direct publication grants the host role and switches into hosting mode. My listings shows completeness, the shared quality score and actionable improvements; edit, preview, unlist/relist and delete are available. Host calendars support range blocks and custom prices with history preserved. The review step and per-listing calendar generate revocable secret iCal links.
+
+Admin → Settings can require publication approval. Valid submissions appear in Review queue; reasoned rejection returns an editable draft with feedback, and approval makes it public and grants hosting access. Notifications and reservation links remain assigned to later phases. Zero-key development supports local processed uploads and manual map-pin placement; production enables uploads only with Cloudinary.

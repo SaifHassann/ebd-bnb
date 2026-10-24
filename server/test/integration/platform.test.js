@@ -44,6 +44,7 @@ describe('platform and HTTP boundaries', () => {
     const response = await request(app).get('/api/config').expect(200);
     expect(response.body).toEqual({
       currency: 'USD',
+      approvalRequired: false,
       announcement: { enabled: false, text: '' },
       fees: { guestBps: 1200, hostBps: 300, taxBps: 0 },
       features: {

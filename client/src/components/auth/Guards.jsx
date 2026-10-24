@@ -41,7 +41,8 @@ export function RequireRole({ role, children }) {
   const { user } = useAuth();
   return (
     <RequireAuth>
-      {user && !user.roles.includes(role) ? (
+      {user &&
+      !(Array.isArray(role) ? role : [role]).some((allowed) => user.roles.includes(allowed)) ? (
         <Navigate to="/access-denied" replace />
       ) : (
         (children ?? <Outlet />)

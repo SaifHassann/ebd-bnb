@@ -24,6 +24,7 @@ export const announcementSchema = z.strictObject({
   text: z.string().trim().max(500),
 });
 export const publicConfigSchema = z.strictObject({
+  approvalRequired: z.boolean().default(false),
   currency: z.string().regex(/^[A-Z]{3}$/),
   fees: feeSchema,
   announcement: announcementSchema.default({ enabled: false, text: '' }),

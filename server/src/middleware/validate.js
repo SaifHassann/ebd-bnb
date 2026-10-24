@@ -6,7 +6,7 @@ export function validate(schema, source = 'body') {
     if (
       !result.success &&
       source === 'params' &&
-      result.error.issues.some((issue) => issue.path.at(-1) === 'id')
+      result.error.issues.some((issue) => String(issue.path.at(-1)).toLowerCase().endsWith('id'))
     )
       throw new AppError(400, 'INVALID_ID', 'Expected a valid ObjectId');
     if (!result.success)

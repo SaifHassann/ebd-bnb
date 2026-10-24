@@ -1,3 +1,7 @@
+import { useAuth } from '../../context/AuthContext.jsx';
+import { QualityChecklist } from '../../components/hosting/QualityChecklist.jsx';
+import { ListingPhoto } from '../../components/listings/ListingPhoto.jsx';
+import { useHostingAction } from '../../hooks/useHosting.js';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useDrafts, useDraftMutation } from '../../hooks/useDrafts.js';
@@ -9,15 +13,18 @@ import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { ErrorState } from '../../components/ui/ErrorState.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 export function ListingsPage() {
+  const { user } = useAuth();
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(null);
   const query = useDrafts(page);
   const remove = useDraftMutation('deleteDraft');
+  const unlist = useHostingAction('unlistListing');
   const { currency } = useConfig();
   const confirm = async () => {
     try {
       await remove.mutateAsync(selected._id);
       setSelected(null);
+      setPage(1);
     } catch {
       /* The dialog keeps the failure visible for retry. */
     }
@@ -34,6 +41,7 @@ export function ListingsPage() {
         </Link>
       </div>
       <p>Keep your ideas in one place. Save and return to your listing whenever you’re ready.</p>
+      {unlist.error && <p role="alert">{unlist.error.message}</p>}
       {query.isPending ? (
         <Skeleton className="boot-skeleton" />
       ) : query.isError ? (
@@ -48,6 +56,11 @@ export function ListingsPage() {
           <div className="draft-grid">
             {query.data.data.map((listing) => (
               <article className="draft-card" key={listing._id}>
+                <ListingPhoto
+                  src={listing.photos[0]?.url}
+                  widths={listing.photos[0]?.widths}
+                  alt={listing.photos[0]?.caption || listing.title || 'Your listing'}
+                />
                 <span className="status-badge">{listing.status}</span>
                 <h2>{listing.title || 'Untitled listing'}</h2>
                 <p>{listing.description || 'Add a description to tell guests about your space.'}</p>
@@ -56,13 +69,47 @@ export function ListingsPage() {
                     ? 'Nightly price not set'
                     : `${formatMoney(listing.pricePerNight, currency)} / night`}
                 </p>
+                <p>
+                  {listing.missingSteps.length
+                    ? `${listing.missingSteps.length} required steps to complete`
+                    : listing.status === 'listed'
+                      ? 'Published and complete'
+                      : 'Ready to publish'}{' '}
+                  ·{' '}
+                  {listing.ratingSummary.count
+                    ? `${listing.ratingSummary.avg.toFixed(1)} (${listing.ratingSummary.count} reviews)`
+                    : 'New · no reviews'}
+                </p>
+                {listing.reviewFeedback && (
+                  <p className="review-feedback">
+                    <strong>Review feedback:</strong> {listing.reviewFeedback}
+                  </p>
+                )}
+                <QualityChecklist listing={listing} />
                 <div className="form-actions">
                   <Link
                     className="button button-secondary"
-                    to={`/hosting/listings/${listing._id}/edit/basics`}
+                    to={`/hosting/listings/${listing._id}/edit/${listing.missingSteps[0]?.step || 'basics'}`}
                   >
                     Edit listing
                   </Link>
+                  <Link className="text-link" to={`/hosting/listings/${listing._id}/edit/review`}>
+                    {listing.status === 'unlisted' ? 'Review and relist' : 'Preview listing'}
+                  </Link>
+                  {user.roles.some((r) => ['host', 'admin'].includes(r)) && (
+                    <Link className="text-link" to={`/hosting/listings/${listing._id}/calendar`}>
+                      Calendar & iCal
+                    </Link>
+                  )}
+                  {['listed', 'pending_review'].includes(listing.status) && (
+                    <Button
+                      variant="secondary"
+                      disabled={unlist.isPending}
+                      onClick={() => unlist.mutate({ id: listing._id })}
+                    >
+                      {listing.status === 'pending_review' ? 'Withdraw submission' : 'Unlist'}
+                    </Button>
+                  )}
                   {listing.status === 'listed' && (
                     <Link className="text-link" to={`/rooms/${listing._id}`}>
                       View listing

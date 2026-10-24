@@ -4,18 +4,26 @@ import { Listing } from '../models/Listing.js';
 import { Booking } from '../models/Booking.js';
 import { PriceOverride } from '../models/PriceOverride.js';
 import { ReservedNight } from '../models/ReservedNight.js';
-import { draftListingSchema } from '@ebd/shared';
+import {
+  draftListingSchema,
+  listingQuality,
+  missingListingSteps,
+  dateInTimezone,
+} from '@ebd/shared';
 import { AppError } from '../utils/AppError.js';
 import { now } from '../utils/clock.js';
 import { offsetLocation } from '../utils/publicLocation.js';
 const trusted = mongoose.trusted;
-const privateProjection =
-  'hostId status title description propertyType roomType categories capacity amenities address neighbourhood publicLocation timezone photos.url photos.widths photos.caption photos.order pricing settings houseRules safety ratingSummary publishedAt createdAt updatedAt +location +checkInInstructions';
-function ownerDto(listing) {
+export const privateProjection =
+  'hostId status reviewFeedback title description propertyType roomType categories capacity amenities address neighbourhood publicLocation timezone photos._id photos.url photos.widths photos.caption photos.order pricing settings houseRules safety ratingSummary publishedAt createdAt updatedAt +location +checkInInstructions';
+export function ownerDto(listing) {
   return {
     _id: listing._id,
     hostId: listing.hostId,
     status: listing.status,
+    reviewFeedback: listing.reviewFeedback,
+    quality: listingQuality(listing),
+    missingSteps: missingListingSteps(listing),
     pricePerNight: listing.pricing?.pricePerNight,
     ...Object.fromEntries(
       [
@@ -42,9 +50,10 @@ function ownerDto(listing) {
         'checkInInstructions',
       ].map((key) => [key, listing[key]]),
     ),
-    photos: listing.photos.map(({ url, widths, caption, order }) => ({
+    photos: listing.photos.map(({ _id, url, widths, caption, order }) => ({
+      _id,
       url,
-      widths,
+      widths: widths instanceof Map ? Object.fromEntries(widths) : widths,
       caption,
       order,
     })),
@@ -60,7 +69,7 @@ function auditListing(listing) {
     pricing: value.pricing,
   };
 }
-function assertOwner(listing, user) {
+export function assertOwner(listing, user) {
   if (!listing) throw new AppError(404, 'LISTING_NOT_FOUND', 'Listing not found');
   if (String(listing.hostId) !== String(user._id) && !user.roles.includes('admin'))
     throw new AppError(403, 'FORBIDDEN', 'Only the owner or an admin may change this listing');
@@ -69,7 +78,11 @@ function mergeInput(listing, input, privacySecret) {
   const { pricePerNight, ...fields } = input;
   for (const [key, value] of Object.entries(fields)) {
     if (['pricing', 'settings', 'capacity', 'address', 'houseRules', 'safety'].includes(key))
-      for (const [child, entry] of Object.entries(value)) listing.set(`${key}.${child}`, entry);
+      for (const [child, entry] of Object.entries(value))
+        listing.set(
+          `${key}.${child}`,
+          key === 'pricing' && child === 'weekendPrice' && entry === null ? undefined : entry,
+        );
     else listing.set(key, value);
   }
   if (pricePerNight !== undefined) listing.set('pricing.pricePerNight', pricePerNight);
@@ -118,6 +131,14 @@ export async function updateListing(id, input, user, env) {
     assertOwner(listing, user);
     const before = auditListing(listing);
     mergeInput(listing, draftListingSchema.parse(input), env.LOCATION_PRIVACY_SECRET);
+    if (listing.status === 'pending_review') listing.status = 'draft';
+    if (listing.status === 'listed' && missingListingSteps(listing).length)
+      throw new AppError(
+        400,
+        'LISTING_INCOMPLETE',
+        'Unlist before removing required information',
+        missingListingSteps(listing),
+      );
     await listing.save({ session: transaction });
     if (user.roles.includes('admin') && String(listing.hostId) !== String(user._id))
       await recordAudit(
@@ -162,7 +183,12 @@ export async function deleteListing(id, user) {
         { deleted: true },
         transaction,
       );
-    const history = await Booking.exists({ listingId: id }).session(transaction);
+    const history =
+      (await Booking.exists({ listingId: id }).session(transaction)) ||
+      (await ReservedNight.exists({
+        listingId: id,
+        date: trusted({ $lt: dateInTimezone(now(), listing.timezone || 'UTC') }),
+      }).session(transaction));
     if (history) {
       listing.deletedAt = now();
       if (listing.status !== 'suspended') listing.status = 'unlisted';

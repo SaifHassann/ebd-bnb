@@ -1,3 +1,14 @@
+import * as hosting from '../controllers/hostingController.js';
+import { uploadPhoto } from '../middleware/upload.js';
+import {
+  photoParamsSchema,
+  photoOrderSchema,
+  hostCalendarSchema,
+  calendarEditSchema,
+  multiCalendarSchema,
+  feedQuerySchema,
+  geocodeQuerySchema,
+} from '@ebd/shared';
 import { Router } from 'express';
 import {
   quoteQuerySchema,
@@ -11,7 +22,7 @@ import {
   emptyBodySchema,
 } from '@ebd/shared';
 import { validate } from '../middleware/validate.js';
-import { auth, requireVerified } from '../middleware/auth.js';
+import { auth, requireVerified, requireRole } from '../middleware/auth.js';
 import {
   destinations,
   calendar,
@@ -25,6 +36,102 @@ import {
   ownDetail,
 } from '../controllers/listingController.js';
 export const listingRoutes = [
+  {
+    method: 'post',
+    path: '/listings/:id/photos',
+    controller: hosting.upload,
+    query: emptyQuerySchema,
+    protected: true,
+    params: listingIdParamsSchema,
+    upload: true,
+  },
+  {
+    method: 'patch',
+    path: '/listings/:id/photos',
+    controller: hosting.order,
+    query: emptyQuerySchema,
+    protected: true,
+    params: listingIdParamsSchema,
+    body: photoOrderSchema,
+  },
+  {
+    method: 'delete',
+    path: '/listings/:id/photos/:photoId',
+    controller: hosting.removePhoto,
+    query: emptyQuerySchema,
+    protected: true,
+    params: photoParamsSchema,
+    body: emptyBodySchema,
+  },
+  {
+    method: 'post',
+    path: '/listings/:id/publication',
+    controller: hosting.publish,
+    query: emptyQuerySchema,
+    protected: true,
+    params: listingIdParamsSchema,
+    body: emptyBodySchema,
+  },
+  {
+    method: 'delete',
+    path: '/listings/:id/publication',
+    controller: hosting.unlist,
+    query: emptyQuerySchema,
+    protected: true,
+    params: listingIdParamsSchema,
+    body: emptyBodySchema,
+  },
+  {
+    method: 'put',
+    path: '/listings/:id/calendar',
+    role: 'host',
+    controller: hosting.editCalendar,
+    query: emptyQuerySchema,
+    protected: true,
+    params: listingIdParamsSchema,
+    body: calendarEditSchema,
+  },
+  {
+    method: 'get',
+    path: '/hosting/listings/:id/calendar',
+    role: 'host',
+    controller: hosting.calendar,
+    query: hostCalendarSchema,
+    protected: true,
+    params: listingIdParamsSchema,
+  },
+  {
+    method: 'get',
+    path: '/hosting/calendar',
+    role: 'host',
+    controller: hosting.multiCalendar,
+    query: multiCalendarSchema,
+    protected: true,
+  },
+  {
+    method: 'post',
+    path: '/listings/:id/calendar-token',
+    controller: hosting.calendarToken,
+    query: emptyQuerySchema,
+    protected: true,
+    params: listingIdParamsSchema,
+    body: emptyBodySchema,
+  },
+  {
+    method: 'get',
+    path: '/listings/:id/calendar.ics',
+    controller: hosting.feed,
+    query: feedQuerySchema,
+    protected: false,
+    params: listingIdParamsSchema,
+  },
+  {
+    method: 'get',
+    path: '/geocode',
+    controller: hosting.geocode,
+    query: geocodeQuerySchema,
+    protected: true,
+  },
   {
     method: 'post',
     path: '/listings',
@@ -101,9 +208,11 @@ export function createListingRouter() {
     router[route.method](
       route.path,
       ...(route.protected ? [auth, requireVerified] : []),
+      ...(route.role === 'host' ? [requireRole(['host', 'admin'])] : []),
       ...(route.params ? [validate(route.params, 'params')] : []),
       validate(route.query, 'query'),
       ...(route.body ? [validate(route.body)] : []),
+      ...(route.upload ? [uploadPhoto] : []),
       route.controller,
     );
   return router;

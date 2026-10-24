@@ -14,6 +14,7 @@
   "dependencies": {
     "@ebd/shared": "*",
     "bcryptjs": "3.0.3",
+    "cloudinary": "2.11.0",
     "cookie-parser": "1.4.7",
     "dotenv": "18.0.8",
     "express": "5.3.0",
@@ -21,6 +22,7 @@
     "helmet": "8.3.0",
     "jsonwebtoken": "9.0.3",
     "mongoose": "9.11.2",
+    "multer": "2.5.0",
     "nodemailer": "10.2.1",
     "pino": "10.4.0",
     "pino-http": "11.0.0",

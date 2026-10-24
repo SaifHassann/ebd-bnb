@@ -6,3 +6,5 @@ export * from './authSchemas.js';
 export * from './listingSchemas.js';
 export * from './adminSchemas.js';
 export * from './searchSchemas.js';
+
+export * from './hosting.js';

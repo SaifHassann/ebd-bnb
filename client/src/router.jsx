@@ -1,3 +1,14 @@
+import { lazy, Suspense } from 'react';
+const CalendarPage = lazy(() =>
+  import('./pages/hosting/CalendarPage.jsx').then((m) => ({ default: m.CalendarPage })),
+);
+function HostCalendarRoute() {
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <CalendarPage />
+    </Suspense>
+  );
+}
 import { createBrowserRouter, Navigate } from 'react-router';
 import { RequireVerified, RequireRole } from './components/auth/Guards.jsx';
 import { App } from './App.jsx';
@@ -23,7 +34,21 @@ export const router = createBrowserRouter([
           Component: (await import('./pages/hosting/ListingsPage.jsx')).ListingsPage,
         }),
       },
-      ...['listings/new', 'listings/:id/edit/basics'].map((path) => ({
+      {
+        path: 'calendar',
+        element: (
+          <RequireRole role={['host', 'admin']}>
+            <HostCalendarRoute />
+          </RequireRole>
+        ),
+      },
+      {
+        path: 'listings/:id/calendar',
+        lazy: async () => ({
+          Component: (await import('./pages/hosting/CalendarPage.jsx')).CalendarPage,
+        }),
+      },
+      ...['listings/new', 'listings/:id/edit/:step'].map((path) => ({
         path,
         lazy: async () => ({
           Component: (await import('./pages/hosting/DraftEditorPage.jsx')).DraftEditorPage,
@@ -55,6 +80,12 @@ export const router = createBrowserRouter([
         path: 'listings',
         lazy: async () => ({
           Component: (await import('./pages/admin/AdminListingsPage.jsx')).AdminListingsPage,
+        }),
+      },
+      {
+        path: 'listing-reviews',
+        lazy: async () => ({
+          Component: (await import('./pages/admin/ReviewQueuePage.jsx')).ReviewQueuePage,
         }),
       },
       {

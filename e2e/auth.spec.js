@@ -111,22 +111,26 @@ test('verified guest draft CRUD works through navigation, including empty, error
   await page.getByRole('link', { name: 'My listings', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Your first space starts here' })).toBeVisible();
   await page.getByRole('link', { name: 'Create a listing' }).click();
+  await page.getByLabel('Property type', { exact: true }).selectOption('apartment');
+  await page.getByLabel('Type of place').selectOption('entire');
+  await page.getByRole('button', { name: 'Save and continue', exact: true }).click();
+  await page.getByRole('button', { name: '6. Title and description', exact: true }).click();
   await page.getByLabel('Title', { exact: true }).fill('Courtyard retreat');
   await page
     .getByLabel('Description', { exact: true })
     .fill('A quiet courtyard with room to unwind.');
-  await page.getByLabel('Property type', { exact: true }).selectOption('apartment');
-  await page.getByLabel('Type of place').selectOption('entire');
+  await page.getByRole('button', { name: 'Save and continue', exact: true }).click();
   await page.getByLabel('Nightly price (USD)').fill('85.50');
-  await page.getByRole('button', { name: 'Save draft' }).click();
+  await page.getByRole('button', { name: 'Save and exit', exact: true }).click();
   const card = page
     .getByRole('article')
     .filter({ has: page.getByRole('heading', { name: 'Courtyard retreat' }) });
   await expect(card.getByText('$85.50 / night', { exact: true })).toBeVisible();
   await card.getByRole('link', { name: 'Edit listing' }).click();
+  await page.getByRole('button', { name: '6. Title and description', exact: true }).click();
   await page.getByLabel('Title', { exact: true }).fill('Courtyard retreat updated');
   await page.getByLabel('Description', { exact: true }).fill('');
-  await page.getByRole('button', { name: 'Save changes' }).click();
+  await page.getByRole('button', { name: 'Save and exit' }).click();
   await expect(page.getByRole('heading', { name: 'Courtyard retreat updated' })).toBeVisible();
   await expect(page.getByText('Add a description to tell guests about your space.')).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -187,7 +191,7 @@ test('signup/login/draft editor accessibility and bad-link states', async ({ pag
   }
   await login(page, 'host@ebdbnb.test', 'Cedar!Home602');
   await page.goto('/hosting/listings/new');
-  await expect(page.getByRole('button', { name: 'Save draft' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save and continue' })).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.filter((item) => ['serious', 'critical'].includes(item.impact))).toEqual([]);
   await page.screenshot({ path: 'docs/screenshots/draft-editor-desktop.png', fullPage: true });

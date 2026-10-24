@@ -1,4 +1,4 @@
-export const LISTING_STATUSES = ['draft', 'listed', 'unlisted', 'suspended'];
+export const LISTING_STATUSES = ['draft', 'pending_review', 'listed', 'unlisted', 'suspended'];
 export const BOOKING_STATUSES = [
   'requested',
   'pending_payment',

@@ -90,6 +90,8 @@ const listingSchema = new Schema(
       categories: { type: Map, of: Number },
     },
     publishedAt: Date,
+    reviewFeedback: String,
+    calendarTokenHash: { type: String, select: false },
     suspendedReason: { type: String, select: false },
     priorStatus: { type: String, enum: LISTING_STATUSES },
     deletedAt: Date,

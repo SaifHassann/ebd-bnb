@@ -41,6 +41,7 @@ const schema = z.object({
   EMAIL_FROM: optionalText,
   GOOGLE_CLIENT_ID: optionalText,
   GEOCODER_USER_AGENT: optionalText,
+  GEOCODER_URL: z.url().default('https://nominatim.openstreetmap.org/search'),
 });
 
 export function parseEnv(source, { warn = console.warn } = {}) {

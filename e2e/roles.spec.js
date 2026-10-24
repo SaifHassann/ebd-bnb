@@ -15,6 +15,7 @@ const adminPages = [
   '/admin/users',
   '/admin/users/000000000000000000000001',
   '/admin/listings',
+  '/admin/listing-reviews',
   '/admin/audit',
   '/admin/settings',
 ];
@@ -77,9 +78,9 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
           : 'Main navigation';
     const expected =
       identity === 'admin'
-        ? ['Users', 'Listings', 'Audit log', 'Settings']
+        ? ['Users', 'Listings', 'Review queue', 'Audit log', 'Settings']
         : identity === 'host'
-          ? ['Listings']
+          ? ['Listings', 'Calendar']
           : ['Explore', 'Profile'];
     await expect(
       page.getByRole('navigation', { name: label, exact: true }).locator('a,button'),
@@ -129,6 +130,33 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
         await expect(page).toHaveURL('/access-denied');
       else await expect(page.getByRole('navigation', { name: 'Hosting navigation' })).toBeVisible();
     }
+    await page.goto('/hosting/calendar');
+    if (['host', 'admin'].includes(identity))
+      await expect(page.getByRole('heading', { name: 'Host calendar', exact: true })).toBeVisible();
+    else
+      await expect(page).toHaveURL(
+        identity === 'visitor'
+          ? /\/login\?redirect=/
+          : identity === 'unverified'
+            ? '/verify-required'
+            : '/access-denied',
+      );
+    expect(
+      (await page.request.get('/api/hosting/calendar?start=2028-06-01&end=2028-07-01')).status(),
+    ).toBe(['host', 'admin'].includes(identity) ? 200 : identity === 'visitor' ? 401 : 403);
+    await page.goto(`/hosting/listings/${foreignListing}/calendar`);
+    if (['host', 'admin'].includes(identity))
+      await expect(
+        page.getByRole('heading', { name: 'Listing calendar', exact: true }),
+      ).toBeVisible();
+    else
+      await expect(page).toHaveURL(
+        identity === 'visitor'
+          ? /\/login\?redirect=/
+          : identity === 'unverified'
+            ? '/verify-required'
+            : '/access-denied',
+      );
     if (['visitor', 'unverified'].includes(identity)) {
       for (const [method, path] of [
         ['get', '/api/hosting/listings'],

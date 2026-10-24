@@ -51,6 +51,14 @@ function SettingsForm({ settings }) {
           />
         ))}
       </div>
+      <h2>Listing approval</h2>
+      <label className="checkbox-label">
+        <input type="checkbox" {...register('approvalRequired')} />
+        Require admin approval before publication
+      </label>
+      <p>
+        New publication requests enter the review queue. Existing published listings stay visible.
+      </p>
       <h2>Announcement</h2>
       <label className="checkbox-label">
         <input type="checkbox" {...register('announcement.enabled')} />

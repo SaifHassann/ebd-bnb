@@ -30,7 +30,11 @@ export const sessionParamsSchema = z.strictObject({
 });
 export const noteSchema = z.strictObject({ text: z.string().trim().min(1).max(2000) });
 export const settingsSchema = reasonBodySchema
-  .extend({ fees: feeSchema, announcement: announcementSchema })
+  .extend({
+    fees: feeSchema,
+    announcement: announcementSchema,
+    approvalRequired: z.boolean().optional(),
+  })
   .refine(({ announcement }) => !announcement.enabled || announcement.text.length > 0, {
     path: ['announcement', 'text'],
     message: 'Enter an announcement before enabling it',
