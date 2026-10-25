@@ -39,16 +39,26 @@ export async function unlist(req, res) {
 }
 export async function calendar(req, res) {
   res.json(
-    await calendars.hostCalendar(req.validated.params.id, req.validated.query, req.auth.user),
+    await calendars.hostCalendar(
+      req.validated.params.id,
+      req.validated.query,
+      req.auth.user,
+      req.app.locals,
+    ),
   );
 }
 export async function editCalendar(req, res) {
   res.json(
-    await calendars.editCalendar(req.validated.params.id, req.validated.body, req.auth.user),
+    await calendars.editCalendar(
+      req.validated.params.id,
+      req.validated.body,
+      req.auth.user,
+      req.app.locals,
+    ),
   );
 }
 export async function multiCalendar(req, res) {
-  res.json(await calendars.multiCalendar(req.validated.query, req.auth.user));
+  res.json(await calendars.multiCalendar(req.validated.query, req.auth.user, req.app.locals));
 }
 export async function calendarToken(req, res) {
   res

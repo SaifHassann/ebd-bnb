@@ -5,6 +5,35 @@ import { useAdminRead, useAdminWrite } from '../../hooks/useAdmin.js';
 import { QueryView, Pager, AdminAction, timestamp } from '../../components/admin/AdminTools.jsx';
 import { UserListings } from '../../components/admin/AdminListings.jsx';
 import { Button } from '../../components/ui/Button.jsx';
+import { statusLabel } from '../../components/booking/BookingUi.jsx';
+function UserBookings({ id, role }) {
+  const [page, setPage] = useState(1),
+    query = useAdminRead(`/users/${id}/bookings`, { role, page });
+  return (
+    <section className="admin-panel">
+      <h2>Bookings as {role}</h2>
+      <QueryView query={query} empty={`No bookings as ${role}.`}>
+        {(result) => (
+          <>
+            <ul className="admin-notes">
+              {result.data.map((b) => (
+                <li key={b._id}>
+                  <Link to={`/trips/${b._id}`}>
+                    {b.code} · {b.bookedTerms.title}
+                  </Link>
+                  <p>
+                    {b.checkIn} → {b.checkOut} · {statusLabel(b.status)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <Pager result={result} onPage={setPage} />
+          </>
+        )}
+      </QueryView>
+    </section>
+  );
+}
 function Sessions({ id }) {
   const [page, setPage] = useState(1);
   const query = useAdminRead(`/users/${id}/sessions`, { page });
@@ -193,6 +222,8 @@ export function UserPage() {
             </section>
             <Sessions key={`sessions-${id}`} id={id} />
             <UserListings key={`listings-${id}`} userId={id} />
+            <UserBookings key={`guest-bookings-${id}`} id={id} role="guest" />
+            <UserBookings key={`host-bookings-${id}`} id={id} role="host" />
             <Notes key={`notes-${id}`} id={id} />
           </>
         )}

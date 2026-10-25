@@ -16,7 +16,7 @@ export async function refresh(req, res) {
   signedIn(req, res, await refreshSession(req.cookies.ebd_rt, req.app.locals));
 }
 export async function logout(req, res) {
-  await logoutSession(req.auth.familyId);
+  await logoutSession(req.auth.familyId, req.app.locals);
   clearSessionCookies(res, req.app.locals.env);
   res.status(204).end();
 }

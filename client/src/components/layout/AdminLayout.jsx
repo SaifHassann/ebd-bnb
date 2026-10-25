@@ -3,6 +3,7 @@ import { AvatarMenu } from '../auth/AvatarMenu.jsx';
 import { ModeSwitch } from './ModeSwitch.jsx';
 import { Announcement } from './Announcement.jsx';
 import { Toast } from '../ui/Toast.jsx';
+import { NotificationBell } from '../booking/NotificationBell.jsx';
 export function AdminLayout() {
   return (
     <div className="admin-shell">
@@ -32,6 +33,7 @@ export function AdminLayout() {
       <div className="admin-workspace">
         <header className="admin-topbar">
           <span>Administration console</span>
+          <NotificationBell />
           <AvatarMenu />
         </header>
         <Announcement />

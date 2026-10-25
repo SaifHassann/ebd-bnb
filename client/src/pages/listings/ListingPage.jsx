@@ -8,6 +8,7 @@ import { tripParams, label } from '../../lib/search.js';
 import { Amenities } from '../../components/listings/Amenities.jsx';
 import { AvailabilityCalendar } from '../../components/listings/AvailabilityCalendar.jsx';
 import { QuoteWidget } from '../../components/listings/QuoteWidget.jsx';
+import { ReportButton } from '../../components/booking/ReportDialog.jsx';
 import { ErrorState } from '../../components/ui/ErrorState.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
@@ -30,19 +31,25 @@ export function ListingPage() {
   const query = useListing(id);
   const { currency } = useConfig();
   const [params, setParams] = useSearchParams();
-  const trip = {
+  const urlTrip = {
     adults: '1',
     children: '0',
     infants: '0',
     pets: '0',
     ...Object.fromEntries(tripParams(Object.fromEntries(params))),
   };
+  const search = params.toString();
+  const [tripState, setTripState] = useState({ search, values: urlTrip });
+  // Local edits are immediate; external URL navigation restores its own trip before rendering.
+  if (tripState.search !== search) setTripState({ search, values: urlTrip });
+  const trip = tripState.search === search ? tripState.values : urlTrip;
   const [gallery, setGallery] = useState(false);
   const [photo, setPhoto] = useState(0);
   const [amenities, setAmenities] = useState(false);
   const listing = query.data;
   function updateTrip(next) {
-    setParams(tripParams(next), { replace: true });
+    setTripState((current) => ({ ...current, values: next }));
+    setParams(tripParams(next), { replace: true, flushSync: true });
   }
   async function share() {
     try {
@@ -242,6 +249,7 @@ export function ListingPage() {
               </div>
             </div>
             <QuoteWidget listing={listing} trip={trip} onChange={updateTrip} />
+            <ReportButton title="Report listing" targetType="listing" targetId={listing._id} />
           </div>
         </>
       )}

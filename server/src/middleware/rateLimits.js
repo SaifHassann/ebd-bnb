@@ -27,11 +27,12 @@ class ClockStore {
     this.entries.delete(key);
   }
 }
-export function authRateLimit(limit, windowMs) {
+export function authRateLimit(limit, windowMs, keyGenerator) {
   return rateLimit({
     limit,
     windowMs,
     store: new ClockStore(),
+    ...(keyGenerator ? { keyGenerator } : {}),
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     handler(req, res) {

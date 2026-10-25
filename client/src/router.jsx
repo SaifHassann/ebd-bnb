@@ -10,7 +10,7 @@ function HostCalendarRoute() {
   );
 }
 import { createBrowserRouter, Navigate } from 'react-router';
-import { RequireVerified, RequireRole } from './components/auth/Guards.jsx';
+import { RequireVerified, RequireRole, RequireAuth } from './components/auth/Guards.jsx';
 import { App } from './App.jsx';
 import { HostLayout } from './components/layout/HostLayout.jsx';
 import { AdminLayout } from './components/layout/AdminLayout.jsx';
@@ -28,6 +28,24 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Navigate to="listings" replace /> },
+      {
+        path: 'reservations',
+        element: <RequireRole role="host" />,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component: (await import('./pages/hosting/ReservationsPage.jsx')).ReservationsPage,
+            }),
+          },
+        ],
+      },
+      {
+        path: 'listings/:id/guidebook',
+        lazy: async () => ({
+          Component: (await import('./pages/hosting/GuidebookPage.jsx')).GuidebookPage,
+        }),
+      },
       {
         path: 'listings',
         lazy: async () => ({
@@ -105,6 +123,52 @@ export const router = createBrowserRouter([
     path: '/',
     Component: App,
     children: [
+      {
+        element: <RequireVerified />,
+        children: [
+          {
+            path: 'book/:listingId',
+            lazy: async () => ({
+              Component: (await import('./pages/booking/CheckoutPage.jsx')).CheckoutPage,
+            }),
+          },
+        ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          {
+            path: 'trips',
+            lazy: async () => ({
+              Component: (await import('./pages/booking/TripsPage.jsx')).TripsPage,
+            }),
+          },
+          {
+            path: 'trips/:id',
+            lazy: async () => ({
+              Component: (await import('./pages/booking/TripPage.jsx')).TripPage,
+            }),
+          },
+          {
+            path: 'trips/:id/receipt',
+            lazy: async () => ({
+              Component: (await import('./pages/booking/ReceiptPage.jsx')).ReceiptPage,
+            }),
+          },
+          {
+            path: 'account/payments',
+            lazy: async () => ({
+              Component: (await import('./pages/booking/PaymentsPage.jsx')).PaymentsPage,
+            }),
+          },
+          {
+            path: 'notifications',
+            lazy: async () => ({
+              Component: (await import('./pages/booking/NotificationsPage.jsx')).NotificationsPage,
+            }),
+          },
+        ],
+      },
       {
         index: true,
         lazy: async () => ({ Component: (await import('./pages/home/HomePage.jsx')).HomePage }),

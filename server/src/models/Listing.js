@@ -95,6 +95,14 @@ const listingSchema = new Schema(
     suspendedReason: { type: String, select: false },
     priorStatus: { type: String, enum: LISTING_STATUSES },
     deletedAt: Date,
+    reservationRevision: { type: Number, default: 0 },
+    guidebook: {
+      type: new Schema(
+        { wifiName: String, wifiPassword: String, houseManual: String, recommendations: String },
+        { _id: false },
+      ),
+      select: false,
+    },
   },
   modelOptions,
 );

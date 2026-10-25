@@ -3371,6 +3371,1514 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Phase 5 bookings and experience",
+      "item": [
+        {
+          "name": "Sign in guest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create an instant hold; ignore client total",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"listingId\": \"0000000000000000000003e9\", \"checkIn\": \"{{bookingStart}}\", \"checkOut\": \"{{bookingEnd}}\", \"adults\": 2, \"total\": 1, \"messageToHost\": \"Looking forward to a quiet weekend.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-booking-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = n => new Date(Date.now()+n*86400000).toISOString().slice(0,10);",
+                  "pm.collectionVariables.set('bookingStart',day(100)); pm.collectionVariables.set('bookingEnd',day(103));",
+                  "pm.collectionVariables.set('requestStart',day(110)); pm.collectionVariables.set('requestEnd',day(113));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const b=pm.response.json(); pm.collectionVariables.set('bookingId',b._id); pm.collectionVariables.set('bookingTotal',b.priceSnapshot.total);",
+                  "pm.test('server prices and held state',()=>{pm.expect(b.priceSnapshot.total).above(1);pm.expect(b.status).eql('pending_payment');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retry the same booking key",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"listingId\": \"0000000000000000000003e9\", \"checkIn\": \"{{bookingStart}}\", \"checkOut\": \"{{bookingEnd}}\", \"adults\": 2, \"total\": 1, \"messageToHost\": \"Looking forward to a quiet weekend.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-booking-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('same booking',()=>pm.expect(pm.response.json()._id).eql(pm.collectionVariables.get('bookingId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Conflicting idempotency reuse",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"listingId\": \"0000000000000000000003e9\", \"checkIn\": \"{{bookingStart}}\", \"checkOut\": \"{{bookingEnd}}\", \"adults\": 1, \"total\": 1, \"messageToHost\": \"Looking forward to a quiet weekend.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-booking-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409', () => pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read held booking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Receipt requires payment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/receipt"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409', () => pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Initiate simulated payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/payment",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-payment-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('paymentId',pm.response.json().paymentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retry payment initiation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/payment",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-payment-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an undocumented card",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/simulated/{{paymentId}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cardNumber\": \"5555555555554444\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Documented decline",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/simulated/{{paymentId}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cardNumber\": \"4000000000000002\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 402', () => pm.response.to.have.status(402));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Documented insufficient funds",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/simulated/{{paymentId}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cardNumber\": \"4000000000009995\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 402', () => pm.response.to.have.status(402));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pay and confirm",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/simulated/{{paymentId}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cardNumber\": \"4242424242424242\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('confirmed',()=>pm.expect(pm.response.json().status).eql('confirmed'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Receipt after payment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/receipt"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preview a refund",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancellation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('refundVersion',pm.response.json().version); pm.test('full refund',()=>pm.expect(pm.response.json().amount).eql(Number(pm.collectionVariables.get('bookingTotal'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel with reviewed preview",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancellation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"version\": \"{{refundVersion}}\", \"reason\": \"Our travel plans changed.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('refunded and cancelled',()=>{const b=pm.response.json();pm.expect(b.status).eql('cancelled_by_guest');pm.expect(b.refunds[0].status).eql('succeeded');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancellation is guarded",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancellation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"version\": \"{{refundVersion}}\", \"reason\": \"Our travel plans changed.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409', () => pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest payment history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments?limit=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancelled trips",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings?tab=cancelled"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Notification list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications?limit=10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('notificationId',pm.response.json().data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unread notification count",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications/unread-count"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark a notification read",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications/read",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ids\": [\"{{notificationId}}\"]}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark all read",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications/read",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"all\": true}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit booking support",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"targetType\": \"listing\", \"targetId\": \"0000000000000000000003e9\", \"bookingId\": \"{{bookingId}}\", \"reason\": \"other\", \"details\": \"Please help review our travel arrangements.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create a request without held nights",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"listingId\": \"0000000000000000000003eb\", \"checkIn\": \"{{requestStart}}\", \"checkOut\": \"{{requestEnd}}\", \"adults\": 2, \"messageToHost\": \"We hope to enjoy a quiet oasis weekend.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-request-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('requestId',pm.response.json()._id); pm.test('requested',()=>pm.expect(pm.response.json().status).eql('requested'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request conversation context",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('conversationId',pm.response.json().conversationId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest cannot review own request card",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}/guest-reviews"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest cannot list host reservations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings?role=host&tab=pending"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in host",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"host@ebdbnb.test\", \"password\": \"Cedar!Home602\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pending host reservations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings?role=host&tab=pending"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Published guest reviews for request",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}/guest-reviews"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read request messages",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages?limit=5"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Message before decision; contact masked",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"Welcome! Contact me at host@example.com.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('messageId',pm.response.json()._id); pm.test('masked',()=>pm.expect(pm.response.json().body).include('[hidden until booking is confirmed]'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read private guidebook",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/listings/0000000000000000000003e9/guidebook"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit guidebook",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/guidebook",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"wifiName\": \"Nile Guests\", \"wifiPassword\": \"DemoOnly602\", \"houseManual\": \"Please keep the hallway quiet after ten.\", \"recommendations\": \"Visit the local bakery in the morning.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Accept request atomically",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}/decision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"decision\": \"accept\", \"message\": \"Happy to welcome you.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Accept cannot be repeated",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}/decision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"decision\": \"accept\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409', () => pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in guest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Report an authorized message",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"targetType\": \"message\", \"targetId\": \"{{messageId}}\", \"bookingId\": \"{{requestId}}\", \"reason\": \"other\", \"details\": \"Please review this reservation message.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pay accepted request initiation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}/payment",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-payment-002"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('requestPaymentId',pm.response.json().paymentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm accepted request payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/simulated/{{requestPaymentId}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cardNumber\": \"4242424242424242\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest cannot edit guidebook",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/guidebook",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"wifiName\": \"Forbidden\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in host",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"host@ebdbnb.test\", \"password\": \"Cedar!Home602\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host full refund preview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}/cancellation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('hostRefundVersion',pm.response.json().version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host cancels with a reason",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{requestId}}/cancellation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"version\": \"{{hostRefundVersion}}\", \"reason\": \"Urgent maintenance at the property.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in guest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create request to withdraw",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"listingId\": \"0000000000000000000003eb\", \"checkIn\": \"{{requestStart}}\", \"checkOut\": \"{{requestEnd}}\", \"adults\": 2, \"messageToHost\": \"We hope to enjoy a quiet oasis weekend.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "postman-request-002"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('withdrawId',pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Withdraw pending request",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{withdrawId}}/withdrawal",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid booking id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/not-an-id"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing booking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/ffffffffffffffffffffffff"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Webhook unavailable in simulated mode",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/webhook",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest cannot read admin booking sections",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users/000000000000000000000001/bookings?role=guest"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in admin for booking sections",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@ebdbnb.test\", \"password\": \"Atlas!Desk602\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin guest booking section",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users/000000000000000000000001/bookings?role=guest&page=1&limit=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin host booking section",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users/000000000000000000000002/bookings?role=host&page=1&limit=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout before public authorization check",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Payments require authentication",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Support requires authentication",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"targetType\": \"listing\", \"targetId\": \"0000000000000000000003e9\", \"reason\": \"other\", \"details\": \"Please review these listing details.\"}"
+            },
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Keep cumulative role switches within the real login limit (10 requests/minute).",
+          "if (pm.request.method === 'POST' && pm.request.url.toString().endsWith('/api/auth/login')) {",
+          "  const attempts = JSON.parse(pm.collectionVariables.get('_loginAttempts') || '[]').filter(at => Date.now() - at < 60000);",
+          "  const delay = attempts.length >= 10 ? Math.min(60000, 60050 - (Date.now() - attempts[0])) : 0;",
+          "  setTimeout(() => {",
+          "    pm.collectionVariables.set('_loginAttempts', JSON.stringify([...attempts.filter(at => Date.now() - at < 60000), Date.now()]));",
+          "  }, delay);",
+          "}"
+        ]
+      }
     }
   ]
 }

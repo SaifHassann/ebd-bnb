@@ -16,6 +16,7 @@ export function errorHandler(error, req, res, _next) {
     code: expected ? error.code : 'INTERNAL_ERROR',
   };
   if (expected && error.details) body.details = error.details;
+  if (expected && error.code === 'REFUND_PREVIEW_CHANGED') body.preview = error.preview;
   if (expected && error.retryAfter !== undefined) {
     body.retryAfter = error.retryAfter;
     res.set('Retry-After', String(error.retryAfter));

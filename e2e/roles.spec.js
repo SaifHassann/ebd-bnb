@@ -55,6 +55,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
   test(`ROLE-1/2 ${identity}: exact navigation, menu and every restricted page`, async ({
     page,
   }) => {
+    test.setTimeout(90000);
     const credentials = {
       unverified: [pendingEmail, password],
       verified: [verifiedEmail, password],
@@ -80,8 +81,10 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       identity === 'admin'
         ? ['Users', 'Listings', 'Review queue', 'Audit log', 'Settings']
         : identity === 'host'
-          ? ['Listings', 'Calendar']
-          : ['Explore', 'Profile'];
+          ? ['Listings', 'Reservations', 'Calendar']
+          : identity === 'visitor'
+            ? ['Explore', 'Profile']
+            : ['Explore', 'Trips', 'Profile'];
     await expect(
       page.getByRole('navigation', { name: label, exact: true }).locator('a,button'),
     ).toHaveText(expected);
@@ -96,10 +99,16 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       identity === 'visitor'
         ? ['Log in', 'Sign up', 'Development mailbox']
         : identity === 'unverified'
-          ? ['Development mailbox']
+          ? ['Payments & receipts', 'Notifications', 'Development mailbox']
           : identity === 'admin'
-            ? ['My listings', 'Admin console', 'Development mailbox']
-            : ['My listings', 'Development mailbox'];
+            ? [
+                'Payments & receipts',
+                'Notifications',
+                'My listings',
+                'Admin console',
+                'Development mailbox',
+              ]
+            : ['Payments & receipts', 'Notifications', 'My listings', 'Development mailbox'];
     await expect(dialog.getByRole('link')).toHaveText(links);
     await page.keyboard.press('Escape');
     for (const route of adminPages) {
@@ -173,6 +182,63 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
         ).toBe(identity === 'visitor' ? 401 : 403);
     }
     await page.goto('/s?q=Berlin');
+    for (const route of ['/trips', '/account/payments', '/notifications']) {
+      await page.goto(route);
+      if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
+      else await expect(page).toHaveURL(route);
+    }
+    for (const route of [
+      '/hosting/reservations',
+      `/hosting/listings/${foreignListing}/guidebook`,
+    ]) {
+      await page.goto(route);
+      const allowed = identity === 'host' || (identity === 'admin' && route.includes('guidebook'));
+      if (allowed)
+        await expect(
+          page.getByRole('heading', {
+            name: route.includes('guidebook') ? 'Guest guidebook' : 'Reservations',
+            exact: true,
+          }),
+        ).toBeVisible();
+      else
+        await expect(page).toHaveURL(
+          identity === 'visitor'
+            ? /\/login\?redirect=/
+            : identity === 'unverified'
+              ? '/verify-required'
+              : '/access-denied',
+        );
+    }
+    for (const route of [
+      '/trips/000000000000000000011171',
+      '/trips/000000000000000000011171/receipt',
+    ]) {
+      await page.goto(route);
+      if (['host', 'admin'].includes(identity)) await expect(page.locator('main h1')).toBeVisible();
+      else
+        await expect(page).toHaveURL(
+          identity === 'visitor' ? /\/login\?redirect=/ : '/access-denied',
+        );
+    }
+    await page.goto(`/book/${foreignListing}`);
+    if (['visitor', 'unverified'].includes(identity))
+      await expect(page).toHaveURL(
+        identity === 'visitor' ? /\/login\?redirect=/ : '/verify-required',
+      );
+    else
+      await expect(
+        page.getByRole('heading', { name: 'Review your trip', exact: true }),
+      ).toBeVisible();
+    expect((await page.request.get('/api/bookings?role=host')).status()).toBe(
+      identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403,
+    );
+    expect((await page.request.get('/api/bookings/000000000000000000011171')).status()).toBe(
+      ['host', 'admin'].includes(identity) ? 200 : identity === 'visitor' ? 401 : 403,
+    );
+    expect(
+      (await page.request.get(`/api/hosting/listings/${foreignListing}/guidebook`)).status(),
+    ).toBe(['host', 'admin'].includes(identity) ? 200 : identity === 'visitor' ? 401 : 403);
+    await page.goto('/s?q=Berlin');
     await expect(page.getByRole('status').filter({ hasText: '8 places' })).toBeVisible();
     expect((await page.request.get('/api/listings/destinations?q=ber')).status()).toBe(200);
     if (identity === 'verified')
@@ -219,7 +285,7 @@ test('ROLE-1 mode persists per user and verified guests with drafts have a hosti
   await page.goto('/');
   await page.setViewportSize({ width: 390, height: 844 });
   const mobile = page.getByRole('navigation', { name: 'Mobile navigation' });
-  await expect(mobile.locator('a,button')).toHaveText(['Explore', 'Profile']);
+  await expect(mobile.locator('a,button')).toHaveText(['Explore', 'Trips', 'Profile']);
   await mobile.getByRole('button', { name: 'Profile' }).click();
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();

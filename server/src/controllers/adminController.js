@@ -16,6 +16,7 @@ export async function status(req, res) {
         req.validated.params.id,
         req.validated.body,
         req.auth.user,
+        req.app.locals,
       ),
     );
 }
@@ -23,7 +24,13 @@ export async function sessions(req, res) {
   res.status(200).json(await read.listAdminSessions(req.validated.params.id, req.validated.query));
 }
 export async function signOutAll(req, res) {
-  await userActions.forceSignOut(req.validated.params.id, null, req.validated.body, req.auth.user);
+  await userActions.forceSignOut(
+    req.validated.params.id,
+    null,
+    req.validated.body,
+    req.auth.user,
+    req.app.locals,
+  );
   res.status(204).end();
 }
 export async function signOutDevice(req, res) {
@@ -32,6 +39,7 @@ export async function signOutDevice(req, res) {
     req.validated.params.sessionId,
     req.validated.body,
     req.auth.user,
+    req.app.locals,
   );
   res.status(204).end();
 }

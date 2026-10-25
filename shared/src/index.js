@@ -8,3 +8,4 @@ export * from './adminSchemas.js';
 export * from './searchSchemas.js';
 
 export * from './hosting.js';
+export * from './bookingSchemas.js';

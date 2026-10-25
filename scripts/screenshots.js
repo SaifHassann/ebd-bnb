@@ -1,4 +1,4 @@
-import { addDays } from '../shared/src/dates.js';
+import { addDays, dateInTimezone } from '../shared/src/dates.js';
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:net';
 import { smoke } from './smoke.js';
@@ -17,6 +17,22 @@ const port = probe.address().port;
 await new Promise((resolve, reject) => probe.close((error) => (error ? reject(error) : resolve())));
 const server = await startLocalServer({ production: true, port });
 let browser;
+async function capture(page, name, dialog = false) {
+  await page.evaluate(() => document.fonts.ready);
+  await waitForPhotos(page);
+  if (!dialog) {
+    await page.locator('main').focus();
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
+  await page.screenshot({ path: `${directory}${name}.png`, fullPage: !dialog });
+}
+async function signIn(page, baseUrl, email, password, destination) {
+  await page.goto(`${baseUrl}/login`);
+  await page.getByLabel('Email', { exact: true }).fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await page.waitForURL(`${baseUrl}${destination}`);
+}
 async function waitForPhotos(page) {
   await page.evaluate(() => {
     for (const image of document.images) image.loading = 'eager';
@@ -65,6 +81,30 @@ try {
       await page.screenshot({ path: `${directory}not-found.png`, fullPage: true });
     }
     await page.close();
+    const guest = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+    await signIn(guest, server.url, 'guest@ebdbnb.test', 'Nile!Stay602', '/');
+    const today = dateInTimezone(new Date(), 'Africa/Cairo');
+    const offset = name === 'desktop' ? 120 : 130;
+    await guest.goto(
+      `${server.url}/book/0000000000000000000003e9?checkIn=${addDays(today, offset)}&checkOut=${addDays(today, offset + 3)}&adults=2`,
+    );
+    await guest.getByRole('button', { name: 'Continue to payment', exact: true }).click();
+    await guest.getByText('TEST MODE', { exact: true }).waitFor();
+    await capture(guest, `checkout-test-mode-${name}`);
+    await guest.goto(`${server.url}/trips/000000000000000000011171`);
+    await guest.getByRole('heading', { name: 'Check-in & guidebook', exact: true }).waitFor();
+    await guest.locator('.guidebook .leaflet-container').waitFor();
+    await capture(guest, `trip-${name}`);
+    await guest.getByRole('button', { name: 'Cancel reservation', exact: true }).click();
+    await guest.getByRole('dialog').getByText('Total refund', { exact: true }).waitFor();
+    await guest.getByLabel('Cancellation reason').fill('Our travel dates have changed.');
+    await capture(guest, `cancellation-preview-${name}`, true);
+    await guest.keyboard.press('Escape');
+    await guest.goto(`${server.url}/trips/000000000000000000011174/receipt`);
+    await guest.getByText('PAYMENT RECEIPT', { exact: true }).waitFor();
+    await guest.locator('.receipt-net').waitFor();
+    await capture(guest, `receipt-${name}`);
+    await guest.close();
     for (const [role, email, password, destination] of [
       ['hosting', 'host@ebdbnb.test', 'Cedar!Home602', '/hosting/listings'],
       ['admin', 'admin@ebdbnb.test', 'Atlas!Desk602', '/admin/users'],
@@ -86,6 +126,14 @@ try {
         path: `${directory}${role === 'admin' ? 'admin-users' : 'hosting-listings'}-${name}.png`,
         fullPage: true,
       });
+      if (role === 'hosting') {
+        await workspace.goto(`${server.url}/hosting/reservations?booking=000000000000000000011175`);
+        await workspace.getByRole('heading', { name: 'Meet Nour Adel', exact: true }).waitFor();
+        await workspace.getByRole('button', { name: 'Accept request', exact: true }).waitFor();
+        await capture(workspace, `host-reservations-pending-${name}`);
+        await workspace.goto(`${server.url}/hosting/listings`);
+        await workspace.getByRole('heading', { name: 'My listings', exact: true }).waitFor();
+      }
       if (role === 'hosting' && name === 'mobile') {
         await workspace.getByRole('link', { name: 'Create a listing' }).click();
         await workspace.getByRole('button', { name: 'Save and continue', exact: true }).click();
@@ -116,7 +164,9 @@ try {
       await workspace.close();
     }
   }
-  console.log('Captured public, hosting and admin screenshots in desktop/mobile layouts');
+  console.log(
+    'Captured public, checkout, trips, cancellation, receipts, hosting and admin screenshots in desktop/mobile layouts',
+  );
 } finally {
   await browser?.close();
   await server.stop();

@@ -6,6 +6,11 @@ import { Session } from '../models/Session.js';
 import { AuthToken } from '../models/AuthToken.js';
 import { DevEmail } from '../models/DevEmail.js';
 import { Booking } from '../models/Booking.js';
+import { LedgerEntry } from '../models/LedgerEntry.js';
+import { Review } from '../models/Review.js';
+import { Report } from '../models/Report.js';
+import { ProcessedWebhookEvent } from '../models/ProcessedWebhookEvent.js';
+import { Conversation, Message, Notification } from '../models/BookingCommunication.js';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { User } from '../models/User.js';
@@ -16,8 +21,9 @@ import { buildFixtures, demoAccounts } from '../../seed/fixtures.js';
 import { promoteAdmin } from './adminService.js';
 import { now } from '../utils/clock.js';
 import { prepareSeedPhotos, listingPhotos } from '../../seed/photos.js';
+import { seedBookings } from './seedBookingService.js';
 
-export async function seedDatabase({ privacySecret }) {
+export async function seedDatabase({ privacySecret, currency, fees }) {
   const fixtures = buildFixtures(now(), privacySecret);
   const photos = await prepareSeedPhotos();
   fixtures.listings.forEach((listing, index) => {
@@ -37,9 +43,16 @@ export async function seedDatabase({ privacySecret }) {
     AuthToken,
     DevEmail,
     Booking,
+    LedgerEntry,
+    Review,
+    Report,
+    ProcessedWebhookEvent,
     AuditLog,
     AdminNote,
     PlatformSettings,
+    Conversation,
+    Message,
+    Notification,
   ])
     await Model.createIndexes();
   for (const user of fixtures.users)
@@ -49,6 +62,7 @@ export async function seedDatabase({ privacySecret }) {
   await Listing.insertMany(fixtures.listings);
   await PriceOverride.insertMany(fixtures.overrides);
   await ReservedNight.insertMany(fixtures.reservedNights);
+  await seedBookings({ currency, fees });
   return { users: fixtures.users.length, listings: fixtures.listings.length };
 }
 

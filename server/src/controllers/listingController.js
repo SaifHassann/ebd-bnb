@@ -1,7 +1,9 @@
 import * as writes from '../services/listingWriteService.js';
 import * as listings from '../services/listingService.js';
 export async function list(req, res) {
-  res.status(200).json(await listings.listListings(req.validated.query, req.app.locals.env));
+  res
+    .status(200)
+    .json(await listings.listListings(req.validated.query, req.app.locals.env, req.app.locals));
 }
 export async function detail(req, res) {
   const { listing, visitor } = await listings.viewedListing(
@@ -49,10 +51,17 @@ export async function destinations(req, res) {
   res.json(await listings.listingDestinations(req.validated.query));
 }
 export async function calendar(req, res) {
-  res.json(await listings.listingCalendar(req.validated.params.id, req.validated.query));
+  res.json(
+    await listings.listingCalendar(req.validated.params.id, req.validated.query, req.app.locals),
+  );
 }
 export async function quote(req, res) {
   res.json(
-    await listings.listingQuote(req.validated.params.id, req.validated.query, req.app.locals.env),
+    await listings.listingQuote(
+      req.validated.params.id,
+      req.validated.query,
+      req.app.locals.env,
+      req.app.locals,
+    ),
   );
 }

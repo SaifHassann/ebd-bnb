@@ -4,6 +4,7 @@ import { ReservedNight } from '../models/ReservedNight.js';
 import { PriceOverride } from '../models/PriceOverride.js';
 import { now } from '../utils/clock.js';
 import { AppError } from '../utils/AppError.js';
+import { reconcileBookings } from './bookingLifecycleService.js';
 
 export function bookingBounds(listing) {
   const today = dateInTimezone(now(), listing.timezone);
@@ -26,14 +27,19 @@ export function bookingBounds(listing) {
     .slice(0, 10);
   return { first: addDays(today, listing.settings.advanceNoticeDays), end };
 }
-export async function inventoryFor(listings, from, to) {
+export async function inventoryFor(listings, from, to, session = null, context) {
+  if (!session && listings.length)
+    await reconcileBookings(
+      { listingId: mongoose.trusted({ $in: listings.map((l) => l._id) }) },
+      context,
+    );
   const filter = {
     listingId: mongoose.trusted({ $in: listings.map((l) => l._id) }),
     date: mongoose.trusted({ $gte: from, $lt: to }),
   };
   const [reserved, prices] = await Promise.all([
-    ReservedNight.find(filter).lean(),
-    PriceOverride.find(filter).lean(),
+    ReservedNight.find(filter).session(session).lean(),
+    PriceOverride.find(filter).session(session).lean(),
   ]);
   const map = new Map(
     listings.map((l) => [String(l._id), { unavailable: new Set(), overrides: {} }]),

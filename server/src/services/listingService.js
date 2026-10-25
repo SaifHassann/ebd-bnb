@@ -54,7 +54,7 @@ async function publicFilter() {
   };
 }
 
-export async function listListings(input, env) {
+export async function listListings(input, env, context) {
   const { q, category, page, limit } = input;
   const filter = await publicFilter();
   if (q) filter.$text = mongoose.trusted({ $search: q });
@@ -95,7 +95,7 @@ export async function listListings(input, env) {
   }
   const candidates = await Listing.find(filter).select(projection).lean();
   const inventory = input.checkIn
-    ? await inventoryFor(candidates, input.checkIn, input.checkOut)
+    ? await inventoryFor(candidates, input.checkIn, input.checkOut, null, context)
     : null;
   const fees = input.checkIn ? (await effectiveSettings(env)).fees : undefined;
   const rows = [];
@@ -194,17 +194,17 @@ export async function listingDestinations({ q }) {
     ].sort(),
   };
 }
-export async function listingCalendar(id, input) {
+export async function listingCalendar(id, input, context) {
   const listing = await publicDocument(id);
-  const inventory = await inventoryFor([listing], input.from, input.to);
+  const inventory = await inventoryFor([listing], input.from, input.to, null, context);
   return {
     from: input.from,
     to: input.to,
     data: calendarFor(listing, input, inventory.get(String(id))),
   };
 }
-export async function listingQuote(id, input, env) {
+export async function listingQuote(id, input, env, context) {
   const listing = await publicDocument(id);
-  const inventory = await inventoryFor([listing], input.checkIn, input.checkOut);
+  const inventory = await inventoryFor([listing], input.checkIn, input.checkOut, null, context);
   return quoteFor(listing, input, inventory.get(String(id)), (await effectiveSettings(env)).fees);
 }

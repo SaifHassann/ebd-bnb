@@ -14,8 +14,8 @@ async function touchUser(user, transaction) {
   user.markModified('updatedAt');
   await user.save({ session: transaction });
 }
-export async function changeUserStatus(id, input, actor) {
-  return mongoose.connection.transaction(async (transaction) => {
+export async function changeUserStatus(id, input, actor, context = {}) {
+  const result = await mongoose.connection.transaction(async (transaction) => {
     const user = await findAdminUser(id, transaction);
     if (String(user._id) === String(actor._id) || user.roles.includes('admin'))
       throw new AppError(
@@ -42,9 +42,12 @@ export async function changeUserStatus(id, input, actor) {
     );
     return selfUser(user);
   });
+  if (input.status === 'suspended') context.io?.in(`user:${id}`).disconnectSockets(true);
+  return result;
 }
-export async function forceSignOut(id, sessionId, input, actor) {
-  return mongoose.connection.transaction(async (transaction) => {
+export async function forceSignOut(id, sessionId, input, actor, context = {}) {
+  let familyId;
+  const outcome = await mongoose.connection.transaction(async (transaction) => {
     const user = await findAdminUser(id, transaction);
     // Contend with login/rotation/account changes so no concurrent session escapes revocation.
     await touchUser(user, transaction);
@@ -55,6 +58,7 @@ export async function forceSignOut(id, sessionId, input, actor) {
         .lean();
       if (!selected) throw new AppError(404, 'SESSION_NOT_FOUND', 'Session not found');
       filter.familyId = selected.familyId;
+      familyId = selected.familyId;
     }
     const result = await Session.updateMany(
       filter,
@@ -73,6 +77,8 @@ export async function forceSignOut(id, sessionId, input, actor) {
     );
     return { message: 'Sessions signed out', revoked: result.modifiedCount };
   });
+  context.io?.in(familyId ? `session:${familyId}` : `user:${id}`).disconnectSockets(true);
+  return outcome;
 }
 export async function addAdminNote(id, input, actor) {
   return mongoose.connection.transaction(async (transaction) => {

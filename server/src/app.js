@@ -1,4 +1,8 @@
 import express from 'express';
+import { createBookingExperienceRouter } from './routes/bookingExperienceRoutes.js';
+import { createBookingRouter } from './routes/bookingRoutes.js';
+import { createPaymentProvider } from './providers/payments/index.js';
+import { webhook } from './controllers/paymentController.js';
 import { createAdminRouter } from './routes/adminRoutes.js';
 import { createAuthRouter } from './routes/authRoutes.js';
 import { createMailRouter } from './routes/mailRoutes.js';
@@ -21,11 +25,13 @@ export function createApp({
   env,
   logger,
   emailTransport,
+  paymentProvider,
   clientDirectory = fileURLToPath(new URL('../../client/dist', import.meta.url)),
 }) {
   const app = express();
   app.locals.env = env;
   app.locals.logger = logger;
+  app.locals.payments = paymentProvider ?? createPaymentProvider(env);
   app.locals.email = createEmailProvider(env, {
     storeEmail: storeDevEmail,
     transport: emailTransport,
@@ -78,6 +84,12 @@ export function createApp({
     }),
   );
   app.use(cookieParser());
+  // L3.8 body parsing: signed Stripe events need the original bytes, before JSON and origin checks.
+  app.post(
+    '/api/payments/webhook',
+    express.raw({ type: 'application/json', limit: '64kb' }),
+    webhook,
+  );
   app.use('/api', originCheck(env.APP_URL));
   app.use(express.json({ limit: '64kb' }));
   app.use('/api', (_req, res, next) => {
@@ -89,6 +101,8 @@ export function createApp({
   if (env.NODE_ENV !== 'production') app.use('/api', createMailRouter());
   app.use('/api', createListingRouter());
   app.use('/api', createAdminRouter());
+  app.use('/api', createBookingRouter());
+  app.use('/api', createBookingExperienceRouter());
   app.use('/api', notFound);
   app.use('/uploads', express.static(uploadsDirectory, { immutable: true, maxAge: '1y' }));
   app.get('/photo-credits', (_req, res) => {

@@ -1,6 +1,6 @@
-# Architecture — Phase 2b
+# Architecture — Phase 5
 
-The three workspaces separate HTTP/server startup, browser rendering and shared contracts. Platform and listing reads are implemented, backed by User, Listing, PriceOverride and ReservedNight models. Authentication, Sessions, AuthTokens, DevEmails and private listing writes now ship. The full Booking schema supports deletion guards; booking transitions arrive in Phase 5.
+The three workspaces separate HTTP/server startup, browser rendering and shared contracts. Platform and listing reads are implemented, backed by User, Listing, PriceOverride and ReservedNight models. Authentication, Sessions, AuthTokens, DevEmails and private listing writes now ship. Booking transitions, payments/refunds, ledger entries, notifications and scoped conversations use transactional services.
 
 ```mermaid
 flowchart LR
@@ -19,7 +19,7 @@ flowchart LR
   Service --> Connection[Mongoose models / connection readiness]
 ```
 
-`server/src/app.js` builds an app without listening. `server/src/server.js` loads/validates configuration, connects the database, creates the HTTP server and installs shutdown handlers. The HTTP server can accept Socket.IO in Phase 5; no unauthenticated placeholder socket service is mounted now.
+`server/src/app.js` builds an app without listening. `server/src/server.js` loads/validates configuration, connects the database, creates the HTTP server and installs shutdown handlers. Socket.IO attaches to the HTTP server with cookie/session authentication; every-minute expiry and hourly completion/ledger jobs start after the database connection.
 
 `server/src/routes/platformRoutes.js` holds a small method/path/controller list used to mount platform routes and later compare documented routes. It is metadata, not a generic routing framework.
 
@@ -27,11 +27,11 @@ The browser uses a data router with lazy page imports. Config flows from the HTT
 
 Secrets and environment-specific provider settings stay on the server. The DTO returned by `/api/config` is validated against a shared allowlist schema; only public identifiers reach the browser.
 
-Booking/payment sequence diagrams will be documented against their actual implementations in their owning phases; the specification remains the behavioral contract for those features.
+The reservation/payment sequence below reflects the implementation; SPEC.md remains the behavioral contract.
 
 Phase 1 listing reads flow from `ListingBrowser` / `ListingPage` → Query hooks → HTTP service → listing router → controller → listing service → Mongoose. `shared/src/pricing.js` and `shared/src/dates.js` are pure shared modules used by server quotes and host previews.
 
-Listing belongs to User through hostId. PriceOverride and ReservedNight each belong to Listing and enforce a unique listing/date index. ReservedNight has optional bookingId, expiresAt and attemptId fields for later inventory transitions; no booking behavior is claimed yet.
+Listing belongs to User through hostId. PriceOverride and ReservedNight each belong to Listing and enforce a unique listing/date index. ReservedNight records bookingId, expiresAt and attemptId for booking acquisition, hold conversion, derived expiry and attempt-scoped rollback.
 
 ## Authentication flow
 
@@ -80,3 +80,29 @@ The browser encodes discovery state in URL parameters. TanStack Query handles ca
 `shared/src/hosting.js` owns wizard step identifiers, publication completeness, deterministic quality weights and all photo/calendar/review input schemas. Routes select middleware → controllers call one service → services enforce ownership/state and access models. `photoService` sends actual bytes through the same `storage/images.js` sharp processor as seed generation. Local and Cloudinary adapters persist processed variants; there is no second image processor. Cloudinary uses the [official upload stream interface](https://cloudinary.com/documentation/node_image_and_video_upload), with rollback cleanup on partial uploads.
 
 Publication and review transactions persist listing state, host role/preferred mode and audits atomically. Pending edits withdraw review. Calendar transactions reject occupied/past nights and preserve historical records; booked snapshots remain untouched. Secret iCal links store only hashes, use no-store responses and query-redacted logs, and emit stable listing/date identifiers without private payloads. The single-process geocoding queue is deployment-wide in the supported one-process server; horizontal scaling would require a shared upstream rate limiter.
+
+## Reservation consistency
+
+```mermaid
+sequenceDiagram
+  participant G as Guest browser
+  participant S as Booking/payment services
+  participant D as Mongo replica set
+  participant P as Payment provider
+  G->>S: Create booking + idempotency key
+  S->>D: Reconcile due holds; lock listing
+  S->>D: Transaction: booking + unique nights + messages + notifications
+  D-->>S: Commit
+  S-->>G: Pending payment, immutable price, deadline
+  G->>S: Initiate payment + idempotency key
+  S->>P: Create payment with stable provider key
+  S->>D: Store provider identity on booking
+  P->>S: Verified success event
+  S->>D: Transaction: guard state, convert/reacquire nights, earning, events, processed marker
+  D-->>S: Commit
+  S-->>G: User-room notification; browser refetch
+```
+
+An ineligible late payment uses a stable-key provider refund and preserves the terminal status. Cancellation locks the booking revision, recomputes/version-checks the snapshot-based preview, calls the adapter, then commits status, released inventory, refund record, negative host adjustment and durable notifications/messages. Provider operations are idempotent, but external provider calls cannot be rolled back with Mongo; retry keys make interrupted commits safe without introducing a generic operation store. Refund records expose the actual provider status.
+
+Private arrival data is projected only for owners/admins or currently confirmed verified guests. Booking snapshots retain identity, price, fees, currency, policy, address and scheduled UTC instants; the current guidebook is separately editable operational data. User-room sockets carry small booking references, not private booking snapshots. Read-time reconciliation, focus/reconnect refetch and pending-state polling keep correctness independent of cron and socket availability.

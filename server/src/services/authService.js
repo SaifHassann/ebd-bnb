@@ -210,7 +210,7 @@ export async function requestPasswordReset(email, context) {
 }
 export async function resetPassword({ token, password }, context) {
   const passwordHash = await bcrypt.hash(password, 12);
-  const email = await mongoose.connection.transaction(async (transaction) => {
+  const result = await mongoose.connection.transaction(async (transaction) => {
     const record = await consumeToken(token, 'reset_password', transaction);
     const user = await User.findById(record.userId)
       .select('+failedLogins +lockUntil')
@@ -234,9 +234,10 @@ export async function resetPassword({ token, password }, context) {
       { $set: { usedAt: now() } },
       { session: transaction },
     );
-    return user.email;
+    return { email: user.email, userId: user._id };
   });
-  await sendEmail(context, email, {
+  context.io?.in(`user:${result.userId}`).disconnectSockets(true);
+  await sendEmail(context, result.email, {
     subject: 'Your password was reset',
     message:
       'Your password was changed and all devices were signed out. If this was not you, request another password reset immediately.',

@@ -25,7 +25,7 @@
 | — | Requested seed photography/catalogue review before Phase 3 | P0 | ✅ | `feat(seed): real property photography and realistic catalogue` |
 | 3 | Guest browsing and search | P0/P1 | ✅ | `feat(phase-3): search, filters, map, listing detail and quotes` |
 | 4 | Hosting: wizard, photos, calendar | P0/P1 | ✅ | `feat(phase-4): hosting wizard, photo pipeline, availability calendar` |
-| 5 | Bookings, payments, cancellations | P0/P1 | ☐ | |
+| 5 | Bookings, payments, cancellations | P0/P1 | ✅ | `feat(phase-5): bookings, holds, payments (simulated + Stripe), cancellations, receipts` |
 | 6 | Reviews, wishlists, profiles, account | P0/P1 | ☐ | |
 | 7 | Messaging and notifications | P1 | ☐ | |
 | 8 | Host dashboard and admin console | P0/P1 | ☐ | |
@@ -79,32 +79,32 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 | Phase 3 browsing (`/s`, SRCH-1–7, LST-7/9, CAL-2/3): dates/guests, filters, sorts, map, gallery, calendar, server quote, copy link, view counts; save/reviews/booking/contact remain in their separate later rows | built | built | built | built | built |
 | Photo attribution (`/photo-credits`, linked from the marketplace footer) | built | built | built | built | built |
 | Signup/login/verify/reset (AUTH-1/2/5/6) | built | built | built | built | built |
-| Self session/me/logout (AUTH-3/4/7/13 HTTP) | forbidden | built | built | built | built |
+| Self session/me/logout (AUTH-3/4/7/13 HTTP + sockets) | forbidden | built (2/5), immediate session-family revocation | built, same | built, same | built, same |
 | Google, TOTP, devices/revoke, password/link changes, recent reauthentication (AUTH-8–11/14; `/account/login-security`) | planned (9), sign-in only | planned (9), TOTP forbidden until verified | planned (9), self | planned (9), self | planned (9), self |
 | New-device security email (AUTH-12) | forbidden | planned (12) | planned (12) | planned (12) | planned (12) |
 | Own draft CRUD (`/hosting` redirects to listings until Phase 8; `/hosting/listings`, `/hosting/listings/new`, `/hosting/listings/:id/edit/basics`, LST-1/OQ-40) | forbidden | forbidden | built | built | built; owner override |
 | Full wizard/edit steps, photos/reorder/cover/captions/delete, location/geocode, pricing/settings, completeness, publish/unlist/relist (LST-2–6/8; `/hosting/listings/:id/edit/:step`) | forbidden | forbidden | built (4), own onboarding; host/mode on direct publication or approval | built (4), own | built (4), audited override |
-| Exact location/instructions (LST-7) | forbidden | forbidden | planned (5), confirmed guest only; built for own drafts | built, own | built, known private editor |
-| Per-listing and multi-listing calendar, blocks/overrides (CAL-1/4/5; `/hosting/calendar`, `/hosting/listings/:id/calendar`) | forbidden | forbidden | forbidden until host | built (4), own; reservation links (5) | built (4), own multi-calendar, authorized per-listing override |
-| Checkout, instant/request booking, holds/payment, withdraw (`/book/:listingId`, BKG-1–4, PAY-1–4/6) | forbidden | forbidden | planned (5) | planned (5), as guest | planned (5), as guest |
-| Trips/status/history/detail/receipt/guest cancellation/refund preview (`/trips`, `/trips/:id`, `/trips/:id/receipt`, BKG-5/7–11, CNL-1/2/4) | forbidden | planned (5), auth-only participant reads/receipt/cancellation per §5 | planned (5), participant | planned (5), as guest | planned (5), participant; admin cancellation (8) |
-| Payment history/refunds (`/account/payments`, PAY-5) | forbidden | planned (5), self (auth-only history) | planned (5), self | planned (5), self | planned (5), self |
-| Host reservations: request accept/decline, upcoming/current/completed/cancelled, host cancellation (`/hosting/reservations`, BKG-3/6, CNL-3) | forbidden | forbidden | forbidden until host | planned (5), owner | planned (8), admin booking tools |
+| Exact location/instructions (LST-7) | forbidden | forbidden | built (5), confirmed guest only; own drafts | built, own or confirmed guest | built, authorized override |
+| Per-listing and multi-listing calendar, blocks/overrides (CAL-1/4/5; `/hosting/calendar`, `/hosting/listings/:id/calendar`) | forbidden | forbidden | forbidden until host | built (4–5), own; booked nights link to reservations | built, own multi-calendar and per-listing override; booking link opens authorized trip |
+| Checkout, instant/request booking, holds/payment, withdraw (`/book/:listingId`, BKG-1–4, PAY-1–4/6) | forbidden | forbidden | built (5), as guest; self-booking forbidden | built (5), as guest; self-booking forbidden | built (5), as guest; self-booking forbidden |
+| Trips/status/history/detail/receipt/guest cancellation/refund preview (`/trips`, `/trips/:id`, `/trips/:id/receipt`, BKG-5/7–11, CNL-1/2/4) | forbidden | built (5), participant reads/cancellation; private guidebook forbidden | built (5), participant; reviews (6) | built (5), participant; reviews (6) | built (5), participant or admin read; admin cancellation (8) |
+| Payment history/refunds (`/account/payments`, PAY-5) | forbidden | built (5), self | built (5), self | built (5), self | built (5), self |
+| Host reservations: request accept/decline, upcoming/current/completed/cancelled, host cancellation (`/hosting/reservations`, BKG-3/6, CNL-3) | forbidden | forbidden | forbidden until host | built (5), owner | forbidden without host role; admin booking tools (8) |
 | Public profiles/reviews (`/users/:id`, listing review sections; ACC-2, REV-2/3) | planned (6) | planned (6) | planned (6) | planned (6) | planned (6) |
 | Submit guest/host reviews, host public response (`REV-1/4`, `/hosting/reviews`, HST-5) | forbidden | forbidden | planned (6), eligible guest | planned (6), eligible host/guest | planned (6), eligible participant |
 | Wishlist save/create/list/rename/remove/delete/map (`/wishlists`, `/wishlists/:id`, WSH-1/2) | forbidden | planned (6), own | planned (6), own | planned (6), own | planned (6), own |
 | Wishlist read-only share/revoke (WSH-3) | planned (12), shared link read | planned (12), own | planned (12), own | planned (12), own | planned (12), own |
 | Account hub/personal info/avatar/preferences/privacy (`/account`, `/account/personal-info`, `/account/privacy`, ACC-1/3) | forbidden | planned (6), self | planned (6), self | planned (6), self | planned (6), self |
 | Data export/account deletion (ACC-4) | forbidden | planned (12), recent auth + safeguards | planned (12), same | planned (12), same | planned (12), same |
-| Contact host/conversations/inbox/read receipts (`/inbox`, `/inbox/:conversationId`, MSG-1–4) | forbidden | planned (5/7), existing participant reads/read receipts; sending forbidden | planned (5 basic prerequisite; 7 full), participant | planned (5/7), participant | planned (5/7), participant; moderation (8) |
-| Notifications/bell/read/email/preferences (`/notifications`, `/account/notifications`, NTF-1/2) | forbidden | planned (5/7), self security | planned (5/7), self | planned (5/7), self | planned (5/7), self |
-| Report/support submission (PLT-5, CNL-4, REV-4, MSG-4) | forbidden | forbidden | planned (5–8), authorized targets | planned (5–8), authorized targets | planned (5–8), authorized targets |
+| Contact host/conversations/inbox/read receipts (`/inbox`, `/inbox/:conversationId`, MSG-1–4) | forbidden | built (5), participant message reads only; read receipts (7) | built (5), scoped booking conversation and verified sending; full inbox/contact-before-booking (7) | built (5), same participant boundaries; full inbox (7) | built (5), participant only; moderation (8) |
+| Notifications/bell/read/email/preferences (`/notifications`, `/account/notifications`, NTF-1/2) | forbidden | built (5), own bell/list/read | built (5), booking notifications/email + message notification; remaining types/preferences (7) | built (5), same | built (5), same |
+| Report/support submission (PLT-5, CNL-4, REV-4, MSG-4) | forbidden | forbidden | built (5), listing/booking participant/message targets; review reporting (6) | built (5), authorized targets | built (5), authorized targets; handling (8) |
 | Host Today (`/hosting`, HST-1), check-ins/out, requests, upcoming, reviews | forbidden | forbidden | forbidden until host | planned (8) | forbidden without host role |
 | Host earnings/chart/ledger (`/hosting/earnings`, HST-2) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role |
 | Host insights/occupancy/conversion/rating (`/hosting/insights`, HST-3), Superhost progress (HST-4) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role; public badges visible |
 | Admin KPIs (`/admin`, ADM-1) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Admin user search/filter/detail/status/session revocation (`/admin/users`, `/admin/users/:id`, ADM-2) | forbidden | forbidden | forbidden | forbidden | built (2b) |
-| Admin listing search/filter/suspend/restore (`/admin/listings`, ADM-3) | forbidden | forbidden | forbidden | forbidden | built (2b) suspension/restore/email; booking flags/in-app notification planned (5–7) |
+| Admin listing search/filter/suspend/restore (`/admin/listings`, ADM-3) | forbidden | forbidden | forbidden | forbidden | built (2b/5), suspension/restore/email and preserved booking flags; listing in-app notifications (7) |
 | Admin booking search/detail/full cancellation (`/admin/bookings`, ADM-4) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Admin report queue/detail/resolve/dismiss (`/admin/reports`, ADM-5) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Admin audit viewer/filter (`/admin/audit`, ADM-6) | forbidden | forbidden | forbidden | forbidden | built (2b) |
@@ -114,14 +114,14 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 | Exact role navigation + route/API boundaries (ROLE-2) | built (2b), universal gate | built (2b), same | built (2b), same | built (2b), same | built (2b), same |
 | Quality score/checklist (HST-6), owner iCal export/token rotation (HST-10) | forbidden | forbidden | built (4), own onboarding | built (4), own | built (4), authorized override |
 | Secret iCal feed read (HST-10; no guest identity/private location) | built (4), valid token only | built (4), valid token only | built (4), valid token only | built (4), valid token only | built (4), valid token only |
-| Request review/message before decision (HST-7) | forbidden | forbidden | forbidden until host | planned (5; review data grows 6) | planned (8), admin booking context |
-| Guidebook Wi-Fi/manual/recommendations (HST-9) | forbidden | forbidden | planned (5), confirmed guest/own listing only | planned (5), own or confirmed guest | planned (5), authorized override |
+| Request review/message before decision (HST-7) | forbidden | forbidden | forbidden until host | built (5), guest profile, published host reviews/empty state, scoped masked conversation | forbidden without host ownership; admin context (8) |
+| Guidebook Wi-Fi/manual/recommendations (HST-9; `/hosting/listings/:id/guidebook`) | forbidden | forbidden | built (5), confirmed guest/own listing only | built (5), own or confirmed guest | built (5), authorized override |
 | Quick replies and scheduled messages (HST-8) | forbidden | forbidden | forbidden until host | planned (7), own templates/eligible bookings | forbidden without host role |
 | Earnings CSV/filter and simulated payout preferences (`/hosting/payouts`, HST-11) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role |
 | Early-bird/last-minute promotions (HST-12) | planned (12), prices visible | planned (12), prices visible | planned (12), guest quote/own draft | planned (12), owner rules | planned (12), authorized override |
 | Platform fees/banner (`/admin/settings`, ADM-7); announcement on built shells | built effective config/banner (2b) | same | same | same | built (2b/4), edit and approval toggle |
 | Listing approval queue/decision (ADM-8) | forbidden | forbidden | built (4), submit own draft | built (4), submit own | built (4), approve/reject; notification completion (5–7) |
-| User 360/profile/roles/sessions/force sign-out/notes/reset (`/admin/users/:id`, ADM-9) | forbidden | forbidden | forbidden | forbidden | built (2b); bookings planned (5), reports planned (8) |
+| User 360/profile/roles/sessions/force sign-out/notes/reset (`/admin/users/:id`, ADM-9) | forbidden | forbidden | forbidden | forbidden | built (2b/5), guest/host booking sections and trip/receipt links; reports (8) |
 | Goodwill partial refund/ledger/audit (ADM-10) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Analytics/CSV bookings/GMV/cities/cancellations/conversion (ADM-11) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Report moderation hide review/message/suspend listing/user and undo (ADM-12) | forbidden | forbidden | forbidden | forbidden | planned (8) |
@@ -149,20 +149,22 @@ G1–G5 are resolved for the approved Phase 2b scope: independent shells, admin 
 
 **2026-10-25 Phase 4 experience:** verified guests enter a private draft with all nine working steps and autosave from the first step. Quality recommendations link to those steps and preserve edits before navigation. The review step provides preview, a complete publication checklist and owner iCal generation. Direct publication adopts the returned self-user immediately; first approved publication persists host and hosting mode. My listings includes photos, status, completeness, quality/actions, price and review feedback. Hosts and admins see **Listings / Calendar** in Hosting navigation; verified guests without host retain **Listings** only. `/hosting/calendar` and per-listing calendar management require host/admin plus ownership; admins may override a known listing. Admin navigation is **Users / Listings / Review queue / Audit log / Settings**. Queue decisions require a reason; Settings exposes the approval toggle. Calendar pages show date prices/blocks/booked first names and preserve past history. Reservation links and notifications remain in their owning later phases.
 
-### Current experience — Phase 4
+### Current experience — Phase 5
 
-| Identity / mode | Exact navigation | Phase 4 actions and boundaries |
+| Identity / mode | Exact primary/mobile navigation | Actions and boundaries |
 |---|---|---|
-| Visitor, traveling | Explore · Profile | Public search/detail/calendar/quotes; no hosting access |
-| Unverified guest, traveling | Explore · Profile | Verification controls; hosting redirects to verification and its API returns 403 |
-| Verified guest, traveling | Explore · Profile | Account → My listings opens onboarding without changing the remembered traveling mode |
-| Verified guest, draft hosting | Listings | Own nine-step drafts, photos, quality checklist, preview, publication/submission and iCal token; calendar management forbidden until host |
-| Host, hosting | Listings · Calendar | Own listings and multi/per-listing calendars; blocks, prices and iCal rotation; traveling switch remains available |
-| Host, traveling | Explore · Profile | Same public browsing and account controls, with remembered hosting switch |
-| Admin, console | Users · Listings · Review queue · Audit log · Settings | Reasoned listing decisions and approval toggle alongside all Phase 2b controls |
-| Admin, hosting | Listings · Calendar | Own multi-calendar, audited private-listing/calendar overrides, admin console entry in account menu |
+| Visitor, traveling | Explore · Profile | Public catalogue and quotes; Reserve/Request redirects through sign-in and returns to checkout |
+| Unverified guest, traveling | Explore · Trips · Profile | Own trips/payment history/notifications; checkout and hosting redirect to verification; private guidebook and message sending forbidden |
+| Verified guest, traveling | Explore · Trips · Profile | Instant/request checkout, TEST MODE payment, trip/receipt, withdrawal, cancellation preview, support and scoped conversation; My listings opens onboarding |
+| Verified guest, draft hosting | Listings | Own wizard, photos, guidebook and publication; operational host routes forbidden until host role |
+| Host, hosting | Listings · Reservations · Calendar | Pending request review/profile/host reviews/message/accept/decline; guest-count/date details, deadlines, cancellation warning, guidebook and calendar reservation links |
+| Host, traveling | Explore · Trips · Profile | Guest booking and history with remembered hosting switch; self-booking rejected |
+| Admin, console | Users · Listings · Review queue · Audit log · Settings | Existing moderation plus User 360 guest/host bookings, authorized trip/receipt links and immediate socket revocation |
+| Admin, hosting | Listings · Calendar | Own multi-calendar and authorized private editor/calendar/guidebook overrides; host reservations forbidden without host role and ownership |
 
-Direct publication and first approved publication grant the host role and persist hosting mode. J3 begins with a verified guest in traveling mode and proves both changes; the separate approval journey proves pending/rejected listings stay private until approval.
+The account menu contains **Payments & receipts · Notifications**, then **My listings** for verified users and **Admin console** for verified admins; logout and local Development mailbox remain. Visitor entries remain Log in · Sign up · Development mailbox. All signed-in shells show the notification bell. Guest/host messaging remains scoped to a real booking relationship; the full inbox and review-writing journeys retain Phase 7/6 ownership. Every new protected page/API joins `roles.spec.js` and the metadata authorization table.
+
+Direct or approved first publication still grants the host role and persists hosting mode. No unbuilt destination is exposed as a navigation placeholder.
 
 ---
 
@@ -516,6 +518,51 @@ Phase 4 is complete. ADM-8 notification delivery and CAL-1 reservation links rem
 - **E2E J2 (full), J4, J5** green; request review/message-before-decision and guidebook confirmed-only privacy tests; ROLE-2 nav/matrix current.
 - **Commit:** `feat(phase-5): bookings, holds, payments (simulated + Stripe), cancellations, receipts`
 
+### Phase 5 implementation and ordered verification — 2026-10-25
+
+| Ordered part | Evidence before moving on |
+|---|---|
+| (a) Reservation service and state machine | 20 focused tests passed, including every legal transition, guarded late recovery, five ten-contender standalone races and attempt-owned rollback |
+| (b) Instant/request lifecycle, holds, jobs and derived expiry | Eight lifecycle tests plus search regression, socket and masking tests passed; final coverage adds an accept/block race. Transactions persist notifications/messages, after-commit delivery is best effort |
+| (c) Payments | Simulated provider's six tests passed before Stripe implementation; then all ten payment/Stripe tests passed. No Stripe keys exist in `.env`: mocked SDK only, with raw signatures, provider identity, duplicate/interrupted events and stable refund keys |
+| (d) Cancellations, refunds and ledger | 65 focused tests passed: 49 refund boundary cases plus cancellation/payment integrations; every tier ±1 minute, Berlin/Cairo DST, stale preview, cutoff, pay/cancel races and post-payout adjustment |
+| (e) Screens and coherent seed | 24 client tests; request/guidebook and authorized repaired instant/cancellation browser journeys pass. Five demo bookings, nine retained booked nights, earning/refund records, published review pair, conversations/notifications and two reports use the injected clock |
+
+| Approved resolution | Implemented evidence |
+|---|---|
+| OQ-19 | `bookingLifecycleService` reconciles before acquisition and on reads; conditional expired-hold removal; `bookings.test.js` proves no-cron expiry |
+| OQ-20 | `reservationService` owns cleanup by attemptId; standalone races/partial rollback plus replica-set transaction tests |
+| OQ-21 | State machine permits guarded expired-hold recovery only; both payment windows expire; `payments.test.js` recovery and terminal refund |
+| OQ-22 | Five HTTP runs of ten instant contenders produce one winner; concurrent requested bookings coexist and competing acceptances serialize |
+| OQ-23 | Self-booking rejected; request/payment deadlines capped at immutable scheduled check-in; acceptance/payment cutoff tests |
+| OQ-24 | Creation and payment keys/hash live on Booking; conflicting reuse is 409; all other transitions use status/revision predicates |
+| OQ-25 | `stripe.test.js` verifies metadata/amount/currency/signature, create/refund keys, atomic marker and interrupted retry; no operation store or reconciliation job |
+| OQ-26 | Eligible late payment reacquires; conflicting/suspended/check-in-passed/cancelled payment refunds without resurrecting terminal state |
+| OQ-27 | Booking notifications/system messages share the transaction; socket/email failures are redacted after commit; client reconnect/focus invalidates queries |
+| OQ-28 | Immutable price/policy/currency/fees/title/photos/address/timezone and scheduled terms; guidebook/instructions remain current and private |
+| OQ-29 | Refunds use discounted accommodation, proportional taxes, retained-revenue host fee and negative host-payout delta |
+| OQ-30 | Hashed preview recomputed on execution; `409 REFUND_PREVIEW_CHANGED` includes a fresh preview and client requires explicit reconfirmation |
+| OQ-31 | Shared local-to-UTC conversion; elapsed-hour policy boundaries, scheduled checkout completion and +14 elapsed-day review close; Berlin/Cairo tests |
+| OQ-32 | Earning availability +24 hours and paid-out +72 hours after check-in; clock/job/read tests independent of completion |
+| OQ-33 | Guest cutoff enforced server/UI; unpaid cancellation releases without refund; request withdrawal remains separate |
+| OQ-34 | Active requests/holds/confirmed stays block deletion; history soft-delete retained; suspension blocks new acquisition and preserves existing confirmed stays |
+
+### Phase 5 final gates — 2026-10-25
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Phase 4 baseline | PASS | Reconfirmed before ordered implementation: 190 server/20 client, prior 28 browser journeys including roles, 124 Postman requests/182 assertions, lint/format/build; date input regression repaired without weakening assertions |
+| Lint / format / build | PASS | `npm run lint`, `npm run format:check`, `npm run build`; `git diff --check`; all local README/docs links resolve |
+| Universal tests | PASS | `npm test`: 305 server tests (29 files), 24 client tests (8 files); final historical-support change rechecked in all five booking experience integration tests |
+| Coverage | PASS | Phase 5 coverage run: 95.65% server lines, 96.68% service lines, above 80%/90% gates; later masking/support assertions also pass |
+| Cumulative browser journeys | PASS | `npm run test:e2e`: 31/31 across all eight specs, including all seven roles, J2/J4/J5, calendar reservation links, User 360 → trip/receipt, private guidebook, masked pre-decision message and support; checked pages have zero serious/critical axe violations |
+| Cumulative Postman | PASS | `npm run test:postman`: 181 requests, 246 assertions, zero failures; login pacing preserves the existing rate limit |
+| Production-local smoke/captures | PASS | `npm run screenshots`: health/config/listings 3/3; inspected desktop/mobile checkout TEST MODE, confirmed trip, pending host request, cancellation preview and refunded receipt, plus existing shell captures |
+| Stripe without keys | PASS (mocked SDK only) | No Stripe keys in `.env`; four Stripe integration tests use mocked payment/refund calls and real local SDK signature verification; no Stripe network/browser payment performed and no gate requires keys |
+| Documentation and scope | PASS | Role matrix, verification rows, OQ-19–34 evidence, decision/progress logs, API/Postman, walkthrough, architecture, provider setup and README updated; SPEC.md/AGENTS.md unchanged |
+
+No active blockers or new open questions. Phase 5 is complete; Phase 6 remains unstarted. Multi-phase review, inbox, notification, admin and reporting rows explicitly retain their later-phase work. The local phase commit uses the exact subject in the status table; its actual hash is reported in the handoff. No push or remote deployment is part of this phase.
+
 ## Phase 6 — Reviews, wishlists, profiles, account
 **SPEC:** REV-1…4, WSH-1, WSH-2, ACC-1…3, HST-5, PLT-3 (review publishing job).
 
@@ -622,6 +669,8 @@ Commit per item: `feat(p2): …`
 
 ## Progress log
 
+- 2026-10-25 — Phase 5 complete in the requested (a)–(e) order, each focused gate green before the next part: unique-night reservation/state machine; instant/request/holds/jobs/derived expiry; simulated then mocked-SDK Stripe payments; cancellation/refund/ledger; client journeys and clock-relative seed. Final gates: 305 server + 24 client tests, 31 cumulative E2E including seven roles, 181 Postman requests/246 assertions, lint/format/build, production smoke 3/3 and inspected desktop/mobile screenshots. Coverage gate passed 95.65% server/96.68% services. User authorized the trace-confirmed J2 navigation repair after the two-attempt pause; all original assertions are preserved. Postman respects the real login window; historical booking support remains available after soft deletion and its integration regression passes. Role matrix, OQ-19–34 evidence, API/walkthrough/provider/architecture docs and README are current. No Stripe keys were configured: mocked SDK only. No active blockers; Phase 6 unstarted. Local phase commit subject: `feat(phase-5): bookings, holds, payments (simulated + Stripe), cancellations, receipts`.
+
 - 2026-10-25 — Phase 4 complete: nine-step autosave/resume wizard; one shared seed/upload sharp processor with local/Cloudinary storage; manual/geocoded draggable pin; quality score/checklist; transactional direct/reviewed publication and first-host/mode grants; per-listing/multi-listing calendars; revocable private iCal; reasoned admin review queue and approval toggle. Final gates: lint/format/build, 190 server + 20 client tests, 97.07% server/98.87% service line coverage, 28 cumulative E2E including all seven roles and both publication paths, 124 Postman requests/182 assertions, production smoke 3/3 and inspected desktop/mobile captures. Role matrix, feature verification, API/Postman, architecture, provider setup, walkthrough and README updated. No active blockers. Local commit subject: `feat(phase-4): hosting wizard, photo pipeline, availability calendar`. Notifications/reservation links retain their later-phase ownership; Phase 5 is unstarted.
 
 - 2026-10-24 — Phase 3 completed after the user-authorized explicit filter-label repair. All 26 E2E tests, including J2 and seven role tests, pass; prior server, Postman, coverage and production evidence remains green. Final lint/build/client tests rerun. Matrix, documentation and screenshot evidence are current. Local phase commit: `feat(phase-3): search, filters, map, listing detail and quotes`. Phase 4 begins next.
@@ -650,6 +699,15 @@ Commit per item: `feat(p2): …`
 - 2026-10-22 — Phase 2 complete: Phase 1 universal baseline reconfirmed; Node floor housekeeping committed separately as `cdd6c31`. Auth core, email adapters/mailbox, draft writes/UI, booking schema/deletion guards, client refresh/guards and cumulative Postman/docs are implemented. Both snapshot regressions were resolved after explicit user-authorized exceptions, preserving original assertions and adding nested-mutation/location-editing checks. Final isolated `npm test` passes 146 server and 15 client tests; cumulative E2E passes 13 journeys and Postman passes 77 assertions. Lint/format/build, production-local smoke 3/3, screenshots/docs and production dependency audit pass. Final coverage is 95.10% server lines / 98.73% service lines. No active blockers or new open questions. Next: Phase 3 guest browsing/search on user continuation; not started here.
 
 ## Decision log
+
+### 2026-10-25 — Phase 5 booking and payment delivery
+
+- Keep the approved OQ-19–34 architecture: small reservation/state/payment/refund/ledger services, MongoDB status/revision writes and unique-night ownership, no generic idempotency middleware, outbox, operation-state store or reconciliation job.
+- Simulated payments shipped and passed before Stripe. Stripe 23 and the approved Stripe React/JS adapters use runtime public configuration; no configured keys were found, so all Stripe verification uses mocked SDK calls. No gate depends on credentials or real money.
+- Private guidebooks are owner-editable and exposed to verified confirmed guests only. The Phase 5 request card reads the published host-review summary and sends participant-checked masked messages; full review writing/inbox remain in Phases 6/7.
+- Extend seed data with five internally consistent demo bookings, retained historical inventory, four earning rows and one full reversal, one published review pair, conversations/notifications, two support reports and operational guidebooks. All timestamps/dates derive from the injected clock.
+- Keep production rate limits intact: the cumulative Postman collection paces login switches within 10 requests/minute, including when imported into Postman; the runner allows that script window. All 181 requests/246 assertions pass.
+- Browser trace diagnosed the J2 navigation race; after explicit user authorization, add the destination heading assertion before editing dates. Preserve all existing journey assertions; final cumulative evidence follows below.
 
 ### 2026-10-24 — Phase 4 hosting
 
@@ -823,6 +881,8 @@ Estimates assume one developer, existing components and automated tests; they ar
 
 ## Blockers
 
+- Resolved 2026-10-25 — Phase 5 J2 timed out twice waiting for Reserve. The trace established that date entry started on the home search before the lazy listing route finished. The user explicitly authorized the confirmed repair: assert the exact destination listing heading before date entry. The unchanged payment, privacy, cancellation and receipt assertions now pass (J2 + J5, 12.8 seconds); no assertion was weakened or removed. Controlled trip fields also retain edits while URL navigation is pending.
+
 - Resolved 2026-10-24 — Phase 3 J2 exact filter-label lookup: after two failures, the user explicitly authorized applying the confirmed repair and continuing in order. Separate label/select associations fixed the unchanged test. The cumulative 26-test E2E suite, including all seven role tests, is green. No test assertions were weakened.
 <!-- Failure, diagnosis, what was tried (max 2 attempts), what is needed to unblock. -->
 
@@ -845,15 +905,15 @@ Estimates assume one developer, existing components and automated tests; they ar
 | ROLE-1 | P0 | 2b–12 | `server/test/integration/admin.test.js`: persisted mode; current role matrix | `e2e/roles.spec.js`: all five identities, exact nav, separate shells, mode and mobile Profile; future tabs remain planned | ◐ |
 | ROLE-2 | P0 | 2b–12 | `server/test/integration/admin.test.js`: discovered admin/host route table and verified-owner exceptions; living role matrix | `e2e/roles.spec.js`: every built restricted page + API, menu/navigation; gate expands each phase | ◐ |
 | HST-6 | P1 | 4 | `shared/src/hosting.js`; `server/test/unit/hosting.test.js`; `QualityChecklist.test.jsx`: shared weights, thresholds and links | `e2e/hosting.spec.js`: identical wizard/My listings score, actionable links preserve edits | ✅ |
-| HST-7 | P1 | 5/6 | | | ☐ |
+| HST-7 | P1 | 5/6 | `bookingExperience.test.js`: published reviews/empty state, guest profile, ownership and masked pre-decision message | `bookings.spec.js`: J4 review/message/accept; review writing remains Phase 6 | ◐ |
 | HST-8 | P1 | 7 | | | ☐ |
-| HST-9 | P1 | 5 | | | ☐ |
+| HST-9 | P1 | 5 | `bookingExperience.test.js`: owner/admin edit; confirmed-only private access and DTO exclusions | `bookings.spec.js`: saved Wi-Fi/manual reaches confirmed guest; completed/cancelled privacy | ✅ |
 | HST-10 | P1 | 4 | `server/test/integration/hosting.test.js`: token hashing/rotation, stable UIDs, exclusive intervals, privacy, ownership | `e2e/hosting.spec.js`: generate/read/rotate; previous URL revoked | ✅ |
 | HST-11 | P1 | 8 | | | ☐ |
 | HST-12 | P2 | 12 | | | ☐ |
 | ADM-7 | P1 | 2b/4 | `admin.test.js`: defaults, persisted fees/banner, strict validation, unchanged snapshots, audit rollback; `hosting.test.js`: approval toggle; `PricingPreview.test.jsx` | `e2e/admin.spec.js`: open-preview refresh/banner; `hosting.spec.js`: toggle via Settings | ✅ |
 | ADM-8 | P1 | 4/5–7 | `server/test/integration/hosting.test.js`: queue, decisions, feedback, grants, stale edits, inactive owner and audit rollback; notifications remain 5–7 | `e2e/hosting.spec.js`: approval on, rejection/correction/resubmission/approval, visibility and host-mode grant | ◐ |
-| ADM-9 | P1 | 2b/5/8 | `server/test/integration/admin.test.js`: safe profile/sessions, one/all device revocation, private notes, reset email/token audit | `e2e/admin.spec.js`: currently available User 360 sections; bookings/reports remain Phases 5/8 | ◐ |
+| ADM-9 | P1 | 2b/5/8 | `admin.test.js`: sessions/notes/reset; `bookingExperience.test.js`: paginated guest/host bookings and access boundaries | `admin.spec.js`; `bookings.spec.js`: User 360 → trip → receipt; reports remain Phase 8 | ◐ |
 | ADM-10 | P1 | 8 | | | ☐ |
 | ADM-11 | P1 | 8 | | | ☐ |
 | ADM-12 | P1 | 8 | | | ☐ |
@@ -879,38 +939,38 @@ Estimates assume one developer, existing components and automated tests; they ar
 | LST-4 | P0 | 1/4 | `pricing.test.js`, `PricingPreview.test.jsx`; `hosting.test.js`: optional weekend price removal | `e2e/hosting.spec.js`: pricing fields; `admin.spec.js`: live guest/host preview and settings refresh | ✅ |
 | LST-5 | P0 | 4 | Shared draft schemas, `listingWrites.test.js` and `hosting.test.js`: validated/persisted settings, rules, safety, private instructions | `e2e/hosting.spec.js`: J3 settings and publication | ✅ |
 | LST-6 | P0 | 4 | `hosting.test.js`: every missing step, direct/reviewed publish, unlist/relist, visibility, transactional role/mode grant | `e2e/hosting.spec.js`: J3 and approval-on flow | ✅ |
-| LST-7 | P0 | 1/3–5 | `publicLocation.test.js`, `listings.test.js`: deterministic offset/public exclusions; authorized exact-location flows pending | `e2e/listings.spec.js` | ◐ |
+| LST-7 | P0 | 1/3–5 | `publicLocation.test.js`, `listings.test.js`, `bookingExperience.test.js`: exact booked address/map only for authorized confirmed guest/owner/admin | `bookings.spec.js`: confirmed guidebook/map; former guest privacy | ✅ |
 | LST-8 | P0 | 4 | `listingWrites.test.js`: CRUD/ownership/immutable booked snapshots; owner DTO completeness/quality | `e2e/auth.spec.js`: CRUD/errors/mobile; `hosting.spec.js`: status, score, edit/preview and calendar | ✅ |
 | LST-9 | P1 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
-| CAL-1 | P0 | 4–5 | `hosting.test.js`: blocks/unblocks/price overrides, booked guest names, held/past protection; reservation links remain Phase 5 | `e2e/hosting.spec.js`: J3 month navigation and range blocking | ◐ |
+| CAL-1 | P0 | 4–5 | `hosting.test.js`: range blocks/prices/booked names; `bookings.test.js`: accept/block contention | `hosting.spec.js`: month/range; `bookings.spec.js`: booked night → host reservation | ✅ |
 | CAL-2 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | CAL-3 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | CAL-4 | P1 | 4 | `hosting.test.js`: own paginated multi-calendar, booked/held/blocked/priced nights | `e2e/hosting.spec.js`: desktop/mobile multi-calendar; `roles.spec.js`: access boundaries | ✅ |
 | SRCH-1 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | SRCH-2 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
-| SRCH-3 | P0 | 3 | Search/detail/quote built; wishlist/reviews/booking/contact controls await Phases 5–7 | `e2e/search.spec.js` | ◐ |
+| SRCH-3 | P0 | 3 | Search/detail/quote/booking built; wishlist/reviews/contact-before-booking await Phases 6–7 | `e2e/search.spec.js` | ◐ |
 | SRCH-4 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | SRCH-5 | P1 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
-| SRCH-6 | P0 | 3–7 | Search/detail/quote built; wishlist/reviews/booking/contact controls await Phases 5–7 | `e2e/search.spec.js` | ◐ |
+| SRCH-6 | P0 | 3–7 | Search/detail/quote/booking built; wishlist/reviews/contact-before-booking await Phases 6–7 | `e2e/search.spec.js` | ◐ |
 | SRCH-7 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
-| BKG-1 | P0 | 5 | | J2 | ☐ |
-| BKG-2 | P0 | 5 | | J2 | ☐ |
-| BKG-3 | P0 | 5 | | J4 | ☐ |
-| BKG-4 | P0 | 5 | | | ☐ |
-| BKG-5 | P0 | 5 | | J2 | ☐ |
-| BKG-6 | P0 | 5 | | J4 | ☐ |
-| BKG-7 | P0 | 5 | | J5 | ☐ |
-| BKG-8 | P0 | 5 | | | ☐ |
-| BKG-9 | P0 | 5 | | | ☐ |
-| PAY-1 | P0 | 5 | | | ☐ |
-| PAY-2 | P0 | 5 | | J2 | ☐ |
-| PAY-3 | P1 | 5 | | | ☐ |
-| PAY-4 | P0 | 5 | | | ☐ |
-| PAY-5 | P1 | 5 | | | ☐ |
-| CNL-1 | P0 | 5 | | J5 | ☐ |
-| CNL-2 | P0 | 5 | | | ☐ |
-| CNL-3 | P0 | 5 | | | ☐ |
-| CNL-4 | P0 | 5 | | | ☐ |
+| BKG-1 | P0 | 5 | `bookings.test.js`: server quote, ownership, ignored client totals; shared schema | `bookings.spec.js`: J2/J4 editable checkout, TEST MODE and required introduction | ✅ |
+| BKG-2 | P0 | 5 | `bookings.test.js`, `payments.test.js`: 15-minute hold, confirm, derived/job expiry | `bookings.spec.js`: J2 countdown, decline/retry and confirmation | ✅ |
+| BKG-3 | P0 | 5 | `bookings.test.js`: request/accept/decline/withdraw/24-hour expiry, competing accepts | `bookings.spec.js`: J4 host review, payment, decline and withdrawal | ✅ |
+| BKG-4 | P0 | 5 | `bookings.test.js`, `reservations.test.js`: five runs each of ten overlapping HTTP/standalone attempts, exactly one winner | `bookings.spec.js`: real request and instant acquisition | ✅ |
+| BKG-5 | P0 | 5/6 | `bookings.test.js`, `bookingExperience.test.js`: tabs, participant DTO, private terms and timeline | `bookings.spec.js`: trip/details/map/messages/receipt/cancel; eligible review-writing link remains Phase 6 | ◐ |
+| BKG-6 | P0 | 5 | `bookings.test.js`, `cancellations.test.js`: host tabs, decision guards, warning/reason/full refund | `bookings.spec.js`: pending request/detail/countdown/decision; `roles.spec.js`: owner boundaries | ✅ |
+| BKG-7 | P0 | 5 | `cancellations.test.js`: receipt ownership, immutable currency/terms, refunds and ledger | `bookings.spec.js`: J5 printable receipt, net refund and print CSS | ✅ |
+| BKG-8 | P0 | 5 | `bookings.test.js`, `bookingSockets.test.js`: history, atomic messages/notifications, rollback and delivery failures | `bookings.spec.js`: guest/host refresh after request acceptance/payment | ✅ |
+| BKG-9 | P0 | 5 | `bookings.test.js`: scheduled checkout completion and +14 elapsed-day review window, clock/job/read | `bookings.spec.js`: seeded completed trip privacy; review writing remains Phase 6 | ✅ |
+| PAY-1 | P0 | 5 | `env.test.js`, `payments.test.js`, `stripe.test.js`: runtime adapter selection and partial-key rejection | `bookings.spec.js`: zero-key TEST MODE | ✅ |
+| PAY-2 | P0 | 5 | `payments.test.js`: three documented cards, unknown-card 400, both 402 codes; client `booking.test.jsx` validation/clear | `bookings.spec.js`: TEST MODE, decline and retry | ✅ |
+| PAY-3 | P1 | 5 | `stripe.test.js`: mocked SDK, automatic methods, raw signature, metadata and idempotency, refunds; no configured keys | Payment Element uses runtime config; real Stripe browser/network verification not run (no keys required) | ✅ |
+| PAY-4 | P0 | 5 | `payments.test.js`, `stripe.test.js`: eligible late recovery, conflicting/suspended/cutoff/terminal refund | Receipt/status handling shares tested trip components | ✅ |
+| PAY-5 | P1 | 5 | `payments.test.js`, `cancellations.test.js`: own paginated history/receipts, net/refund records | `bookings.spec.js`: account menu → Payments & receipts | ✅ |
+| CNL-1 | P0 | 5 | `cancellations.test.js`, client `booking.test.jsx`: preview equality, changed tier, explicit reconfirmation | `bookings.spec.js`: J5 preview → cancellation → receipt | ✅ |
+| CNL-2 | P0 | 5 | `refunds.test.js`: every policy threshold ±1 minute, both Berlin/Cairo DST changes, discounted base/tax/host delta | `bookings.spec.js`: refund breakdown and final net | ✅ |
+| CNL-3 | P0 | 5/8 | `cancellations.test.js`: host full refund/count/post-payout adjustment; `refunds.test.js`: admin 100% calculation; admin workflow remains Phase 8 | Host cancellation preview/warning available; Postman executes host refund | ◐ |
+| CNL-4 | P0 | 5 | `cancellations.test.js`: server cutoff; `bookingExperience.test.js`: verified authorized support | `bookings.spec.js`: trip support submission; client hides cancellation after cutoff | ✅ |
 | REV-1 | P0 | 6 | | J7 | ☐ |
 | REV-2 | P0 | 6 | | J7 | ☐ |
 | REV-3 | P0 | 6 | | | ☐ |
@@ -919,12 +979,12 @@ Estimates assume one developer, existing components and automated tests; they ar
 | WSH-1 | P0 | 6 | | wishlists | ☐ |
 | WSH-2 | P0 | 6 | | wishlists | ☐ |
 | WSH-3 | P2 | 12 | | | ☐ |
-| MSG-1 | P1 | 5–7 | | J6 | ☐ |
+| MSG-1 | P1 | 5–7 | `bookingExperience.test.js`: scoped participants, cursor pages, send rate limit; inbox/contact-before-booking remains Phase 7 | `bookings.spec.js`: request conversation before acceptance | ◐ |
 | MSG-2 | P1 | 7 | | J6 | ☐ |
-| MSG-3 | P1 | 7 | | J6 | ☐ |
-| MSG-4 | P1 | 5–7 | | | ☐ |
-| NTF-1 | P1 | 5–7 | | | ☐ |
-| NTF-2 | P1 | 5–7 | | | ☐ |
+| MSG-3 | P1 | 5–7 | `masking.test.js`: email/URL/phone masking preserves dates/prices; `bookingExperience.test.js`: confirmed relationship allows contact | `bookings.spec.js`: masked pre-decision message; full inbox gate in Phase 7 | ◐ |
+| MSG-4 | P1 | 5–7 | `bookingExperience.test.js`: hidden message DTO and authorized message report; full moderation Phase 8 | Scoped message report menu built; remaining inbox Phase 7 | ◐ |
+| NTF-1 | P1 | 5–7 | `bookings.test.js`, `bookingExperience.test.js`: durable booking/message notifications, self-only reads/count/mark all | `bookings.spec.js`: bell/full list/read; remaining notification types Phase 7 | ◐ |
+| NTF-2 | P1 | 5–7 | `bookings.test.js`: after-commit booking email preference/failure isolation; messages/digests/preferences UI Phase 7 | Booking fallback email uses development mailbox | ◐ |
 | HST-1 | P0 | 8 | | | ☐ |
 | HST-2 | P1 | 8 | | | ☐ |
 | HST-3 | P1 | 8 | | | ☐ |
@@ -932,27 +992,27 @@ Estimates assume one developer, existing components and automated tests; they ar
 | HST-5 | P1 | 6 | | | ☐ |
 | ADM-1 | P1 | 8 | | | ☐ |
 | ADM-2 | P1 | 2b | `server/test/integration/admin.test.js`: users/filter/status, immediate access/refresh revocation, suspended login, reactivation, admin protection, transaction rollback | `e2e/admin.spec.js`: User 360 and suspension/reactivation; `roles.spec.js` | ✅ |
-| ADM-3 | P1 | 2b/5–7 | `server/test/integration/admin.test.js`: reasoned suspension/prior-state restore, public visibility, independent owner status, email and audit | `e2e/admin.spec.js`: listing moderation; booking flags/in-app notification pending | ◐ |
+| ADM-3 | P1 | 2b/5–7 | `server/test/integration/admin.test.js`: reasoned suspension/prior-state restore, public visibility, independent owner status, email and audit | `e2e/admin.spec.js`: listing moderation; booking flags built in Phase 5; listing in-app notifications remain Phase 7 | ◐ |
 | ADM-4 | P1 | 8 | | | ☐ |
 | ADM-5 | P1 | 8 | | | ☐ |
 | ADM-6 | P1 | 2b | `server/test/integration/admin.test.js`: every admin mutation audited, filtered history, rollback, credential exclusion; `listingWrites.test.js`: admin overrides | `e2e/admin.spec.js`: audit viewer via navigation | ✅ |
 | PLT-1 | P0 | 0 | [platform.test.js](server/test/integration/platform.test.js): readiness, safe config; [env.test.js](server/test/unit/env.test.js) | [foundation.spec.js](e2e/foundation.spec.js): proxy health/config recovery | ✅ |
 | PLT-2 | P0 | 2 | `auth.test.js`: SMTP adapter, fallback, production 404 | `e2e/auth.spec.js`: sandboxed mailbox J1/J8 | ✅ |
-| PLT-3 | P0 | 5–8 | | | ☐ |
+| PLT-3 | P0 | 5–8 | `bookings.test.js`, `cancellations.test.js`: minute hold/request expiry, hourly completion/ledger plus read reconciliation | Read/polling/refresh tested; later review/superhost jobs retain owning phases | ◐ |
 | PLT-4 | P0 | 0–1 | `startup.test.js`, `listings.test.js`: memory boot/auto-seed/credentials/cleanup; Postman startup banner | `e2e/foundation.spec.js`, `e2e/listings.spec.js` | ✅ |
-| PLT-5 | P1 | 5–8 | | | ☐ |
-| AUTH-13 | P0 | 2/5 | `auth.test.js`: indexed lookup/immediate HTTP revocation; `apiClient.test.js`: single-flight/Web Locks; socket dependency pending Phase 5 | `e2e/auth.spec.js`: reset revokes previous device | ◐ |
+| PLT-5 | P1 | 5–8 | `bookingExperience.test.js`: verified report target/context authorization; two seeded open reports | `bookings.spec.js`: support submission; listing/user/message menus built; reviews/handling Phase 6/8 | ◐ |
+| AUTH-13 | P0 | 2/5 | `auth.test.js`, `bookingSockets.test.js`: shared family auth, logout/forced revocation, expiry and origin checks; `apiClient.test.js` refresh serialization | `auth.spec.js`, `roles.spec.js`, `bookings.spec.js`: current auth boundaries/reconnect | ✅ |
 | AUTH-14 | P1 | 9 | | | ☐ |
-| BKG-10 | P0 | 5 | | | ☐ |
-| BKG-11 | P0 | 5 | | | ☐ |
-| PAY-6 | P1 | 5 | | | ☐ |
+| BKG-10 | P0 | 5 | `bookings.test.js`, `payments.test.js`: create/pay repeated keys and changed reuse; transition CAS guards | `bookings.spec.js`: retry after decline preserves reservation | ✅ |
+| BKG-11 | P0 | 5 | `bookings.test.js`, `reservations.test.js`: no-cron expiry, attempt cleanup, accepted-request expiry, self-booking and capped deadlines | `bookings.spec.js`: both countdowns and withdrawal | ✅ |
+| PAY-6 | P1 | 5 | `payments.test.js`, `stripe.test.js`: event identity/amount/currency, raw signatures, atomic processed marker, retry and provider keys | SDK mocked; zero-key gates remain independent of Stripe credentials | ✅ |
 | PAY-7 | P2 | 12 | | | ☐ |
 | CAL-5 | P0 | 4 | `hosting.test.js`: past edits rejected and reserved-night history retained on deletion | `e2e/hosting.spec.js`: calendar rendering; read-only enforcement verified in integration | ✅ |
 | MSG-5 | P2 | 12 | | | ☐ |
 | SRCH-8 | P2 | 12 | | | ☐ |
 | UI-1 | P2 | 12 | | | ☐ |
 | SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; `listings.test.js`: public DTO privacy/operator inputs; `auth.test.js`: cookies, tokens, lockout and revocation; `listingWrites.test.js`: ownership/allowlists; `hosting.test.js`: upload decoding/GPS stripping, private token feeds and transactional publication; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js), [auth.spec.js](e2e/auth.spec.js) | ◐ |
-| REL-1 | P0 | 5–8 | | | ☐ |
-| QA-1 | P0 | 0–11 | Phase 0–4 gate tables; [CI](.github/workflows/ci.yml); later phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js), [auth.spec.js](e2e/auth.spec.js), [admin.spec.js](e2e/admin.spec.js), [roles.spec.js](e2e/roles.spec.js), [hosting.spec.js](e2e/hosting.spec.js), [search.spec.js](e2e/search.spec.js): 28/28 cumulative | ◐ |
-| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phases 2b–4 role shells/settings, search/quotes, wizard/photos/calendars/iCal/review, provider setup and course mappings documented | | ◐ |
+| REL-1 | P0 | 5–8 | `bookings.test.js`, `bookingSockets.test.js`: transactional durable effects; redacted best-effort delivery; client reconnect/focus invalidation | `bookings.spec.js`: cross-session booking refresh; later notification producers remain Phase 7/8 | ◐ |
+| QA-1 | P0 | 0–11 | Phase 0–5 gate tables; [CI](.github/workflows/ci.yml); later phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js), [auth.spec.js](e2e/auth.spec.js), [admin.spec.js](e2e/admin.spec.js), [roles.spec.js](e2e/roles.spec.js), [hosting.spec.js](e2e/hosting.spec.js), [search.spec.js](e2e/search.spec.js): 31/31 cumulative including `bookings.spec.js` | ◐ |
+| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phases 2b–5 role shells/settings, discovery, hosting, bookings/payments/refunds/guidebooks, provider setup and course mappings documented | | ◐ |
 | DEP-1 | P0 | 0–11 | [startup.test.js](server/test/integration/startup.test.js), [smoke](scripts/smoke.js); production-local health/config/listings passed, live deployment not performed | [screenshots](docs/screenshots/home-desktop.png) | ◐ |

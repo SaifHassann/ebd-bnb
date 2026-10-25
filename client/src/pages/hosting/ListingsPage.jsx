@@ -87,6 +87,9 @@ export function ListingsPage() {
                 )}
                 <QualityChecklist listing={listing} />
                 <div className="form-actions">
+                  <Link className="text-link" to={`/hosting/listings/${listing._id}/guidebook`}>
+                    Guest guidebook
+                  </Link>
                   <Link
                     className="button button-secondary"
                     to={`/hosting/listings/${listing._id}/edit/${listing.missingSteps[0]?.step || 'basics'}`}

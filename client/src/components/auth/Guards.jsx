@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
+import { useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { RouteLoading } from '../layout/RouteLoading.jsx';
 import { ErrorState } from '../ui/ErrorState.jsx';
@@ -27,6 +28,11 @@ export function RequireAuth({ children }) {
 }
 export function RequireVerified({ children }) {
   const { user } = useAuth();
+  const location = useLocation();
+  useEffect(() => {
+    if (user && !user.emailVerifiedAt)
+      sessionStorage.setItem('ebd-return-to', safeRedirect(location.pathname + location.search));
+  }, [user, location.pathname, location.search]);
   return (
     <RequireAuth>
       {user && !user.emailVerifiedAt ? (

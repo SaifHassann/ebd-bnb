@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Booking arrives in Phase 5. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Phase 5 implements instant/request booking, expiring holds, simulated and Stripe test payments, cancellations/refunds, receipts, private guidebooks and request conversations. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints 
 | Host    | host@ebdbnb.test  | Cedar!Home602 |
 | Admin   | admin@ebdbnb.test | Atlas!Desk602 |
 
-The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. The reviewed property photographs are bundled as WebP masters and credited in [CREDITS.md](CREDITS.md). They illustrate fictional listings, rather than the advertised addresses. Seeding and startup regenerate missing responsive derivatives locally without changing a persistent database; browsing these photos needs no external image service. Ratings remain empty until legitimate booking/review fixtures arrive in their owning phases.
+The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. The reviewed property photographs are bundled as WebP masters and credited in [CREDITS.md](CREDITS.md). They illustrate fictional listings, rather than the advertised addresses. Seeding and startup regenerate missing responsive derivatives locally without changing a persistent database; browsing these photos needs no external image service. Nour’s demo account has one upcoming confirmed trip, two completed stays, one cancelled booking and one pending request on Salma’s listing. One completed stay has a published review in both directions; the other remains inside its review window. Inventory, ledger records, conversations and notifications are coherent and all stay dates are relative to the injected clock. Full review-writing arrives in Phase 6.
 
 ## Commands available now
 
@@ -66,7 +66,7 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phase 4 is complete and all cumulative gates are green; see PLANS.md for verification evidence. Phase 5 (bookings/payments/cancellations) is next.
+No remote deployment has been performed. Phase 5 is complete: 305 server and 24 client tests, 31 cumulative browser journeys (including all role checks), 181 Postman requests/246 assertions, lint/format/build and production-local smoke/captures pass. See [PLANS.md](PLANS.md) for the complete verification and remaining phases.
 
 ### Role workspaces (Phase 2b)
 
@@ -78,10 +78,18 @@ Future tabs appear only when their features ship. The complete current/planned/f
 
 ### Guest discovery (Phase 3)
 
-Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Wishlist, reviews, booking and messaging controls join the interface only when their owning phases are complete.
+Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Reserve or Request to book opens checkout. Wishlists, full listing reviews and contact-before-booking remain in their owning later phases; reservation conversations work from trips and host reservations.
 
 ### Hosting (Phase 4)
 
 Any verified guest can open My listings → Create a listing, save each step, upload five photos and publish. Direct publication grants the host role and switches into hosting mode. My listings shows completeness, the shared quality score and actionable improvements; edit, preview, unlist/relist and delete are available. Host calendars support range blocks and custom prices with history preserved. The review step and per-listing calendar generate revocable secret iCal links.
 
 Admin → Settings can require publication approval. Valid submissions appear in Review queue; reasoned rejection returns an editable draft with feedback, and approval makes it public and grants hosting access. Notifications and reservation links remain assigned to later phases. Zero-key development supports local processed uploads and manual map-pin placement; production enables uploads only with Cloudinary.
+
+## Try a reservation
+
+As Nour, use **Explore → a listing → dates → Reserve**, review the trip and continue to the clearly labelled **TEST MODE** payment form. Only `4242 4242 4242 4242` (success), `4000 0000 0000 0002` (decline) and `4000 0000 0000 9995` (insufficient funds) are accepted. No real money moves and card inputs are not stored or logged. **Trips** shows status/history and the private guidebook for a confirmed stay; cancellation always starts with a refund preview. **Account → Payments & receipts** keeps the payment/refund records.
+
+As Salma, open **Reservations → Pending requests**, inspect Nour’s profile/reviews and send a masked message before accepting or declining. Accepted dates are held for up to 24 hours while the guest pays. **My listings → Guest guidebook** edits Wi-Fi, the manual and local recommendations. Notification bells show the latest ten updates. Admin **Users → a user** includes paginated bookings as guest and host.
+
+The simulated adapter is the default. A complete Stripe test-key trio selects Stripe and its Payment Element; partial configuration fails fast. The repository’s Phase 5 Stripe tests use a mocked SDK and signed test payloads, so all gates remain runnable without keys.

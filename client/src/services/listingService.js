@@ -1,5 +1,5 @@
 import { apiClient } from './apiClient.js';
-import { searchParams } from '../lib/search.js';
+import { searchParams, tripParams } from '../lib/search.js';
 export function listListings(filters, signal) {
   return apiClient(`/listings?${searchParams(filters)}`, { signal });
 }
@@ -15,5 +15,5 @@ export function getCalendar(id, range, signal) {
   });
 }
 export function getQuote(id, trip, signal) {
-  return apiClient(`/listings/${encodeURIComponent(id)}/quote?${searchParams(trip)}`, { signal });
+  return apiClient(`/listings/${encodeURIComponent(id)}/quote?${tripParams(trip)}`, { signal });
 }

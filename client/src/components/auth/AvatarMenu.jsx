@@ -51,6 +51,21 @@ export function AvatarMenu({ profileOpen, closeProfile }) {
           ) : user ? (
             <>
               <p>{user.email}</p>
+              {[
+                ['/account/payments', 'Payments & receipts'],
+                ['/notifications', 'Notifications'],
+              ].map(([path, title]) => (
+                <Link
+                  key={path}
+                  to={path}
+                  onClick={() => {
+                    setOpen(false);
+                    closeProfile?.();
+                  }}
+                >
+                  {title}
+                </Link>
+              ))}
               {user.emailVerifiedAt && (
                 <p className="verified-badge">
                   <ShieldCheck size={18} aria-hidden="true" />

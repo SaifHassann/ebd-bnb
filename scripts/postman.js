@@ -15,6 +15,7 @@ try {
           { key: 'appUrl', value: 'http://127.0.0.1:3000' },
         ],
         reporters: 'cli',
+        timeoutScript: 65000, // The collection respects the one-minute login window.
       },
       (error, summary) => {
         if (error) reject(error);

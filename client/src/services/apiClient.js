@@ -1,14 +1,15 @@
 export class ApiError extends Error {
-  constructor(message, { code, status = 0, details, retryAfter } = {}) {
+  constructor(message, { code, status = 0, details, retryAfter, preview } = {}) {
     super(message);
     this.name = 'ApiError';
     this.code = code;
     this.status = status;
     this.details = details;
     this.retryAfter = retryAfter;
+    this.preview = preview;
   }
 }
-async function request(path, { method = 'GET', body, signal } = {}) {
+async function request(path, { method = 'GET', body, signal, headers = {} } = {}) {
   let response;
   try {
     response = await fetch(`/api${path}`, {
@@ -16,6 +17,7 @@ async function request(path, { method = 'GET', body, signal } = {}) {
       credentials: 'same-origin',
       headers: {
         Accept: 'application/json',
+        ...headers,
         ...(body === undefined || body instanceof FormData
           ? {}
           : { 'Content-Type': 'application/json' }),
@@ -45,6 +47,7 @@ async function request(path, { method = 'GET', body, signal } = {}) {
       status: response.status,
       details: data.details,
       retryAfter: data.retryAfter,
+      preview: data.preview,
     });
   return data;
 }

@@ -32,7 +32,7 @@ test('J3 verified guest completes nine steps, publishes, gains host mode, manage
   expect(account.preferredMode).toBe('hosting');
   await expect(
     page.getByRole('navigation', { name: 'Hosting navigation' }).getByRole('link'),
-  ).toHaveText(['Listings', 'Calendar']);
+  ).toHaveText(['Listings', 'Reservations', 'Calendar']);
   const card = page
     .getByRole('article')
     .filter({ has: page.getByRole('heading', { name: 'Cairo Garden Retreat', exact: true }) });
@@ -177,7 +177,7 @@ test('approval on: new guest sees rejection feedback, corrects and resubmits; ap
     await guest.reload();
     await expect(
       guest.getByRole('navigation', { name: 'Hosting navigation' }).getByRole('link'),
-    ).toHaveText(['Listings', 'Calendar']);
+    ).toHaveText(['Listings', 'Reservations', 'Calendar']);
     const account = (await (await guest.request.get('/api/auth/me')).json()).user;
     expect(account.roles).toContain('host');
     expect(account.preferredMode).toBe('hosting');

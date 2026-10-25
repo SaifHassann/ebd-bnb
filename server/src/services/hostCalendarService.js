@@ -10,14 +10,16 @@ import { assertOwner } from './listingWriteService.js';
 import { recordAudit } from './auditService.js';
 import { AppError } from '../utils/AppError.js';
 import { now } from '../utils/clock.js';
+import { reconcileBookings } from './bookingLifecycleService.js';
 const trusted = mongoose.trusted;
 async function owned(id, user, session = null) {
   const listing = await Listing.findOne({ _id: id, deletedAt: null }).session(session);
   assertOwner(listing, user);
   return listing;
 }
-export async function hostCalendar(id, { start, end }, user) {
+export async function hostCalendar(id, { start, end }, user, context) {
   const listing = await owned(id, user);
+  await reconcileBookings({ listingId: id }, context);
   const filter = { listingId: id, date: trusted({ $gte: start, $lt: end }) };
   const [reserved, overrides] = await Promise.all([
     ReservedNight.find(filter).lean(),
@@ -44,6 +46,7 @@ export async function hostCalendar(id, { start, end }, user) {
   const today = dateInTimezone(now(), listing.timezone || 'UTC');
   return {
     listingId: listing._id,
+    isOwner: String(listing.hostId) === String(user._id),
     title: listing.title || 'Untitled listing',
     today,
     nights: nightRange(start, end).map((date) => {
@@ -53,6 +56,7 @@ export async function hostCalendar(id, { start, end }, user) {
         kind: reserved?.kind ?? 'available',
         guestName:
           reserved?.kind === 'booking' ? bookingNames.get(String(reserved.bookingId)) : undefined,
+        bookingId: reserved?.kind === 'booking' ? reserved.bookingId : undefined,
         readOnly: date < today || ['booking', 'hold'].includes(reserved?.kind),
         customPrice: prices[date] !== undefined,
         price:
@@ -68,7 +72,9 @@ export async function hostCalendar(id, { start, end }, user) {
     }),
   };
 }
-export async function editCalendar(id, input, user) {
+export async function editCalendar(id, input, user, context) {
+  await owned(id, user);
+  await reconcileBookings({ listingId: id }, context, true);
   try {
     await mongoose.connection.transaction(async (session) => {
       const listing = await owned(id, user, session);
@@ -125,9 +131,9 @@ export async function editCalendar(id, input, user) {
       throw new AppError(409, 'DATES_UNAVAILABLE', 'These nights were just reserved');
     throw error;
   }
-  return hostCalendar(id, input, user);
+  return hostCalendar(id, input, user, context);
 }
-export async function multiCalendar(input, user) {
+export async function multiCalendar(input, user, context) {
   if (!user.roles.some((r) => ['host', 'admin'].includes(r)))
     throw new AppError(403, 'FORBIDDEN', 'Publish your first listing to use the host calendar');
   const filter = { hostId: user._id, deletedAt: null };
@@ -141,7 +147,7 @@ export async function multiCalendar(input, user) {
     Listing.countDocuments(filter),
   ]);
   return {
-    data: await Promise.all(listings.map((l) => hostCalendar(l._id, input, user))),
+    data: await Promise.all(listings.map((l) => hostCalendar(l._id, input, user, context))),
     page: input.page,
     limit: input.limit,
     total,

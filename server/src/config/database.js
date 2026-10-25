@@ -17,7 +17,15 @@ export async function connectDatabase(env, logger) {
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
     if (memory) {
       const { seedDatabase, demoBanner } = await import('../services/seedService.js');
-      await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET });
+      await seedDatabase({
+        privacySecret: env.LOCATION_PRIVACY_SECRET,
+        currency: env.CURRENCY,
+        fees: {
+          guestBps: env.SERVICE_FEE_GUEST_BPS,
+          hostBps: env.SERVICE_FEE_HOST_BPS,
+          taxBps: env.TAX_BPS,
+        },
+      });
       logger.warn(demoBanner());
     }
     return async () => {

@@ -56,6 +56,7 @@ const schema = new Schema(
     hostId: ref('User'),
     type: { type: String, enum: ['instant', 'request'], required: true },
     status: { type: String, enum: BOOKING_STATUSES, required: true },
+    revision: { type: Number, default: 0 },
     checkIn: dateOnly,
     checkOut: dateOnly,
     nights: { type: Number, required: true, min: 1, max: 366 },
@@ -84,8 +85,9 @@ const schema = new Schema(
       method: String,
       idempotencyKey: String,
       requestHash: String,
+      clientSecret: { type: String, select: false },
     },
-    refunds: [{ amount: money, at: Date, externalId: String, reason: String }],
+    refunds: [{ amount: money, at: Date, externalId: String, reason: String, status: String }],
     cancellation: {
       by: { type: Schema.Types.ObjectId, ref: 'User' },
       at: Date,

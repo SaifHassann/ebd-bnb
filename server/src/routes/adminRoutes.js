@@ -1,4 +1,6 @@
 import { listingReviewSchema } from '@ebd/shared';
+import { userBookingsQuerySchema } from '@ebd/shared';
+import { adminUserBookings } from '../controllers/bookingExperienceController.js';
 import { reviews, review } from '../controllers/hostingController.js';
 import { Router } from 'express';
 import {
@@ -19,6 +21,14 @@ import * as controller from '../controllers/adminController.js';
 import { auth, requireRole, requireVerified } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 export const adminRoutes = [
+  {
+    method: 'get',
+    path: '/admin/users/:id/bookings',
+    role: 'admin',
+    params: listingIdParamsSchema,
+    query: userBookingsQuerySchema,
+    controller: adminUserBookings,
+  },
   {
     method: 'get',
     path: '/admin/listing-reviews',

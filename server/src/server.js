@@ -7,6 +7,8 @@ import { createLogger } from './config/logger.js';
 import { connectDatabase } from './config/database.js';
 import { createApp } from './app.js';
 import { prepareSeedPhotos } from '../seed/photos.js';
+import { startBookingJobs } from './jobs/bookings.js';
+import { attachSockets } from './sockets/index.js';
 
 export async function startServer(source = process.env) {
   const env = parseEnv(source);
@@ -14,8 +16,12 @@ export async function startServer(source = process.env) {
   let closeDatabase;
   let server;
   let shuttingDown;
+  let stopJobs;
+  let io;
   const close = () =>
     (shuttingDown ??= (async () => {
+      await stopJobs?.();
+      if (io) await new Promise((resolve) => io.close(resolve));
       if (server?.listening)
         await new Promise((resolve) => {
           server.close(resolve);
@@ -28,11 +34,14 @@ export async function startServer(source = process.env) {
     // Bundled seed photos survive ephemeral deployments without reseeding a persistent database.
     await prepareSeedPhotos();
     // L2.6: a real HTTP server gives Socket.IO an attachment point in Phase 5.
-    server = createServer(createApp({ env, logger }));
+    const app = createApp({ env, logger });
+    server = createServer(app);
+    io = attachSockets(server, app.locals);
     await new Promise((resolve, reject) => {
       server.once('error', reject);
       server.listen(env.PORT, resolve);
     });
+    stopJobs = startBookingJobs(app.locals);
     logger.info({ port: server.address().port, mode: env.NODE_ENV }, "ebd bn'b API ready");
     return { server, close };
   } catch (error) {

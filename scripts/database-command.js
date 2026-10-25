@@ -24,7 +24,15 @@ try {
   if (command === 'seed') {
     const { seedDatabase } = await import('../server/src/services/seedService.js');
     console.warn('Dropping and reseeding the database selected by MONGODB_URI.');
-    const counts = await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET });
+    const counts = await seedDatabase({
+      privacySecret: env.LOCATION_PRIVACY_SECRET,
+      currency: env.CURRENCY,
+      fees: {
+        guestBps: env.SERVICE_FEE_GUEST_BPS,
+        hostBps: env.SERVICE_FEE_HOST_BPS,
+        taxBps: env.TAX_BPS,
+      },
+    });
     console.log(`Seeded ${counts.users} users and ${counts.listings} listings.`);
   } else {
     await promoteAdmin(email);

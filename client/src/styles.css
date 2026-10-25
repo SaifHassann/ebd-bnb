@@ -2091,3 +2091,440 @@ progress::-webkit-progress-value {
 progress::-moz-progress-bar {
   background: #176c60;
 }
+
+.booking-page {
+  max-width: 1180px;
+}
+.booking-page > h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.05em;
+}
+.booking-page > .eyebrow {
+  margin-top: 2rem;
+}
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+.booking-panel {
+  border: 1px solid var(--color-line);
+  border-radius: 1.4rem;
+  padding: 1.8rem;
+  background: white;
+}
+.booking-panel h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+}
+.booking-panel h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+}
+.booking-panel p {
+  line-height: 1.75;
+  margin: 0.7rem 0;
+}
+.booking-stack {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.booking-form > label {
+  font-weight: 650;
+  margin-bottom: -0.5rem;
+}
+.booking-form textarea,
+.booking-form select {
+  width: 100%;
+  border: 1px solid #b5c5be;
+  border-radius: 0.7rem;
+  padding: 0.85rem;
+  font: inherit;
+  background: white;
+}
+.booking-form textarea {
+  resize: vertical;
+}
+.booking-form .button {
+  align-self: flex-start;
+}
+.checkout-summary {
+  position: sticky;
+  top: 6rem;
+}
+.booking-cover {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+}
+.reserve-button {
+  width: 100%;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+.test-badge {
+  display: inline-flex;
+  width: fit-content;
+  color: #754209;
+  background: #fff0c7;
+  border: 1px solid #dec482;
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.test-payment {
+  margin-top: 1.5rem;
+}
+.test-cards {
+  padding: 1rem 1.2rem;
+  background: var(--color-sand);
+  border-radius: 0.8rem;
+  font-size: 0.8rem;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.deadline {
+  background: #f5f0e5;
+  color: #5b461f;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.deadline small {
+  font-size: 0.75rem;
+}
+.booking-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--color-line);
+  margin: 1.6rem 0 2rem;
+}
+.booking-tabs button {
+  white-space: nowrap;
+  padding: 1rem 1.1rem;
+  font-weight: 650;
+  border-bottom: 3px solid transparent;
+}
+.booking-tabs [aria-current] {
+  border-color: var(--color-brand);
+  color: #075e54;
+}
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.7rem;
+}
+.trip-card {
+  border: 1px solid var(--color-line);
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+.trip-card > img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+.trip-card > div {
+  padding: 1.4rem;
+}
+.trip-card h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0.8rem 0 0.5rem;
+}
+.trip-card p {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+.trip-card h2 a:hover {
+  text-decoration: underline;
+}
+.trip-hero {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+}
+.trip-hero h1 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  margin: 0.8rem 0;
+}
+.trip-hero > img {
+  width: 34%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 1.3rem;
+}
+.booking-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.booking-facts dt {
+  text-transform: uppercase;
+  font-size: 0.67rem;
+  letter-spacing: 0.09em;
+  color: #596760;
+}
+.booking-facts dd {
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.booking-facts small {
+  display: block;
+  font-weight: 400;
+  color: #596760;
+  margin-top: 0.4rem;
+}
+.booking-timeline {
+  padding-left: 1rem;
+  border-left: 2px solid #c3ded3;
+  display: grid;
+  gap: 1.1rem;
+}
+.booking-timeline time {
+  display: block;
+  color: #596760;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+.guidebook > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guidebook .listing-map {
+  height: 240px;
+  margin-top: 1rem;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+.stay-pin span {
+  display: grid;
+  place-items: center;
+  background: #075e54;
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 25px;
+}
+.refund-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+}
+.refund-lines > div:last-child {
+  border-top: 1px solid var(--color-line);
+  font-weight: 750;
+  padding-top: 1rem;
+}
+.warning-box {
+  background: #fff3da;
+  color: #704514;
+  padding: 1rem;
+  border-radius: 0.7rem;
+}
+.receipt > .wordmark {
+  margin-bottom: 2rem;
+}
+.receipt h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.02em;
+}
+.receipt h2 {
+  margin-top: 1.8rem;
+}
+.receipt-net {
+  border-top: 1px solid var(--color-line);
+  padding-top: 1rem;
+}
+.receipt-refunds li {
+  padding: 0.8rem 0;
+}
+.payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.payment-row a,
+.booking-panel > a,
+.notification-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reservation-messages {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem 0;
+  max-height: 48vh;
+  overflow-y: auto;
+}
+.reservation-messages li {
+  padding: 0.9rem;
+  background: #f1f5f2;
+  border-radius: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.reservation-messages li.own-message {
+  background: #e5f3ed;
+  margin-left: 1.5rem;
+}
+.reservation-messages li.system-message {
+  background: var(--color-sand);
+  font-size: 0.8rem;
+}
+.reservation-messages small {
+  font-size: 0.7rem;
+  color: #53645c;
+}
+.reservation-messages .button {
+  font-size: 0.7rem;
+  min-height: 30px;
+  padding: 0.3rem 0.5rem;
+  margin-top: 0.5rem;
+}
+.guest-reviews blockquote {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid #cee1d6;
+  background: #f7faf7;
+}
+.guest-reviews footer {
+  font-size: 0.8rem;
+  color: #53645c;
+}
+.notification-bell {
+  position: relative;
+  padding: 0.6rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.notification-bell > span {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.25rem;
+  border-radius: 1rem;
+  padding: 0.1rem 0.35rem;
+  background: #075e54;
+  color: white;
+  font-size: 0.65rem;
+}
+.notification-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.3rem 0;
+}
+.notification-list li {
+  padding: 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--color-line);
+}
+.notification-list li.unread {
+  border-left: 4px solid #0e7c7b;
+  background: #f2f8f5;
+}
+.notification-list p {
+  font-size: 0.9rem;
+  margin: 0.6rem 0;
+}
+.notification-list small {
+  font-size: 0.72rem;
+  color: #53645c;
+}
+.notification-list .button {
+  margin-top: 0.7rem;
+  font-size: 0.75rem;
+}
+@media (max-width: 760px) {
+  .checkout-grid,
+  .trips-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+  }
+  .checkout-summary {
+    position: static;
+  }
+  .booking-panel {
+    padding: 1.2rem;
+    border-radius: 1rem;
+  }
+  .trip-hero {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1.2rem;
+  }
+  .trip-hero > img {
+    width: 100%;
+    height: 200px;
+  }
+  .payment-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .receipt-page {
+    padding: 1.2rem;
+  }
+  .booking-tabs button {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+  }
+  .notification-bell {
+    padding: 0.4rem;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  .site-header,
+  .site-footer,
+  .mobile-nav,
+  .no-print,
+  .skip-link,
+  .verification-banner {
+    display: none !important;
+  }
+  .receipt-page {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .receipt {
+    border: none;
+    padding: 0;
+    break-inside: avoid;
+  }
+  .receipt details > ul {
+    display: block !important;
+  }
+}
+
+.reservation-actions > .form-actions {
+  margin-block: 1rem;
+}

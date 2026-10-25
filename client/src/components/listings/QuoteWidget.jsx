@@ -4,8 +4,11 @@ import { formatMoney } from '../../lib/format.js';
 import { GuestFields } from './SearchPill.jsx';
 import { Input } from '../ui/Input.jsx';
 import { ErrorState } from '../ui/ErrorState.jsx';
+import { Link } from 'react-router';
+import { tripParams } from '../../lib/search.js';
 export function PriceBreakdown({ quote }) {
-  const { currency } = useConfig();
+  const config = useConfig();
+  const currency = quote.currency ?? config.currency;
   return (
     <div className="price-breakdown">
       <details>
@@ -78,6 +81,13 @@ export function QuoteWidget({ listing, trip, onChange }) {
       ) : (
         <div aria-live="polite">
           <PriceBreakdown quote={quote.data} />
+          <Link
+            className="button button-primary reserve-button"
+            to={`/book/${listing._id}?${tripParams(trip)}`}
+          >
+            {listing.settings.instantBook ? 'Reserve' : 'Request to book'}
+          </Link>
+          <p className="muted">You won’t be charged yet.</p>
         </div>
       )}
     </aside>

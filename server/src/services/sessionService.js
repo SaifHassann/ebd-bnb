@@ -73,6 +73,7 @@ export async function authenticate(token, env) {
     user: selfUser(user),
     familyId: session.familyId,
     authenticatedAt: session.authenticatedAt,
+    accessExpiresAt: new Date(claims.exp * 1000),
   };
 }
 export async function refreshSession(token, context) {
@@ -89,7 +90,7 @@ export async function refreshSession(token, context) {
         { session: transaction },
       );
       const user = await User.findById(current.userId).select('email').session(transaction).lean();
-      return { reuse: true, email: user?.email };
+      return { reuse: true, email: user?.email, familyId: current.familyId };
     }
     if (current.revokedAt) return { invalid: true };
     const user = await User.findById(current.userId)
@@ -119,6 +120,7 @@ export async function refreshSession(token, context) {
     return { accessToken: accessToken(next, context.env), refreshToken, user: selfUser(user) };
   });
   if (outcome.reuse) {
+    context.io?.in(`session:${outcome.familyId}`).disconnectSockets(true);
     if (outcome.email)
       await sendEmail(context, outcome.email, {
         subject: 'Security alert: session revoked',
@@ -130,8 +132,9 @@ export async function refreshSession(token, context) {
   if (outcome.invalid) throw new AppError(401, 'INVALID_REFRESH', 'Please sign in again');
   return outcome;
 }
-export async function logoutSession(familyId) {
+export async function logoutSession(familyId, context = {}) {
   await Session.updateMany({ familyId, revokedAt: null }, { $set: { revokedAt: now() } });
+  context.io?.in(`session:${familyId}`).disconnectSockets(true);
 }
 export async function revokeUserSessions(userId, transaction) {
   await Session.updateMany(

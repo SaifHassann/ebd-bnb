@@ -1,6 +1,6 @@
 import { CalendarExport } from '../../components/hosting/CalendarExport.jsx';
 import { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router';
+import { useParams, Link, Navigate, useNavigate } from 'react-router';
 import { addDays, parseDateOnly } from '@ebd/shared';
 import { useHostCalendar, useHostingAction } from '../../hooks/useHosting.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
@@ -10,6 +10,9 @@ import { Input } from '../../components/ui/Input.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { ErrorState } from '../../components/ui/ErrorState.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
+function reservationPath(row, bookingId) {
+  return row.isOwner ? `/hosting/reservations?booking=${bookingId}` : `/trips/${bookingId}`;
+}
 function shiftMonth(start, delta) {
   const date = parseDateOnly(start);
   return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + delta, 1))
@@ -17,6 +20,7 @@ function shiftMonth(start, delta) {
     .slice(0, 10);
 }
 export function CalendarPage() {
+  const navigate = useNavigate();
   const { id } = useParams();
   const { currency } = useConfig();
   const [month, setMonth] = useState(() => `${new Date().toISOString().slice(0, 7)}-01`),
@@ -98,9 +102,13 @@ export function CalendarPage() {
               <button
                 key={night.date}
                 className={`host-night ${night.kind} ${night.date >= start && night.date < (end || addDays(start || night.date, 1)) ? 'selected' : ''}`}
-                disabled={night.readOnly}
+                disabled={night.readOnly && !night.bookingId}
                 aria-label={`${night.date} ${night.kind}${night.guestName ? ` ${night.guestName}` : ''}`}
-                onClick={() => select(night.date)}
+                onClick={() =>
+                  night.bookingId
+                    ? navigate(reservationPath(rows[0], night.bookingId))
+                    : select(night.date)
+                }
               >
                 <strong>{Number(night.date.slice(-2))}</strong>
                 <span>{night.guestName || night.kind}</span>
@@ -210,7 +218,13 @@ export function CalendarPage() {
                     </th>
                     {row.nights.map((n) => (
                       <td key={n.date} className={n.kind}>
-                        <span>{n.guestName || n.kind}</span>
+                        {n.bookingId ? (
+                          <Link to={reservationPath(row, n.bookingId)}>
+                            {n.guestName || 'Reservation'}
+                          </Link>
+                        ) : (
+                          <span>{n.guestName || n.kind}</span>
+                        )}
                         <small>{n.price === null ? '—' : formatMoney(n.price, currency)}</small>
                       </td>
                     ))}
