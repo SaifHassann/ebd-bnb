@@ -1,3 +1,4 @@
+import { SaveButton } from '../wishlists/SaveButton.jsx';
 import { Card } from '../ui/Card.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -19,6 +20,7 @@ export function ListingCard({ listing, values = {}, onHover = () => {} }) {
       padding={false}
     >
       <div className="card-image">
+        <SaveButton listing={listing} compact />
         <Link aria-hidden="true" tabIndex={-1} to={`/rooms/${listing._id}?${tripParams(values)}`}>
           <ListingPhoto
             src={listing.photos[photo]?.url}

@@ -6,11 +6,12 @@ import { inventoryFor, stayError, quoteFor, calendarFor } from './availabilitySe
 import { effectiveSettings } from './settingsService.js';
 import { countListingView } from './listingViewService.js';
 import { AppError } from '../utils/AppError.js';
+import { reconcileReviewWindows } from './reviewLifecycleService.js';
 
-const projection =
+export const publicListingProjection =
   'hostId title description propertyType roomType categories capacity amenities address.city address.region address.country neighbourhood publicLocation timezone photos.url photos.widths photos.caption photos.order pricing settings houseRules safety ratingSummary publishedAt';
 
-function publicListing(listing) {
+export function publicListing(listing) {
   return {
     _id: listing._id,
     hostId: listing.hostId,
@@ -45,7 +46,7 @@ function publicListing(listing) {
   };
 }
 
-async function publicFilter() {
+export async function publicFilter() {
   const hosts = await User.find({ status: 'active' }).select('_id').lean();
   return {
     status: 'listed',
@@ -55,6 +56,7 @@ async function publicFilter() {
 }
 
 export async function listListings(input, env, context) {
+  await reconcileReviewWindows({}, context);
   const { q, category, page, limit } = input;
   const filter = await publicFilter();
   if (q) filter.$text = mongoose.trusted({ $search: q });
@@ -93,7 +95,7 @@ export async function listListings(input, env, context) {
       },
     });
   }
-  const candidates = await Listing.find(filter).select(projection).lean();
+  const candidates = await Listing.find(filter).select(publicListingProjection).lean();
   const inventory = input.checkIn
     ? await inventoryFor(candidates, input.checkIn, input.checkOut, null, context)
     : null;
@@ -144,15 +146,16 @@ export async function listListings(input, env, context) {
     total: rows.length,
   };
 }
-export async function publicDocument(id) {
+export async function publicDocument(id, context) {
+  await reconcileReviewWindows({ listingId: id }, context);
   const listing = await Listing.findOne({ ...(await publicFilter()), _id: id })
-    .select(projection)
+    .select(publicListingProjection)
     .lean();
   if (!listing) throw new AppError(404, 'LISTING_NOT_FOUND', 'Listing not found');
   return listing;
 }
-export async function getListing(id) {
-  const listing = await publicDocument(id);
+export async function getListing(id, context) {
+  const listing = await publicDocument(id, context);
   const host = await User.findById(listing.hostId)
     .select('firstName avatar.url createdAt hostStats.superhost hostStats.responseRate')
     .lean();
@@ -175,8 +178,8 @@ export async function getListing(id) {
     },
   };
 }
-export async function viewedListing(id, cookie, secret) {
-  const listing = await getListing(id);
+export async function viewedListing(id, cookie, secret, context) {
+  const listing = await getListing(id, context);
   const visitor = await countListingView(id, cookie, secret);
   return { listing, visitor };
 }
@@ -195,7 +198,7 @@ export async function listingDestinations({ q }) {
   };
 }
 export async function listingCalendar(id, input, context) {
-  const listing = await publicDocument(id);
+  const listing = await publicDocument(id, context);
   const inventory = await inventoryFor([listing], input.from, input.to, null, context);
   return {
     from: input.from,
@@ -204,7 +207,7 @@ export async function listingCalendar(id, input, context) {
   };
 }
 export async function listingQuote(id, input, env, context) {
-  const listing = await publicDocument(id);
+  const listing = await publicDocument(id, context);
   const inventory = await inventoryFor([listing], input.checkIn, input.checkOut, null, context);
   return quoteFor(listing, input, inventory.get(String(id)), (await effectiveSettings(env)).fees);
 }

@@ -1,0 +1,156 @@
+{
+  "environment": "production-local, zero third-party keys",
+  "captures": [
+    {
+      "name": "listing-reviews",
+      "path": "/rooms/0000000000000000000003e9",
+      "width": 375,
+      "captureHeight": 2037,
+      "file": "listing-reviews-375.png",
+      "measurements": {
+        "title": "Nile View Apartment | ebd bn'b",
+        "h1": ["Nile View Apartment"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "listing-reviews",
+      "path": "/rooms/0000000000000000000003e9",
+      "width": 1280,
+      "captureHeight": 1425,
+      "file": "listing-reviews-1280.png",
+      "measurements": {
+        "title": "Nile View Apartment | ebd bn'b",
+        "h1": ["Nile View Apartment"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "review-form",
+      "path": "/trips/000000000000000000011173/review",
+      "width": 375,
+      "captureHeight": 2215,
+      "file": "review-form-375.png",
+      "measurements": {
+        "title": "Review your stay | ebd bn'b",
+        "h1": ["Review your stay"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "review-form",
+      "path": "/trips/000000000000000000011173/review",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "review-form-1280.png",
+      "measurements": {
+        "title": "Review your stay | ebd bn'b",
+        "h1": ["Review your stay"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "wishlist",
+      "path": "/wishlists/000000000000000000013881",
+      "width": 375,
+      "captureHeight": 2747,
+      "file": "wishlist-375.png",
+      "measurements": {
+        "title": "Next escapes | ebd bn'b",
+        "h1": ["Next escapes"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "wishlist",
+      "path": "/wishlists/000000000000000000013881",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "wishlist-1280.png",
+      "measurements": {
+        "title": "Next escapes | ebd bn'b",
+        "h1": ["Next escapes"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "public-profile",
+      "path": "/users/000000000000000000000002",
+      "width": 375,
+      "captureHeight": 5168,
+      "file": "public-profile-375.png",
+      "measurements": {
+        "title": "Salma Hassan | ebd bn'b",
+        "h1": ["Salma Hassan"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "public-profile",
+      "path": "/users/000000000000000000000002",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "public-profile-1280.png",
+      "measurements": {
+        "title": "Salma Hassan | ebd bn'b",
+        "h1": ["Salma Hassan"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "account-hub",
+      "path": "/account",
+      "width": 375,
+      "captureHeight": 1944,
+      "file": "account-hub-375.png",
+      "measurements": {
+        "title": "Account | ebd bn'b",
+        "h1": ["Account"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "account-hub",
+      "path": "/account",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "account-hub-1280.png",
+      "measurements": {
+        "title": "Account | ebd bn'b",
+        "h1": ["Account"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    }
+  ],
+  "pageErrors": []
+}

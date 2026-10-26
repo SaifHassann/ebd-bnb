@@ -81,10 +81,10 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       identity === 'admin'
         ? ['Users', 'Listings', 'Review queue', 'Audit log', 'Settings']
         : identity === 'host'
-          ? ['Listings', 'Reservations', 'Calendar']
+          ? ['Listings', 'Reservations', 'Calendar', 'Reviews']
           : identity === 'visitor'
             ? ['Explore', 'Profile']
-            : ['Explore', 'Trips', 'Profile'];
+            : ['Explore', 'Wishlists', 'Trips', 'Profile'];
     await expect(
       page.getByRole('navigation', { name: label, exact: true }).locator('a,button'),
     ).toHaveText(expected);
@@ -100,16 +100,31 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       identity === 'visitor'
         ? ['Log in', 'Sign up', 'Development mailbox']
         : identity === 'unverified'
-          ? ['Payments & receipts', 'Notifications', 'Development mailbox']
+          ? [
+              'Account',
+              'Public profile',
+              'Payments & receipts',
+              'Notifications',
+              'Development mailbox',
+            ]
           : identity === 'admin'
             ? [
+                'Account',
+                'Public profile',
                 'Payments & receipts',
                 'Notifications',
                 'My listings',
                 'Admin console',
                 'Development mailbox',
               ]
-            : ['Payments & receipts', 'Notifications', 'My listings', 'Development mailbox'];
+            : [
+                'Account',
+                'Public profile',
+                'Payments & receipts',
+                'Notifications',
+                'My listings',
+                'Development mailbox',
+              ];
     await expect(dialog.getByRole('link')).toHaveText(links);
     await page.keyboard.press('Escape');
     for (const route of adminPages) {
@@ -183,13 +198,23 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
         ).toBe(identity === 'visitor' ? 401 : 403);
     }
     await page.goto('/s?q=Berlin');
-    for (const route of ['/trips', '/account/payments', '/notifications']) {
+    for (const route of [
+      '/trips',
+      '/account',
+      '/account/personal-info',
+      '/account/login-security',
+      '/account/privacy',
+      '/wishlists',
+      '/account/payments',
+      '/notifications',
+    ]) {
       await page.goto(route);
       if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
       else await expect(page).toHaveURL(route);
     }
     for (const route of [
       '/hosting/reservations',
+      '/hosting/reviews',
       `/hosting/listings/${foreignListing}/guidebook`,
     ]) {
       await page.goto(route);
@@ -197,7 +222,11 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       if (allowed)
         await expect(
           page.getByRole('heading', {
-            name: route.includes('guidebook') ? 'Guest guidebook' : 'Reservations',
+            name: route.includes('guidebook')
+              ? 'Guest guidebook'
+              : route === '/hosting/reviews'
+                ? 'Hosting reviews'
+                : 'Reservations',
             exact: true,
           }),
         ).toBeVisible();
@@ -221,6 +250,39 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
           identity === 'visitor' ? /\/login\?redirect=/ : '/access-denied',
         );
     }
+    for (const route of [
+      '/wishlists/000000000000000000013881',
+      '/trips/000000000000000000011173/review',
+      '/hosting/reviews/000000000000000000011173',
+    ]) {
+      await page.goto(route);
+      if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
+      else if (identity === 'unverified' && route.includes('review'))
+        await expect(page).toHaveURL('/verify-required');
+      else if (identity === 'host' && route.includes('review'))
+        await expect(
+          page.getByRole('heading', { name: 'Review your guest', exact: true }),
+        ).toBeVisible();
+      else await expect(page).toHaveURL('/access-denied');
+    }
+    expect((await page.request.get('/api/wishlists/000000000000000000013881')).status()).toBe(
+      identity === 'visitor' ? 401 : 403,
+    );
+    expect(
+      (await page.request.get('/api/bookings/000000000000000000011173/reviews')).status(),
+    ).toBe(identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403);
+    expect((await page.request.get('/api/hosting/reviews')).status()).toBe(
+      identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403,
+    );
+    expect((await page.request.get('/api/wishlists')).status()).toBe(
+      identity === 'visitor' ? 401 : 200,
+    );
+    for (const path of [
+      '/api/users/000000000000000000000002',
+      '/api/users/000000000000000000000002/reviews',
+      '/api/users/000000000000000000000002/listings',
+    ])
+      expect((await page.request.get(path)).status()).toBe(200);
     await page.goto(`/book/${foreignListing}`);
     if (['visitor', 'unverified'].includes(identity))
       await expect(page).toHaveURL(
@@ -286,8 +348,10 @@ test('ROLE-1 mode persists per user and verified guests with drafts have a hosti
   await page.goto('/');
   await page.setViewportSize({ width: 390, height: 844 });
   const mobile = page.getByRole('navigation', { name: 'Mobile navigation' });
-  await expect(mobile.locator('a,button')).toHaveText(['Explore', 'Trips', 'Profile']);
-  await mobile.getByRole('button', { name: 'Profile' }).click();
+  await expect(mobile.locator('a,button')).toHaveText(['Explore', 'Wishlists', 'Trips', 'Profile']);
+  await mobile.getByRole('link', { name: 'Profile' }).click();
+  await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /Account menu/ }).click();
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
 });

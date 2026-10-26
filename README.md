@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Phase 5 implements instant/request booking, expiring holds, simulated and Stripe test payments, cancellations/refunds, receipts, private guidebooks and request conversations. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Phase 5 implements instant/request booking, expiring holds, simulated and Stripe test payments, cancellations/refunds, receipts, private guidebooks and request conversations. Phase 6 adds reviews, wishlists, profiles and the account hub. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints 
 | Host    | host@ebdbnb.test  | Cedar!Home602 |
 | Admin   | admin@ebdbnb.test | Atlas!Desk602 |
 
-The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. The reviewed property photographs are bundled as WebP masters and credited in [CREDITS.md](CREDITS.md). They illustrate fictional listings, rather than the advertised addresses. Seeding and startup regenerate missing responsive derivatives locally without changing a persistent database; browsing these photos needs no external image service. Nour’s demo account has one upcoming confirmed trip, two completed stays, one cancelled booking and one pending request on Salma’s listing. One completed stay has a published review in both directions; the other remains inside its review window. Inventory, ledger records, conversations and notifications are coherent and all stay dates are relative to the injected clock. Full review-writing arrives in Phase 6.
+The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. The reviewed property photographs are bundled as WebP masters and credited in [CREDITS.md](CREDITS.md). They illustrate fictional listings, rather than the advertised addresses. Seeding and startup regenerate missing responsive derivatives locally without changing a persistent database; browsing these photos needs no external image service. Nour’s demo account has one upcoming confirmed trip, two completed stays, one cancelled booking and one pending request on Salma’s listing. One completed stay has a published review in both directions; the other remains inside its review window. Inventory, ledger records, conversations and notifications are coherent and all stay dates are relative to the injected clock. Phase 6 adds double-blind review writing, 150 published reviews backed by legitimate historical stays, shared wishlist hearts, public profiles and an account hub.
 
 ## Commands available now
 
@@ -66,19 +66,19 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phase 5 is complete: 305 server and 24 client tests, 31 cumulative browser journeys (including all role checks), 181 Postman requests/246 assertions, lint/format/build and production-local smoke/captures pass. See [PLANS.md](PLANS.md) for the complete verification and remaining phases.
+No remote deployment has been performed. Phase 6 is complete: 317 server and 33 client tests; 95.86% server/96.69% service line coverage; 44 unique cumulative browser tests (including all role checks and 285 mobile route cases), with affected journeys rechecked after repairs; 230 Postman requests/308 assertions; lint/lint:ui/format/build; and production-local smoke with ten inspected screenshots. See [PLANS.md](PLANS.md) for the complete verification and remaining phases.
 
-### Role workspaces (Phase 2b)
+### Role workspaces (through Phase 6)
 
-- Traveling: Explore and Profile/account menu. Verified guests can select **Switch to hosting** and create drafts before becoming hosts.
-- Hosting: its own workspace, **Listings**, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user.
+- Traveling: **Explore**, **Wishlists**, **Trips** and **Profile** (the account hub) for signed-in users; visitors have Explore and the Profile/login menu. Verified guests can select **Switch to hosting** and create drafts before becoming hosts.
+- Hosting: **Listings**, **Reservations**, **Calendar** and **Reviews** for hosts, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user; draft-only guests see Listings.
 - Admin: avatar → **Admin console** (admins only), or the demo admin's default landing page. **Users**, **Listings**, **Audit log**, **Settings** are working destinations with search, moderation, session controls and audited fees/banner changes.
 
 Future tabs appear only when their features ship. The complete current/planned/forbidden role matrix is in [PLANS.md](PLANS.md). Run `npm run test:e2e -- e2e/roles.spec.js` for the five-role navigation/access gate; the cumulative server suite includes the API authorization table and transaction/snapshot tests. Do not run database-heavy suites simultaneously on the development laptop.
 
 ### Guest discovery (Phase 3)
 
-Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Reserve or Request to book opens checkout. Wishlists, full listing reviews and contact-before-booking remain in their owning later phases; reservation conversations work from trips and host reservations.
+Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary, published reviews with category scores and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Reserve or Request to book opens checkout. Hearts save stays to private wishlists; reservation conversations work from trips and host reservations. Contact-before-booking remains Phase 7.
 
 ### Hosting (Phase 4)
 
@@ -93,3 +93,17 @@ As Nour, use **Explore → a listing → dates → Reserve**, review the trip an
 As Salma, open **Reservations → Pending requests**, inspect Nour’s profile/reviews and send a masked message before accepting or declining. Accepted dates are held for up to 24 hours while the guest pays. **My listings → Guest guidebook** edits Wi-Fi, the manual and local recommendations. Notification bells show the latest ten updates. Admin **Users → a user** includes paginated bookings as guest and host.
 
 The simulated adapter is the default. A complete Stripe test-key trio selects Stripe and its Payment Element; partial configuration fails fast. The repository’s Phase 5 Stripe tests use a mocked SDK and signed test payloads, so all gates remain runnable without keys.
+
+## Reviews and your account
+
+Use **Trips → Past → Review this stay** as Nour and **Reviews → To write** as Salma to try double-blind feedback. Open a listing heart to save to **Wishlists**, or **Profile → Account** for personal info/avatar, login/security, notifications, receipts and privacy. Public profiles link from hosts and reviewers. Seeded listings show actual aggregate scores from 150 published reviews with supporting completed stays. Reproduce the Phase 6 mobile/desktop evidence with `node scripts/phase6-screenshots.js` after `npm run build`.
+
+Phase 6 screenshot evidence (375 / 1280 px):
+
+| Screen          | Mobile                                                    | Desktop                                                     |
+| --------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| Listing reviews | [375 px](docs/screenshots/phase6/listing-reviews-375.png) | [1280 px](docs/screenshots/phase6/listing-reviews-1280.png) |
+| Review form     | [375 px](docs/screenshots/phase6/review-form-375.png)     | [1280 px](docs/screenshots/phase6/review-form-1280.png)     |
+| Wishlist        | [375 px](docs/screenshots/phase6/wishlist-375.png)        | [1280 px](docs/screenshots/phase6/wishlist-1280.png)        |
+| Public profile  | [375 px](docs/screenshots/phase6/public-profile-375.png)  | [1280 px](docs/screenshots/phase6/public-profile-1280.png)  |
+| Account hub     | [375 px](docs/screenshots/phase6/account-hub-375.png)     | [1280 px](docs/screenshots/phase6/account-hub-1280.png)     |

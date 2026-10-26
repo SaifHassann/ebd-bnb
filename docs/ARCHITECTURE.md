@@ -1,4 +1,4 @@
-# Architecture — Phase 5
+# Architecture — Phase 6
 
 The three workspaces separate HTTP/server startup, browser rendering and shared contracts. Platform and listing reads are implemented, backed by User, Listing, PriceOverride and ReservedNight models. Authentication, Sessions, AuthTokens, DevEmails and private listing writes now ship. Booking transitions, payments/refunds, ledger entries, notifications and scoped conversations use transactional services.
 
@@ -106,3 +106,9 @@ sequenceDiagram
 An ineligible late payment uses a stable-key provider refund and preserves the terminal status. Cancellation locks the booking revision, recomputes/version-checks the snapshot-based preview, calls the adapter, then commits status, released inventory, refund record, negative host adjustment and durable notifications/messages. Provider operations are idempotent, but external provider calls cannot be rolled back with Mongo; retry keys make interrupted commits safe without introducing a generic operation store. Refund records expose the actual provider status.
 
 Private arrival data is projected only for owners/admins or currently confirmed verified guests. Booking snapshots retain identity, price, fees, currency, policy, address and scheduled UTC instants; the current guidebook is separately editable operational data. User-room sockets carry small booking references, not private booking snapshots. Read-time reconciliation, focus/reconnect refetch and pending-state polling keep correctness independent of cron and socket availability.
+
+## Reviews, wishlists and profiles (Phase 6)
+
+Review submission and publication share a transaction-serialized booking revision. Eligibility comes from completed status and the checkout-based review deadline; the unique booking/direction index is the final duplicate barrier. Publishing recomputes the listing's aggregate from visible guest reviews and inserts durable notifications before commit. The hourly lifecycle runner and listing/profile/wishlist/booking reads share deadline reconciliation. Post-commit socket/email failures cannot roll back public reviews or duplicate durable notifications.
+
+Wishlist ownership is enforced in the service for every operation, without an admin override. Membership uses atomic set-add/pull, while public listing projection and active-host filtering prevent hidden details leaking through saved collections. Client mutations update shared membership caches optimistically and restore snapshots on failure. Public profiles have a separate allowlisted DTO from self/admin users; avatar writes reuse the storage adapter and image processor with square cropping. Account pages compose working existing auth/payment/notification capabilities and keep later-phase tools out of navigation.

@@ -1,3 +1,5 @@
+import { seedReviews } from './seedReviewService.js';
+import { Wishlist } from '../models/Wishlist.js';
 import { ListingView, ListingStatsDaily } from '../models/ListingView.js';
 import { AuditLog } from '../models/AuditLog.js';
 import { AdminNote } from '../models/AdminNote.js';
@@ -45,6 +47,7 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
     Booking,
     LedgerEntry,
     Review,
+    Wishlist,
     Report,
     ProcessedWebhookEvent,
     AuditLog,
@@ -63,6 +66,7 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
   await PriceOverride.insertMany(fixtures.overrides);
   await ReservedNight.insertMany(fixtures.reservedNights);
   await seedBookings({ currency, fees });
+  await seedReviews({ currency, fees });
   return { users: fixtures.users.length, listings: fixtures.listings.length };
 }
 

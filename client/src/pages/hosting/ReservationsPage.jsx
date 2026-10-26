@@ -112,6 +112,9 @@ function ReservationDetail({ id }) {
                   {b.guest?.homeCity && <p>From {b.guest.homeCity}</p>}
                   <p>{b.guest?.languages?.join(', ')}</p>
                   <Inline className="form-actions">
+                    <Link className="text-link" to={`/users/${b.guestId}`}>
+                      View guest profile
+                    </Link>
                     <Button variant="secondary" onClick={() => setChat(true)}>
                       Message guest
                     </Button>
@@ -180,6 +183,11 @@ function ReservationDetail({ id }) {
                     </p>
                   ) : (
                     <p>{statusLabel(b.status)}</p>
+                  )}
+                  {b.status === 'completed' && (
+                    <Link className="button button-secondary" to={`/hosting/reviews/${b._id}`}>
+                      Review guest
+                    </Link>
                   )}
                   {action.error && <p role="alert">{action.error.message}</p>}
                   {b.canCancel && (

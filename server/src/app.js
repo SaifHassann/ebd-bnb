@@ -1,4 +1,7 @@
+import { createProfileRouter } from './routes/profileRoutes.js';
+import { createWishlistRouter } from './routes/wishlistRoutes.js';
 import express from 'express';
+import { createReviewRouter } from './routes/reviewRoutes.js';
 import { createBookingExperienceRouter } from './routes/bookingExperienceRoutes.js';
 import { createBookingRouter } from './routes/bookingRoutes.js';
 import { createPaymentProvider } from './providers/payments/index.js';
@@ -103,6 +106,9 @@ export function createApp({
   app.use('/api', createAdminRouter());
   app.use('/api', createBookingRouter());
   app.use('/api', createBookingExperienceRouter());
+  app.use('/api', createReviewRouter());
+  app.use('/api', createWishlistRouter());
+  app.use('/api', createProfileRouter());
   app.use('/api', notFound);
   app.use('/uploads', express.static(uploadsDirectory, { immutable: true, maxAge: '1y' }));
   app.get('/photo-credits', (req, res, next) => {

@@ -2,9 +2,11 @@ import cron from 'node-cron';
 import mongoose from 'mongoose';
 import { reconcileBookings } from '../services/bookingLifecycleService.js';
 import { reconcileLedger } from '../services/ledgerService.js';
+import { reconcileReviewWindows } from '../services/reviewLifecycleService.js';
 export async function runBookingJobs(context) {
   await reconcileBookings({}, context);
   await reconcileLedger();
+  await reconcileReviewWindows({}, context);
 }
 export function startBookingJobs(context) {
   const schedule = (expression, work) =>

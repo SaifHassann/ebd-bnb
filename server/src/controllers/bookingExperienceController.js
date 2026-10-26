@@ -6,7 +6,14 @@ export async function saveGuidebook(req, res) {
   res.json(await service.saveGuidebook(req.validated.params.id, req.validated.body, req.auth.user));
 }
 export async function guestReviews(req, res) {
-  res.json(await service.guestReviews(req.validated.params.id, req.validated.query, req.auth.user));
+  res.json(
+    await service.guestReviews(
+      req.validated.params.id,
+      req.validated.query,
+      req.auth.user,
+      req.app.locals,
+    ),
+  );
 }
 export async function messages(req, res) {
   res.json(await service.messages(req.validated.params.id, req.validated.query, req.auth.user));
@@ -33,7 +40,9 @@ export async function readNotifications(req, res) {
   res.json(await service.readNotifications(req.validated.body, req.auth.user));
 }
 export async function report(req, res) {
-  res.status(201).json(await service.submitReport(req.validated.body, req.auth.user));
+  res
+    .status(201)
+    .json(await service.submitReport(req.validated.body, req.auth.user, req.app.locals));
 }
 export async function adminUserBookings(req, res) {
   res.json(

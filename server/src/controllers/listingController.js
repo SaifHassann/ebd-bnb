@@ -10,6 +10,7 @@ export async function detail(req, res) {
     req.validated.params.id,
     req.cookies.ebd_visitor,
     req.app.locals.env.LOCATION_PRIVACY_SECRET,
+    req.app.locals,
   );
   res.cookie('ebd_visitor', visitor, {
     httpOnly: true,

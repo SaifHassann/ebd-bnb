@@ -22,10 +22,12 @@ import { adminRoutes } from '../../src/routes/adminRoutes.js';
 import { listingRoutes } from '../../src/routes/listingRoutes.js';
 import { effectiveSettings } from '../../src/services/settingsService.js';
 import { setClock, resetClock, now } from '../../src/utils/clock.js';
+const routeDirectory = new URL('../../src/routes/', import.meta.url);
 const routeModules = await Promise.all(
-  readdirSync(new URL('../../src/routes/', import.meta.url))
+  readdirSync(routeDirectory)
     .filter((file) => file.endsWith('Routes.js'))
-    .map((file) => import(`../../src/routes/${file.slice(0, -3)}.js`)),
+    // Runtime discovery must include newly added routes, not Vite's cached import map.
+    .map((file) => import(/* @vite-ignore */ new URL(file, routeDirectory).href)),
 );
 const allRoutes = routeModules.flatMap((module) =>
   Object.entries(module)

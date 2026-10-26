@@ -7,6 +7,7 @@ export const navConfig = {
     navigationLabel: 'Main navigation',
     items: [
       { key: 'explore', label: 'Explore', to: '/', end: true, icon: 'Compass' },
+      { key: 'wishlists', label: 'Wishlists', to: '/wishlists', signedIn: true, icon: 'Heart' },
       { key: 'trips', label: 'Trips', to: '/trips', signedIn: true, icon: 'Luggage' },
       { key: 'profile', label: 'Profile', action: 'profile', icon: 'UserRound' },
     ],
@@ -31,6 +32,7 @@ export const navConfig = {
         roles: ['host', 'admin'],
         icon: 'CalendarDays',
       },
+      { key: 'reviews', label: 'Reviews', to: '/hosting/reviews', roles: ['host'], icon: 'Star' },
     ],
   },
   admin: {
@@ -52,11 +54,15 @@ export const navConfig = {
   },
 };
 export function navigationFor(mode, user) {
-  return navConfig[mode].items.filter(
-    (item) =>
-      (!item.signedIn || user) &&
-      (!item.roles || item.roles.some((role) => user?.roles.includes(role))),
-  );
+  return navConfig[mode].items
+    .map((item) =>
+      item.key === 'profile' && user ? { ...item, action: undefined, to: '/account' } : item,
+    )
+    .filter(
+      (item) =>
+        (!item.signedIn || user) &&
+        (!item.roles || item.roles.some((role) => user?.roles.includes(role))),
+    );
 }
 export function utilitiesFor(mode, user) {
   const visible = {

@@ -3172,3 +3172,144 @@ input[type='checkbox']:checked::before {
 .credits-list .ui-card h2 {
   font-size: 1.125rem;
 }
+
+/* Community screens use the shared page, section and form spacing contract. */
+.user-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  font-weight: 700;
+  color: white;
+}
+.avatar-large {
+  width: 96px;
+  height: 96px;
+  font-size: 2rem;
+}
+.avatar-teal {
+  background: #0b6564;
+}
+.avatar-blue {
+  background: #294f78;
+}
+.avatar-plum {
+  background: #68426d;
+}
+.avatar-rust {
+  background: #874735;
+}
+.review-card {
+  min-width: 0;
+}
+.review-comment {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review-score {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+.reviews-grid,
+.community-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.rating-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
+  background: var(--color-sand);
+  border-radius: 16px;
+}
+.rating-number {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.category-scores {
+  display: grid;
+  gap: 16px;
+}
+.category-scores > div {
+  display: grid;
+  grid-template-columns: 136px minmax(32px, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+.category-scores meter {
+  width: 100%;
+  height: 12px;
+}
+.category-scores meter::-webkit-meter-optimum-value {
+  background: #0b6564;
+}
+.host-response {
+  padding: 16px;
+  border-left: 4px solid var(--color-brand);
+  background: var(--color-sand);
+  border-radius: 8px;
+}
+.notice {
+  padding: 16px;
+  background: #edf7f4;
+  border: 1px solid #b3d4cc;
+  border-radius: 12px;
+}
+@media (min-width: 768px) {
+  .reviews-grid,
+  .community-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rating-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+.wishlist-heart {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: white;
+  color: #0b6564;
+}
+.wishlist-option {
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+.wishlist-option > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wishlist-card {
+  overflow: hidden;
+}
+.wishlist-card > img,
+.wishlist-cover-empty {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+.wishlist-cover-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-sand);
+  color: var(--color-brand);
+}

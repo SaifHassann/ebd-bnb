@@ -30,12 +30,18 @@ describe('shared shell contract', () => {
   it('preserves exact destinations and role visibility in desktop and mobile navigation', () => {
     const keys = (mode, identity) => navigationFor(mode, identity).map((item) => item.key);
     expect(keys('traveling', null)).toEqual(['explore', 'profile']);
-    expect(keys('traveling', user(['guest']))).toEqual(['explore', 'trips', 'profile']);
+    expect(keys('traveling', user(['guest']))).toEqual([
+      'explore',
+      'wishlists',
+      'trips',
+      'profile',
+    ]);
     expect(keys('hosting', user(['guest']))).toEqual(['listings']);
     expect(keys('hosting', user(['guest', 'host']))).toEqual([
       'listings',
       'reservations',
       'calendar',
+      'reviews',
     ]);
     expect(keys('hosting', user(['guest', 'admin']))).toEqual(['listings', 'calendar']);
     expect(navigationFor('admin', user(['admin'])).map((item) => item.to)).toEqual([

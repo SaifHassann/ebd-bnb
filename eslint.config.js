@@ -16,7 +16,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ['e2e/**/*.js', 'scripts/screenshots.js'],
+    files: ['e2e/**/*.js', 'scripts/screenshots.js', 'scripts/phase6-screenshots.js'],
     languageOptions: { globals: globals.browser },
   },
   {

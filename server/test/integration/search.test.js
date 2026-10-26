@@ -158,7 +158,14 @@ it('uses indexed public coordinates for bounding boxes and keeps exact location/
     `${path}/calendar?from=2026-11-01&to=2026-11-04`,
     `${path}/quote?checkIn=2026-11-01&checkOut=2026-11-04`,
   ]) {
-    const text = (await request(app).get(endpoint).expect(200)).text;
+    const { body } = await request(app).get(endpoint).expect(200);
+    if (body.ratingSummary?.categories) {
+      // The public location score is distinct from the private GeoJSON location.
+      expect(body.ratingSummary.categories.location).toBeGreaterThanOrEqual(0);
+      expect(body.ratingSummary.categories.location).toBeLessThanOrEqual(5);
+      delete body.ratingSummary.categories.location;
+    }
+    const text = JSON.stringify(body);
     for (const privateField of [
       '"location"',
       '"line1"',

@@ -76,7 +76,7 @@ export const guidebookSchema = z.strictObject({
   recommendations: z.string().trim().max(5000).default(''),
 });
 export const reportSchema = z.strictObject({
-  targetType: z.enum(['listing', 'user', 'message']),
+  targetType: z.enum(['listing', 'user', 'message', 'review']),
   targetId: objectIdSchema,
   bookingId: objectIdSchema.optional(),
   reason: z.enum(REPORT_REASONS),

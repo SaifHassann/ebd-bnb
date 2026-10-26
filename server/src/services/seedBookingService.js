@@ -127,6 +127,7 @@ export async function seedBookings({ currency = 'USD', fees = DEFAULT_FEES } = {
     if (scenario.reviewed) {
       await Review.create([
         {
+          _id: fixtureId(75001),
           bookingId: id,
           listingId: listing._id,
           authorId: fixtureId(2),
@@ -136,8 +137,11 @@ export async function seedBookings({ currency = 'USD', fees = DEFAULT_FEES } = {
           comment:
             'Nour was a considerate guest, communicated arrival plans clearly and left the house beautifully tidy.',
           publishedAt: new Date(terms.scheduledCheckOutAt.getTime() + 86400000),
+          createdAt: new Date(terms.scheduledCheckOutAt.getTime() + 86400000),
+          updatedAt: new Date(terms.scheduledCheckOutAt.getTime() + 86400000),
         },
         {
+          _id: fixtureId(75002),
           bookingId: id,
           listingId: listing._id,
           authorId: fixtureId(1),
@@ -155,6 +159,8 @@ export async function seedBookings({ currency = 'USD', fees = DEFAULT_FEES } = {
           comment:
             'A peaceful few days by the sea. Salma shared thoughtful local tips and made arrival very straightforward.',
           publishedAt: new Date(terms.scheduledCheckOutAt.getTime() + 86400000),
+          createdAt: new Date(terms.scheduledCheckOutAt.getTime() + 86400000),
+          updatedAt: new Date(terms.scheduledCheckOutAt.getTime() + 86400000),
         },
       ]);
       await Listing.updateOne(

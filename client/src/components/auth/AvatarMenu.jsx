@@ -52,6 +52,8 @@ export function AvatarMenu({ profileOpen, closeProfile }) {
             <>
               <p>{user.email}</p>
               {[
+                ['/account', 'Account'],
+                [`/users/${user._id}`, 'Public profile'],
                 ['/account/payments', 'Payments & receipts'],
                 ['/notifications', 'Notifications'],
               ].map(([path, title]) => (

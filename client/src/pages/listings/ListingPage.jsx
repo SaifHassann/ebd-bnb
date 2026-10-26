@@ -1,11 +1,14 @@
+import { SaveButton } from '../../components/wishlists/SaveButton.jsx';
+import { ReviewSection } from '../../components/reviews/ReviewSection.jsx';
 import { PageHeader, Inline, Section, PageContainer } from '../../components/layout/Layout.jsx';
-import { lazy, Suspense, useRef, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { lazy, Suspense, useState } from 'react';
+import { Link, useParams } from 'react-router';
 import { toast } from 'sonner';
 import { useListing } from '../../hooks/useListings.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
 import { formatMoney, plural, formatCount, formatDate } from '../../lib/format.js';
-import { tripParams, label } from '../../lib/search.js';
+import { label } from '../../lib/search.js';
+import { useTripSelection } from '../../hooks/useTripSelection.js';
 import { Amenities } from '../../components/listings/Amenities.jsx';
 import { AvailabilityCalendar } from '../../components/listings/AvailabilityCalendar.jsx';
 import { QuoteWidget } from '../../components/listings/QuoteWidget.jsx';
@@ -33,59 +36,11 @@ export function ListingPage() {
   const { id } = useParams();
   const query = useListing(id);
   const { currency } = useConfig();
-  const [params, setParams] = useSearchParams();
-  const urlTrip = {
-    adults: '1',
-    children: '0',
-    infants: '0',
-    pets: '0',
-    ...Object.fromEntries(tripParams(Object.fromEntries(params))),
-  };
-  const search = params.toString();
-  const [tripState, setTripState] = useState({
-    search,
-    values: urlTrip,
-  });
-  const edits = useRef({
-    values: null,
-    searches: new Set(),
-  });
-  // Router navigation can acknowledge an earlier edit after the next field changes.
-  // Keep local edits until acknowledged; external/back navigation restores its URL.
-  let trip = tripState.values;
-  if (tripState.search !== search) {
-    if (edits.current.searches.has(search)) edits.current.searches.delete(search);
-    else {
-      trip = urlTrip;
-      edits.current.values = null;
-      edits.current.searches.clear();
-    }
-    setTripState({
-      search,
-      values: trip,
-    });
-  }
+  const [trip, updateTrip] = useTripSelection(id);
   const [gallery, setGallery] = useState(false);
   const [photo, setPhoto] = useState(0);
   const [amenities, setAmenities] = useState(false);
   const listing = query.data;
-  function updateTrip(patch) {
-    const next = {
-      ...(edits.current.values ?? trip),
-      ...patch,
-    };
-    const target = tripParams(next);
-    edits.current.values = next;
-    edits.current.searches.add(target.toString());
-    setTripState({
-      search,
-      values: next,
-    });
-    setParams(target, {
-      replace: true,
-      flushSync: true,
-    });
-  }
   async function share() {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -124,9 +79,12 @@ export function ListingPage() {
               </>
             }
             actions={
-              <Button variant="secondary" onClick={share}>
-                Share · Copy link
-              </Button>
+              <>
+                <SaveButton listing={listing} />
+                <Button variant="secondary" onClick={share}>
+                  Share · Copy link
+                </Button>
+              </>
             }
           >
             {listing.title}
@@ -197,7 +155,11 @@ export function ListingPage() {
           <div className="detail-columns">
             <div className="detail-main">
               <Section className="host-card" as="section">
-                <h2>Hosted by {listing.host.firstName}</h2>
+                <h2>
+                  <Link className="text-link" to={`/users/${listing.hostId}`}>
+                    Hosted by {listing.host.firstName}
+                  </Link>
+                </h2>
                 <p>
                   {listing.host.superhost ? 'Superhost · ' : ''}
                   {listing.host.hostingSince
@@ -233,6 +195,7 @@ export function ListingPage() {
                 trip={trip}
                 onSelect={updateTrip}
               />
+              <ReviewSection path={`/listings/${id}/reviews`} summary={listing.ratingSummary} />
               <h2>Where you’ll stay</h2>
               <p>
                 {listing.neighbourhood}, {listing.address.city}, {listing.address.country}. The

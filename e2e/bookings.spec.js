@@ -26,8 +26,9 @@ test('J2 + J5 instant checkout, documented declines, confirmed private trip, can
   test.setTimeout(120000);
   await login(page, 'guest@ebdbnb.test', 'Nile!Stay602', '/');
   await page.getByRole('link', { name: /Nile View Apartment/ }).click();
+  await expect(page).toHaveURL(/\/rooms\/[a-f\d]{24}/);
   await expect(
-    page.getByRole('heading', { name: 'Nile View Apartment', exact: true }),
+    page.getByRole('heading', { name: 'Nile View Apartment', exact: true, level: 1 }),
   ).toBeVisible();
   await page.getByLabel('Check-in', { exact: true }).fill(addDays(today, 70));
   await page.getByLabel('Checkout', { exact: true }).fill(addDays(today, 73));

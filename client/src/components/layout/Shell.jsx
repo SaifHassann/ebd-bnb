@@ -1,6 +1,8 @@
 import { Fragment, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import {
+  Heart,
+  Star,
   Compass,
   Luggage,
   UserRound,
@@ -21,6 +23,8 @@ import { ModeSwitch } from './ModeSwitch.jsx';
 import { Announcement } from './Announcement.jsx';
 import { navConfig, navigationFor, utilitiesFor, shellPositions } from './nav-config.js';
 const icons = {
+  Heart,
+  Star,
   Compass,
   Luggage,
   UserRound,

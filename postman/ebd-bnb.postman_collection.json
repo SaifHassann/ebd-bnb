@@ -285,7 +285,12 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/photo-credits",
-            "header": [{ "key": "Accept", "value": "text/plain" }]
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/plain"
+              }
+            ]
           },
           "event": [
             {
@@ -4857,6 +4862,1161 @@
               "script": {
                 "type": "text/javascript",
                 "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phase 6 reviews, wishlists and profiles",
+      "item": [
+        {
+          "name": "Visitor public profile privacy",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/000000000000000000000002"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('public DTO excludes private account data',()=>{const p=pm.response.json();pm.expect(p.firstName).to.eql('Salma');for(const key of ['email','passwordHash','roles','notificationPrefs']) pm.expect(p).not.to.have.property(key);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Published listing reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/reviews?limit=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('paginated real published reviews',()=>{const p=pm.response.json();pm.expect(p.data.length).to.eql(2);pm.expect(p.total).to.be.at.least(12);p.data.forEach(r=>pm.expect(r.publishedAt).to.be.a('string'));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Published profile reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/000000000000000000000002/reviews?limit=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Profile listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/000000000000000000000002/listings?limit=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed profile id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/not-an-id"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/000000000000000000099999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Visitor wishlist forbidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlists"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Visitor review status forbidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in guest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit own profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bio\": \"I enjoy slow travel and exploring local neighbourhoods.\", \"languages\": [\"Arabic\", \"English\"], \"homeCity\": \"Cairo\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('saved public fields',()=>pm.expect(pm.response.json().user.homeCity).to.eql('Cairo'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject profile role injection",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"roles\": [\"admin\"]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload square avatar",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/users/me/avatar",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "e2e/fixtures/hosting-1.webp"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('avatar has a public URL',()=>pm.expect(pm.response.json().user.avatar.url).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid avatar missing photo",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/users/me/avatar",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create private wishlist",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/wishlists",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Postman escapes\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('phase6Wishlist',pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List own wishlists",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlists?limit=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save listing",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}/listings/0000000000000000000003e9",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Saving twice is idempotent",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}/listings/0000000000000000000003e9",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('no duplicate saves',()=>pm.expect(pm.response.json().count).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read saved grid and map data",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('one public listing without exact address',()=>{const p=pm.response.json();pm.expect(p.total).to.eql(1);pm.expect(p.data[0].address).not.to.have.property('line1');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rename wishlist",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"A Nile weekend\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject empty wishlist name",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/wishlists",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eligible completed stay",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('review window open',()=>pm.expect(pm.response.json().eligible).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Review before completion forbidden",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011171/reviews",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ratings\": {\"overall\": 5, \"cleanliness\": 5, \"accuracy\": 5, \"checkIn\": 5, \"communication\": 5, \"location\": 5, \"value\": 5}, \"comment\": \"A comfortable apartment with clear directions and helpful local recommendations.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject incomplete guest ratings",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ratings\": {\"overall\": 5}, \"comment\": \"A considerate guest who communicated clearly and left the apartment tidy.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit guest review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ratings\": {\"overall\": 5, \"cleanliness\": 5, \"accuracy\": 5, \"checkIn\": 5, \"communication\": 5, \"location\": 5, \"value\": 5}, \"comment\": \"A comfortable apartment with clear directions and helpful local recommendations.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('phase6Review',pm.response.json()._id);pm.test('first submission private',()=>pm.expect(pm.response.json().publishedAt).to.eql(undefined));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate guest review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ratings\": {\"overall\": 5, \"cleanliness\": 5, \"accuracy\": 5, \"checkIn\": 5, \"communication\": 5, \"location\": 5, \"value\": 5}, \"comment\": \"A comfortable apartment with clear directions and helpful local recommendations.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409',()=>pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public list excludes pending review",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/reviews?limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('double-blind privacy',()=>pm.expect(pm.response.json().data.some(r=>r._id===pm.collectionVariables.get('phase6Review'))).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@ebdbnb.test\", \"password\": \"Atlas!Desk602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin cannot read private wishlist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin cannot impersonate reviewer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ratings\": {\"overall\": 5, \"cleanliness\": 5, \"accuracy\": 5, \"checkIn\": 5, \"communication\": 5, \"location\": 5, \"value\": 5}, \"comment\": \"A comfortable apartment with clear directions and helpful local recommendations.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin without host role cannot use hosting reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/reviews"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in host",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"host@ebdbnb.test\", \"password\": \"Cedar!Home602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host cannot read another wishlist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hosting received reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/reviews?tab=received"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hosting pending reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/reviews?tab=pending"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unpublished response rejected",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reviews/{{phase6Review}}/response",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\": \"Thanks!\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host cannot see guest pending text",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('other side stays private',()=>pm.expect(pm.response.json().ownReview).to.eql(null));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit reciprocal host review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/000000000000000000011173/reviews",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ratings\": {\"overall\": 5}, \"comment\": \"A considerate guest who communicated clearly and left the apartment tidy.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('pair publishes immediately',()=>pm.expect(pm.response.json().publishedAt).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hosting written reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/reviews?tab=written"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public review now visible",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/0000000000000000000003e9/reviews?limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('pair visible',()=>pm.expect(pm.response.json().data.some(r=>r._id===pm.collectionVariables.get('phase6Review'))).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host public response",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reviews/{{phase6Review}}/response",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\": \"Thank you for staying with us. You are welcome back anytime.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201',()=>pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Second host response conflicts",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reviews/{{phase6Review}}/response",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\": \"Thanks again!\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409',()=>pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in guest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Report published review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reports",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"targetType\": \"review\", \"targetId\": \"{{phase6Review}}\", \"reason\": \"other\", \"details\": \"Please review the wording of this feedback.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201',()=>pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove saved listing",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}/listings/0000000000000000000003e9",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Removing again is idempotent",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}/listings/0000000000000000000003e9",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Empty wishlist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('empty list',()=>pm.expect(pm.response.json().total).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete wishlist",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deleted wishlist not found",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlists/{{phase6Wishlist}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign out community session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
               }
             }
           ]

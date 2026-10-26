@@ -28,6 +28,21 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Navigate to="listings" replace /> },
+      ...['reviews', 'reviews/:id'].map((path) => ({
+        path,
+        element: <RequireRole role="host" />,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component:
+                path === 'reviews'
+                  ? (await import('./pages/reviews/HostingReviewsPage.jsx')).HostingReviewsPage
+                  : (await import('./pages/reviews/ReviewFormPage.jsx')).ReviewFormPage,
+            }),
+          },
+        ],
+      })),
       {
         path: 'reservations',
         element: <RequireRole role="host" />,
@@ -127,6 +142,12 @@ export const router = createBrowserRouter([
         element: <RequireVerified />,
         children: [
           {
+            path: 'trips/:id/review',
+            lazy: async () => ({
+              Component: (await import('./pages/reviews/ReviewFormPage.jsx')).ReviewFormPage,
+            }),
+          },
+          {
             path: 'book/:listingId',
             lazy: async () => ({
               Component: (await import('./pages/booking/CheckoutPage.jsx')).CheckoutPage,
@@ -137,6 +158,42 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
+          {
+            path: 'account',
+            lazy: async () => ({
+              Component: (await import('./pages/account/AccountPage.jsx')).AccountPage,
+            }),
+          },
+          {
+            path: 'account/personal-info',
+            lazy: async () => ({
+              Component: (await import('./pages/account/PersonalInfoPage.jsx')).PersonalInfoPage,
+            }),
+          },
+          {
+            path: 'account/login-security',
+            lazy: async () => ({
+              Component: (await import('./pages/account/SecurityPage.jsx')).SecurityPage,
+            }),
+          },
+          {
+            path: 'account/privacy',
+            lazy: async () => ({
+              Component: (await import('./pages/account/PrivacyPage.jsx')).PrivacyPage,
+            }),
+          },
+          {
+            path: 'wishlists',
+            lazy: async () => ({
+              Component: (await import('./pages/wishlists/WishlistsPage.jsx')).WishlistsPage,
+            }),
+          },
+          {
+            path: 'wishlists/:id',
+            lazy: async () => ({
+              Component: (await import('./pages/wishlists/WishlistPage.jsx')).WishlistPage,
+            }),
+          },
           {
             path: 'trips',
             lazy: async () => ({
@@ -177,6 +234,12 @@ export const router = createBrowserRouter([
         path: 's',
         lazy: async () => ({
           Component: (await import('./pages/search/SearchPage.jsx')).SearchPage,
+        }),
+      },
+      {
+        path: 'users/:id',
+        lazy: async () => ({
+          Component: (await import('./pages/profiles/ProfilePage.jsx')).ProfilePage,
         }),
       },
       {

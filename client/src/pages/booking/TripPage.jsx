@@ -94,6 +94,23 @@ export function TripContent({ booking, refetch }) {
             )}
             {action.error && <p role="alert">{action.error.message}</p>}
           </Card>
+          {booking.status === 'completed' && isParticipant && user.emailVerifiedAt && (
+            <Card>
+              <Stack>
+                <h2>Share your experience</h2>
+                <p>
+                  Reviews open for 14 days after checkout and stay private until both sides submit
+                  or the window closes.
+                </p>
+                <Link
+                  className="button button-primary"
+                  to={isGuest ? `/trips/${booking._id}/review` : `/hosting/reviews/${booking._id}`}
+                >
+                  Review this stay
+                </Link>
+              </Stack>
+            </Card>
+          )}
           {booking.guidebook && (
             <Card className="booking-panel guidebook" as="section">
               <p className="eyebrow">READY FOR YOUR ARRIVAL</p>
@@ -137,6 +154,9 @@ export function TripContent({ booking, refetch }) {
           )}
           <Card className="booking-panel" as="section">
             <h2>Your host</h2>
+            <Link className="text-link" to={`/users/${booking.hostId}`}>
+              View host profile
+            </Link>
             <p>
               <strong>
                 {booking.host?.firstName} {booking.host?.lastName}

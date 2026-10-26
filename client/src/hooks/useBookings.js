@@ -12,7 +12,10 @@ export const bookingQueryFamilies = [
   'host-calendar',
   'quote',
   'listings',
+  'listing',
   'admin',
+  'reviews',
+  'profiles',
 ];
 export function invalidateBookings(client) {
   return client.invalidateQueries({

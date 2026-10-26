@@ -8,7 +8,7 @@ export const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 // Never use keepMetadata/withMetadata here: EXIF may contain a private GPS location.
 export async function processPhoto(
   input,
-  { widths = PHOTO_WIDTHS, maxBytes = MAX_PHOTO_BYTES } = {},
+  { widths = PHOTO_WIDTHS, maxBytes = MAX_PHOTO_BYTES, square = false } = {},
 ) {
   if (!Buffer.isBuffer(input) || !input.length || input.length > maxBytes)
     throw new AppError(400, 'INVALID_PHOTO', 'Choose an image no larger than 8 MB.');
@@ -22,7 +22,10 @@ export async function processPhoto(
       const { data, info } = await source
         .clone()
         .rotate()
-        .resize({ width, withoutEnlargement: true })
+        .resize({
+          width,
+          ...(square ? { height: width, fit: 'cover' } : { withoutEnlargement: true }),
+        })
         .webp({ quality: 75 })
         .toBuffer({ resolveWithObject: true });
       if (!variants.some((variant) => variant.width === info.width))

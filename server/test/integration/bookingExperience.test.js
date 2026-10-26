@@ -126,11 +126,11 @@ it('the request card exposes published host reviews and a working masked partici
   expect(reviews.total).toBe(1);
   expect(reviews.average).toBe(5);
   expect(reviews.data[0].authorName).toBe('Salma');
-  await Review.updateMany({ direction: 'host_to_guest' }, { $unset: { publishedAt: 1 } });
+  await Review.updateMany({ direction: 'host_to_guest' }, { $set: { hiddenAt: instant } });
   expect(
     (await send('get', `/bookings/${pendingId}/guest-reviews`, {}, 'host').expect(200)).body.total,
   ).toBe(0);
-  await Review.updateMany({ direction: 'host_to_guest' }, { $set: { publishedAt: instant } });
+  await Review.updateMany({ direction: 'host_to_guest' }, { $unset: { hiddenAt: 1 } });
   const path = `/conversations/${detail.conversationId}/messages`;
   for (const who of ['other', 'admin']) {
     await send('get', path, {}, who).expect(403);
@@ -230,6 +230,6 @@ it('support context is authorized and User 360 booking sections are paginated an
   expect(
     (await send('get', `/admin/users/${fixtureId(2)}/bookings?role=host`, {}, 'admin').expect(200))
       .body.total,
-  ).toBe(5);
+  ).toBe(32);
   await send('get', `/admin/users/${fixtureId(1)}/bookings`).expect(403);
 });

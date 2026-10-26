@@ -9,3 +9,4 @@ export * from './searchSchemas.js';
 
 export * from './hosting.js';
 export * from './bookingSchemas.js';
+export * from './communitySchemas.js';

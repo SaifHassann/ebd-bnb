@@ -13,6 +13,7 @@ import { recordAudit } from './auditService.js';
 import { maskContact } from '../utils/masking.js';
 import { AppError } from '../utils/AppError.js';
 import { now } from '../utils/clock.js';
+import { reconcileReviewWindows } from './reviewLifecycleService.js';
 const trusted = mongoose.trusted;
 export async function guidebook(id, user) {
   const listing = await Listing.findOne({ _id: id, deletedAt: null })
@@ -43,10 +44,11 @@ export async function saveGuidebook(id, input, user) {
     return { listingId: id, title: listing.title, guidebook: listing.guidebook.toObject() };
   });
 }
-export async function guestReviews(id, query, user) {
+export async function guestReviews(id, query, user, context) {
   const booking = await requireParticipant(id, user);
   if (String(booking.hostId) !== String(user._id))
     throw new AppError(403, 'FORBIDDEN', 'Only this host can inspect the request review card');
+  await reconcileReviewWindows({ subjectUserId: booking.guestId }, context);
   const filter = {
     subjectUserId: booking.guestId,
     direction: 'host_to_guest',
@@ -179,7 +181,7 @@ export async function readNotifications(input, user) {
   );
   return { updated: result.modifiedCount };
 }
-export async function submitReport(input, user) {
+export async function submitReport(input, user, context) {
   let booking;
   if (input.bookingId) {
     booking = await requireParticipant(input.bookingId, user);
@@ -203,6 +205,16 @@ export async function submitReport(input, user) {
         String(booking.guestId) !== String(conversation.guestId))
     )
       throw new AppError(400, 'INVALID_REPORT_CONTEXT', 'The message must belong to this booking');
+  } else if (input.targetType === 'review') {
+    await reconcileReviewWindows({ _id: input.targetId }, context);
+    if (
+      !(await Review.exists({
+        _id: input.targetId,
+        publishedAt: trusted({ $lte: now() }),
+        hiddenAt: null,
+      }))
+    )
+      throw new AppError(404, 'REVIEW_NOT_FOUND', 'Published review not found');
   } else {
     const Model = input.targetType === 'listing' ? Listing : User;
     const filter = {
