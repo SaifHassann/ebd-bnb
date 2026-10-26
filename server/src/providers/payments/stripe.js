@@ -38,6 +38,24 @@ export function createStripeProvider(env, sdk = new Stripe(env.STRIPE_SECRET_KEY
       } catch {
         throw new AppError(400, 'INVALID_WEBHOOK_SIGNATURE', 'Webhook signature is invalid');
       }
+      if (['refund.updated', 'refund.failed'].includes(event.type)) {
+        const refund = event.data.object;
+        if (event.livemode || refund.livemode)
+          throw new AppError(
+            400,
+            'LIVE_PAYMENT_FORBIDDEN',
+            'Only Stripe test payments are supported',
+          );
+        return {
+          type: 'refund',
+          eventId: event.id,
+          bookingId: refund.metadata?.bookingId,
+          externalId: refund.id,
+          amount: refund.amount,
+          currency: refund.currency,
+          status: refund.status,
+        };
+      }
       if (!['payment_intent.succeeded', 'payment_intent.payment_failed'].includes(event.type))
         return null;
       const intent = event.data.object;

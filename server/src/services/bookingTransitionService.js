@@ -1,3 +1,4 @@
+import { User } from '../models/User.js';
 import { Booking } from '../models/Booking.js';
 import { assertTransition } from './bookingStateMachine.js';
 import { persistBookingEvent } from './bookingEventService.js';
@@ -21,6 +22,11 @@ export async function transitionBooking(
   ).lean();
   if (!updated)
     throw new AppError(409, 'ILLEGAL_TRANSITION', 'This booking changed. Refresh and try again');
+  await User.updateOne(
+    { _id: booking.hostId },
+    { $unset: { 'hostStats.lastComputedAt': 1 } },
+    { session },
+  );
   return {
     booking: updated,
     event: await persistBookingEvent(updated, session, { message, senderId: by }),

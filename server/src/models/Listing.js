@@ -11,6 +11,7 @@ import { modelOptions, pointSchema, cents } from './modelFields.js';
 
 const listingSchema = new Schema(
   {
+    moderationReportId: { type: Schema.Types.ObjectId, select: false },
     hostId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     status: { type: String, enum: LISTING_STATUSES, default: 'draft' },
     title: { type: String, maxlength: 50, trim: true },

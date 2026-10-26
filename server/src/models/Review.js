@@ -4,6 +4,7 @@ const ref = (name) => ({ type: Schema.Types.ObjectId, ref: name, required: true 
 const rating = { type: Number, min: 1, max: 5 };
 const schema = new Schema(
   {
+    moderationReportId: { type: Schema.Types.ObjectId, select: false },
     bookingId: ref('Booking'),
     listingId: ref('Listing'),
     authorId: ref('User'),

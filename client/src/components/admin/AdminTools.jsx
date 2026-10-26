@@ -78,7 +78,15 @@ export function SelectFilter({ name, label, values, value = '' }) {
     </div>
   );
 }
-export function AdminAction({ label, path, method, body = {}, explanation, disabled = false }) {
+export function AdminAction({
+  label,
+  path,
+  method,
+  body = {},
+  explanation,
+  disabled = false,
+  variant = 'secondary',
+}) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
@@ -112,7 +120,7 @@ export function AdminAction({ label, path, method, body = {}, explanation, disab
   return (
     <>
       <Button
-        variant="secondary"
+        variant={variant}
         disabled={disabled}
         onClick={() => {
           setOpen(true);

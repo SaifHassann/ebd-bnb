@@ -1,3 +1,4 @@
+import { User } from '../models/User.js';
 import mongoose from 'mongoose';
 import { REVIEW_CATEGORIES } from '@ebd/shared';
 import { Review } from '../models/Review.js';
@@ -42,6 +43,11 @@ export async function publishBookingReviews(booking, session) {
     { session },
   );
   await recomputeRatingSummary(booking.listingId, session);
+  await User.updateOne(
+    { _id: booking.hostId },
+    { $unset: { 'hostStats.lastComputedAt': 1 } },
+    { session },
+  );
   const notifications = await Notification.create(
     unpublished.flatMap((review) => [
       {

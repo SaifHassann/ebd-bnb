@@ -1,3 +1,4 @@
+import { processRefundEvent } from './refundEventService.js';
 import { Booking } from '../models/Booking.js';
 import { ReservedNight } from '../models/ReservedNight.js';
 import { ProcessedWebhookEvent } from '../models/ProcessedWebhookEvent.js';
@@ -261,5 +262,7 @@ export async function confirmSimulated(paymentId, input, user, context) {
 export async function paymentWebhook(body, signature, context) {
   const event = await context.payments.handleWebhook(body, signature);
   if (!event) return { received: true };
-  return processPaymentEvent(event, context);
+  return event.type === 'refund'
+    ? processRefundEvent(event, context)
+    : processPaymentEvent(event, context);
 }

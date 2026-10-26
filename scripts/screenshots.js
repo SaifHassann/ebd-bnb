@@ -53,7 +53,7 @@ try {
     const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
     await page.goto(server.url);
     await page.getByRole('heading', { name: /A little closer/ }).waitFor();
-    await page.getByRole('status').filter({ hasText: '53 places' }).waitFor();
+    await page.getByRole('status').filter({ hasText: '52 places' }).waitFor();
     await page.evaluate(() => document.fonts.ready);
     await waitForPhotos(page);
     await page.screenshot({ path: `${directory}home-${name}.png`, fullPage: true });
@@ -114,7 +114,8 @@ try {
       await workspace.getByLabel('Email', { exact: true }).fill(email);
       await workspace.getByLabel('Password', { exact: true }).fill(password);
       await workspace.getByRole('button', { name: 'Log in', exact: true }).click();
-      await workspace.waitForURL(`${server.url}${destination}`);
+      await workspace.waitForURL(`${server.url}${role === 'admin' ? '/admin' : '/hosting'}`);
+      await workspace.goto(`${server.url}${destination}`);
       await workspace
         .getByRole('heading', { name: role === 'admin' ? 'Users' : 'My listings', exact: true })
         .waitFor();

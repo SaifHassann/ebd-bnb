@@ -87,7 +87,17 @@ const schema = new Schema(
       requestHash: String,
       clientSecret: { type: String, select: false },
     },
-    refunds: [{ amount: money, at: Date, externalId: String, reason: String, status: String }],
+    refunds: [
+      {
+        amount: money,
+        at: Date,
+        externalId: String,
+        reason: String,
+        status: String,
+        hostAdjustment: Number,
+        key: String,
+      },
+    ],
     cancellation: {
       by: { type: Schema.Types.ObjectId, ref: 'User' },
       at: Date,

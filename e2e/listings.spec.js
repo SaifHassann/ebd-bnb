@@ -5,7 +5,7 @@ test('seeded catalogue infinite loading, URL text/category filtering and detail 
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByRole('status').filter({ hasText: '53 places' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: '52 places' })).toBeVisible();
   await page.getByRole('button', { name: 'Load more stays' }).scrollIntoViewIfNeeded();
   await expect.poll(() => page.locator('.listing-card').count()).toBeGreaterThanOrEqual(24);
   await page.getByRole('heading', { name: /A little closer/ }).scrollIntoViewIfNeeded();
@@ -56,7 +56,7 @@ test('catalogue loading, error/retry and empty states remain usable on mobile', 
   await expect(page.getByRole('heading', { name: 'We couldn’t load stays' })).toBeVisible();
   mode = 'success';
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('status').filter({ hasText: '53 places' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: '52 places' })).toBeVisible();
   await page.getByLabel('City or listing name').fill('NothingMatchingThis');
   await page.getByRole('button', { name: 'Find stays' }).click();
   await expect(page.getByRole('heading', { name: 'No stays to show' })).toBeVisible();

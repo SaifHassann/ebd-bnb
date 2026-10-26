@@ -20,7 +20,9 @@ export const adminListingsQuerySchema = paginationSchema.extend({
 });
 export const auditQuerySchema = paginationSchema.extend({
   action: z.string().trim().max(100).optional(),
-  targetType: z.enum(['user', 'listing', 'settings']).optional(),
+  targetType: z
+    .enum(['user', 'listing', 'settings', 'booking', 'report', 'review', 'message'])
+    .optional(),
   targetId: z.string().max(100).optional(),
   actorId: objectIdSchema.optional(),
 });

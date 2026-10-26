@@ -4,6 +4,7 @@ import { modelOptions } from './modelFields.js';
 
 const userSchema = new Schema(
   {
+    moderationReportId: { type: Schema.Types.ObjectId, select: false },
     firstName: { type: String, required: true, trim: true, maxlength: 100 },
     lastName: { type: String, required: true, trim: true, maxlength: 100 },
     email: { type: String, required: true, lowercase: true, trim: true },
@@ -36,7 +37,25 @@ const userSchema = new Schema(
       messages: { type: Boolean, default: true },
       reviews: { type: Boolean, default: true },
     },
+    payoutPreferences: {
+      type: new Schema(
+        {
+          method: { type: String, enum: ['demo_wallet', 'demo_transfer'] },
+          schedule: { type: String, enum: ['daily', 'weekly', 'monthly'] },
+        },
+        { _id: false },
+      ),
+      select: false,
+    },
     hostStats: {
+      completedStays: Number,
+      reviewCount: Number,
+      averageRating: { type: Number, default: null },
+      eligibleRequests: Number,
+      answeredRequests: Number,
+      confirmedReservations: Number,
+      cancellationRate: { type: Number, default: null },
+      windowFrom: Date,
       superhost: { type: Boolean, default: false },
       responseRate: Number,
       cancellationCount: { type: Number, default: 0 },

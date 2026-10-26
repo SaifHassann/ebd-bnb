@@ -49,6 +49,7 @@ export function ListingCard({ listing, values = {}, onHover = () => {} }) {
         )}
       </div>
       <div className="card-content">
+        {listing.superhost && <span className="badge">★ Superhost</span>}
         <Link to={`/rooms/${listing._id}?${tripParams(values)}`}>
           <h3>{listing.title}</h3>
         </Link>

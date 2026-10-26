@@ -1,3 +1,4 @@
+import { UserPayments, UserReports } from '../../components/reporting/UserOperations.jsx';
 import { formatDate } from '../../lib/format.js';
 import { PageHeader, Inline, PageContainer } from '../../components/layout/Layout.jsx';
 import { Card } from '../../components/ui/Card.jsx';
@@ -24,9 +25,14 @@ function UserBookings({ id, role }) {
             <ul className="admin-notes">
               {result.data.map((b) => (
                 <li key={b._id}>
-                  <Link to={`/trips/${b._id}`}>
-                    {b.code} · {b.bookedTerms.title}
-                  </Link>
+                  <Inline>
+                    <Link className="text-link" to={`/trips/${b._id}`}>
+                      {b.code} · {b.bookedTerms.title}
+                    </Link>
+                    <Link className="text-link" to={`/admin/bookings/${b._id}`}>
+                      Admin booking actions
+                    </Link>
+                  </Inline>
                   <p>
                     {formatDate(b.checkIn)} → {formatDate(b.checkOut)} · {statusLabel(b.status)}
                   </p>
@@ -248,6 +254,9 @@ export function UserPage() {
             <UserListings key={`listings-${id}`} userId={id} />
             <UserBookings key={`guest-bookings-${id}`} id={id} role="guest" />
             <UserBookings key={`host-bookings-${id}`} id={id} role="host" />
+            <UserPayments key={`payments-${id}`} id={id} />
+            <UserReports key={`filed-${id}`} id={id} relation="filed" />
+            <UserReports key={`against-${id}`} id={id} relation="against" />
             <Notes key={`notes-${id}`} id={id} />
           </>
         )}

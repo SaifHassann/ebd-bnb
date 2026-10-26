@@ -9,7 +9,7 @@ function HostCalendarRoute() {
     </Suspense>
   );
 }
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter } from 'react-router';
 import { RequireVerified, RequireRole, RequireAuth } from './components/auth/Guards.jsx';
 import { App } from './App.jsx';
 import { HostLayout } from './components/layout/HostLayout.jsx';
@@ -27,7 +27,33 @@ export const router = createBrowserRouter([
       </RequireVerified>
     ),
     children: [
-      { index: true, element: <Navigate to="listings" replace /> },
+      {
+        element: <RequireRole role="host" />,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component: (await import('./pages/hosting/TodayPage.jsx')).TodayPage,
+            }),
+          },
+        ],
+      },
+      ...[
+        ['earnings', 'EarningsPage'],
+        ['insights', 'InsightsPage'],
+        ['payouts', 'PayoutsPage'],
+      ].map(([path, component]) => ({
+        path,
+        element: <RequireRole role="host" />,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component: (await import(`./pages/hosting/${component}.jsx`))[component],
+            }),
+          },
+        ],
+      })),
       ...['inbox', 'inbox/:conversationId'].map((path) => ({
         path,
         lazy: async () => ({
@@ -122,7 +148,24 @@ export const router = createBrowserRouter([
       </RequireRole>
     ),
     children: [
-      { index: true, element: <Navigate to="users" replace /> },
+      {
+        index: true,
+        lazy: async () => ({
+          Component: (await import('./pages/admin/AnalyticsPage.jsx')).DashboardPage,
+        }),
+      },
+      ...[
+        ['analytics', 'AnalyticsPage'],
+        ['bookings', 'BookingsPage'],
+        ['bookings/:id', 'BookingPage'],
+        ['reports', 'ReportsPage'],
+        ['reports/:id', 'ReportPage'],
+      ].map(([path, component]) => ({
+        path,
+        lazy: async () => ({
+          Component: (await import(`./pages/admin/${component}.jsx`))[component],
+        }),
+      })),
       {
         path: 'users',
         lazy: async () => ({ Component: (await import('./pages/admin/UsersPage.jsx')).UsersPage }),

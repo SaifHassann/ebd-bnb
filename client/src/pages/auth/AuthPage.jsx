@@ -89,9 +89,11 @@ function AuthForm({ pathname }) {
         acceptUser(result.user);
         const landing =
           result.user.roles.includes('admin') && !result.user.modeChosenAt
-            ? '/admin/users'
+            ? '/admin'
             : result.user.preferredMode === 'hosting' && result.user.emailVerifiedAt
-              ? '/hosting/listings'
+              ? result.user.roles.includes('host')
+                ? '/hosting'
+                : '/hosting/listings'
               : '/';
         navigate(params.has('redirect') ? redirect : landing, {
           replace: true,

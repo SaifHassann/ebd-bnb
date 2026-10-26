@@ -228,7 +228,12 @@ export function TripContent({ booking, refetch }) {
         </Stack>
       </div>
       {cancel && (
-        <CancellationDialog booking={booking} onClose={() => setCancel(false)} onDone={refetch} />
+        <CancellationDialog
+          admin={user.roles.includes('admin')}
+          booking={booking}
+          onClose={() => setCancel(false)}
+          onDone={refetch}
+        />
       )}
       {message && <MessagesDialog booking={booking} onClose={() => setMessage(false)} />}
     </>

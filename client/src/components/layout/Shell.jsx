@@ -63,6 +63,8 @@ export function Shell({ mode, footer }) {
     return (
       <nav
         className={mobile ? 'shell-mobile-nav' : 'shell-primary'}
+        tabIndex={mobile ? 0 : undefined}
+        aria-description={mobile ? 'Scroll horizontally for all destinations' : undefined}
         aria-label={mobile ? 'Mobile navigation' : config.navigationLabel}
       >
         {items.map((item) => {
@@ -95,7 +97,7 @@ export function Shell({ mode, footer }) {
   const slots = {
     brand: (
       <Link
-        to={config.home}
+        to={mode === 'hosting' && user?.roles.includes('host') ? '/hosting' : config.home}
         className="shell-brand"
         data-shell-slot="brand"
         aria-label={mode === 'traveling' ? "ebd bn'b home" : `ebd bn'b ${config.label}`}

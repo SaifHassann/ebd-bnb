@@ -1,3 +1,4 @@
+import { refreshSuperhosts } from './superhostService.js';
 import mongoose from 'mongoose';
 import { Listing } from '../models/Listing.js';
 import { User } from '../models/User.js';
@@ -57,6 +58,7 @@ export async function publicFilter() {
 
 export async function listListings(input, env, context) {
   await reconcileReviewWindows({}, context);
+  await refreshSuperhosts(context);
   const { q, category, page, limit } = input;
   const filter = await publicFilter();
   if (q) filter.$text = mongoose.trusted({ $search: q });
@@ -100,6 +102,7 @@ export async function listListings(input, env, context) {
     ? await inventoryFor(candidates, input.checkIn, input.checkOut, null, context)
     : null;
   const fees = input.checkIn ? (await effectiveSettings(env)).fees : undefined;
+  const badges = await User.find({ roles: 'host' }).select('_id hostStats.superhost').lean();
   const rows = [];
   for (const listing of candidates) {
     let quote;
@@ -119,7 +122,14 @@ export async function listListings(input, env, context) {
       (input.maxPrice !== undefined && nightly > input.maxPrice)
     )
       continue;
-    rows.push({ ...publicListing(listing), ...(quote ? { quote } : {}), nightly });
+    rows.push({
+      ...publicListing(listing),
+      superhost: badges.some(
+        (h) => String(h._id) === String(listing.hostId) && h.hostStats?.superhost,
+      ),
+      ...(quote ? { quote } : {}),
+      nightly,
+    });
   }
   const recommended = (l) => (l.ratingSummary?.avg ?? 0) * Math.log1p(l.ratingSummary?.count ?? 0);
   rows.sort((a, b) => {
@@ -155,6 +165,7 @@ export async function publicDocument(id, context) {
   return listing;
 }
 export async function getListing(id, context) {
+  await refreshSuperhosts(context);
   const listing = await publicDocument(id, context);
   const host = await User.findById(listing.hostId)
     .select('firstName avatar.url createdAt hostStats.superhost hostStats.responseRate')

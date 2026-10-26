@@ -44,17 +44,24 @@ describe('shared shell contract', () => {
     ]);
     expect(keys('hosting', user(['guest']))).toEqual(['listings', 'inbox']);
     expect(keys('hosting', user(['guest', 'host']))).toEqual([
+      'today',
       'listings',
       'reservations',
       'calendar',
       'inbox',
       'reviews',
+      'earnings',
+      'insights',
     ]);
     expect(keys('hosting', user(['guest', 'admin']))).toEqual(['listings', 'calendar', 'inbox']);
     expect(navigationFor('admin', user(['admin'])).map((item) => item.to)).toEqual([
+      '/admin',
       '/admin/users',
       '/admin/listings',
       '/admin/listing-reviews',
+      '/admin/bookings',
+      '/admin/reports',
+      '/admin/analytics',
       '/admin/audit',
       '/admin/settings',
     ]);

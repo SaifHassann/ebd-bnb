@@ -186,3 +186,57 @@ it('signed payment failures do not downgrade an already confirmed payment', asyn
   await webhook({ ...event, id: 'evt_failure', type: 'payment_intent.payment_failed' }).expect(200);
   expect((await Booking.findById(booking._id)).payment.status).toBe('succeeded');
 });
+it('signed refund updates settle a pending goodwill refund once and reject forged/mismatched/live outcomes', async () => {
+  const { booking, event } = await bookingAndPayment();
+  await webhook(event).expect(200);
+  const adminCookie = `ebd_at=${(await createSession(fixtureId(3), {}, env)).accessToken}`;
+  const detail = (
+    await request(app)
+      .get(`/api/admin/bookings/${booking._id}`)
+      .set('Cookie', adminCookie)
+      .expect(200)
+  ).body;
+  sdk.refunds.create.mockImplementation(async (input) => ({
+    id: 're_pending',
+    amount: input.amount,
+    status: 'pending',
+  }));
+  await request(app)
+    .post(`/api/admin/bookings/${booking._id}/refunds`)
+    .set('Cookie', adminCookie)
+    .set('Origin', env.APP_URL)
+    .send({
+      amount: 1000,
+      expectedRevision: detail.revision,
+      reason: 'Provider settlement verification',
+    })
+    .expect(201);
+  const update = {
+    id: 'evt_refund_update',
+    type: 'refund.updated',
+    livemode: false,
+    data: {
+      object: {
+        id: 're_pending',
+        metadata: { bookingId: booking._id },
+        amount: 1000,
+        currency: 'usd',
+        status: 'succeeded',
+      },
+    },
+  };
+  await webhook(update, false).expect(400);
+  await webhook({ ...update, livemode: true }).expect(400);
+  await webhook({ ...update, data: { object: { ...update.data.object, amount: 1001 } } }).expect(
+    400,
+  );
+  await webhook(update).expect(200);
+  await webhook(update).expect(200);
+  await webhook({
+    ...update,
+    id: 'evt_old_pending',
+    data: { object: { ...update.data.object, status: 'pending' } },
+  }).expect(200);
+  expect((await Booking.findById(booking._id)).refunds[0].status).toBe('succeeded');
+  expect(await ProcessedWebhookEvent.countDocuments({ eventId: 'evt_refund_update' })).toBe(1);
+});

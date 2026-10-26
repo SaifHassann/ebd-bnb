@@ -32,7 +32,7 @@ export function AuditPage() {
         <SelectFilter
           name="targetType"
           label="Target type"
-          values={['user', 'listing', 'settings']}
+          values={['user', 'listing', 'settings', 'booking', 'report', 'review', 'message']}
           value={filters.query.targetType}
         />
         <Input name="targetId" label="Target ID" defaultValue={filters.query.targetId} />

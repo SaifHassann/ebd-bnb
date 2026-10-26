@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Phase 5 implements instant/request booking, expiring holds, simulated and Stripe test payments, cancellations/refunds, receipts, private guidebooks and request conversations. Phase 6 adds reviews, wishlists, profiles and the account hub. Phase 7 extends this with a shared live inbox, read receipts, notification preferences, host quick replies and scheduled messages. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript and delivered in gated phases. Traveling, hosting and admin workspaces support dated search, maps, availability, listing publication, calendars, reservations, simulated and Stripe test payments, refunds, reviews, wishlists, profiles and live messaging. Phase 8 adds actionable Host Today queues, ledger earnings, insights, calculated Superhost progress, admin analytics and reversible report moderation. The seed contains 53 fictional properties: 52 are discoverable and one awaits publication review. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
 
 ## Run locally
 
@@ -124,3 +124,17 @@ Phase 7 screenshot evidence (375 / 1280 px):
 | Notification preferences | [375 px](docs/screenshots/phase7/notification-preferences-375.png) | [1280 px](docs/screenshots/phase7/notification-preferences-1280.png) |
 | Quick replies            | [375 px](docs/screenshots/phase7/quick-replies-375.png)            | [1280 px](docs/screenshots/phase7/quick-replies-1280.png)            |
 | Scheduled messages       | [375 px](docs/screenshots/phase7/scheduled-messages-375.png)       | [1280 px](docs/screenshots/phase7/scheduled-messages-1280.png)       |
+
+Phase 8 adds Host Today, earnings/CSV, insights, computed Superhost badges and simulated payout preferences. Admins land on the dashboard and can inspect analytics/CSV, bookings/refunds, User 360 payment/report context and reversible report moderation. The zero-key seed includes current arrivals/departures, all report types, a resolved report and audit history. See `docs/API.md` for the reporting cohorts and reconciliation definitions; run `node scripts/phase8-screenshots.js` after `npm run build` for the seven operational screens at 375/1280 px.
+
+Phase 8 screenshot evidence (375 / 1280 px):
+
+| Screen          | Mobile                                                    | Desktop                                                     |
+| --------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| Host Today      | [375 px](docs/screenshots/phase8/host-today-375.png)      | [1280 px](docs/screenshots/phase8/host-today-1280.png)      |
+| Earnings        | [375 px](docs/screenshots/phase8/earnings-375.png)        | [1280 px](docs/screenshots/phase8/earnings-1280.png)        |
+| Insights        | [375 px](docs/screenshots/phase8/insights-375.png)        | [1280 px](docs/screenshots/phase8/insights-1280.png)        |
+| Admin dashboard | [375 px](docs/screenshots/phase8/admin-dashboard-375.png) | [1280 px](docs/screenshots/phase8/admin-dashboard-1280.png) |
+| Analytics       | [375 px](docs/screenshots/phase8/analytics-375.png)       | [1280 px](docs/screenshots/phase8/analytics-1280.png)       |
+| User 360        | [375 px](docs/screenshots/phase8/user-360-375.png)        | [1280 px](docs/screenshots/phase8/user-360-1280.png)        |
+| Reports queue   | [375 px](docs/screenshots/phase8/reports-queue-375.png)   | [1280 px](docs/screenshots/phase8/reports-queue-1280.png)   |

@@ -142,7 +142,7 @@ it('filters guests, pets, property, room, amenities, features and bedrooms on th
     }
   }
   const infants = (await search({ adults: 1, infants: 5 }).expect(200)).body;
-  expect(infants.total).toBe(53);
+  expect(infants.total).toBe(52);
 });
 it('uses indexed public coordinates for bounding boxes and keeps exact location/private identity off every response', async () => {
   const [lng, lat] = original.publicLocation.coordinates;

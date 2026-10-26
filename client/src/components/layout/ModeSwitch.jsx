@@ -10,7 +10,9 @@ export function ModeSwitch({ mode }) {
     mutationFn: saveMode,
     onSuccess: ({ user }) => {
       acceptUser(user);
-      navigate(mode === 'hosting' ? '/hosting/listings' : '/');
+      navigate(
+        mode === 'hosting' ? (user.roles.includes('host') ? '/hosting' : '/hosting/listings') : '/',
+      );
     },
   });
   if (!user?.emailVerifiedAt && mode === 'hosting') return null;

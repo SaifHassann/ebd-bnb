@@ -15,47 +15,57 @@ async function touchUser(user, transaction) {
   user.markModified('updatedAt');
   await user.save({ session: transaction });
 }
+export async function changeUserStatusInTransaction(
+  id,
+  input,
+  actor,
+  transaction,
+  reportId = undefined,
+) {
+  const user = await findAdminUser(id, transaction);
+  if (String(user._id) === String(actor._id) || user.roles.includes('admin'))
+    throw new AppError(
+      403,
+      'ADMIN_PROTECTED',
+      'Admin accounts cannot be suspended or reactivated here',
+    );
+  if (user.status === 'deleted' || user.status === input.status)
+    throw new AppError(409, 'INVALID_USER_STATE', 'This account cannot make that status change');
+  const before = { status: user.status };
+  user.status = input.status;
+  user.suspendedReason = input.status === 'suspended' ? input.reason : undefined;
+  user.moderationReportId = reportId;
+  await user.save({ session: transaction });
+  if (input.status === 'suspended') await revokeUserSessions(id, transaction);
+  await recordAudit(
+    actor._id,
+    'user.status',
+    'user',
+    id,
+    input.reason,
+    before,
+    { status: user.status },
+    transaction,
+  );
+  const notification = await persistNotification(
+    {
+      userId: user._id,
+      type: 'security_alert',
+      title:
+        input.status === 'suspended'
+          ? 'Your account was suspended'
+          : 'Your account was reactivated',
+      body: `Account status: ${input.status}. ${input.reason}`,
+      link: '/account/login-security',
+    },
+    transaction,
+  );
+  return { user: selfUser(user), notification };
+}
 export async function changeUserStatus(id, input, actor, context = {}) {
-  const result = await mongoose.connection.transaction(async (transaction) => {
-    const user = await findAdminUser(id, transaction);
-    if (String(user._id) === String(actor._id) || user.roles.includes('admin'))
-      throw new AppError(
-        403,
-        'ADMIN_PROTECTED',
-        'Admin accounts cannot be suspended or reactivated here',
-      );
-    if (user.status === 'deleted' || user.status === input.status)
-      throw new AppError(409, 'INVALID_USER_STATE', 'This account cannot make that status change');
-    const before = { status: user.status };
-    user.status = input.status;
-    user.suspendedReason = input.status === 'suspended' ? input.reason : undefined;
-    await user.save({ session: transaction });
-    if (input.status === 'suspended') await revokeUserSessions(id, transaction);
-    await recordAudit(
-      actor._id,
-      'user.status',
-      'user',
-      id,
-      input.reason,
-      before,
-      { status: user.status },
-      transaction,
-    );
-    const notification = await persistNotification(
-      {
-        userId: user._id,
-        type: 'security_alert',
-        title:
-          input.status === 'suspended'
-            ? 'Your account was suspended'
-            : 'Your account was reactivated',
-        body: `Account status: ${input.status}. ${input.reason}`,
-        link: '/account/login-security',
-      },
-      transaction,
-    );
-    return { user: selfUser(user), notification };
-  });
+  const result = await mongoose.connection.transaction((transaction) =>
+    changeUserStatusInTransaction(id, input, actor, transaction),
+  );
   await deliverNotification(result.notification, context);
   if (input.status === 'suspended') context.io?.in(`user:${id}`).disconnectSockets(true);
   return result.user;

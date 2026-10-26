@@ -1,3 +1,4 @@
+import { refreshSuperhosts } from './superhostService.js';
 import { randomUUID } from 'node:crypto';
 import { User } from '../models/User.js';
 import { Listing } from '../models/Listing.js';
@@ -10,6 +11,7 @@ import { processPhoto } from '../providers/storage/images.js';
 import { createStorage } from '../providers/storage/index.js';
 import { createLocalStorage } from '../providers/storage/local.js';
 export async function publicProfile(id) {
+  await refreshSuperhosts({}, { hostId: id });
   const user = await User.findOne({ _id: id, status: 'active' })
     .select(
       'firstName lastName avatar.url bio languages homeCity emailVerifiedAt hostStats.superhost roles createdAt',

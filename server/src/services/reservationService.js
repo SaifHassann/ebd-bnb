@@ -37,8 +37,9 @@ export async function confirmNights(bookingId, session) {
   );
 }
 
-export async function releaseNights(bookingId, session, expiredAt) {
+export async function releaseNights(bookingId, session, expiredAt, { fromDate } = {}) {
   const filter = { bookingId };
+  if (fromDate) filter.date = mongoose.trusted({ $gte: fromDate });
   if (expiredAt) {
     filter.kind = 'hold';
     filter.expiresAt = mongoose.trusted({ $lte: expiredAt });

@@ -5,7 +5,7 @@ const schema = new Schema({
   action: { type: String, required: true, immutable: true },
   targetType: {
     type: String,
-    enum: ['user', 'listing', 'settings'],
+    enum: ['user', 'listing', 'settings', 'booking', 'report', 'review', 'message'],
     required: true,
     immutable: true,
   },

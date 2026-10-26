@@ -1,3 +1,4 @@
+import { refundedAmount, countedRefunds } from './reporting.js';
 import { createHash } from 'node:crypto';
 
 /** Refund only snapshot line items; elapsed hours use the booked UTC check-in instant. */
@@ -8,18 +9,36 @@ export function calculateRefund(booking, actor, instant) {
   const threshold = { flexible: 24, moderate: 120, strict: 336 }[booking.policySnapshot];
   const full = actor !== 'guest' || hours >= threshold;
   const fraction = full ? 1 : booking.policySnapshot === 'strict' && hours < 168 ? 0 : 0.5;
-  const accommodation = paid ? Math.round(price.discounted * fraction) : 0;
-  const cleaningFee = paid ? price.cleaningFee : 0;
-  const guestServiceFee = paid && full ? price.guestServiceFee : 0;
+  let accommodation = paid ? Math.round(price.discounted * fraction) : 0;
+  let cleaningFee = paid ? price.cleaningFee : 0;
+  let guestServiceFee = paid && full ? price.guestServiceFee : 0;
   const taxable = price.discounted + price.cleaningFee + price.guestServiceFee;
-  const taxes = taxable
+  let taxes = taxable
     ? Math.round((price.taxes * (accommodation + cleaningFee + guestServiceFee)) / taxable)
     : 0;
-  const amount = accommodation + cleaningFee + guestServiceFee + taxes;
+  let amount = accommodation + cleaningFee + guestServiceFee + taxes;
   const retainedRevenue = price.discounted + price.cleaningFee - accommodation - cleaningFee;
   const retainedHostFee = Math.round((retainedRevenue * price.fees.hostBps) / 10000);
-  const hostAdjustment = paid ? retainedRevenue - retainedHostFee - price.hostPayout : 0;
+  let hostAdjustment = paid ? retainedRevenue - retainedHostFee - price.hostPayout : 0;
+  const alreadyRefunded = refundedAmount(booking);
+  const hostRefunded = -countedRefunds(booking).reduce(
+    (sum, refund) => sum + (refund.hostAdjustment ?? 0),
+    0,
+  );
+  let prior = alreadyRefunded;
+  const remainingLine = (value) => {
+    const used = Math.min(prior, value);
+    prior -= used;
+    return value - used;
+  };
+  accommodation = remainingLine(accommodation);
+  cleaningFee = remainingLine(cleaningFee);
+  guestServiceFee = remainingLine(guestServiceFee);
+  taxes = remainingLine(taxes);
+  amount = accommodation + cleaningFee + guestServiceFee + taxes;
+  hostAdjustment = Math.min(0, hostAdjustment + hostRefunded);
   const result = {
+    alreadyRefunded,
     policy: booking.policySnapshot,
     currency: price.currency,
     accommodation,

@@ -9,7 +9,12 @@ async function login(page, email, password) {
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
-  await expect(page).toHaveURL(email === 'host@ebdbnb.test' ? '/hosting/listings' : '/');
+  await expect(page).toHaveURL(email === 'host@ebdbnb.test' ? '/hosting' : '/');
+  if (email === 'host@ebdbnb.test')
+    await page
+      .getByRole('navigation', { name: 'Hosting navigation', exact: true })
+      .getByRole('link', { name: 'Listings', exact: true })
+      .click();
 }
 async function openMail(page, email, subject) {
   await page.goto('/dev/mail');

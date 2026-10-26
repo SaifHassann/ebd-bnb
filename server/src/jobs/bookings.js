@@ -1,3 +1,4 @@
+import { refreshSuperhosts } from '../services/superhostService.js';
 import cron from 'node-cron';
 import mongoose from 'mongoose';
 import { reconcileBookings } from '../services/bookingLifecycleService.js';
@@ -31,7 +32,9 @@ export function startBookingJobs(context) {
   );
   const completion = schedule('0 * * * *', () => runBookingJobs(context));
   const messages = schedule('* * * * *', () => runScheduledMessages(context));
+  const superhosts = schedule('0 0 * * *', () => refreshSuperhosts(context));
   return () => {
+    superhosts.destroy();
     expiry.destroy();
     completion.destroy();
     messages.destroy();

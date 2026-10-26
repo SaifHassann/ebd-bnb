@@ -230,6 +230,6 @@ it('support context is authorized and User 360 booking sections are paginated an
   expect(
     (await send('get', `/admin/users/${fixtureId(2)}/bookings?role=host`, {}, 'admin').expect(200))
       .body.total,
-  ).toBe(32);
+  ).toBe(37);
   await send('get', `/admin/users/${fixtureId(1)}/bookings`).expect(403);
 });

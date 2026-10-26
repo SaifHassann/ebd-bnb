@@ -10,6 +10,22 @@ const schema = new Schema(
     reason: { type: String, enum: REPORT_REASONS, required: true },
     details: { type: String, required: true, maxlength: 2000 },
     status: { type: String, enum: ['open', 'resolved', 'dismissed'], default: 'open' },
+    resolutionNote: String,
+    handledBy: { type: Schema.Types.ObjectId, ref: 'User' },
+    handledAt: Date,
+    moderation: {
+      type: new Schema(
+        {
+          active: Boolean,
+          before: Schema.Types.Mixed,
+          after: Schema.Types.Mixed,
+          at: Date,
+          by: Schema.Types.ObjectId,
+          reason: String,
+        },
+        { _id: false },
+      ),
+    },
   },
   modelOptions,
 );

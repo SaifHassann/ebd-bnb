@@ -16,10 +16,15 @@ const adminPages = [
   '/admin/users/000000000000000000000001',
   '/admin/listings',
   '/admin/listing-reviews',
+  '/admin/bookings',
+  '/admin/bookings/000000000000000000011171',
+  '/admin/reports',
+  '/admin/reports/0000000000000000000130b2',
+  '/admin/analytics',
   '/admin/audit',
   '/admin/settings',
 ];
-const hostingPages = ['/hosting', '/hosting/listings', '/hosting/listings/new', '/hosting/inbox'];
+const hostingPages = ['/hosting/listings', '/hosting/listings/new', '/hosting/inbox'];
 test.beforeAll(async ({ request }) => {
   for (const [email, firstName] of [
     [pendingEmail, 'Pending'],
@@ -68,7 +73,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       await page.getByLabel('Password', { exact: true }).fill(credentials[identity][1]);
       await page.getByRole('button', { name: 'Log in', exact: true }).click();
       await expect(page).toHaveURL(
-        identity === 'admin' ? '/admin/users' : identity === 'host' ? '/hosting/listings' : '/',
+        identity === 'admin' ? '/admin' : identity === 'host' ? '/hosting' : '/',
       );
     } else await page.goto('/');
     const label =
@@ -79,9 +84,28 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
           : 'Main navigation';
     const expected =
       identity === 'admin'
-        ? ['Users', 'Listings', 'Review queue', 'Audit log', 'Settings']
+        ? [
+            'Dashboard',
+            'Users',
+            'Listings',
+            'Review queue',
+            'Bookings',
+            'Reports',
+            'Analytics',
+            'Audit log',
+            'Settings',
+          ]
         : identity === 'host'
-          ? ['Listings', 'Reservations', 'Calendar', 'Inbox', 'Reviews']
+          ? [
+              'Today',
+              'Listings',
+              'Reservations',
+              'Calendar',
+              'Inbox',
+              'Reviews',
+              'Earnings',
+              'Insights',
+            ]
           : identity === 'visitor'
             ? ['Explore', 'Profile']
             : ['Explore', 'Wishlists', 'Trips', 'Inbox', 'Profile'];
@@ -137,7 +161,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
         );
       const apiPath =
         route === '/admin'
-          ? '/api/admin/users'
+          ? '/api/admin/stats'
           : route === '/admin/audit'
             ? '/api/admin/audit-logs'
             : `/api${route}`;
@@ -155,6 +179,17 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
         await expect(page).toHaveURL('/access-denied');
       else await expect(page.getByRole('navigation', { name: 'Hosting navigation' })).toBeVisible();
     }
+    for (const path of [
+      '/hosting/today',
+      '/hosting/earnings',
+      '/hosting/earnings.csv',
+      '/hosting/insights',
+      '/hosting/insights.csv',
+      '/hosting/payouts',
+    ])
+      expect((await page.request.get('/api' + path)).status()).toBe(
+        identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403,
+      );
     await page.goto('/hosting/calendar');
     if (['host', 'admin'].includes(identity))
       await expect(page.getByRole('heading', { name: 'Host calendar', exact: true })).toBeVisible();
@@ -215,6 +250,10 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       else await expect(page).toHaveURL(route);
     }
     for (const route of [
+      '/hosting',
+      '/hosting/earnings',
+      '/hosting/insights',
+      '/hosting/payouts',
       '/hosting/reservations',
       '/hosting/reviews',
       `/hosting/listings/${foreignListing}/guidebook`,
@@ -224,11 +263,20 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       if (allowed)
         await expect(
           page.getByRole('heading', {
-            name: route.includes('guidebook')
-              ? 'Guest guidebook'
-              : route === '/hosting/reviews'
-                ? 'Hosting reviews'
-                : 'Reservations',
+            name:
+              route === '/hosting'
+                ? 'Today'
+                : route === '/hosting/earnings'
+                  ? 'Earnings'
+                  : route === '/hosting/insights'
+                    ? 'Insights'
+                    : route === '/hosting/payouts'
+                      ? 'Payout preferences'
+                      : route.includes('guidebook')
+                        ? 'Guest guidebook'
+                        : route === '/hosting/reviews'
+                          ? 'Hosting reviews'
+                          : 'Reservations',
             exact: true,
           }),
         ).toBeVisible();
@@ -403,7 +451,7 @@ test('ROLE-1 admin defaults to the console but honors an explicit saved travelin
     await page.getByRole('button', { name: 'Log out', exact: true }).click();
     await expect(page.getByRole('dialog')).not.toBeVisible();
   };
-  await login('/admin/users');
+  await login('/admin');
   await page.getByRole('button', { name: 'Switch to traveling' }).click();
   await expect(page).toHaveURL('/');
   await logout();
@@ -414,5 +462,5 @@ test('ROLE-1 admin defaults to the console but honors an explicit saved travelin
   await login('/hosting/listings');
   await page.getByRole('button', { name: /Account menu/ }).click();
   await page.getByRole('link', { name: 'Admin console' }).click();
-  await expect(page).toHaveURL('/admin/users');
+  await expect(page).toHaveURL('/admin');
 });

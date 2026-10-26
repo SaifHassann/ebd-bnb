@@ -175,6 +175,9 @@ it('guest cancellation cutoff is enforced while host cancellation after payout r
   expect(earning.status).toBe('paid_out');
   const count = (await User.findById(fixtureId(2))).hostStats.cancellationCount;
   await cancel(b._id, await preview(b._id, 'host'), 'host').expect(200);
+  expect(
+    (await ReservedNight.find({ bookingId: b._id }).sort({ date: 1 }).lean()).map((n) => n.date),
+  ).toEqual(['2028-06-10', '2028-06-11', '2028-06-12']);
   expect((await User.findById(fixtureId(2))).hostStats.cancellationCount).toBe(count + 1);
   const receipt = (await send('get', `/bookings/${b._id}/receipt`, {}, 'host').expect(200)).body;
   expect(receipt.ledger).toHaveLength(2);

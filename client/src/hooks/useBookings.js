@@ -18,6 +18,7 @@ export const bookingQueryFamilies = [
   'admin',
   'reviews',
   'profiles',
+  'reports',
 ];
 export function invalidateBookings(client) {
   return client.invalidateQueries({

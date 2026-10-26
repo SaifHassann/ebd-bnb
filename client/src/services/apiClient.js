@@ -9,7 +9,7 @@ export class ApiError extends Error {
     this.preview = preview;
   }
 }
-async function request(path, { method = 'GET', body, signal, headers = {} } = {}) {
+async function request(path, { method = 'GET', body, signal, headers = {}, responseType } = {}) {
   let response;
   try {
     response = await fetch(`/api${path}`, {
@@ -32,6 +32,7 @@ async function request(path, { method = 'GET', body, signal, headers = {} } = {}
     throw new ApiError('Unable to connect. Please try again.', { code: 'NETWORK_ERROR' });
   }
   if (response.status === 204) return undefined;
+  if (response.ok && responseType === 'text') return response.text();
   let data;
   try {
     data = await response.json();

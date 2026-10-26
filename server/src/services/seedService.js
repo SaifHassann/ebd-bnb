@@ -1,3 +1,4 @@
+import { seedOperations } from './seedOperationsService.js';
 import { seedMessaging } from './seedMessagingService.js';
 import { seedReviews } from './seedReviewService.js';
 import { QuickReply, ScheduledMessage } from '../models/HostMessaging.js';
@@ -36,7 +37,7 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
   const hashes = await Promise.all(demoAccounts.map(({ password }) => bcrypt.hash(password, 12)));
   for (let index = 0; index < 3; index++) fixtures.users[index].passwordHash = hashes[index];
   await mongoose.connection.dropDatabase();
-  for (const Model of [
+  const models = [
     ListingView,
     ListingStatsDaily,
     User,
@@ -60,8 +61,9 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
     Notification,
     QuickReply,
     ScheduledMessage,
-  ])
-    await Model.createIndexes();
+  ];
+  // Independent collections can build their indexes together before any fixtures are inserted.
+  await Promise.all(models.map((Model) => Model.createIndexes()));
   for (const user of fixtures.users)
     if (user.roles.includes('host')) user.preferredMode = 'hosting';
   await User.insertMany(fixtures.users);
@@ -72,6 +74,7 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
   await seedBookings({ currency, fees });
   await seedReviews({ currency, fees });
   await seedMessaging();
+  await seedOperations({ currency, fees });
   return { users: fixtures.users.length, listings: fixtures.listings.length };
 }
 

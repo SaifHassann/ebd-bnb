@@ -1,3 +1,4 @@
+import { createHostReportingRouter } from './routes/hostReportingRoutes.js';
 import { createProfileRouter } from './routes/profileRoutes.js';
 import { createHostMessagingRouter } from './routes/hostMessagingRoutes.js';
 import { createWishlistRouter } from './routes/wishlistRoutes.js';
@@ -111,6 +112,7 @@ export function createApp({
   app.use('/api', createReviewRouter());
   app.use('/api', createWishlistRouter());
   app.use('/api', createProfileRouter());
+  app.use('/api', createHostReportingRouter());
   app.use('/api', notFound);
   app.use('/uploads', express.static(uploadsDirectory, { immutable: true, maxAge: '1y' }));
   app.get('/photo-credits', (req, res, next) => {

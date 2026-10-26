@@ -1,0 +1,230 @@
+{
+  "environment": "production-local, zero third-party keys",
+  "captures": [
+    {
+      "name": "host-today",
+      "role": "host",
+      "path": "/hosting",
+      "width": 375,
+      "captureHeight": 6630,
+      "file": "host-today-375.png",
+      "measurements": {
+        "title": "(26) Today | ebd bn'b",
+        "h1": ["Today"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "host-today",
+      "role": "host",
+      "path": "/hosting",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "host-today-1280.png",
+      "measurements": {
+        "title": "(26) Today | ebd bn'b",
+        "h1": ["Today"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "earnings",
+      "role": "host",
+      "path": "/hosting/earnings",
+      "width": 375,
+      "captureHeight": 4204,
+      "file": "earnings-375.png",
+      "measurements": {
+        "title": "(26) Earnings | ebd bn'b",
+        "h1": ["Earnings"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "earnings",
+      "role": "host",
+      "path": "/hosting/earnings",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "earnings-1280.png",
+      "measurements": {
+        "title": "(26) Earnings | ebd bn'b",
+        "h1": ["Earnings"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "insights",
+      "role": "host",
+      "path": "/hosting/insights",
+      "width": 375,
+      "captureHeight": 6102,
+      "file": "insights-375.png",
+      "measurements": {
+        "title": "(26) Insights | ebd bn'b",
+        "h1": ["Insights"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "insights",
+      "role": "host",
+      "path": "/hosting/insights",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "insights-1280.png",
+      "measurements": {
+        "title": "(26) Insights | ebd bn'b",
+        "h1": ["Insights"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "admin-dashboard",
+      "role": "admin",
+      "path": "/admin",
+      "width": 375,
+      "captureHeight": 3612,
+      "file": "admin-dashboard-375.png",
+      "measurements": {
+        "title": "(1) Admin dashboard | ebd bn'b",
+        "h1": ["Admin dashboard"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "admin-dashboard",
+      "role": "admin",
+      "path": "/admin",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "admin-dashboard-1280.png",
+      "measurements": {
+        "title": "(1) Admin dashboard | ebd bn'b",
+        "h1": ["Admin dashboard"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "analytics",
+      "role": "admin",
+      "path": "/admin/analytics",
+      "width": 375,
+      "captureHeight": 3945,
+      "file": "analytics-375.png",
+      "measurements": {
+        "title": "(1) Analytics | ebd bn'b",
+        "h1": ["Analytics"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "analytics",
+      "role": "admin",
+      "path": "/admin/analytics",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "analytics-1280.png",
+      "measurements": {
+        "title": "(1) Analytics | ebd bn'b",
+        "h1": ["Analytics"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "user-360",
+      "role": "admin",
+      "path": "/admin/users/000000000000000000000001",
+      "width": 375,
+      "captureHeight": 5392,
+      "file": "user-360-375.png",
+      "measurements": {
+        "title": "(1) Nour Adel | ebd bn'b",
+        "h1": ["Nour Adel"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "user-360",
+      "role": "admin",
+      "path": "/admin/users/000000000000000000000001",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "user-360-1280.png",
+      "measurements": {
+        "title": "(1) Nour Adel | ebd bn'b",
+        "h1": ["Nour Adel"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "reports-queue",
+      "role": "admin",
+      "path": "/admin/reports",
+      "width": 375,
+      "captureHeight": 1646,
+      "file": "reports-queue-375.png",
+      "measurements": {
+        "title": "(1) Reports queue | ebd bn'b",
+        "h1": ["Reports queue"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "reports-queue",
+      "role": "admin",
+      "path": "/admin/reports",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "reports-queue-1280.png",
+      "measurements": {
+        "title": "(1) Reports queue | ebd bn'b",
+        "h1": ["Reports queue"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    }
+  ],
+  "pageErrors": []
+}

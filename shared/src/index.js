@@ -12,3 +12,4 @@ export * from './bookingSchemas.js';
 export * from './communitySchemas.js';
 
 export * from './messagingSchemas.js';
+export * from './reportingSchemas.js';

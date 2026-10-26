@@ -10,6 +10,21 @@ async function login(page, email, password, destination) {
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  const landing =
+    destination === '/admin/users'
+      ? '/admin'
+      : destination === '/hosting/listings' && email === 'host@ebdbnb.test'
+        ? '/hosting'
+        : destination;
+  await expect(page).toHaveURL(landing);
+  if (landing !== destination)
+    await page
+      .getByRole('navigation', {
+        name: landing === '/admin' ? 'Admin navigation' : 'Hosting navigation',
+        exact: true,
+      })
+      .getByRole('link', { name: landing === '/admin' ? 'Users' : 'Listings', exact: true })
+      .click();
   await expect(page).toHaveURL(destination);
 }
 test('J7 guest and host submit through trips/reviews, remain double-blind, publish together and respond/report', async ({
@@ -57,7 +72,11 @@ test('J7 guest and host submit through trips/reviews, remain double-blind, publi
     .getByRole('link', { name: 'Reviews', exact: true })
     .click();
   await host.getByRole('button', { name: 'To write', exact: true }).click();
-  await host.getByRole('link', { name: 'Review guest', exact: true }).click();
+  const pendingReview = host.locator('.reviews-grid > .ui-card').filter({
+    has: host.getByRole('heading', { name: 'Nour Adel', exact: true }),
+  });
+  await expect(pendingReview.getByText('Nile View Apartment', { exact: true })).toBeVisible();
+  await pendingReview.getByRole('link', { name: 'Review guest', exact: true }).click();
   await expect(host.getByRole('heading', { name: 'Review your guest', exact: true })).toBeVisible();
   await expect(host.getByText(guestText, { exact: true })).toHaveCount(0);
   await host.getByLabel('Overall', { exact: true }).selectOption('5');

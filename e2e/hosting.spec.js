@@ -32,7 +32,16 @@ test('J3 verified guest completes nine steps, publishes, gains host mode, manage
   expect(account.preferredMode).toBe('hosting');
   await expect(
     page.getByRole('navigation', { name: 'Hosting navigation' }).getByRole('link'),
-  ).toHaveText(['Listings', 'Reservations', 'Calendar', 'Inbox', 'Reviews']);
+  ).toHaveText([
+    'Today',
+    'Listings',
+    'Reservations',
+    'Calendar',
+    'Inbox',
+    'Reviews',
+    'Earnings',
+    'Insights',
+  ]);
   const card = page
     .getByRole('article')
     .filter({ has: page.getByRole('heading', { name: 'Cairo Garden Retreat', exact: true }) });
@@ -166,7 +175,11 @@ test('approval on: new guest sees rejection feedback, corrects and resubmits; ap
     await guest.getByRole('button', { name: 'Submit for review', exact: true }).click();
     await expect(guest).toHaveURL('/hosting/listings');
     await page.reload();
-    await page.getByRole('button', { name: 'Approve', exact: true }).click();
+    const correctedRow = page.getByRole('article').filter({
+      has: page.getByRole('heading', { name: 'Cairo Reviewed Apartment', exact: true }),
+    });
+    await expect(correctedRow).toBeVisible();
+    await correctedRow.getByRole('button', { name: 'Approve', exact: true }).click();
     await page
       .getByLabel('Reason / host feedback', { exact: true })
       .fill('Title clarified and complete');
@@ -177,7 +190,16 @@ test('approval on: new guest sees rejection feedback, corrects and resubmits; ap
     await guest.reload();
     await expect(
       guest.getByRole('navigation', { name: 'Hosting navigation' }).getByRole('link'),
-    ).toHaveText(['Listings', 'Reservations', 'Calendar', 'Inbox', 'Reviews']);
+    ).toHaveText([
+      'Today',
+      'Listings',
+      'Reservations',
+      'Calendar',
+      'Inbox',
+      'Reviews',
+      'Earnings',
+      'Insights',
+    ]);
     const account = (await (await guest.request.get('/api/auth/me')).json()).user;
     expect(account.roles).toContain('host');
     expect(account.preferredMode).toBe('hosting');

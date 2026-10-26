@@ -1,3 +1,14 @@
+import * as reporting from '../controllers/reportingController.js';
+import {
+  analyticsQuerySchema,
+  adminBookingsQuerySchema,
+  goodwillRefundSchema,
+  adminReportsQuerySchema,
+  userReportsQuerySchema,
+  reportDecisionSchema,
+  reportModerationSchema,
+  cancellationSchema,
+} from '@ebd/shared';
 import { listingReviewSchema } from '@ebd/shared';
 import { userBookingsQuerySchema } from '@ebd/shared';
 import { adminUserBookings } from '../controllers/bookingExperienceController.js';
@@ -21,6 +32,117 @@ import * as controller from '../controllers/adminController.js';
 import { auth, requireRole, requireVerified } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 export const adminRoutes = [
+  {
+    method: 'get',
+    path: '/admin/stats',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.stats,
+  },
+  {
+    method: 'get',
+    path: '/admin/analytics',
+    role: 'admin',
+    query: analyticsQuerySchema,
+    controller: reporting.analytics,
+  },
+  {
+    method: 'get',
+    path: '/admin/analytics.csv',
+    role: 'admin',
+    query: analyticsQuerySchema,
+    controller: reporting.analyticsCsv,
+  },
+  {
+    method: 'get',
+    path: '/admin/bookings',
+    role: 'admin',
+    query: adminBookingsQuerySchema,
+    controller: reporting.adminBookings,
+  },
+  {
+    method: 'get',
+    path: '/admin/bookings/:id',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.adminBooking,
+    params: listingIdParamsSchema,
+  },
+  {
+    method: 'get',
+    path: '/admin/bookings/:id/cancellation',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.adminCancellationPreview,
+    params: listingIdParamsSchema,
+  },
+  {
+    method: 'post',
+    path: '/admin/bookings/:id/cancellation',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.adminCancellation,
+    params: listingIdParamsSchema,
+    body: cancellationSchema,
+  },
+  {
+    method: 'post',
+    path: '/admin/bookings/:id/refunds',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.refund,
+    params: listingIdParamsSchema,
+    body: goodwillRefundSchema,
+  },
+  {
+    method: 'get',
+    path: '/admin/users/:id/payments',
+    role: 'admin',
+    query: paginationSchema,
+    controller: reporting.adminUserPayments,
+    params: listingIdParamsSchema,
+  },
+  {
+    method: 'get',
+    path: '/admin/reports',
+    role: 'admin',
+    query: adminReportsQuerySchema,
+    controller: reporting.adminReports,
+  },
+  {
+    method: 'get',
+    path: '/admin/reports/:id',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.adminReport,
+    params: listingIdParamsSchema,
+  },
+  {
+    method: 'patch',
+    path: '/admin/reports/:id',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.reportDecision,
+    params: listingIdParamsSchema,
+    body: reportDecisionSchema,
+  },
+  {
+    method: 'post',
+    path: '/admin/reports/:id/moderation',
+    role: 'admin',
+    query: emptyQuerySchema,
+    controller: reporting.reportModeration,
+    params: listingIdParamsSchema,
+    body: reportModerationSchema,
+  },
+  {
+    method: 'get',
+    path: '/admin/users/:id/reports',
+    role: 'admin',
+    query: userReportsQuerySchema,
+    controller: reporting.userReports,
+    params: listingIdParamsSchema,
+  },
   {
     method: 'get',
     path: '/admin/users/:id/bookings',

@@ -34,6 +34,8 @@ afterAll(async () => {
 
 it('auto-seeds exactly 45 Egyptian + 8 Berlin listings, demo host owns six and the lab titles exist', async () => {
   expect(await Listing.countDocuments()).toBe(53);
+  expect(await Listing.countDocuments({ status: 'listed' })).toBe(52);
+  expect(await Listing.countDocuments({ status: 'pending_review' })).toBe(1);
   expect(await Listing.countDocuments({ 'address.country': 'Egypt' })).toBe(45);
   expect(await Listing.countDocuments({ 'address.country': 'Germany' })).toBe(8);
   expect(await Listing.countDocuments({ hostId: fixtureId(2) })).toBe(6);
@@ -100,7 +102,7 @@ it('serves reviewed seed photographs locally with responsive widths and public a
 it('lists with defaults, bounded pagination, stable pages and text/category filters', async () => {
   const first = (await request(app).get('/api/listings').expect(200)).body;
   expect(Object.keys(first).sort()).toEqual(['data', 'limit', 'page', 'total']);
-  expect(first).toMatchObject({ page: 1, limit: 20, total: 53 });
+  expect(first).toMatchObject({ page: 1, limit: 20, total: 52 });
   expect(first.data).toHaveLength(20);
   const second = (await request(app).get('/api/listings?page=2&limit=20').expect(200)).body;
   expect(second.data.some(({ _id }) => first.data.some((row) => row._id === _id))).toBe(false);
@@ -186,14 +188,14 @@ it('hides nonpublic listings and inactive hosts without destroying their records
   for (const status of ['draft', 'unlisted', 'suspended']) {
     await Listing.updateOne({ _id: id }, { status });
     await request(app).get(`/api/listings/${id}`).expect(404);
-    expect((await request(app).get('/api/listings').expect(200)).body.total).toBe(52);
+    expect((await request(app).get('/api/listings').expect(200)).body.total).toBe(51);
   }
   await Listing.updateOne({ _id: id }, { status: 'listed', deletedAt: new Date() });
   await request(app).get(`/api/listings/${id}`).expect(404);
   await Listing.updateOne({ _id: id }, { $unset: { deletedAt: 1 } });
   await User.updateOne({ _id: fixtureId(2) }, { status: 'suspended' });
   await request(app).get(`/api/listings/${id}`).expect(404);
-  expect((await request(app).get('/api/listings').expect(200)).body.total).toBe(47);
+  expect((await request(app).get('/api/listings').expect(200)).body.total).toBe(46);
   await User.updateOne({ _id: fixtureId(2) }, { status: 'active' });
 });
 it('builds required indexes and enforces unique inventory, override, email and sparse Google identities', async () => {

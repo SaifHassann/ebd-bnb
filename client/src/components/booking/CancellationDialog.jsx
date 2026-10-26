@@ -6,8 +6,9 @@ import { Button } from '../ui/Button.jsx';
 import { Input } from '../ui/Input.jsx';
 import { BookingView } from './BookingUi.jsx';
 import { formatMoney, formatDate } from '../../lib/format.js';
-export function CancellationDialog({ booking, onClose, onDone }) {
-  const query = useBookingRead(`/bookings/${booking._id}/cancellation`),
+export function CancellationDialog({ booking, onClose, onDone, admin = false }) {
+  const path = `${admin ? '/admin' : ''}/bookings/${booking._id}/cancellation`;
+  const query = useBookingRead(path),
     action = useBookingAction();
   const [reason, setReason] = useState(''),
     [changed, setChanged] = useState(null),
@@ -26,7 +27,7 @@ export function CancellationDialog({ booking, onClose, onDone }) {
     setValidation('');
     try {
       await action.mutateAsync({
-        path: `/bookings/${booking._id}/cancellation`,
+        path,
         body: parsed.data,
       });
       onDone?.();
@@ -64,6 +65,9 @@ export function CancellationDialog({ booking, onClose, onDone }) {
                 </div>
               ))}
             </dl>
+            {preview.alreadyRefunded > 0 && (
+              <p>Earlier refunds are already deducted from this preview.</p>
+            )}
             {!preview.paid && <p>No payment was taken. Your held nights will be released.</p>}
             <Input
               label="Cancellation reason"

@@ -37,7 +37,7 @@ try {
       .getByLabel('Password', { exact: true })
       .fill(role === 'guest' ? 'Nile!Stay602' : 'Cedar!Home602');
     await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    await page.waitForURL(server.url + (role === 'guest' ? '/' : '/hosting/listings'));
+    await page.waitForURL(server.url + (role === 'guest' ? '/' : '/hosting'));
     const conversations = (
       await (await page.request.get(server.url + '/api/conversations?limit=50')).json()
     ).data;

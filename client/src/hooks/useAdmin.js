@@ -13,9 +13,19 @@ export function useAdminWrite() {
     mutationFn: adminWrite,
     onSuccess: async () => {
       await Promise.all(
-        ['admin', 'config', 'listings', 'listing', 'drafts', 'draft', 'auth'].map((key) =>
-          client.invalidateQueries({ queryKey: [key] }),
-        ),
+        [
+          'admin',
+          'config',
+          'listings',
+          'listing',
+          'drafts',
+          'draft',
+          'auth',
+          'reports',
+          'bookings',
+          'reviews',
+          'messaging',
+        ].map((key) => client.invalidateQueries({ queryKey: [key] })),
       );
     },
   });

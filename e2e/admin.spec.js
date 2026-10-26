@@ -6,6 +6,21 @@ async function login(page, email, password, path) {
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  const landing =
+    path === '/admin/users'
+      ? '/admin'
+      : path === '/hosting/listings' && email === 'host@ebdbnb.test'
+        ? '/hosting'
+        : path;
+  await expect(page).toHaveURL(landing);
+  if (landing !== path)
+    await page
+      .getByRole('navigation', {
+        name: landing === '/admin' ? 'Admin navigation' : 'Hosting navigation',
+        exact: true,
+      })
+      .getByRole('link', { name: landing === '/admin' ? 'Users' : 'Listings', exact: true })
+      .click();
   await expect(page).toHaveURL(path);
 }
 async function confirm(page, label, reason) {

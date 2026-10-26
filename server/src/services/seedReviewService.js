@@ -151,7 +151,12 @@ export async function seedReviews({ currency = 'USD', fees = DEFAULT_FEES } = {}
         updatedAt: terms.scheduledCheckOutAt,
       },
     );
-    const overall = [5, 5, 4, 5, 4, 5, 5, 4, 5, 3][index % 10];
+    const overall =
+      String(listing.hostId) === fixtureId(2)
+        ? index % 11 === 0
+          ? 4
+          : 5
+        : [5, 5, 4, 5, 4, 5, 5, 4, 5, 3][index % 10];
     const ratings = {
       overall,
       ...Object.fromEntries(

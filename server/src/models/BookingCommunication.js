@@ -26,6 +26,7 @@ const message = new Schema(
     body: { type: String, required: true, maxlength: 2000 },
     readAt: Date,
     hiddenAt: Date,
+    moderationReportId: { type: Schema.Types.ObjectId, select: false },
   },
   modelOptions,
 );
