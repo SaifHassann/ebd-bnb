@@ -1,0 +1,9 @@
+Request expired
+
+The request window has ended. No payment was collected.
+
+View reservation: https://ebdbnb.example/inbox
+
+Manage your email preferences in Account → Notifications.
+
+ebd bn'b

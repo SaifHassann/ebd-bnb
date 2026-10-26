@@ -1,4 +1,5 @@
 import { createProfileRouter } from './routes/profileRoutes.js';
+import { createHostMessagingRouter } from './routes/hostMessagingRoutes.js';
 import { createWishlistRouter } from './routes/wishlistRoutes.js';
 import express from 'express';
 import { createReviewRouter } from './routes/reviewRoutes.js';
@@ -106,6 +107,7 @@ export function createApp({
   app.use('/api', createAdminRouter());
   app.use('/api', createBookingRouter());
   app.use('/api', createBookingExperienceRouter());
+  app.use('/api', createHostMessagingRouter());
   app.use('/api', createReviewRouter());
   app.use('/api', createWishlistRouter());
   app.use('/api', createProfileRouter());

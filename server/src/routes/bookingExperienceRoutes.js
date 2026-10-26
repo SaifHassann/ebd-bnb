@@ -8,12 +8,50 @@ import {
   paginationSchema,
   listingIdParamsSchema,
   emptyQuerySchema,
+  conversationInputSchema,
+  conversationsQuerySchema,
+  notificationPreferencesSchema,
 } from '@ebd/shared';
 import { auth, requireVerified, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { authRateLimit } from '../middleware/rateLimits.js';
 import * as controller from '../controllers/bookingExperienceController.js';
+import * as messaging from '../controllers/messagingController.js';
 export const bookingExperienceRoutes = [
+  {
+    method: 'get',
+    path: '/conversations',
+    query: conversationsQuerySchema,
+    controller: messaging.list,
+  },
+  {
+    method: 'post',
+    path: '/conversations',
+    verified: true,
+    messageLimit: true,
+    body: conversationInputSchema,
+    controller: messaging.create,
+  },
+  {
+    method: 'get',
+    path: '/conversations/:id',
+    params: listingIdParamsSchema,
+    controller: messaging.detail,
+  },
+  {
+    method: 'post',
+    path: '/conversations/:id/read',
+    params: listingIdParamsSchema,
+    body: emptyQuerySchema,
+    controller: messaging.read,
+  },
+  { method: 'get', path: '/users/me/notification-preferences', controller: messaging.preferences },
+  {
+    method: 'patch',
+    path: '/users/me/notification-preferences',
+    body: notificationPreferencesSchema,
+    controller: messaging.savePreferences,
+  },
   {
     method: 'get',
     path: '/hosting/listings/:id/guidebook',

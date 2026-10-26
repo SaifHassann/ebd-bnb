@@ -37,7 +37,7 @@ export async function unreadCount(req, res) {
   res.json(await service.unreadCount(req.auth.user));
 }
 export async function readNotifications(req, res) {
-  res.json(await service.readNotifications(req.validated.body, req.auth.user));
+  res.json(await service.readNotifications(req.validated.body, req.auth.user, req.app.locals));
 }
 export async function report(req, res) {
   res

@@ -4,7 +4,7 @@ This contract applies to every built route and every loading, empty, error and s
 
 ## Layout and spacing
 
-Use `components/layout/Layout.jsx`. A route renders exactly one `PageContainer` and one `PageHeader` (one h1), including while data loads or fails. Shells never add a second page container. `PageHeader` sets the browser title from the rendered heading. Use h2 for sections and h3 for cards; a card may use h2 when it is the page's next semantic level, with the card visual scale.
+Use `components/layout/Layout.jsx`. A route renders exactly one `PageContainer` and one `PageHeader` (one h1), including while data loads or fails. Shells never add a second page container. `PageHeader` sets the browser title from the rendered heading and prefixes the combined unread count when nonzero. Use h2 for sections and h3 for cards; a card may use h2 when it is the page's next semantic level, with the card visual scale.
 
 | Rule                         | Tailwind token           | Pixels       |
 | ---------------------------- | ------------------------ | ------------ |
@@ -26,7 +26,7 @@ Use the default Tailwind 4 px spacing scale, with integer steps only. No arbitra
 
 ## One shell
 
-`nav-config.js` is the only navigation definition. All modes use `Shell.jsx`: brand far left, primary navigation in the middle, utilities far right. Utility order is **mode switch → notifications → inbox → avatar**. Visibility depends on permissions; absent slots do not reorder the others. Inbox is explicitly unavailable until its owning phase is implemented; there is no placeholder control. Mode switching, authorization and saved user preferences retain their existing behavior.
+`nav-config.js` is the only navigation definition. All modes use `Shell.jsx`: brand far left, primary navigation in the middle, utilities far right. Utility order is **mode switch → notifications → inbox → avatar**. Visibility depends on permissions; absent slots do not reorder the others. Inbox is available to signed-in users in traveling mode and verified users in hosting mode, with actual conversation roles controlling the side panel. Mode switching, authorization and saved user preferences retain their existing behavior.
 
 Traveling, Hosting and Admin retain their labels and background identities. Navigation, hover, active and focus styles are identical. Below 1024 px, primary navigation becomes a fixed bottom tab bar in every mode; the top bar keeps brand and compact, labelled utilities. All tab destinations remain available and content has bottom clearance. Desktop nav and mobile tabs are never simultaneously exposed. `nav-config.test.js` locks the slots, ordering and role visibility; browser checks verify geometry.
 

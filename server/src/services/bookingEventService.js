@@ -1,8 +1,7 @@
 import mongoose from 'mongoose';
 import { Conversation, Message, Notification } from '../models/BookingCommunication.js';
-import { User } from '../models/User.js';
 import { now } from '../utils/clock.js';
-import { sendEmail } from './emailService.js';
+import { deliverNotification, notifyUnread } from './notificationService.js';
 import { maskContact } from '../utils/masking.js';
 const titles = {
   requested: 'Booking requested',
@@ -57,6 +56,7 @@ export async function persistBookingEvent(booking, session, { message, senderId,
     [
       {
         userId: booking.guestId,
+        conversationId: conversation._id,
         type: notificationType,
         title,
         body,
@@ -65,6 +65,7 @@ export async function persistBookingEvent(booking, session, { message, senderId,
       },
       {
         userId: booking.hostId,
+        conversationId: conversation._id,
         type: notificationType,
         title,
         body,
@@ -88,29 +89,13 @@ export async function deliverBookingEvent(event, context = {}) {
       context.io
         ?.to(`user:${notification.userId}`)
         .emit('booking:updated', { bookingId: event.bookingId, status: event.status });
-      context.io?.to(`user:${notification.userId}`).emit('notification:new', notification);
+      if (event.system)
+        context.io?.to(`user:${notification.userId}`).emit('message:new', event.system);
     } catch {
       context.logger?.error({ code: 'SOCKET_DELIVERY_FAILED' }, 'Socket delivery failed');
     }
-    if (context.email) {
-      try {
-        const user = await User.findById(notification.userId)
-          .select('email notificationPrefs.booking')
-          .lean();
-        if (user && user.notificationPrefs?.booking !== false)
-          await sendEmail(context, user.email, {
-            subject: notification.title,
-            message: notification.body,
-            link: `${context.env.APP_URL}${notification.link}`,
-            action: 'View booking',
-          });
-      } catch {
-        context.logger?.error(
-          { code: 'BOOKING_DELIVERY_FAILED' },
-          'Booking email delivery failed after commit',
-        );
-      }
-    }
+    notifyUnread(notification.userId, context);
+    await deliverNotification(notification, context);
   }
 }
 export async function bookingTransaction(work, context) {

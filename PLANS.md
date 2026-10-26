@@ -28,7 +28,7 @@
 | 5 | Bookings, payments, cancellations | P0/P1 | ✅ | `feat(phase-5): bookings, holds, payments (simulated + Stripe), cancellations, receipts` |
 | — | Requested UI design system and consistency pass | P0 | ✅ | `style(ui): design system and consistency pass` |
 | 6 | Reviews, wishlists, profiles, account | P0/P1 | ✅ | `feat(phase-6): double-blind reviews, wishlists, profiles and account hub` |
-| 7 | Messaging and notifications | P1 | ☐ | |
+| 7 | Messaging and notifications | P1 | ✅ | `feat(phase-7): real-time messaging, notification center, email notifications` |
 | 8 | Host dashboard and admin console | P0/P1 | ☐ | |
 | 9 | Advanced auth | P1 | ☐ | |
 | 10 | Hardening and QA | P0 | ☐ | |
@@ -97,15 +97,15 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 | Wishlist read-only share/revoke (WSH-3) | planned (12), shared link read | planned (12), own | planned (12), own | planned (12), own | planned (12), own |
 | Account hub/personal info/avatar/security baseline/privacy (`/account`, `/account/personal-info`, `/account/privacy`, `/account/login-security`, ACC-1/3) | forbidden | built (6), self | built (6), self | built (6), self | built (6), self |
 | Data export/account deletion (ACC-4) | forbidden | planned (12), recent auth + safeguards | planned (12), same | planned (12), same | planned (12), same |
-| Contact host/conversations/inbox/read receipts (`/inbox`, `/inbox/:conversationId`, MSG-1–4) | forbidden | built (5), participant message reads only; read receipts (7) | built (5), scoped booking conversation and verified sending; full inbox/contact-before-booking (7) | built (5), same participant boundaries; full inbox (7) | built (5), participant only; moderation (8) |
-| Notifications/bell/read/email/preferences (`/notifications`, `/account/notifications`, NTF-1/2) | forbidden | built (5), own bell/list/read | built (5–6), booking/review notifications/email + message notification; remaining types/preferences (7) | built (5), same | built (5), same |
+| Contact host/conversations/inbox/read receipts (`/inbox`, `/inbox/:conversationId`, MSG-1–4) | forbidden | built (7), participant reads/seen; sending forbidden | built (7), verified inquiries/sends, stay panel | built (7), same thread, actual host guest-profile/reservation panel; both shells | built (7), participant only; no conversation override; moderation (8) |
+| Notifications/bell/read/email/preferences (`/notifications`, `/account/notifications`, NTF-1/2) | forbidden | built (7), own bell/list/read/preferences | built (7), durable updates, offline message throttle, category preferences and mandatory security email | built (7), same plus listing workflow notifications | built (7), same self boundaries |
 | Report/support submission (PLT-5, CNL-4, REV-4, MSG-4) | forbidden | forbidden | built (5–6), listing/profile/published-review and participant message/booking targets | built (5), authorized targets | built (5), authorized targets; handling (8) |
 | Host Today (`/hosting`, HST-1), check-ins/out, requests, upcoming, reviews | forbidden | forbidden | forbidden until host | planned (8) | forbidden without host role |
 | Host earnings/chart/ledger (`/hosting/earnings`, HST-2) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role |
 | Host insights/occupancy/conversion/rating (`/hosting/insights`, HST-3), Superhost progress (HST-4) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role; public badges visible |
 | Admin KPIs (`/admin`, ADM-1) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Admin user search/filter/detail/status/session revocation (`/admin/users`, `/admin/users/:id`, ADM-2) | forbidden | forbidden | forbidden | forbidden | built (2b) |
-| Admin listing search/filter/suspend/restore (`/admin/listings`, ADM-3) | forbidden | forbidden | forbidden | forbidden | built (2b/5), suspension/restore/email and preserved booking flags; listing in-app notifications (7) |
+| Admin listing search/filter/suspend/restore (`/admin/listings`, ADM-3) | forbidden | forbidden | forbidden | forbidden | built (2b/5/7), suspension/restore/email, durable in-app notifications and preserved booking flags |
 | Admin booking search/detail/full cancellation (`/admin/bookings`, ADM-4) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Admin report queue/detail/resolve/dismiss (`/admin/reports`, ADM-5) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Admin audit viewer/filter (`/admin/audit`, ADM-6) | forbidden | forbidden | forbidden | forbidden | built (2b) |
@@ -117,11 +117,11 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 | Secret iCal feed read (HST-10; no guest identity/private location) | built (4), valid token only | built (4), valid token only | built (4), valid token only | built (4), valid token only | built (4), valid token only |
 | Request review/message before decision (HST-7) | forbidden | forbidden | forbidden until host | built (5), guest profile, published host reviews/empty state, scoped masked conversation | forbidden without host ownership; admin context (8) |
 | Guidebook Wi-Fi/manual/recommendations (HST-9; `/hosting/listings/:id/guidebook`) | forbidden | forbidden | built (5), confirmed guest/own listing only | built (5), own or confirmed guest | built (5), authorized override |
-| Quick replies and scheduled messages (HST-8) | forbidden | forbidden | forbidden until host | planned (7), own templates/eligible bookings | forbidden without host role |
+| Quick replies and scheduled messages (HST-8) | forbidden | forbidden | forbidden until host | built (7), own templates, actual preview, eligible confirmed schedules, upcoming cancellation/history | forbidden without host role |
 | Earnings CSV/filter and simulated payout preferences (`/hosting/payouts`, HST-11) | forbidden | forbidden | forbidden until host | planned (8), own | forbidden without host role |
 | Early-bird/last-minute promotions (HST-12) | planned (12), prices visible | planned (12), prices visible | planned (12), guest quote/own draft | planned (12), owner rules | planned (12), authorized override |
 | Platform fees/banner (`/admin/settings`, ADM-7); announcement on built shells | built effective config/banner (2b) | same | same | same | built (2b/4), edit and approval toggle |
-| Listing approval queue/decision (ADM-8) | forbidden | forbidden | built (4), submit own draft | built (4), submit own | built (4), approve/reject; notification completion (5–7) |
+| Listing approval queue/decision (ADM-8) | forbidden | forbidden | built (4), submit own draft | built (4), submit own | built (4/7), approve/reject with durable host notification and email |
 | User 360/profile/roles/sessions/force sign-out/notes/reset (`/admin/users/:id`, ADM-9) | forbidden | forbidden | forbidden | forbidden | built (2b/5), guest/host booking sections and trip/receipt links; reports (8) |
 | Goodwill partial refund/ledger/audit (ADM-10) | forbidden | forbidden | forbidden | forbidden | planned (8) |
 | Analytics/CSV bookings/GMV/cities/cancellations/conversion (ADM-11) | forbidden | forbidden | forbidden | forbidden | planned (8) |
@@ -185,6 +185,21 @@ Direct or approved first publication still grants the host role and persists hos
 | Admin without host role, hosting | Listings · Calendar | Existing draft onboarding/calendar override; reservations/reviews forbidden |
 
 The signed-in avatar menu begins with **Account**, **Public profile**, **Payments & receipts**, **Notifications**, followed by existing verified-only My listings, admin-only Admin console, and local Development mailbox. Profile tabs open `/account`; the visitor Profile tab retains the account menu. New routes join `e2e/ui-routes.js`: account/personal/security/privacy, public profile, wishlist grid/detail, guest review form and hosting received/pending/written/form. The 57-route crawl covers five identities (285 mobile cases); role tests add explicit private-wishlist and review-participant boundaries, including admin rejection. The metadata-driven API table automatically includes both new host-only routes.
+
+### Current experience — Phase 7 (complete)
+
+| Identity / mode | Exact primary/mobile navigation | Messaging and notification boundaries |
+|---|---|---|
+| Visitor, traveling | Explore · Profile | Contact host redirects to login; all inbox/notification reads require authentication |
+| Unverified guest, traveling | Explore · Wishlists · Trips · Inbox · Profile | Own inbox/read receipts and notification preferences; sending and hosting forbidden until verification |
+| Verified guest, traveling | Explore · Wishlists · Trips · Inbox · Profile | Contact host, participant-only messages, related stay panel, seen receipts, reporting and email preferences |
+| Verified guest, draft hosting | Listings · Inbox | Shared participant inbox; host templates/schedules remain forbidden without host role |
+| Host, hosting | Listings · Reservations · Calendar · Inbox · Reviews | Guest profile/reservation actions for owned relationships; quick replies, substituted previews, scheduled-message cancellation/history |
+| Host, traveling | Explore · Wishlists · Trips · Inbox · Profile | Same conversations; side panel follows the actual conversation role, not shell mode |
+| Admin, console | Users · Listings · Review queue · Audit log · Settings | Utility Inbox for personal conversations only; no private-conversation override |
+| Admin without host role, hosting | Listings · Calendar · Inbox | Shared personal inbox; host tools remain forbidden |
+
+All signed-in shells expose utilities in mode switch → bell → inbox → avatar order (mode switch requires verification). The bell displays notification count, Inbox displays message count, and PageHeader prefixes the combined total. Counts refetch across authenticated user-room events, reconnect/focus and BroadcastChannel changes. The same InboxPage and MessageThread serve both shells and existing booking dialogs. Eight route/tab entries extend the crawl to 65 × five identities (325 cases); role/API tests include own preferences, conversation boundaries and all nine host messaging routes.
 
 ## Phase 0 — Foundation
 **Goal:** a monorepo where `npm run dev`, `npm test`, `npm run build` and `npm start` all work, with an app shell and the platform plumbing in place.
@@ -619,6 +634,14 @@ Phase 6 is complete with no active blockers or new open questions. The final wis
 ## Phase 7 — Messaging and notifications
 **SPEC:** MSG-1…4, NTF-1, NTF-2, HST-8.
 
+### Continuation baseline — 2026-10-26 (passed)
+
+Starting checkout: `34b69da` (completed Phase 6), initially clean. Read AGENTS, SPEC, this plan and UI guidelines. Baseline lint (including lint:ui), formatting, build and README/docs relative links pass. The first sandboxed test run could not open local listeners (EPERM); it was stopped and rerun with local execution permission, without code or test changes. The rerun passes all 317 server and 33 client tests. All 44 cumulative E2E tests now pass (42 initially plus both repaired wishlist journeys), including seven roles and the 285-case mobile route crawl. Postman passes 230 requests / 308 assertions. Lint, all 33 client tests, build and formatting were rechecked after the shared toast fix. Phase 7 implementation now begins from this green baseline.
+
+Planned implementation details within the approved scope: reuse BookingCommunication models and cookie/session sockets; one shared inbox in both shells with context determined by the actual conversation participant role. Query related bookings for active/latest context and preserve previously masked text. Unread message and notification totals remain server-authoritative, with the combined count in PageHeader's tab title and refetch on socket reconnect, focus and cross-tab changes. Saved templates allow only the three specified placeholders; scheduled occurrences retain the previewed body, use listing-local arrival time N calendar days before check-in, and serialize eligibility/send/cancel through transactions. Security email remains mandatory. Final evidence will include the requested ten 375/1280 UI captures and responsive HTML/plain-text previews of every email type.
+
+The initial cumulative browser run passed 42/44, including all seven role checks and all 285 mobile route cases. The first wishlist test caught Sonner's default success text at 4.25:1 contrast; the second then encountered the first test's saved wishlist because the failed journey never reached its cleanup. Shared toast success/info/warning/error text now uses darker AA colors. Existing browser assertions remain unchanged; the isolated wishlist recheck passes both journeys, including axe and optimistic rollback/retry.
+
 **Steps**
 - **Real-time layer:** extend the Phase 5 Socket.IO cookie auth at the handshake, `user:` and `conversation:` rooms with participant checks.
 - **Messaging:** extend Phase 5 transaction-created conversations/system messages with conversation and message services, contact masking (MSG-3), system messages wired to booking events, rate limit; inbox UI (two-pane / stacked), read receipts, unread badges.
@@ -630,6 +653,27 @@ Phase 6 is complete with no active blockers or new open questions. The final wis
 - Integration with `socket.io-client`: unauthenticated connect is rejected; user C cannot join A–B's conversation room; `message:new` arrives in real time; an email is sent only when the recipient is offline, at most 1 per conversation per 15 min.
 - **E2E J6** green; quick-reply substitution/ownership and scheduled-job duplicate/cancelled/private-instruction tests. Extend both shells with Inbox and update ROLE-2.
 - **Commit:** `feat(phase-7): real-time messaging, notification center, email notifications`
+
+### Phase 7 implementation evidence
+
+The Phase 5 socket/model/notification foundation is retained. Focused messaging/booking/socket/masking tests pass 26; host quick-reply/scheduling tests pass 4 after correcting a test fixture's trusted MongoDB operator. The updated seed plus messaging/host-tools/auth/admin/hosting suite passes 54. Build, lint/lint:ui and all 33 client tests pass. The first new browser pass passed host tools but found Inbox badge text altering its accessible name; the nav now has a stable explicit label. The bell test now creates its required ten-plus records instead of depending on the earlier journey. Seven expanded role browser tests and all 325 mobile route cases plus shell geometry pass. The messaging recheck uncovered an existing transport mismatch: same-origin polling GETs omit Origin and the strict socket handshake rejected them. The client now explicitly uses WebSocket handshakes, which carry Origin; cookie/session/origin checks stay intact. The new browser spec requests reduced motion so axe evaluates fully rendered toast text, rather than a transient fade frame. Both findings passed their first targeted repair: J6 (20.4s), HST-8 (10.0s) and NTF (8.4s). No assertions were removed or weakened.
+
+All 21 email catalog types have responsive HTML, plain text and 42 captures at 375/640 px, with both contact sheets visually inspected. New email templates cover the existing booking/review/listing/security events; report moderation and optional review-reminder producers remain owned by Phases 8/12. Postman adds 38 requests covering all new endpoints and status/privacy boundaries. SPEC.md remains unchanged. The final cumulative browser run passed 46/47, including J6/HST-8/NTF, all seven roles and the 325-case crawl. The remaining legacy UI-state test expected a title without the newly required unread prefix; its assertion now reads the authoritative API count and checks the exact prefixed title, retaining and strengthening the original page-title check. Both UI-state journeys pass on the first recheck (43.2 seconds), without application changes. All 47 unique cumulative journeys are green; the combined report retains the latest passing result for each spec, while the original failed-run log remains available.
+
+### Phase 7 verification (complete)
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Universal tests | PASS | `npm test`: 329 server tests in 35 files and 33 client tests in 12 files; client suite rechecked after the History URL fix |
+| Coverage | PASS | Fresh `npm run test:coverage`: 329/329; 96.11% server lines and 96.67% service lines, exceeding 80%/90% gates |
+| Lint, spacing, formatting, build | PASS | ESLint plus `lint:ui`, Prettier and production Vite build; lint/build rerun after final History navigation change |
+| Cumulative E2E | PASS | All 47 unique journeys in 14 specs: 46/47 initially, then both UI-state tests pass after asserting the exact API unread prefix; all seven roles, J6/HST-8/NTF and 325 mobile route cases pass |
+| Cumulative Postman | PASS | 268 requests / 353 assertions, including 38 Phase 7 requests; zero failures |
+| Production smoke and visual QA | PASS | Final production-local smoke 3/3; all 12 refreshed 375/1280 captures measured and visually inspected, including both inbox roles, dropdown, preferences, quick replies and schedules; zero page errors |
+| Email previews | PASS | 21 responsive HTML/text pairs, 42 screenshots at 375/640 px, two inspected contact sheets |
+| Documentation | PASS | API/Postman, walkthrough, architecture, UI guidelines, README, role experience matrix, UI audit and verification matrix updated; relative links and diff whitespace verified |
+
+Phase 7 is complete with no active blockers or new open questions. MSG-1–4, HST-8, notification infrastructure/preferences/email and OQ-46/47 are verified. Report-decision and optional reminder producers retain their explicit Phase 8/12 ownership; their notification types and email templates are ready. The phase extends the original Phase 5 models, sockets and delivery adapters. Local commit subject: `feat(phase-7): real-time messaging, notification center, email notifications`. Phase 8 remains unstarted.
 
 ## Phase 8 — Host dashboard and admin console
 **SPEC:** HST-1…4/11, ADM-1/4/5/10/11/12, ADM-3/9 remaining sections, PLT-5, §3.5, §3.6 (ledger reporting; transitions already Phase 5); admin CLI already Phase 1.
@@ -709,6 +753,8 @@ Commit per item: `feat(p2): …`
 
 ## Progress log
 
+- 2026-10-26 — Phase 7 complete after reconfirming the Phase 6 universal baseline and fixing shared toast contrast. Added one participant-scoped live inbox in both shells, stay/guest panels, permanent pre-booking masks, seen receipts and synchronized unread nav/bell/title, reconnect recovery, quick replies, durable scheduled-message preview/send/cancel/history, preferences and 21 HTML/text email types. Extended the Phase 5 foundation and realistic seed. Final evidence: 329 server + 33 client tests; 96.11% server / 96.67% service line coverage; all 47 unique browser journeys (46/47 initially, then both UI-state tests green after the required unread-title assertion update), including seven roles and 325 mobile route cases; 268 Postman requests / 353 assertions; lint/lint:ui/format/build; production smoke 3/3; 12 inspected 375/1280 UI captures and 42 email renders. Updated role matrix, UI audit, API, walkthrough, architecture and README. No active blockers or new open questions; Phase 8 unstarted. Local commit subject: `feat(phase-7): real-time messaging, notification center, email notifications`.
+
 - 2026-10-26 — Phase 6 complete. Reconfirmed the green baseline, then implemented double-blind reviews/HST-5/hourly-read publication, private wishlists, profiles/avatar and account hub. OQ-56 supplies 150 legitimate published reviews across 133 completed stays. Final gates: 317 server +33 client tests; 95.86% server/96.69% service line coverage; 44 unique cumulative browser tests, including seven roles and 285 mobile route cases, with repaired hosting/booking and final review/wishlist rechecks; 230 Postman requests/308 assertions; lint/lint:ui/format/build; production smoke 3/3 and ten inspected 375/1280 screenshots. Updated role matrix, UI audit, API, walkthrough, architecture and README. No active blockers or new open questions. Phase 7 remains unstarted. Local commit subject: `feat(phase-6): double-blind reviews, wishlists, profiles and account hub`.
 
 - 2026-10-26 — Completed the requested UI consistency pass; Phase 6 remains unstarted. Read the complete governing files and began sequential universal baseline gates. The first sandboxed test run could not open local listeners (EPERM); stopped it and reran with local execution permission. Added a reproducible five-identity × three-width route/screenshot inventory. Baseline gates passed after the two booking timing repairs recorded in UI audit. Shared contract implementation and the complete 1,350-image before/final-after review are complete; 32 findings are fixed. All universal gates passed (305 server/31 client, 39 cumulative E2E including roles, 181 Postman requests/246 assertions, lint/build/format, production smoke 3/3). One low-priority dense-map label overlap remains explicitly deferred; no high/medium findings or active blockers remain. Commit: `style(ui): design system and consistency pass`.
@@ -743,6 +789,11 @@ Commit per item: `feat(p2): …`
 - 2026-10-22 — Phase 2 complete: Phase 1 universal baseline reconfirmed; Node floor housekeeping committed separately as `cdd6c31`. Auth core, email adapters/mailbox, draft writes/UI, booking schema/deletion guards, client refresh/guards and cumulative Postman/docs are implemented. Both snapshot regressions were resolved after explicit user-authorized exceptions, preserving original assertions and adding nested-mutation/location-editing checks. Final isolated `npm test` passes 146 server and 15 client tests; cumulative E2E passes 13 journeys and Postman passes 77 assertions. Lint/format/build, production-local smoke 3/3, screenshots/docs and production dependency audit pass. Final coverage is 95.10% server lines / 98.73% service lines. No active blockers or new open questions. Next: Phase 3 guest browsing/search on user continuation; not started here.
 
 ## Decision log
+
+- **Phase 7 continuity:** extend BookingCommunication and authenticated user/session rooms; query active/latest relationship context and preserve previously masked bodies (OQ-46). Keep both shells on one inbox component.
+- **Phase 7 reliability:** server-authoritative message/notification/combined counts; user-room invalidation plus reconnect/focus/BroadcastChannel recovery. Message-email timestamps are durable per recipient/conversation (OQ-47); delivery failure never rolls back committed content.
+- **Phase 7 scheduling:** snapshot the confirmed preview; use listing-local arrival time N calendar days earlier and a unique booking/template/UTC-occurrence key. Retain cancelled/suppressed history and serialize against booking revision and occurrence state.
+- **Phase 7 event vocabulary:** retain all specified notification types and add listing_approved/listing_rejected/listing_restored for already-approved listing review/restoration workflows (ADM-8/ADM-3). Security alerts cover existing password reset, refresh reuse and admin account/session changes. Internal admin notes remain private; future report/reminder producers remain in Phases 8/12.
 
 - **Phase 6 CI capacity:** increase the overall job budget from 20 to 40 minutes for the expanded cumulative browser/seed suites (the mobile route crawl alone takes about five minutes). Keep every individual test timeout, assertion and gate unchanged; local database-heavy runs remain sequential.
 
@@ -1021,6 +1072,23 @@ All new pages use the established layout primitives. The route inventory adds 12
 
 Full-page mobile evidence uses a viewport tall enough for the document so the fixed tab bar appears at the bottom of the capture instead of covering a field midway through the image. DOM contract checks still run at the standard 960 px height first; no product CSS is altered for screenshots.
 
+### Phase 7 UI extension — complete
+
+| Route / role | Viewport | Check / issue | Severity | Fix or evidence | Disposition |
+|---|---|---|---|---|---|
+| `/inbox`, `/inbox/:conversationId`, participant | 375 / 1280 | List/thread/stay context, masked previews, seen receipts and unread sync | — | Shared InboxPage/MessageThread, layout primitives; J6 | Crawl passed; production captures measured and inspected |
+| `/hosting/inbox/:conversationId`, actual host | 375 / 1280 | Guest profile, reservation actions, quick-reply and schedule previews | — | Server viewerRole controls panel; original reservation review retained | Crawl passed; production captures measured and inspected |
+| Bell dropdown, all signed-in roles | 375 / 1280 | Latest10, mark-one/all, bounded scroll, preferences link | — | Existing notification foundation extended | Crawl passed; production captures measured and inspected |
+| `/account/notifications`, self | 375 / 1280 | Three persisted email choices, security always on, feedback/error | — | Shared page/card/form controls | Crawl passed; production captures measured and inspected |
+| `/hosting/quick-replies`, verified host | 375 / 1280 | CRUD, supported placeholders, actual conversation preview | — | Host-tool browser journey passed | Crawl passed; production captures measured and inspected |
+| `/hosting/scheduled-messages`, owner | 375 / 1280 | Upcoming/history, cancellation and explicit suppressed state | — | Host-tool browser journey passed | Crawl passed; production captures measured and inspected |
+| `/hosting/scheduled-messages?tab=history` | All | History query initially ignored on direct navigation | Medium | URL-backed tab plus browser reload assertion; final crawl includes the actual History view | Fixed; HST-8 reload and final crawl pass |
+| Shared browser title | All | Legacy UI-state expectation omitted required unread prefix | Low | Assert exact API-reported count plus original page title | Fixed; both UI-state tests pass |
+| Shared Inbox navigation | All | CSS count became part of the accessible link name | Medium | Stable explicit aria-label; utility still announces unread count | Fixed; J6 and seven role tests pass |
+| Shared toast | All | Default success text contrast 4.25:1 | Medium | AA success/info/warning/error text colors | Both original wishlist journeys passed |
+
+Final production-local smoke passes health/config/listings and all 12 refreshed captures meet one-container/one-h1, no-overflow and 44 px-target measurements, with zero browser page errors. All ten requested captures and the additional scheduled-message pair were visually inspected. Inspection found an unnecessarily tall host conversation list; the desktop list is now a bounded, keyboard-focusable scrolling pane while mobile keeps its stacked thread and context. The final captures verify the repair. Email layouts pass width/link-target measurements for 42 captures; both contact sheets were inspected. No high or medium Phase 7 UI findings remain open.
+
 ## Route audit (Phase 10)
 | Route | Visitor | Guest | Host | Admin | Empty DB | Notes |
 |---|---|---|---|---|---|---|
@@ -1030,19 +1098,19 @@ Full-page mobile evidence uses a viewport tall enough for the document so the fi
 
 | ID | P | Phase | Tests | E2E | Status |
 |---|---|---|---|---|---|
-| UI-C1 | P0 | UI pass | `Layout.test.jsx`, `nav-config.test.js`, `format.test.js`; `npm run lint:ui` | `ui-contract.spec.js`: 285 mobile route/role cases plus shell geometry; original 675-width audit plus Phase 6 production manifest | ✅ |
+| UI-C1 | P0 | UI pass | `Layout.test.jsx`, `nav-config.test.js`, `format.test.js`; `npm run lint:ui` | `ui-contract.spec.js`: 325 mobile route/role cases plus shell geometry; original width audit and Phase 6/7 production manifests | ✅ |
 | UI-C2 | P0 | UI pass | Shared state components and route headings | `ui-states.spec.js`: loading, empty, retry, session error, confirmation and mobile overlays; 32 audit findings with before/after images | ✅ |
 | ROLE-1 | P0 | 2b–12 | `server/test/integration/admin.test.js`: persisted mode; current role matrix | `e2e/roles.spec.js`: all five identities, exact nav, separate shells, mode and mobile Profile; future tabs remain planned | ◐ |
 | ROLE-2 | P0 | 2b–12 | `server/test/integration/admin.test.js`: discovered admin/host route table and verified-owner exceptions; living role matrix | `e2e/roles.spec.js`: every built restricted page + API, menu/navigation; gate expands each phase | ◐ |
 | HST-6 | P1 | 4 | `shared/src/hosting.js`; `server/test/unit/hosting.test.js`; `QualityChecklist.test.jsx`: shared weights, thresholds and links | `e2e/hosting.spec.js`: identical wizard/My listings score, actionable links preserve edits | ✅ |
 | HST-7 | P1 | 5/6 | `bookingExperience.test.js`: published reviews/empty state, guest profile, ownership and masked pre-decision message | `bookings.spec.js`: J4 review/message/accept; `reviews.spec.js`: review writing and public guest profile (Phase 6) | ✅ |
-| HST-8 | P1 | 7 | | | ☐ |
+| HST-8 | P1 | 7 | `hostMessaging.test.js`: owner-only CRUD, substituted/masked previews, local dates, stale previews, durable duplicate/restart safety, cancellation and ineligible/private-send suppression | `messaging.spec.js`: quick-reply create/preview/send, schedule preview/confirm/cancel/history/delete; 375/1280 captures | ✅ |
 | HST-9 | P1 | 5 | `bookingExperience.test.js`: owner/admin edit; confirmed-only private access and DTO exclusions | `bookings.spec.js`: saved Wi-Fi/manual reaches confirmed guest; completed/cancelled privacy | ✅ |
 | HST-10 | P1 | 4 | `server/test/integration/hosting.test.js`: token hashing/rotation, stable UIDs, exclusive intervals, privacy, ownership | `e2e/hosting.spec.js`: generate/read/rotate; previous URL revoked | ✅ |
 | HST-11 | P1 | 8 | | | ☐ |
 | HST-12 | P2 | 12 | | | ☐ |
 | ADM-7 | P1 | 2b/4 | `admin.test.js`: defaults, persisted fees/banner, strict validation, unchanged snapshots, audit rollback; `hosting.test.js`: approval toggle; `PricingPreview.test.jsx` | `e2e/admin.spec.js`: open-preview refresh/banner; `hosting.spec.js`: toggle via Settings | ✅ |
-| ADM-8 | P1 | 4/5–7 | `server/test/integration/hosting.test.js`: queue, decisions, feedback, grants, stale edits, inactive owner and audit rollback; notifications remain 5–7 | `e2e/hosting.spec.js`: approval on, rejection/correction/resubmission/approval, visibility and host-mode grant | ◐ |
+| ADM-8 | P1 | 4/5–7 | `hosting.test.js`: queue, decisions, feedback, grants, stale edits, inactive owner, audit rollback and durable approval/rejection notifications | `hosting.spec.js`: approval on, rejection/correction/resubmission/approval, visibility and host-mode grant | ✅ |
 | ADM-9 | P1 | 2b/5/8 | `admin.test.js`: sessions/notes/reset; `bookingExperience.test.js`: paginated guest/host bookings and access boundaries | `admin.spec.js`; `bookings.spec.js`: User 360 → trip → receipt; reports remain Phase 8 | ◐ |
 | ADM-10 | P1 | 8 | | | ☐ |
 | ADM-11 | P1 | 8 | | | ☐ |
@@ -1078,10 +1146,10 @@ Full-page mobile evidence uses a viewport tall enough for the document so the fi
 | CAL-4 | P1 | 4 | `hosting.test.js`: own paginated multi-calendar, booked/held/blocked/priced nights | `e2e/hosting.spec.js`: desktop/mobile multi-calendar; `roles.spec.js`: access boundaries | ✅ |
 | SRCH-1 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | SRCH-2 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
-| SRCH-3 | P0 | 3 | Search/detail/quote/booking built; wishlist/reviews/contact-before-booking await Phases 6–7 | `e2e/search.spec.js` | ◐ |
+| SRCH-3 | P0 | 3–6 | `search.test.js`, `reviews.test.js`, `community.test.js`: real availability/sort/pricing, published ratings and saved membership | `search.spec.js`, `reviews.spec.js`, `wishlists.spec.js`: results, filters, scores and save | ✅ |
 | SRCH-4 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | SRCH-5 | P1 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
-| SRCH-6 | P0 | 3–7 | Search/detail/quote/booking built; wishlist/reviews built in Phase 6; contact-before-booking awaits Phase 7 | `e2e/search.spec.js` | ◐ |
+| SRCH-6 | P0 | 3–8 | Search/detail/quote/booking, wishlists/reviews and verified contact-host built; Superhost/response metrics retain Phase 8 ownership | `search.spec.js`, `reviews.spec.js`, `wishlists.spec.js`, `messaging.spec.js` J6 | ◐ |
 | SRCH-7 | P0 | 3 | `search.test.js` integration; client `search.test.jsx` | `e2e/search.spec.js`, `e2e/listings.spec.js`, `roles.spec.js` | ✅ |
 | BKG-1 | P0 | 5 | `bookings.test.js`: server quote, ownership, ignored client totals; shared schema | `bookings.spec.js`: J2/J4 editable checkout, TEST MODE and required introduction | ✅ |
 | BKG-2 | P0 | 5 | `bookings.test.js`, `payments.test.js`: 15-minute hold, confirm, derived/job expiry | `bookings.spec.js`: J2 countdown, decline/retry and confirmation | ✅ |
@@ -1109,12 +1177,12 @@ Full-page mobile evidence uses a viewport tall enough for the document so the fi
 | WSH-1 | P0 | 6 | `community.test.js`: atomic unique membership and owner-only access | `wishlists.spec.js`: shared heart, create/save, held failed request and rollback/retry | ✅ |
 | WSH-2 | P0 | 6 | `community.test.js`: pagination, rename/delete/remove, unavailable listing privacy and admin rejection | `wishlists.spec.js`: grid/map, rename/remove/delete, mobile/axe | ✅ |
 | WSH-3 | P2 | 12 | | | ☐ |
-| MSG-1 | P1 | 5–7 | `bookingExperience.test.js`: scoped participants, cursor pages, send rate limit; inbox/contact-before-booking remains Phase 7 | `bookings.spec.js`: request conversation before acceptance | ◐ |
-| MSG-2 | P1 | 7 | | J6 | ☐ |
-| MSG-3 | P1 | 5–7 | `masking.test.js`: email/URL/phone masking preserves dates/prices; `bookingExperience.test.js`: confirmed relationship allows contact | `bookings.spec.js`: masked pre-decision message; full inbox gate in Phase 7 | ◐ |
-| MSG-4 | P1 | 5–7 | `bookingExperience.test.js`: hidden message DTO and authorized message report; full moderation Phase 8 | Scoped message report menu built; remaining inbox Phase 7 | ◐ |
-| NTF-1 | P1 | 5–7 | `bookings.test.js`, `bookingExperience.test.js`: durable booking/message notifications; `reviews.test.js`: publication/receipt notifications, self-only reads/count/mark all | `bookings.spec.js`: bell/full list/read; remaining notification types Phase 7 | ◐ |
-| NTF-2 | P1 | 5–7 | `bookings.test.js`, `reviews.test.js`: after-commit booking/review email preference/failure isolation; messages/digests/preferences UI Phase 7 | Booking fallback email uses development mailbox | ◐ |
+| MSG-1 | P1 | 5–7 | `messaging.test.js`, `bookingExperience.test.js`: unique inquiry/booking relationship, verified sends, participants, cursor history and active/latest booking (OQ-46) | `messaging.spec.js` J6 contact-host; `bookings.spec.js` request-created conversation | ✅ |
+| MSG-2 | P1 | 7 | `messaging.test.js`, `bookingSockets.test.js`: authorized rooms, live messages/read receipts and authoritative counts | `messaging.spec.js` J6: both shells/panels, two-tab nav/bell/title, seen and reconnect refetch; role/crawl and mobile axe | ✅ |
+| MSG-3 | P1 | 5–7 | `masking.test.js`: Egyptian/German phones, emails/URLs and false positives; `messaging.test.js`: stored/sent/email masks, completed contact access, permanent earlier masks (OQ-46) | `messaging.spec.js` J6: masked inquiry, later confirmed unmasked send, original mask retained | ✅ |
+| MSG-4 | P1 | 5–7 | `bookings.test.js`, `bookingExperience.test.js`: transactional system messages, 30/min limit and authorized reports; `messaging.test.js` safe DTOs | Shared thread supports system messages/report menu in booking dialogs and both inboxes; report handling remains ADM-5/12 in Phase 8 | ✅ |
+| NTF-1 | P1 | 5–8/12 | `messaging.test.js`, booking/review/admin/hosting tests: durable types, own list/read/counts and live delivery; infrastructure complete, report/reminder producers await their Phase 8/12 features | `messaging.spec.js`: latest ten, mark-one/all, cross-tab/live counts, empty/error/retry; 375/1280 dropdown evidence | ◐ |
+| NTF-2 | P1 | 5–7 | `messaging.test.js`: offline-only durable recipient throttle across concurrent sends/restart (OQ-47), preferences and failure isolation; unit catalog/escaping tests | `messaging.spec.js`: persisted preferences and mandatory security; 21 HTML/text pairs and 42 inspected responsive email renders | ✅ |
 | HST-1 | P0 | 8 | | | ☐ |
 | HST-2 | P1 | 8 | | | ☐ |
 | HST-3 | P1 | 8 | | | ☐ |
@@ -1122,7 +1190,7 @@ Full-page mobile evidence uses a viewport tall enough for the document so the fi
 | HST-5 | P1 | 6 | `reviews.test.js`: received/pending/written privacy and eligibility; discovered host-route authorization | `reviews.spec.js` J7; `roles.spec.js`: host-only routes and exact Reviews navigation | ✅ |
 | ADM-1 | P1 | 8 | | | ☐ |
 | ADM-2 | P1 | 2b | `server/test/integration/admin.test.js`: users/filter/status, immediate access/refresh revocation, suspended login, reactivation, admin protection, transaction rollback | `e2e/admin.spec.js`: User 360 and suspension/reactivation; `roles.spec.js` | ✅ |
-| ADM-3 | P1 | 2b/5–7 | `server/test/integration/admin.test.js`: reasoned suspension/prior-state restore, public visibility, independent owner status, email and audit | `e2e/admin.spec.js`: listing moderation; booking flags built in Phase 5; listing in-app notifications remain Phase 7 | ◐ |
+| ADM-3 | P1 | 2b/5–7 | `admin.test.js`: reasoned suspension/prior-state restore, public visibility, independent owner status, durable notifications/email and audit; booking flags retained | `admin.spec.js`: listing moderation; `bookings.spec.js`: existing reservation context | ✅ |
 | ADM-4 | P1 | 8 | | | ☐ |
 | ADM-5 | P1 | 8 | | | ☐ |
 | ADM-6 | P1 | 2b | `server/test/integration/admin.test.js`: every admin mutation audited, filtered history, rollback, credential exclusion; `listingWrites.test.js`: admin overrides | `e2e/admin.spec.js`: audit viewer via navigation | ✅ |
@@ -1142,7 +1210,7 @@ Full-page mobile evidence uses a viewport tall enough for the document so the fi
 | SRCH-8 | P2 | 12 | | | ☐ |
 | UI-1 | P2 | 12 | | | ☐ |
 | SEC-1 | P0 | 0–10 | [platform.test.js](server/test/integration/platform.test.js): origins, validation, logs; `listings.test.js`: public DTO privacy/operator inputs; `auth.test.js`: cookies, tokens, lockout and revocation; `listingWrites.test.js`: ownership/allowlists; `hosting.test.js`: upload decoding/GPS stripping, private token feeds and transactional publication; [startup.test.js](server/test/integration/startup.test.js): credential redaction | [foundation.spec.js](e2e/foundation.spec.js), [auth.spec.js](e2e/auth.spec.js) | ◐ |
-| REL-1 | P0 | 5–8 | `bookings.test.js`, `bookingSockets.test.js`: transactional durable effects; redacted best-effort delivery; client reconnect/focus invalidation | `bookings.spec.js`: cross-session booking refresh; later notification producers remain Phase 7/8 | ◐ |
-| QA-1 | P0 | 0–11 | Phase 0–6 gate tables; [CI](.github/workflows/ci.yml); later phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js), [auth.spec.js](e2e/auth.spec.js), [admin.spec.js](e2e/admin.spec.js), [roles.spec.js](e2e/roles.spec.js), [hosting.spec.js](e2e/hosting.spec.js), [search.spec.js](e2e/search.spec.js): 44 cumulative including booking/review/wishlist/account/UI-contract/state journeys | ◐ |
-| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phases 2b–6 role shells/settings, discovery, hosting, bookings/payments/refunds/guidebooks, reviews/wishlists/profiles/account, provider setup and course mappings documented | | ◐ |
+| REL-1 | P0 | 5–8 | Booking/socket/messaging/hostMessaging tests: transactional durable effects, redacted delivery failures, restart-safe throttle/schedules | `bookings.spec.js`, `messaging.spec.js`: cross-session refresh, cross-tab counts, disconnect/reconnect; report notifications await Phase 8 | ◐ |
+| QA-1 | P0 | 0–11 | Phase 0–7 gate tables; [CI](.github/workflows/ci.yml); later phase coverage/audits pending | [foundation.spec.js](e2e/foundation.spec.js), [listings.spec.js](e2e/listings.spec.js), [auth.spec.js](e2e/auth.spec.js), [admin.spec.js](e2e/admin.spec.js), [roles.spec.js](e2e/roles.spec.js), [hosting.spec.js](e2e/hosting.spec.js), [search.spec.js](e2e/search.spec.js): 47 cumulative including booking/review/wishlist/account/messaging/UI-contract/state journeys | ◐ |
+| DOC-1 | P0 | 0–11 | [API](docs/API.md), [walkthrough](docs/WALKTHROUGH.md), [Postman](postman/ebd-bnb.postman_collection.json); current relative links verified; Phases 2b–7 role shells/settings, discovery, hosting, bookings/payments/refunds/guidebooks, reviews/wishlists/profiles/account, messaging/preferences/host tools, provider setup and course mappings documented | | ◐ |
 | DEP-1 | P0 | 0–11 | [startup.test.js](server/test/integration/startup.test.js), [smoke](scripts/smoke.js); production-local health/config/listings passed, live deployment not performed | [screenshots](docs/screenshots/home-desktop.png) | ◐ |

@@ -7,6 +7,7 @@ import { createPasswordResetToken, deliverPasswordReset } from './authService.js
 import { recordAudit } from './auditService.js';
 import { selfUser } from '../utils/userDto.js';
 import { now } from '../utils/clock.js';
+import { persistNotification, deliverNotification } from './notificationService.js';
 import { AppError } from '../utils/AppError.js';
 const trusted = mongoose.trusted;
 async function touchUser(user, transaction) {
@@ -40,10 +41,24 @@ export async function changeUserStatus(id, input, actor, context = {}) {
       { status: user.status },
       transaction,
     );
-    return selfUser(user);
+    const notification = await persistNotification(
+      {
+        userId: user._id,
+        type: 'security_alert',
+        title:
+          input.status === 'suspended'
+            ? 'Your account was suspended'
+            : 'Your account was reactivated',
+        body: `Account status: ${input.status}. ${input.reason}`,
+        link: '/account/login-security',
+      },
+      transaction,
+    );
+    return { user: selfUser(user), notification };
   });
+  await deliverNotification(result.notification, context);
   if (input.status === 'suspended') context.io?.in(`user:${id}`).disconnectSockets(true);
-  return result;
+  return result.user;
 }
 export async function forceSignOut(id, sessionId, input, actor, context = {}) {
   let familyId;
@@ -75,10 +90,24 @@ export async function forceSignOut(id, sessionId, input, actor, context = {}) {
       { activeSessions: 0, scope: sessionId ? 'device' : 'all' },
       transaction,
     );
-    return { message: 'Sessions signed out', revoked: result.modifiedCount };
+    const notification = await persistNotification(
+      {
+        userId: id,
+        type: 'security_alert',
+        title: 'Your sessions were signed out',
+        body: `Support signed out ${sessionId ? 'one device' : 'your devices'} to protect your account. ${input.reason}`,
+        link: '/account/login-security',
+      },
+      transaction,
+    );
+    return {
+      value: { message: 'Sessions signed out', revoked: result.modifiedCount },
+      notification,
+    };
   });
   context.io?.in(familyId ? `session:${familyId}` : `user:${id}`).disconnectSockets(true);
-  return outcome;
+  await deliverNotification(outcome.notification, context);
+  return outcome.value;
 }
 export async function addAdminNote(id, input, actor) {
   return mongoose.connection.transaction(async (transaction) => {
@@ -119,8 +148,19 @@ export async function adminPasswordReset(id, input, actor, context) {
       { resetRequested: true },
       transaction,
     );
-    return { token, email: user.email };
+    const notification = await persistNotification(
+      {
+        userId: id,
+        type: 'security_alert',
+        title: 'Password reset requested by support',
+        body: 'Support sent a password reset email. Your password stays the same until you use its single-use link.',
+        link: '/account/login-security',
+      },
+      transaction,
+    );
+    return { token, email: user.email, notification };
   });
+  await deliverNotification(result.notification, context, { email: false });
   await deliverPasswordReset(result.email, result.token, context);
   return { message: 'Password reset email requested' };
 }

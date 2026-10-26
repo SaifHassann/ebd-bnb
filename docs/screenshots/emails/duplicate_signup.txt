@@ -1,0 +1,9 @@
+You already have an account
+
+Someone tried to sign up with this email. You can sign in to your existing account.
+
+Sign in: https://ebdbnb.example/inbox
+
+Account security emails are always enabled.
+
+ebd bn'b

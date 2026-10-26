@@ -86,6 +86,11 @@ export async function reviews(req, res) {
 }
 export async function review(req, res) {
   res.json(
-    await publications.reviewListing(req.validated.params.id, req.validated.body, req.auth.user),
+    await publications.reviewListing(
+      req.validated.params.id,
+      req.validated.body,
+      req.auth.user,
+      req.app.locals,
+    ),
   );
 }

@@ -1,4 +1,6 @@
+import { seedMessaging } from './seedMessagingService.js';
 import { seedReviews } from './seedReviewService.js';
+import { QuickReply, ScheduledMessage } from '../models/HostMessaging.js';
 import { Wishlist } from '../models/Wishlist.js';
 import { ListingView, ListingStatsDaily } from '../models/ListingView.js';
 import { AuditLog } from '../models/AuditLog.js';
@@ -56,6 +58,8 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
     Conversation,
     Message,
     Notification,
+    QuickReply,
+    ScheduledMessage,
   ])
     await Model.createIndexes();
   for (const user of fixtures.users)
@@ -67,6 +71,7 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
   await ReservedNight.insertMany(fixtures.reservedNights);
   await seedBookings({ currency, fees });
   await seedReviews({ currency, fees });
+  await seedMessaging();
   return { users: fixtures.users.length, listings: fixtures.listings.length };
 }
 

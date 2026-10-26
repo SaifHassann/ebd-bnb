@@ -1,0 +1,9 @@
+Reservation confirmed
+
+Your stay is confirmed. Find your arrival details and receipt in your trip.
+
+View reservation: https://ebdbnb.example/inbox
+
+Manage your email preferences in Account → Notifications.
+
+ebd bn'b

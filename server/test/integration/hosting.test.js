@@ -14,6 +14,7 @@ import { User } from '../../src/models/User.js';
 import { Listing } from '../../src/models/Listing.js';
 import { Booking } from '../../src/models/Booking.js';
 import { ReservedNight } from '../../src/models/ReservedNight.js';
+import { Notification } from '../../src/models/BookingCommunication.js';
 import { AuditLog } from '../../src/models/AuditLog.js';
 import { PlatformSettings } from '../../src/models/PlatformSettings.js';
 import { createSession } from '../../src/services/sessionService.js';
@@ -236,6 +237,9 @@ it('approval toggle, review queue, reject/correct/resubmit/approve are audited a
   ).body;
   expect(rejected.status).toBe('draft');
   expect(rejected.reviewFeedback).toBe('Clarify the description');
+  expect(await Notification.countDocuments({ userId: guest._id, type: 'listing_rejected' })).toBe(
+    1,
+  );
   await send('patch', `/listings/${listing._id}`, { title: 'Corrected hosting retreat' }).expect(
     200,
   );
@@ -249,6 +253,9 @@ it('approval toggle, review queue, reject/correct/resubmit/approve are audited a
   const account = await User.findById(guest._id);
   expect(account.roles).toContain('host');
   expect(account.preferredMode).toBe('hosting');
+  expect(await Notification.countDocuments({ userId: guest._id, type: 'listing_approved' })).toBe(
+    1,
+  );
   await request(app).get(`/api/listings/${listing._id}`).expect(200);
   await send(
     'post',

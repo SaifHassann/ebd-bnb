@@ -4,9 +4,11 @@ import {
   writeBookingResource,
   startPayment,
 } from '../services/bookingService.js';
+import { broadcastUnreadChange } from '../services/messagingService.js';
 import { useAuth } from '../context/AuthContext.jsx';
 export const bookingQueryFamilies = [
   'bookings',
+  'messaging',
   'notifications',
   'calendar',
   'host-calendar',
@@ -38,7 +40,10 @@ export function useBookingAction() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: writeBookingResource,
-    onSuccess: () => invalidateBookings(client),
+    onSuccess: () => {
+      broadcastUnreadChange();
+      return invalidateBookings(client);
+    },
   });
 }
 export function usePayment(id) {

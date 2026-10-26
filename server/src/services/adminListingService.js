@@ -1,8 +1,7 @@
 import mongoose from 'mongoose';
 import { Listing } from '../models/Listing.js';
-import { User } from '../models/User.js';
 import { recordAudit } from './auditService.js';
-import { sendEmail } from './emailService.js';
+import { persistNotification, deliverNotification } from './notificationService.js';
 import { AppError } from '../utils/AppError.js';
 export async function changeListingStatus(id, input, actor, context) {
   const result = await mongoose.connection.transaction(async (transaction) => {
@@ -37,20 +36,23 @@ export async function changeListingStatus(id, input, actor, context) {
       { status: listing.status },
       transaction,
     );
-    const host = await User.findById(listing.hostId).select('email').session(transaction).lean();
+    const notification = await persistNotification(
+      {
+        userId: listing.hostId,
+        type: input.suspended ? 'listing_suspended' : 'listing_restored',
+        title: input.suspended
+          ? 'Your listing was suspended'
+          : 'Your listing suspension was lifted',
+        body: `${listing.title}: ${input.reason}`,
+        link: '/hosting/listings',
+      },
+      transaction,
+    );
     return {
       listing: { _id: listing._id, title: listing.title, status: listing.status },
-      email: host?.email,
+      notification,
     };
   });
-  if (result.email)
-    await sendEmail(context, result.email, {
-      subject: input.suspended
-        ? 'Your listing was suspended'
-        : 'Your listing suspension was lifted',
-      message: `${result.listing.title}: ${input.reason}`,
-      link: `${context.env.APP_URL}/hosting/listings`,
-      action: 'View listings',
-    });
+  await deliverNotification(result.notification, context);
   return result.listing;
 }

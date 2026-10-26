@@ -1,3 +1,4 @@
+import { ContactHost } from '../../components/messaging/ContactHost.jsx';
 import { SaveButton } from '../../components/wishlists/SaveButton.jsx';
 import { ReviewSection } from '../../components/reviews/ReviewSection.jsx';
 import { PageHeader, Inline, Section, PageContainer } from '../../components/layout/Layout.jsx';
@@ -172,6 +173,7 @@ export function ListingPage() {
                     ? 'No data'
                     : `${Math.round(listing.host.responseRate * 100)}%`}
                 </p>
+                <ContactHost listing={listing} />
               </Section>
               <p className="listing-description">{listing.description}</p>
               <h2>About your stay</h2>

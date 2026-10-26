@@ -18,6 +18,7 @@ describe('shared shell contract', () => {
       expect(utilitiesFor(mode, user(['guest', 'host', 'admin']))).toEqual([
         'mode-switch',
         'notifications',
+        'inbox',
         'avatar',
       ]);
       expect(navConfig[mode].items.every((item) => item.icon && (item.to || item.action))).toBe(
@@ -25,7 +26,11 @@ describe('shared shell contract', () => {
       );
     }
     expect(utilitiesFor('traveling', null)).toEqual(['avatar']);
-    expect(utilitiesFor('traveling', user(['guest'], false))).toEqual(['notifications', 'avatar']);
+    expect(utilitiesFor('traveling', user(['guest'], false))).toEqual([
+      'notifications',
+      'inbox',
+      'avatar',
+    ]);
   });
   it('preserves exact destinations and role visibility in desktop and mobile navigation', () => {
     const keys = (mode, identity) => navigationFor(mode, identity).map((item) => item.key);
@@ -34,16 +39,18 @@ describe('shared shell contract', () => {
       'explore',
       'wishlists',
       'trips',
+      'inbox',
       'profile',
     ]);
-    expect(keys('hosting', user(['guest']))).toEqual(['listings']);
+    expect(keys('hosting', user(['guest']))).toEqual(['listings', 'inbox']);
     expect(keys('hosting', user(['guest', 'host']))).toEqual([
       'listings',
       'reservations',
       'calendar',
+      'inbox',
       'reviews',
     ]);
-    expect(keys('hosting', user(['guest', 'admin']))).toEqual(['listings', 'calendar']);
+    expect(keys('hosting', user(['guest', 'admin']))).toEqual(['listings', 'calendar', 'inbox']);
     expect(navigationFor('admin', user(['admin'])).map((item) => item.to)).toEqual([
       '/admin/users',
       '/admin/listings',

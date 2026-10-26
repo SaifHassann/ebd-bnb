@@ -28,6 +28,28 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Navigate to="listings" replace /> },
+      ...['inbox', 'inbox/:conversationId'].map((path) => ({
+        path,
+        lazy: async () => ({
+          Component: (await import('./pages/messaging/InboxPage.jsx')).InboxPage,
+        }),
+      })),
+      ...[
+        ['quick-replies', 'QuickRepliesPage'],
+        ['scheduled-messages', 'ScheduledMessagesPage'],
+      ].map(([path, component]) => ({
+        path,
+        element: <RequireRole role="host" />,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component: (await import(`./pages/messaging/${component}.jsx`))[component],
+            }),
+          },
+        ],
+      })),
+
       ...['reviews', 'reviews/:id'].map((path) => ({
         path,
         element: <RequireRole role="host" />,
@@ -158,6 +180,19 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
+          ...['inbox', 'inbox/:conversationId'].map((path) => ({
+            path,
+            lazy: async () => ({
+              Component: (await import('./pages/messaging/InboxPage.jsx')).InboxPage,
+            }),
+          })),
+          {
+            path: 'account/notifications',
+            lazy: async () => ({
+              Component: (await import('./pages/messaging/NotificationPreferencesPage.jsx'))
+                .NotificationPreferencesPage,
+            }),
+          },
           {
             path: 'account',
             lazy: async () => ({

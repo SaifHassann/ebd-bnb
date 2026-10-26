@@ -1,0 +1,9 @@
+Reservation cancelled
+
+Your reservation was cancelled. The reservation page includes the refund calculation and status.
+
+View cancellation: https://ebdbnb.example/inbox
+
+Manage your email preferences in Account → Notifications.
+
+ebd bn'b

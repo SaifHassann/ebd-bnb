@@ -19,7 +19,7 @@ const adminPages = [
   '/admin/audit',
   '/admin/settings',
 ];
-const hostingPages = ['/hosting', '/hosting/listings', '/hosting/listings/new'];
+const hostingPages = ['/hosting', '/hosting/listings', '/hosting/listings/new', '/hosting/inbox'];
 test.beforeAll(async ({ request }) => {
   for (const [email, firstName] of [
     [pendingEmail, 'Pending'],
@@ -81,10 +81,10 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       identity === 'admin'
         ? ['Users', 'Listings', 'Review queue', 'Audit log', 'Settings']
         : identity === 'host'
-          ? ['Listings', 'Reservations', 'Calendar', 'Reviews']
+          ? ['Listings', 'Reservations', 'Calendar', 'Inbox', 'Reviews']
           : identity === 'visitor'
             ? ['Explore', 'Profile']
-            : ['Explore', 'Wishlists', 'Trips', 'Profile'];
+            : ['Explore', 'Wishlists', 'Trips', 'Inbox', 'Profile'];
     await expect(
       page.getByRole('navigation', { name: label, exact: true }).locator('a,button'),
     ).toHaveText(expected);
@@ -207,6 +207,8 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       '/wishlists',
       '/account/payments',
       '/notifications',
+      '/account/notifications',
+      '/inbox',
     ]) {
       await page.goto(route);
       if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
@@ -272,6 +274,30 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       (await page.request.get('/api/bookings/000000000000000000011173/reviews')).status(),
     ).toBe(identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403);
     expect((await page.request.get('/api/hosting/reviews')).status()).toBe(
+      identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403,
+    );
+    for (const route of ['/hosting/quick-replies', '/hosting/scheduled-messages']) {
+      await page.goto(route);
+      if (identity === 'host') await expect(page).toHaveURL(route);
+      else
+        await expect(page).toHaveURL(
+          identity === 'visitor'
+            ? /\/login\?redirect=/
+            : identity === 'unverified'
+              ? '/verify-required'
+              : '/access-denied',
+        );
+      expect((await page.request.get('/api' + route)).status()).toBe(
+        identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403,
+      );
+    }
+    for (const path of [
+      '/api/conversations',
+      '/api/users/me/notification-preferences',
+      '/api/notifications/unread-count',
+    ])
+      expect((await page.request.get(path)).status()).toBe(identity === 'visitor' ? 401 : 200);
+    expect((await page.request.get('/api/conversations/0000000000000000000128e1')).status()).toBe(
       identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403,
     );
     expect((await page.request.get('/api/wishlists')).status()).toBe(
@@ -348,7 +374,13 @@ test('ROLE-1 mode persists per user and verified guests with drafts have a hosti
   await page.goto('/');
   await page.setViewportSize({ width: 390, height: 844 });
   const mobile = page.getByRole('navigation', { name: 'Mobile navigation' });
-  await expect(mobile.locator('a,button')).toHaveText(['Explore', 'Wishlists', 'Trips', 'Profile']);
+  await expect(mobile.locator('a,button')).toHaveText([
+    'Explore',
+    'Wishlists',
+    'Trips',
+    'Inbox',
+    'Profile',
+  ]);
   await mobile.getByRole('link', { name: 'Profile' }).click();
   await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
   await page.getByRole('button', { name: /Account menu/ }).click();

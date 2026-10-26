@@ -7,6 +7,7 @@ import { effectiveSettings } from './settingsService.js';
 import { recordAudit } from './auditService.js';
 import { selfUser, selfUserProjection } from '../utils/userDto.js';
 import { AppError } from '../utils/AppError.js';
+import { persistNotification, deliverNotification } from './notificationService.js';
 import { now } from '../utils/clock.js';
 function complete(listing) {
   const missing = missingListingSteps(listing);
@@ -81,8 +82,8 @@ export async function reviewQueue({ page, limit }) {
   ]);
   return { data: rows.map(ownerDto), total, page, limit };
 }
-export async function reviewListing(id, input, actor) {
-  return mongoose.connection.transaction(async (session) => {
+export async function reviewListing(id, input, actor, context) {
+  const result = await mongoose.connection.transaction(async (session) => {
     const listing = await Listing.findOne({ _id: id, deletedAt: null })
       .select('+location +checkInInstructions')
       .session(session);
@@ -108,6 +109,19 @@ export async function reviewListing(id, input, actor) {
       { status: listing.status },
       session,
     );
-    return ownerDto(listing.toObject());
+    const notification = await persistNotification(
+      {
+        userId: listing.hostId,
+        type: input.decision === 'approve' ? 'listing_approved' : 'listing_rejected',
+        title:
+          input.decision === 'approve' ? 'Your listing was approved' : 'Your listing needs changes',
+        body: `${listing.title}: ${input.reason}`,
+        link: '/hosting/listings',
+      },
+      session,
+    );
+    return { listing: ownerDto(listing.toObject()), notification };
   });
+  await deliverNotification(result.notification, context);
+  return result.listing;
 }

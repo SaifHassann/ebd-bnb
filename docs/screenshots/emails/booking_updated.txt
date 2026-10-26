@@ -1,0 +1,9 @@
+Your reservation was updated
+
+The reservation status has changed. Open the reservation for its current details.
+
+View reservation: https://ebdbnb.example/inbox
+
+Manage your email preferences in Account → Notifications.
+
+ebd bn'b

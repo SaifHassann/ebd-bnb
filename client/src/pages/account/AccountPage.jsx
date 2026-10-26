@@ -42,9 +42,9 @@ export function AccountPage() {
             ShieldCheck,
           ],
           [
-            '/notifications',
+            '/account/notifications',
             'Notifications',
-            'Read your updates and mark notifications as read.',
+            'Choose your email updates and find your notification center.',
             Bell,
           ],
           [

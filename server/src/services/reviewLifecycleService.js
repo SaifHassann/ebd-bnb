@@ -3,10 +3,9 @@ import { REVIEW_CATEGORIES } from '@ebd/shared';
 import { Review } from '../models/Review.js';
 import { Booking } from '../models/Booking.js';
 import { Listing } from '../models/Listing.js';
-import { User } from '../models/User.js';
 import { Notification } from '../models/BookingCommunication.js';
 import { now } from '../utils/clock.js';
-import { sendEmail } from './emailService.js';
+import { deliverNotification } from './notificationService.js';
 const trusted = mongoose.trusted;
 
 export async function recomputeRatingSummary(listingId, session = null) {
@@ -72,34 +71,7 @@ export async function publishBookingReviews(booking, session) {
 }
 
 export async function deliverReviewNotifications(notifications, context = {}) {
-  for (const notification of notifications) {
-    try {
-      context.io?.to(`user:${notification.userId}`).emit('notification:new', notification);
-    } catch {
-      context.logger?.error(
-        { code: 'REVIEW_SOCKET_FAILED' },
-        'Review notification delivery failed',
-      );
-    }
-    if (!context.email) continue;
-    try {
-      const user = await User.findById(notification.userId)
-        .select('email notificationPrefs.reviews')
-        .lean();
-      if (user && user.notificationPrefs?.reviews !== false)
-        await sendEmail(context, user.email, {
-          subject: notification.title,
-          message: notification.body,
-          link: `${context.env.APP_URL}${notification.link}`,
-          action: 'Read review',
-        });
-    } catch {
-      context.logger?.error(
-        { code: 'REVIEW_EMAIL_FAILED' },
-        'Review email delivery failed after commit',
-      );
-    }
-  }
+  for (const notification of notifications) await deliverNotification(notification, context);
 }
 
 // Reads and the hourly job share publication, so correctness survives sleeping hosting.

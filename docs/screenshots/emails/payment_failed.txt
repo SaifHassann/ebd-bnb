@@ -1,0 +1,9 @@
+Payment could not be completed
+
+Your payment was declined. Return to the reservation to review your options.
+
+View reservation: https://ebdbnb.example/inbox
+
+Manage your email preferences in Account → Notifications.
+
+ebd bn'b

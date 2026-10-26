@@ -3,10 +3,12 @@ import mongoose from 'mongoose';
 import { reconcileBookings } from '../services/bookingLifecycleService.js';
 import { reconcileLedger } from '../services/ledgerService.js';
 import { reconcileReviewWindows } from '../services/reviewLifecycleService.js';
+import { runScheduledMessages } from '../services/hostMessagingService.js';
 export async function runBookingJobs(context) {
   await reconcileBookings({}, context);
   await reconcileLedger();
   await reconcileReviewWindows({}, context);
+  await runScheduledMessages(context);
 }
 export function startBookingJobs(context) {
   const schedule = (expression, work) =>
@@ -28,8 +30,10 @@ export function startBookingJobs(context) {
     ),
   );
   const completion = schedule('0 * * * *', () => runBookingJobs(context));
+  const messages = schedule('* * * * *', () => runScheduledMessages(context));
   return () => {
     expiry.destroy();
     completion.destroy();
+    messages.destroy();
   };
 }

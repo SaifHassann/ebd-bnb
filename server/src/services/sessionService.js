@@ -7,7 +7,7 @@ import { selfUser, selfUserProjection } from '../utils/userDto.js';
 import { opaqueToken, hashToken } from '../utils/authCrypto.js';
 import { now } from '../utils/clock.js';
 import { AppError } from '../utils/AppError.js';
-import { sendEmail } from './emailService.js';
+import { persistNotification, deliverNotification } from './notificationService.js';
 const trusted = mongoose.trusted;
 export function assertActive(user) {
   if (!user || user.status === 'deleted')
@@ -89,8 +89,17 @@ export async function refreshSession(token, context) {
         { $set: { revokedAt: now() } },
         { session: transaction },
       );
-      const user = await User.findById(current.userId).select('email').session(transaction).lean();
-      return { reuse: true, email: user?.email, familyId: current.familyId };
+      const notification = await persistNotification(
+        {
+          userId: current.userId,
+          type: 'security_alert',
+          title: 'Security alert: session revoked',
+          body: 'A previously used refresh token was presented. We signed this device out to protect your account. Please sign in again.',
+          link: '/account/login-security',
+        },
+        transaction,
+      );
+      return { reuse: true, notification, familyId: current.familyId };
     }
     if (current.revokedAt) return { invalid: true };
     const user = await User.findById(current.userId)
@@ -121,12 +130,7 @@ export async function refreshSession(token, context) {
   });
   if (outcome.reuse) {
     context.io?.in(`session:${outcome.familyId}`).disconnectSockets(true);
-    if (outcome.email)
-      await sendEmail(context, outcome.email, {
-        subject: 'Security alert: session revoked',
-        message:
-          'A previously used refresh token was presented. We signed this device out to protect your account. Please sign in again.',
-      });
+    await deliverNotification(outcome.notification, context);
     throw new AppError(401, 'REFRESH_REUSE', 'Please sign in again');
   }
   if (outcome.invalid) throw new AppError(401, 'INVALID_REFRESH', 'Please sign in again');

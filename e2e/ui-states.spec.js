@@ -65,7 +65,11 @@ test('UI data states retain their page heading, context and recovery feedback', 
   state = 'empty';
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByText('No reservations in this tab yet.')).toBeVisible();
-  await expect(page).toHaveTitle("Your trips | ebd bn'b");
+  const unreadResponse = await page.request.get('/api/notifications/unread-count');
+  expect(unreadResponse.status()).toBe(200);
+  const unread = await unreadResponse.json();
+  expect(unread.total).toBeGreaterThan(0);
+  await expect(page).toHaveTitle(`(${unread.total}) Your trips | ebd bn'b`);
   await page.goto('/forgot-password');
   await page.getByLabel('Email', { exact: true }).fill('guest@ebdbnb.test');
   await page.getByRole('button', { name: 'Send reset link', exact: true }).click();

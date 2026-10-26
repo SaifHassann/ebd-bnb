@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import {
+  MessageSquare,
   Heart,
   Star,
   Compass,
@@ -13,6 +14,7 @@ import {
   History,
   Settings,
 } from 'lucide-react';
+import { useUnread } from '../../context/UnreadContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { AvatarMenu } from '../auth/AvatarMenu.jsx';
 import { UnverifiedBanner } from '../auth/UnverifiedBanner.jsx';
@@ -23,6 +25,7 @@ import { ModeSwitch } from './ModeSwitch.jsx';
 import { Announcement } from './Announcement.jsx';
 import { navConfig, navigationFor, utilitiesFor, shellPositions } from './nav-config.js';
 const icons = {
+  MessageSquare,
   Heart,
   Star,
   Compass,
@@ -37,12 +40,23 @@ const icons = {
 };
 export function Shell({ mode, footer }) {
   const { user } = useAuth();
+  const { messages = 0 } = useUnread();
   const [profileOpen, setProfileOpen] = useState(false);
   const config = navConfig[mode];
   const items = navigationFor(mode, user);
   const utilities = {
     'mode-switch': <ModeSwitch mode={mode === 'traveling' ? 'hosting' : 'traveling'} />,
     notifications: <NotificationBell />,
+    inbox: (
+      <Link
+        className="inbox-utility"
+        to={mode === 'hosting' ? '/hosting/inbox' : '/inbox'}
+        aria-label={`Inbox${messages ? `, ${messages} unread messages` : ''}`}
+        data-unread={messages || undefined}
+      >
+        <MessageSquare size={20} aria-hidden="true" />
+      </Link>
+    ),
     avatar: <AvatarMenu profileOpen={profileOpen} closeProfile={() => setProfileOpen(false)} />,
   };
   function navigation(mobile = false) {
@@ -64,7 +78,13 @@ export function Shell({ mode, footer }) {
               {content}
             </button>
           ) : (
-            <NavLink key={item.key} to={item.to} end={item.end}>
+            <NavLink
+              key={item.key}
+              aria-label={item.label}
+              to={item.to}
+              end={item.end}
+              data-unread={item.key === 'inbox' && messages ? messages : undefined}
+            >
               {content}
             </NavLink>
           );

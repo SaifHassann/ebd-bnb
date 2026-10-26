@@ -4,13 +4,16 @@ import { Booking } from '../models/Booking.js';
 import { User } from '../models/User.js';
 import { Review } from '../models/Review.js';
 import { Report } from '../models/Report.js';
-import { Conversation, Message, Notification } from '../models/BookingCommunication.js';
+import { Message } from '../models/BookingCommunication.js';
+import { participantConversation } from './conversationService.js';
+export { messages } from './conversationService.js';
+export { sendMessage } from './messagingService.js';
+export { notifications, unreadCount, readNotifications } from './notificationService.js';
 import { assertOwner } from './listingWriteService.js';
 import { requireParticipant, bookingDto } from './bookingReadService.js';
 import { reconcileBookings } from './bookingLifecycleService.js';
 import { pageOf, findAdminUser } from './adminReadService.js';
 import { recordAudit } from './auditService.js';
-import { maskContact } from '../utils/masking.js';
 import { AppError } from '../utils/AppError.js';
 import { now } from '../utils/clock.js';
 import { reconcileReviewWindows } from './reviewLifecycleService.js';
@@ -74,112 +77,6 @@ export async function guestReviews(id, query, user, context) {
         authors.find((u) => String(u._id) === String(r.authorId))?.firstName ?? 'Former host',
     })),
   };
-}
-async function participantConversation(id, user, session = null) {
-  const conversation = await Conversation.findById(id).session(session).lean();
-  if (!conversation) throw new AppError(404, 'CONVERSATION_NOT_FOUND', 'Conversation not found');
-  if (
-    ![conversation.guestId, conversation.hostId].some((value) => String(value) === String(user._id))
-  )
-    throw new AppError(
-      403,
-      'FORBIDDEN',
-      'Only conversation participants may read or send messages',
-    );
-  return conversation;
-}
-export async function messages(id, query, user) {
-  const conversation = await participantConversation(id, user);
-  const filter = {
-    conversationId: id,
-    ...(query.before ? { _id: trusted({ $lt: query.before }) } : {}),
-  };
-  const rows = await Message.find(filter)
-    .sort({ _id: -1 })
-    .limit(query.limit + 1)
-    .select('_id senderId kind body createdAt readAt')
-    .lean();
-  const hasMore = rows.length > query.limit;
-  const data = rows.slice(0, query.limit);
-  return {
-    data: data.reverse(),
-    nextCursor: hasMore ? data[0]._id : null,
-    conversationId: conversation._id,
-  };
-}
-export async function sendMessage(id, input, user, context) {
-  const outcome = await mongoose.connection.transaction(async (session) => {
-    const conversation = await participantConversation(id, user, session);
-    const confirmed = await Booking.exists({
-      listingId: conversation.listingId,
-      guestId: conversation.guestId,
-      status: 'confirmed',
-      'bookedTerms.scheduledCheckOutAt': trusted({ $gt: now() }),
-    }).session(session);
-    const body = confirmed ? input.body : maskContact(input.body);
-    const [message] = await Message.create(
-      [{ conversationId: id, senderId: user._id, kind: 'text', body }],
-      { session },
-    );
-    const isGuest = String(user._id) === String(conversation.guestId);
-    await Conversation.updateOne(
-      { _id: id },
-      {
-        $set: { lastMessageAt: now(), lastMessagePreview: body },
-        $inc: { [`unread.${isGuest ? 'host' : 'guest'}`]: 1 },
-      },
-      { session },
-    );
-    const booking = await Booking.findOne({
-      listingId: conversation.listingId,
-      guestId: conversation.guestId,
-    })
-      .sort({ createdAt: -1, _id: -1 })
-      .session(session)
-      .lean();
-    const [notification] = await Notification.create(
-      [
-        {
-          userId: isGuest ? conversation.hostId : conversation.guestId,
-          type: 'new_message',
-          title: 'New reservation message',
-          body: 'Open your reservation to read the message.',
-          link: isGuest ? `/hosting/reservations?booking=${booking._id}` : `/trips/${booking._id}`,
-        },
-      ],
-      { session },
-    );
-    return { message: message.toObject(), notification: notification.toObject() };
-  });
-  try {
-    context.io
-      ?.to(`user:${outcome.notification.userId}`)
-      .emit('notification:new', outcome.notification);
-  } catch {
-    context.logger?.error(
-      { code: 'MESSAGE_DELIVERY_FAILED' },
-      'Message notification delivery failed',
-    );
-  }
-  return outcome.message;
-}
-export async function notifications(query, user) {
-  return pageOf(
-    Notification,
-    { userId: user._id },
-    query,
-    '_id type title body link status readAt createdAt',
-  );
-}
-export async function unreadCount(user) {
-  return { count: await Notification.countDocuments({ userId: user._id, readAt: null }) };
-}
-export async function readNotifications(input, user) {
-  const result = await Notification.updateMany(
-    { userId: user._id, readAt: null, ...(input.all ? {} : { _id: trusted({ $in: input.ids }) }) },
-    { $set: { readAt: now() } },
-  );
-  return { updated: result.modifiedCount };
 }
 export async function submitReport(input, user, context) {
   let booking;

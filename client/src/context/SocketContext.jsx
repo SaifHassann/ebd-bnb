@@ -1,16 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from './AuthContext.jsx';
 import { getMe } from '../services/authService.js';
-import { invalidateBookings } from '../hooks/useBookings.js';
+import { invalidateBookings, useBookingRead } from '../hooks/useBookings.js';
+import { UnreadContext } from './UnreadContext.jsx';
 export function SocketProvider({ children }) {
   const { user } = useAuth(),
     client = useQueryClient();
   const userId = user?._id;
+  const socketRef = useRef(null);
+  const unread = useBookingRead('/notifications/unread-count', {}, { refetchInterval: 30000 });
   useEffect(() => {
     if (!userId) return;
-    const socket = io({ autoConnect: true, withCredentials: true });
+    // Browser WebSocket handshakes carry Origin; same-origin polling GETs may omit it.
+    const socket = io({ autoConnect: true, withCredentials: true, transports: ['websocket'] });
+    socketRef.current = socket;
+    const channel =
+      typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ebd-messaging') : null;
     let active = true,
       refreshing = false;
     const invalidate = () => invalidateBookings(client);
@@ -33,7 +40,12 @@ export function SocketProvider({ children }) {
         refreshing = false;
       }
     };
+    if (channel) channel.onmessage = invalidate;
+    window.addEventListener('focus', invalidate);
     socket.on('connect', invalidate);
+    socket.on('message:new', invalidate);
+    socket.on('conversation:read', invalidate);
+    socket.on('unread:counts', invalidate);
     socket.on('booking:updated', invalidate);
     socket.on('notification:new', invalidate);
     socket.on('disconnect', (reason) => {
@@ -43,7 +55,14 @@ export function SocketProvider({ children }) {
     return () => {
       active = false;
       socket.disconnect();
+      socketRef.current = null;
+      channel?.close();
+      window.removeEventListener('focus', invalidate);
     };
   }, [userId, client]);
-  return children;
+  return (
+    <UnreadContext.Provider value={{ ...(user ? unread.data : {}), socketRef }}>
+      {children}
+    </UnreadContext.Provider>
+  );
 }

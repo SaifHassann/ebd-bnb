@@ -1,4 +1,5 @@
 import { PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
+import { Link } from 'react-router';
 import { useState } from 'react';
 import { NotificationList } from '../../components/booking/NotificationList.jsx';
 import { useBookingRead, useBookingAction } from '../../hooks/useBookings.js';
@@ -14,6 +15,9 @@ export function NotificationsPage() {
   return (
     <PageContainer className="content-page narrow" width="narrow">
       <PageHeader eyebrow={<>THE LATEST ON YOUR STAYS</>}>Notifications</PageHeader>
+      <Link className="text-link" to="/account/notifications">
+        Notification preferences
+      </Link>
       <Button
         variant="secondary"
         disabled={action.isPending}

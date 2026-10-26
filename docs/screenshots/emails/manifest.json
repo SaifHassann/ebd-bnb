@@ -1,0 +1,299 @@
+{
+  "layout": "Responsive shared HTML with plain-text alternatives",
+  "captures": [
+    {
+      "type": "verify_email",
+      "width": 375,
+      "file": "verify_email-375.png",
+      "heading": "Verify your email",
+      "link": 56
+    },
+    {
+      "type": "verify_email",
+      "width": 640,
+      "file": "verify_email-640.png",
+      "heading": "Verify your email",
+      "link": 56
+    },
+    {
+      "type": "duplicate_signup",
+      "width": 375,
+      "file": "duplicate_signup-375.png",
+      "heading": "You already have an account",
+      "link": 56
+    },
+    {
+      "type": "duplicate_signup",
+      "width": 640,
+      "file": "duplicate_signup-640.png",
+      "heading": "You already have an account",
+      "link": 56
+    },
+    {
+      "type": "password_reset",
+      "width": 375,
+      "file": "password_reset-375.png",
+      "heading": "Reset your password",
+      "link": 56
+    },
+    {
+      "type": "password_reset",
+      "width": 640,
+      "file": "password_reset-640.png",
+      "heading": "Reset your password",
+      "link": 56
+    },
+    {
+      "type": "password_reset_confirmation",
+      "width": 375,
+      "file": "password_reset_confirmation-375.png",
+      "heading": "Your password was reset",
+      "link": 56
+    },
+    {
+      "type": "password_reset_confirmation",
+      "width": 640,
+      "file": "password_reset_confirmation-640.png",
+      "heading": "Your password was reset",
+      "link": 56
+    },
+    {
+      "type": "booking_requested",
+      "width": 375,
+      "file": "booking_requested-375.png",
+      "heading": "A new stay is waiting",
+      "link": 56
+    },
+    {
+      "type": "booking_requested",
+      "width": 640,
+      "file": "booking_requested-640.png",
+      "heading": "A new stay is waiting",
+      "link": 56
+    },
+    {
+      "type": "booking_confirmed",
+      "width": 375,
+      "file": "booking_confirmed-375.png",
+      "heading": "Reservation confirmed",
+      "link": 56
+    },
+    {
+      "type": "booking_confirmed",
+      "width": 640,
+      "file": "booking_confirmed-640.png",
+      "heading": "Reservation confirmed",
+      "link": 56
+    },
+    {
+      "type": "booking_declined",
+      "width": 375,
+      "file": "booking_declined-375.png",
+      "heading": "Request declined",
+      "link": 56
+    },
+    {
+      "type": "booking_declined",
+      "width": 640,
+      "file": "booking_declined-640.png",
+      "heading": "Request declined",
+      "link": 56
+    },
+    {
+      "type": "booking_expired",
+      "width": 375,
+      "file": "booking_expired-375.png",
+      "heading": "Request expired",
+      "link": 56
+    },
+    {
+      "type": "booking_expired",
+      "width": 640,
+      "file": "booking_expired-640.png",
+      "heading": "Request expired",
+      "link": 56
+    },
+    {
+      "type": "booking_cancelled",
+      "width": 375,
+      "file": "booking_cancelled-375.png",
+      "heading": "Reservation cancelled",
+      "link": 56
+    },
+    {
+      "type": "booking_cancelled",
+      "width": 640,
+      "file": "booking_cancelled-640.png",
+      "heading": "Reservation cancelled",
+      "link": 56
+    },
+    {
+      "type": "payment_failed",
+      "width": 375,
+      "file": "payment_failed-375.png",
+      "heading": "Payment could not be completed",
+      "link": 56
+    },
+    {
+      "type": "payment_failed",
+      "width": 640,
+      "file": "payment_failed-640.png",
+      "heading": "Payment could not be completed",
+      "link": 56
+    },
+    {
+      "type": "new_message",
+      "width": 375,
+      "file": "new_message-375.png",
+      "heading": "A new message from your host",
+      "link": 56
+    },
+    {
+      "type": "new_message",
+      "width": 640,
+      "file": "new_message-640.png",
+      "heading": "A new message from your host",
+      "link": 56
+    },
+    {
+      "type": "review_received",
+      "width": 375,
+      "file": "review_received-375.png",
+      "heading": "A review is waiting",
+      "link": 56
+    },
+    {
+      "type": "review_received",
+      "width": 640,
+      "file": "review_received-640.png",
+      "heading": "A review is waiting",
+      "link": 56
+    },
+    {
+      "type": "review_published",
+      "width": 375,
+      "file": "review_published-375.png",
+      "heading": "Your stay reviews are published",
+      "link": 56
+    },
+    {
+      "type": "review_published",
+      "width": 640,
+      "file": "review_published-640.png",
+      "heading": "Your stay reviews are published",
+      "link": 56
+    },
+    {
+      "type": "review_reminder",
+      "width": 375,
+      "file": "review_reminder-375.png",
+      "heading": "Share your stay",
+      "link": 56
+    },
+    {
+      "type": "review_reminder",
+      "width": 640,
+      "file": "review_reminder-640.png",
+      "heading": "Share your stay",
+      "link": 56
+    },
+    {
+      "type": "listing_suspended",
+      "width": 375,
+      "file": "listing_suspended-375.png",
+      "heading": "Your listing was suspended",
+      "link": 56
+    },
+    {
+      "type": "listing_suspended",
+      "width": 640,
+      "file": "listing_suspended-640.png",
+      "heading": "Your listing was suspended",
+      "link": 56
+    },
+    {
+      "type": "listing_restored",
+      "width": 375,
+      "file": "listing_restored-375.png",
+      "heading": "Your listing suspension was lifted",
+      "link": 56
+    },
+    {
+      "type": "listing_restored",
+      "width": 640,
+      "file": "listing_restored-640.png",
+      "heading": "Your listing suspension was lifted",
+      "link": 56
+    },
+    {
+      "type": "listing_approved",
+      "width": 375,
+      "file": "listing_approved-375.png",
+      "heading": "Your listing was approved",
+      "link": 56
+    },
+    {
+      "type": "listing_approved",
+      "width": 640,
+      "file": "listing_approved-640.png",
+      "heading": "Your listing was approved",
+      "link": 56
+    },
+    {
+      "type": "listing_rejected",
+      "width": 375,
+      "file": "listing_rejected-375.png",
+      "heading": "Your listing needs changes",
+      "link": 56
+    },
+    {
+      "type": "listing_rejected",
+      "width": 640,
+      "file": "listing_rejected-640.png",
+      "heading": "Your listing needs changes",
+      "link": 56
+    },
+    {
+      "type": "security_alert",
+      "width": 375,
+      "file": "security_alert-375.png",
+      "heading": "Security alert",
+      "link": 56
+    },
+    {
+      "type": "security_alert",
+      "width": 640,
+      "file": "security_alert-640.png",
+      "heading": "Security alert",
+      "link": 56
+    },
+    {
+      "type": "booking_updated",
+      "width": 375,
+      "file": "booking_updated-375.png",
+      "heading": "Your reservation was updated",
+      "link": 56
+    },
+    {
+      "type": "booking_updated",
+      "width": 640,
+      "file": "booking_updated-640.png",
+      "heading": "Your reservation was updated",
+      "link": 56
+    },
+    {
+      "type": "report_updated",
+      "width": 375,
+      "file": "report_updated-375.png",
+      "heading": "Your report was updated",
+      "link": 56
+    },
+    {
+      "type": "report_updated",
+      "width": 640,
+      "file": "report_updated-640.png",
+      "heading": "Your report was updated",
+      "link": 56
+    }
+  ]
+}

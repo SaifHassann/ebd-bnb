@@ -9,6 +9,7 @@ import { AppError } from '../utils/AppError.js';
 import { opaqueToken, hashToken } from '../utils/authCrypto.js';
 import { createSession, revokeUserSessions, assertActive } from './sessionService.js';
 import { sendEmail } from './emailService.js';
+import { persistNotification, deliverNotification } from './notificationService.js';
 const trusted = mongoose.trusted;
 const hour = 3600000;
 const dummyHash = bcrypt.hash('Unrelated timing comparison phrase', 12);
@@ -43,6 +44,7 @@ async function issueToken(userId, type, transaction) {
 }
 function verificationContent(token, env) {
   return {
+    type: 'verify_email',
     subject: 'Verify your email',
     message: 'Confirm your email address to finish signing up. This link expires in 24 hours.',
     link: `${env.APP_URL}/verify-email?token=${token}`,
@@ -80,6 +82,7 @@ export async function register(input, context) {
     input.email,
     outcome.existing
       ? {
+          type: 'duplicate_signup',
           subject: 'Someone tried to sign up with your email',
           message:
             'An account already exists for this email. If this was you, sign in or request a password reset. Your account has not changed.',
@@ -193,6 +196,7 @@ export async function createPasswordResetToken(user, transaction) {
 }
 export async function deliverPasswordReset(email, token, context) {
   await sendEmail(context, email, {
+    type: 'password_reset',
     subject: 'Reset your password',
     message: 'Choose a new password using this single-use link. It expires in 30 minutes.',
     link: `${context.env.APP_URL}/reset-password?token=${token}`,
@@ -234,13 +238,19 @@ export async function resetPassword({ token, password }, context) {
       { $set: { usedAt: now() } },
       { session: transaction },
     );
-    return { email: user.email, userId: user._id };
+    const notification = await persistNotification(
+      {
+        userId: user._id,
+        type: 'security_alert',
+        title: 'Your password was reset',
+        body: 'Your password was changed and all devices were signed out. If this was not you, request another password reset immediately.',
+        link: '/account/login-security',
+      },
+      transaction,
+    );
+    return { userId: user._id, notification };
   });
+  await deliverNotification(result.notification, context);
   context.io?.in(`user:${result.userId}`).disconnectSockets(true);
-  await sendEmail(context, result.email, {
-    subject: 'Your password was reset',
-    message:
-      'Your password was changed and all devices were signed out. If this was not you, request another password reset immediately.',
-  });
   return { message: 'Password reset. Sign in with your new password.' };
 }

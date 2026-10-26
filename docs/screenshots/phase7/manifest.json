@@ -1,0 +1,198 @@
+{
+  "environment": "production-local, zero third-party keys",
+  "captures": [
+    {
+      "name": "inbox-guest",
+      "role": "guest",
+      "path": "/inbox/6adf3932ef0e64fac1d3d076",
+      "width": 375,
+      "captureHeight": 2414,
+      "file": "inbox-guest-375.png",
+      "measurements": {
+        "title": "(12) Inbox | ebd bn'b",
+        "h1": ["Inbox"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "inbox-guest",
+      "role": "guest",
+      "path": "/inbox/6adf3932ef0e64fac1d3d076",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "inbox-guest-1280.png",
+      "measurements": {
+        "title": "(12) Inbox | ebd bn'b",
+        "h1": ["Inbox"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "notification-dropdown",
+      "role": "guest",
+      "path": "/notifications",
+      "width": 375,
+      "captureHeight": 960,
+      "file": "notification-dropdown-375.png",
+      "measurements": {
+        "title": "(12) Notifications | ebd bn'b",
+        "h1": ["Notifications"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "notification-dropdown",
+      "role": "guest",
+      "path": "/notifications",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "notification-dropdown-1280.png",
+      "measurements": {
+        "title": "(12) Notifications | ebd bn'b",
+        "h1": ["Notifications"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "notification-preferences",
+      "role": "guest",
+      "path": "/account/notifications",
+      "width": 375,
+      "captureHeight": 1558,
+      "file": "notification-preferences-375.png",
+      "measurements": {
+        "title": "(12) Notification preferences | ebd bn'b",
+        "h1": ["Notification preferences"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "notification-preferences",
+      "role": "guest",
+      "path": "/account/notifications",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "notification-preferences-1280.png",
+      "measurements": {
+        "title": "(12) Notification preferences | ebd bn'b",
+        "h1": ["Notification preferences"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "inbox-host",
+      "role": "host",
+      "path": "/hosting/inbox/6adf3932ef0e64fac1d3d076",
+      "width": 375,
+      "captureHeight": 2543,
+      "file": "inbox-host-375.png",
+      "measurements": {
+        "title": "(16) Inbox | ebd bn'b",
+        "h1": ["Inbox"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "inbox-host",
+      "role": "host",
+      "path": "/hosting/inbox/6adf3932ef0e64fac1d3d076",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "inbox-host-1280.png",
+      "measurements": {
+        "title": "(12) Inbox | ebd bn'b",
+        "h1": ["Inbox"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "quick-replies",
+      "role": "host",
+      "path": "/hosting/quick-replies",
+      "width": 375,
+      "captureHeight": 1223,
+      "file": "quick-replies-375.png",
+      "measurements": {
+        "title": "(12) Quick replies | ebd bn'b",
+        "h1": ["Quick replies"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "quick-replies",
+      "role": "host",
+      "path": "/hosting/quick-replies",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "quick-replies-1280.png",
+      "measurements": {
+        "title": "(12) Quick replies | ebd bn'b",
+        "h1": ["Quick replies"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "scheduled-messages",
+      "role": "host",
+      "path": "/hosting/scheduled-messages",
+      "width": 375,
+      "captureHeight": 996,
+      "file": "scheduled-messages-375.png",
+      "measurements": {
+        "title": "(12) Scheduled messages | ebd bn'b",
+        "h1": ["Scheduled messages"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "scheduled-messages",
+      "role": "host",
+      "path": "/hosting/scheduled-messages",
+      "width": 1280,
+      "captureHeight": 960,
+      "file": "scheduled-messages-1280.png",
+      "measurements": {
+        "title": "(12) Scheduled messages | ebd bn'b",
+        "h1": ["Scheduled messages"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    }
+  ],
+  "pageErrors": []
+}

@@ -9,6 +9,7 @@ export const navConfig = {
       { key: 'explore', label: 'Explore', to: '/', end: true, icon: 'Compass' },
       { key: 'wishlists', label: 'Wishlists', to: '/wishlists', signedIn: true, icon: 'Heart' },
       { key: 'trips', label: 'Trips', to: '/trips', signedIn: true, icon: 'Luggage' },
+      { key: 'inbox', label: 'Inbox', to: '/inbox', signedIn: true, icon: 'MessageSquare' },
       { key: 'profile', label: 'Profile', action: 'profile', icon: 'UserRound' },
     ],
   },
@@ -32,6 +33,7 @@ export const navConfig = {
         roles: ['host', 'admin'],
         icon: 'CalendarDays',
       },
+      { key: 'inbox', label: 'Inbox', to: '/hosting/inbox', icon: 'MessageSquare' },
       { key: 'reviews', label: 'Reviews', to: '/hosting/reviews', roles: ['host'], icon: 'Star' },
     ],
   },
@@ -68,8 +70,7 @@ export function utilitiesFor(mode, user) {
   const visible = {
     'mode-switch': mode !== 'traveling' || Boolean(user?.emailVerifiedAt),
     notifications: Boolean(user),
-    // Phase 7 owns the inbox destination. Do not expose a dead navigation control.
-    inbox: false,
+    inbox: Boolean(user),
     avatar: true,
   };
   return utilityOrder.filter((key) => visible[key]);

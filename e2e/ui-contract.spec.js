@@ -58,7 +58,7 @@ test('UI contract: shell positions and utility order match at mobile and desktop
         await page
           .locator('[data-utility]')
           .evaluateAll((nodes) => nodes.map((node) => node.dataset.utility)),
-      ).toEqual(['mode-switch', 'notifications', 'avatar']);
+      ).toEqual(['mode-switch', 'notifications', 'inbox', 'avatar']);
       const brand = await page.locator('[data-shell-slot="brand"]').boundingBox();
       const utilities = await page.locator('[data-shell-slot="utilities"]').boundingBox();
       expect(brand.x).toBeLessThanOrEqual(32);

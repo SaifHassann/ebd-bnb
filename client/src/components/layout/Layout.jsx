@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useUnread } from '../../context/UnreadContext.jsx';
 import { clsx } from 'clsx';
 
 export function PageContainer({
@@ -20,9 +21,10 @@ export function PageContainer({
 }
 export function PageHeader({ title, children, eyebrow, subtitle, actions, className }) {
   const heading = useRef(null);
+  const { total = 0 } = useUnread();
   useEffect(() => {
-    document.title = `${(heading.current.innerText ?? heading.current.textContent).replace(/\s+/g, ' ').trim()} | ebd bn'b`;
-  }, [title, children]);
+    document.title = `${total ? `(${total}) ` : ''}${(heading.current.innerText ?? heading.current.textContent).replace(/\s+/g, ' ').trim()} | ebd bn'b`;
+  }, [title, children, total]);
   return (
     <header className={clsx('page-header', className)}>
       <div className="page-header-copy">

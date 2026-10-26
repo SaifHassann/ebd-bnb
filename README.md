@@ -1,6 +1,6 @@
 # ebd bn'b
 
-A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Phase 5 implements instant/request booking, expiring holds, simulated and Stripe test payments, cancellations/refunds, receipts, private guidebooks and request conversations. Phase 6 adds reviews, wishlists, profiles and the account hub. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
+A short-term-rental marketplace for GIU BINF 602, written in plain JavaScript. The implementation is delivered in gated phases; **Phase 3 adds dated search, filters, maps, galleries, availability and exact server quotes** alongside the distinct traveling/hosting/admin workspaces. Browse 53 fictional stays, sign up and verify through the local mailbox, reset a password, and create/edit/delete your own drafts through Account → My listings. Phase 4 adds the nine-step hosting wizard, processed photo uploads, quality checklists, publication, calendars, iCal export and admin listing review. Phase 5 implements instant/request booking, expiring holds, simulated and Stripe test payments, cancellations/refunds, receipts, private guidebooks and request conversations. Phase 6 adds reviews, wishlists, profiles and the account hub. Phase 7 extends this with a shared live inbox, read receipts, notification preferences, host quick replies and scheduled messages. Search from the home pill; shareable `/s` URLs preserve dates, guests, filters and map bounds.
 
 ## Run locally
 
@@ -66,25 +66,25 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phase 6 is complete: 317 server and 33 client tests; 95.86% server/96.69% service line coverage; 44 unique cumulative browser tests (including all role checks and 285 mobile route cases), with affected journeys rechecked after repairs; 230 Postman requests/308 assertions; lint/lint:ui/format/build; and production-local smoke with ten inspected screenshots. See [PLANS.md](PLANS.md) for the complete verification and remaining phases.
+No remote deployment has been performed. Phase 7 is complete with 329 server and 33 client tests; 96.11% server/96.67% service line coverage; all 47 unique cumulative browser journeys, including seven role tests and 325 mobile route cases (the legacy title assertion was updated to check the exact unread count and both affected UI-state tests rechecked); 268 Postman requests/353 assertions; and lint/lint:ui/format/build. Production-local health/config/listings smoke passed, and all twelve 375/1280 screenshots were measured and visually inspected. All 21 email types have HTML/text alternatives and 42 responsive renders. See [PLANS.md](PLANS.md) for the complete verification and remaining phases.
 
-### Role workspaces (through Phase 6)
+### Role workspaces (through Phase 7)
 
-- Traveling: **Explore**, **Wishlists**, **Trips** and **Profile** (the account hub) for signed-in users; visitors have Explore and the Profile/login menu. Verified guests can select **Switch to hosting** and create drafts before becoming hosts.
-- Hosting: **Listings**, **Reservations**, **Calendar** and **Reviews** for hosts, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user; draft-only guests see Listings.
+- Traveling: **Explore**, **Wishlists**, **Trips**, **Inbox** and **Profile** (the account hub) for signed-in users; visitors have Explore and the Profile/login menu. Verified guests can select **Switch to hosting** and create drafts before becoming hosts.
+- Hosting: **Listings**, **Reservations**, **Calendar**, **Inbox** and **Reviews** for hosts, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user; draft-only guests see Listings and Inbox.
 - Admin: avatar → **Admin console** (admins only), or the demo admin's default landing page. **Users**, **Listings**, **Audit log**, **Settings** are working destinations with search, moderation, session controls and audited fees/banner changes.
 
 Future tabs appear only when their features ship. The complete current/planned/forbidden role matrix is in [PLANS.md](PLANS.md). Run `npm run test:e2e -- e2e/roles.spec.js` for the five-role navigation/access gate; the cumulative server suite includes the API authorization table and transaction/snapshot tests. Do not run database-heavy suites simultaneously on the development laptop.
 
 ### Guest discovery (Phase 3)
 
-Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary, published reviews with category scores and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Reserve or Request to book opens checkout. Hearts save stays to private wishlists; reservation conversations work from trips and host reservations. Contact-before-booking remains Phase 7.
+Categories and infinite cards lead into a URL-based search with live filters, a desktop price-pin map and a mobile map toggle. Open a stay for all photos, a two-month availability calendar, approximate location, host summary, published reviews with category scores and a server-generated quote. Prices and availability agree across search, calendar and detail; a quote does not reserve nights. Reserve or Request to book opens checkout. Hearts save stays to private wishlists; reservation conversations work from trips and host reservations. Contact host starts a masked pre-booking inquiry in the shared Inbox.
 
 ### Hosting (Phase 4)
 
 Any verified guest can open My listings → Create a listing, save each step, upload five photos and publish. Direct publication grants the host role and switches into hosting mode. My listings shows completeness, the shared quality score and actionable improvements; edit, preview, unlist/relist and delete are available. Host calendars support range blocks and custom prices with history preserved. The review step and per-listing calendar generate revocable secret iCal links.
 
-Admin → Settings can require publication approval. Valid submissions appear in Review queue; reasoned rejection returns an editable draft with feedback, and approval makes it public and grants hosting access. Notifications and reservation links remain assigned to later phases. Zero-key development supports local processed uploads and manual map-pin placement; production enables uploads only with Cloudinary.
+Admin → Settings can require publication approval. Valid submissions appear in Review queue; reasoned rejection returns an editable draft with feedback, and approval makes it public and grants hosting access. Hosts receive approval/rejection notifications in their bell and email; calendar reservations link to their booking. Zero-key development supports local processed uploads and manual map-pin placement; production enables uploads only with Cloudinary.
 
 ## Try a reservation
 
@@ -107,3 +107,20 @@ Phase 6 screenshot evidence (375 / 1280 px):
 | Wishlist        | [375 px](docs/screenshots/phase6/wishlist-375.png)        | [1280 px](docs/screenshots/phase6/wishlist-1280.png)        |
 | Public profile  | [375 px](docs/screenshots/phase6/public-profile-375.png)  | [1280 px](docs/screenshots/phase6/public-profile-1280.png)  |
 | Account hub     | [375 px](docs/screenshots/phase6/account-hub-375.png)     | [1280 px](docs/screenshots/phase6/account-hub-1280.png)     |
+
+### Messaging and host tools
+
+Open **Inbox** in traveling or hosting mode. The same conversations show a stay panel for the guest and a guest profile/reservation panel for the host. Nav, bell and tab-title counts update across tabs; reconnecting refetches missed changes. As Salma, use **Inbox → Quick replies** for saved templates and **Schedule a message** on a confirmed upcoming stay. Preview actual text before sending/scheduling, then manage cancellations under **Scheduled messages**. **Account → Notifications** controls email categories; security email remains enabled.
+
+The seed includes realistic inquiry and booking threads, system history, a permanently masked pre-booking message, demo notifications, two quick replies and an upcoming arrival reminder. Run `node scripts/email-previews.js` for 21 responsive HTML/text email examples and 42 screenshots in [email previews](docs/screenshots/emails/manifest.json). After building, `node scripts/phase7-screenshots.js` captures the guest/host inbox, bell, preferences and quick-reply manager at 375/1280 px.
+
+Phase 7 screenshot evidence (375 / 1280 px):
+
+| Surface                  | Mobile                                                             | Desktop                                                              |
+| ------------------------ | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Guest inbox              | [375 px](docs/screenshots/phase7/inbox-guest-375.png)              | [1280 px](docs/screenshots/phase7/inbox-guest-1280.png)              |
+| Host inbox               | [375 px](docs/screenshots/phase7/inbox-host-375.png)               | [1280 px](docs/screenshots/phase7/inbox-host-1280.png)               |
+| Notification dropdown    | [375 px](docs/screenshots/phase7/notification-dropdown-375.png)    | [1280 px](docs/screenshots/phase7/notification-dropdown-1280.png)    |
+| Notification preferences | [375 px](docs/screenshots/phase7/notification-preferences-375.png) | [1280 px](docs/screenshots/phase7/notification-preferences-1280.png) |
+| Quick replies            | [375 px](docs/screenshots/phase7/quick-replies-375.png)            | [1280 px](docs/screenshots/phase7/quick-replies-1280.png)            |
+| Scheduled messages       | [375 px](docs/screenshots/phase7/scheduled-messages-375.png)       | [1280 px](docs/screenshots/phase7/scheduled-messages-1280.png)       |

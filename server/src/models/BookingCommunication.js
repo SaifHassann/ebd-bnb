@@ -1,5 +1,6 @@
 import { Schema, model } from 'mongoose';
 import { modelOptions } from './modelFields.js';
+import { NOTIFICATION_TYPES } from '@ebd/shared';
 const ref = (name) => ({ type: Schema.Types.ObjectId, ref: name, required: true });
 const conversation = new Schema(
   {
@@ -24,6 +25,7 @@ const message = new Schema(
     kind: { type: String, enum: ['text', 'system'], required: true },
     body: { type: String, required: true, maxlength: 2000 },
     readAt: Date,
+    hiddenAt: Date,
   },
   modelOptions,
 );
@@ -32,7 +34,8 @@ export const Message = model('Message', message);
 const notification = new Schema(
   {
     userId: ref('User'),
-    type: { type: String, required: true },
+    type: { type: String, enum: NOTIFICATION_TYPES, required: true },
+    conversationId: { type: Schema.Types.ObjectId, ref: 'Conversation' },
     title: String,
     body: String,
     link: String,

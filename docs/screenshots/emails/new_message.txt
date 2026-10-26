@@ -1,0 +1,9 @@
+A new message from your host
+
+There is a new message in your conversation. Open your inbox to read it and reply.
+
+Read message: https://ebdbnb.example/inbox
+
+Manage your email preferences in Account → Notifications.
+
+ebd bn'b

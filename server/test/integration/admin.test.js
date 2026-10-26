@@ -14,6 +14,7 @@ import { Booking } from '../../src/models/Booking.js';
 import { AuditLog } from '../../src/models/AuditLog.js';
 import { AdminNote } from '../../src/models/AdminNote.js';
 import { PlatformSettings } from '../../src/models/PlatformSettings.js';
+import { Notification } from '../../src/models/BookingCommunication.js';
 import { DevEmail } from '../../src/models/DevEmail.js';
 import { AuthToken } from '../../src/models/AuthToken.js';
 import { createSession } from '../../src/services/sessionService.js';
@@ -237,6 +238,13 @@ it('listing suspension hides list/detail immediately; restores prior state indep
   ).body.data;
   expect(publicRows.some((row) => row._id === String(listing._id))).toBe(false);
   expect(await DevEmail.countDocuments({ subject: 'Your listing was suspended' })).toBe(1);
+  expect(
+    await Notification.countDocuments({
+      userId: hid,
+      type: 'listing_suspended',
+      title: 'Your listing was suspended',
+    }),
+  ).toBe(1);
   await send('patch', path, { suspended: true, ...reason }).expect(409);
   await send('patch', `/admin/users/${hid}`, { status: 'suspended', ...reason }).expect(200);
   await send('patch', path, { suspended: false, ...reason }).expect(200);

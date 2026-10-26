@@ -1,0 +1,9 @@
+Security alert
+
+We detected a change to your account. Review your account security and reset your password if you did not make this change.
+
+Review security: https://ebdbnb.example/inbox
+
+Account security emails are always enabled.
+
+ebd bn'b

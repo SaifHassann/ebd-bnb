@@ -6022,6 +6022,947 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Phase 7 — messaging, host tools and preferences",
+      "item": [
+        {
+          "name": "Visitor cannot read inbox",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in guest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List own conversations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations?limit=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('paginated',()=>pm.expect(pm.response.json()).to.have.keys('data','page','limit','total'));",
+                  "pm.collectionVariables.set('phase7BookedConversation',pm.response.json().data.find(c=>c.listing.title==='Nile View Apartment')._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create or reuse inquiry",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/conversations",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"listingId\": \"0000000000000000000003ec\", \"message\": \"Hello! Contact private@example.test about arrival.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('phase7Conversation',pm.response.json()._id);",
+                  "pm.test('masked before response',()=>pm.expect(pm.response.json().message.body).not.to.include('private@example.test'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inquiry active or latest context",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations/{{phase7Conversation}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('guest context',()=>pm.expect(pm.response.json().viewerRole).to.eql('guest'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed conversation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations/bad"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing conversation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations/ffffffffffffffffffffffff"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read cursor messages",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations/{{phase7Conversation}}/messages?limit=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Send masked message",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/conversations/{{phase7Conversation}}/messages",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"An arrival question for our stay.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201',()=>pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read receipts",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/conversations/{{phase7Conversation}}/read",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read preferences",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/me/notification-preferences"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set preferences",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me/notification-preferences",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"booking\": true, \"messages\": false, \"reviews\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Security preference cannot be disabled",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me/notification-preferences",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"booking\": true, \"messages\": false, \"reviews\": true, \"security\": false}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restore preferences",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me/notification-preferences",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"booking\": true, \"messages\": true, \"reviews\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Server authoritative unread counts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications/unread-count"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('combined unread count',()=>{const n=pm.response.json();pm.expect(n.total).to.eql(n.count+n.messages);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest cannot manage quick replies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/quick-replies"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign out messaging session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@ebdbnb.test\", \"password\": \"Atlas!Desk602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin cannot read another relationship",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations/{{phase7Conversation}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin without host role cannot schedule",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign out messaging session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in host",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"host@ebdbnb.test\", \"password\": \"Cedar!Home602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hosting conversation context",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/conversations/{{phase7Conversation}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('host context',()=>pm.expect(pm.response.json().viewerRole).to.eql('host'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Own quick reply list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/quick-replies"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create quick reply",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/hosting/quick-replies",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Postman welcome\", \"body\": \"Hello {guestFirstName}, welcome to {listingTitle} on {checkIn}.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('phase7Reply',pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject unsupported placeholder",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/hosting/quick-replies",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Invalid\", \"body\": \"Email {email}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update quick reply",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/hosting/quick-replies/{{phase7Reply}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Postman arrival\", \"body\": \"Hello {guestFirstName}, your arrival at {listingTitle} is on {checkIn}.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preview substituted quick reply",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/hosting/quick-replies/{{phase7Reply}}/preview",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"conversationId\": \"{{phase7BookedConversation}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('real guest substituted',()=>pm.expect(pm.response.json().body).to.include('Hello Nour'));",
+                  "pm.test('no unresolved placeholder',()=>pm.expect(pm.response.json().body).not.to.include('{'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preview schedule",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages/preview",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bookingId\": \"000000000000000000011171\", \"quickReplyId\": \"{{phase7Reply}}\", \"daysBefore\": 1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('phase7Preview',pm.response.json().previewVersion);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create scheduled occurrence",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bookingId\": \"000000000000000000011171\", \"quickReplyId\": \"{{phase7Reply}}\", \"daysBefore\": 1, \"previewVersion\": \"{{phase7Preview}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('phase7Schedule',pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate occurrence conflicts",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bookingId\": \"000000000000000000011171\", \"quickReplyId\": \"{{phase7Reply}}\", \"daysBefore\": 1, \"previewVersion\": \"{{phase7Preview}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409',()=>pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upcoming scheduled messages",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel scheduled message",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages/{{phase7Schedule}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeated cancellation conflicts",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages/{{phase7Schedule}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409',()=>pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Schedule history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hosting/scheduled-messages?tab=history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete quick reply",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/hosting/quick-replies/{{phase7Reply}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing quick reply",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/hosting/quick-replies/{{phase7Reply}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign out messaging session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "event": [
