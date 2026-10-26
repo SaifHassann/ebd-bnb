@@ -8,6 +8,7 @@ const schema = new Schema(
     userAgent: String,
     ip: String,
     lastUsedAt: Date,
+    startedAt: Date,
     authenticatedAt: { type: Date, required: true },
     expiresAt: { type: Date, required: true },
     revokedAt: { type: Date, default: null },

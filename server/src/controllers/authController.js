@@ -1,8 +1,15 @@
 import * as service from '../services/authService.js';
 import { refreshSession, logoutSession } from '../services/sessionService.js';
 import { setSessionCookies, clearSessionCookies } from '../utils/authCookies.js';
-const meta = (req) => ({ ip: req.ip, userAgent: (req.get('user-agent') ?? '').slice(0, 512) });
-const signedIn = (req, res, result) => {
+export const meta = (req) => ({
+  ip: req.ip,
+  userAgent: (req.get('user-agent') ?? '').slice(0, 512),
+});
+export const signedIn = (req, res, result) => {
+  if (result.twoFactorRequired) {
+    clearSessionCookies(res, req.app.locals.env);
+    return res.json(result);
+  }
   setSessionCookies(res, result, req.app.locals.env);
   res.json({ user: result.user });
 };

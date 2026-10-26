@@ -331,6 +331,12 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('./pages/auth/AuthPage.jsx')).AuthPage }),
       })),
       {
+        path: 'login/2fa',
+        lazy: async () => ({
+          Component: (await import('./pages/auth/TwoFactorPage.jsx')).TwoFactorPage,
+        }),
+      },
+      {
         path: 'verify-email',
         lazy: async () => ({
           Component: (await import('./pages/auth/VerifyEmailPage.jsx')).VerifyEmailPage,

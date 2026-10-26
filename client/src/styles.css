@@ -3679,3 +3679,49 @@ summary {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.google-sign-in {
+  min-width: 0;
+  display: grid;
+  gap: --spacing(4);
+}
+.google-sign-in > div {
+  min-height: 48px;
+  min-width: 0;
+}
+.google-sign-in iframe {
+  max-width: 100%;
+}
+.totp-qr {
+  max-width: 100%;
+  height: auto;
+  background: white;
+}
+.security-secret {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.backup-codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: --spacing(2);
+  list-style: none;
+  padding: 0;
+}
+.backup-codes li {
+  padding: --spacing(3);
+  background: var(--color-sand);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.security-sessions {
+  display: grid;
+  gap: --spacing(6);
+  list-style: none;
+  padding: 0;
+}
+.security-sessions li + li {
+  border-top: 1px solid var(--color-line);
+  padding-top: --spacing(6);
+}

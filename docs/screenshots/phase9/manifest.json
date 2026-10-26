@@ -1,0 +1,156 @@
+{
+  "environment": "production-local, isolated disposable database; real security APIs; Google SDK/button and public config locally mocked, no Google requests; captured codes are disposable test credentials",
+  "captures": [
+    {
+      "name": "login-google",
+      "path": "/login",
+      "width": 375,
+      "file": "login-google-375.png",
+      "scope": "full page",
+      "measurements": {
+        "title": "Welcome back | ebd bn'b",
+        "h1": ["Welcome back"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "login-google",
+      "path": "/login",
+      "width": 1280,
+      "file": "login-google-1280.png",
+      "scope": "full page",
+      "measurements": {
+        "title": "Welcome back | ebd bn'b",
+        "h1": ["Welcome back"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "two-factor-setup",
+      "path": "/account/login-security",
+      "width": 375,
+      "file": "two-factor-setup-375.png",
+      "scope": "Two-factor authentication",
+      "measurements": {
+        "title": "(17) Login & security | ebd bn'b",
+        "h1": ["Login & security"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "two-factor-setup",
+      "path": "/account/login-security",
+      "width": 1280,
+      "file": "two-factor-setup-1280.png",
+      "scope": "Two-factor authentication",
+      "measurements": {
+        "title": "(17) Login & security | ebd bn'b",
+        "h1": ["Login & security"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "backup-codes",
+      "path": "/account/login-security",
+      "width": 375,
+      "file": "backup-codes-375.png",
+      "scope": "Two-factor authentication",
+      "measurements": {
+        "title": "(18) Login & security | ebd bn'b",
+        "h1": ["Login & security"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "backup-codes",
+      "path": "/account/login-security",
+      "width": 1280,
+      "file": "backup-codes-1280.png",
+      "scope": "Two-factor authentication",
+      "measurements": {
+        "title": "(18) Login & security | ebd bn'b",
+        "h1": ["Login & security"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "two-factor-challenge",
+      "path": "/login/2fa",
+      "width": 375,
+      "file": "two-factor-challenge-375.png",
+      "scope": "full page",
+      "measurements": {
+        "title": "Confirm it’s you | ebd bn'b",
+        "h1": ["Confirm it’s you"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "two-factor-challenge",
+      "path": "/login/2fa",
+      "width": 1280,
+      "file": "two-factor-challenge-1280.png",
+      "scope": "full page",
+      "measurements": {
+        "title": "Confirm it’s you | ebd bn'b",
+        "h1": ["Confirm it’s you"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "sessions",
+      "path": "/account/login-security",
+      "width": 375,
+      "file": "sessions-375.png",
+      "scope": "Active sessions & devices",
+      "measurements": {
+        "title": "(18) Login & security | ebd bn'b",
+        "h1": ["Login & security"],
+        "containers": 1,
+        "width": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "sessions",
+      "path": "/account/login-security",
+      "width": 1280,
+      "file": "sessions-1280.png",
+      "scope": "Active sessions & devices",
+      "measurements": {
+        "title": "(18) Login & security | ebd bn'b",
+        "h1": ["Login & security"],
+        "containers": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "smallTargets": []
+      }
+    }
+  ],
+  "pageErrors": []
+}

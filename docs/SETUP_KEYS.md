@@ -1,6 +1,6 @@
 # Configuration and provider setup
 
-Phases 0–2 provide the seeded catalogue, authentication, draft CRUD and SMTP/development mailbox email adapters. Payment, storage and Google identity adapters arrive in their owning later phases; setting their keys does not create those endpoints.
+The application selects payment, storage, email and geocoding adapters from server configuration. The browser reads public provider availability through `/api/config`; restarting the server applies configuration without rebuilding the client. Phase 9 adds Google identity and authenticator setup.
 
 Development requires no keys or `.env`. Copy `.env.example` when changing settings; it is safe to commit the example but `.env` is ignored.
 
@@ -19,8 +19,9 @@ Development requires no keys or `.env`. Copy `.env.example` when changing settin
 | STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY / STRIPE_WEBHOOK_SECRET | complete test-key trio or all absent; partial/live configuration rejected                                           |
 | CLOUDINARY_URL                                                     | Cloudinary URL; absent disables production upload eligibility                                                       |
 | SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / EMAIL_FROM         | host/auth/from complete when SMTP configured; port 587; required in production                                      |
-| GOOGLE_CLIENT_ID                                                   | absent means Google button hidden; Google sign-in ships in Phase 9                                                  |
+| GOOGLE_CLIENT_ID                                                   | absent means Google button hidden; web client ID: `digits-client.apps.googleusercontent.com`                        |
 | GEOCODER_USER_AGENT                                                | descriptive identity including contact email; absent means manual pin fallback                                      |
+| GEOCODER_URL                                                       | `https://nominatim.openstreetmap.org/search`; explicit Find on map requests only                                    |
 | PIXABAY_API_KEY                                                    | one-time `photos:fetch` acquisition only; absent selects anonymous Openverse; never required by application startup |
 
 Generate each secret independently:
@@ -30,6 +31,42 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
 Never paste generated secrets into tracked documents. SMTP/dev mailbox is documented below; Phase 4 documents Cloudinary/geocoding, Phase 5 Stripe CLI/webhooks and Phase 9 Google/TOTP setup against their actual implementations.
+
+`TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET` must each decode to exactly 32 bytes, represented as 44 base64 characters ending in `=`. A 64-character hexadecimal key is a different encoding: convert its existing bytes from hex to base64 locally, then replace only that variable in your private `.env`. Do not paste the value into chat or tracked files. `JWT_ACCESS_SECRET` instead accepts a string of at least 32 bytes. Keep all three independent and stable. Missing development secrets are generated ephemerally; **2FA secrets encrypted with a generated key will not decrypt after a restart**. Production requires all three stable keys.
+
+Omitting optional provider variables is valid in development: no MongoDB URI uses the disposable seeded replica set, no Stripe trio uses TEST MODE payments, no Cloudinary uses local uploads, no SMTP uses the local mailbox, and no geocoder identity uses manual pin placement. `SMTP_PORT` defaults to 587 and `GEOCODER_URL` defaults to `https://nominatim.openstreetmap.org/search`. `PIXABAY_API_KEY` is recognized only by the separate curation script, not `config/env.js`.
+
+### Correct an existing hexadecimal location key on macOS
+
+If the name-only audit flags `LOCATION_PRIVACY_SECRET` because its current value is 64 hexadecimal characters, preserve those same 32 bytes. From the repository root, this optional command copies the base64 representation to your clipboard without printing it or changing `.env`:
+
+```sh
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { parse } from 'dotenv';
+const value = parse(readFileSync('.env')).LOCATION_PRIVACY_SECRET;
+if (!/^[a-f0-9]{64}$/i.test(value ?? '')) {
+  throw new Error('LOCATION_PRIVACY_SECRET is not a 64-character hexadecimal value');
+}
+execFileSync('pbcopy', { input: Buffer.from(value, 'hex').toString('base64') });
+console.log('Converted LOCATION_PRIVACY_SECRET copied; .env was not changed.');
+JS
+```
+
+Paste over only the value after `LOCATION_PRIVACY_SECRET=` in your editor and save. It should now be 44 base64 characters ending in `=`. Keep `TWO_FACTOR_ENCRYPTION_KEY` and the other existing keys unchanged. This is an encoding correction, not a key rotation.
+
+## Google Auth Platform setup
+
+1. Select your project in Google Cloud Console → **Google Auth Platform**. In **Branding**, set the app name to **ebd bn'b**, choose a support email and developer contact, and save. Supply your actual homepage/privacy links and authorized domains for a published deployment.
+2. In **Audience**, choose the appropriate audience. For an external app in Testing, add the Google accounts you will use under **Test users**. Use only the basic sign-in profile/email scopes; this app does not request Google API access.
+3. In **Clients**, create or open a **Web application** OAuth client. Add **both** `http://localhost` and `http://localhost:5173` under **Authorized JavaScript origins**. Origins have no path. Add your exact HTTPS production origin separately when deploying; `127.0.0.1` is a different origin.
+4. Put the web client ID in `GOOGLE_CLIENT_ID` in the private root `.env`. No Google client secret is used. Keep `APP_URL` aligned with the browser origin and restart `npm run dev`.
+5. Open the app at `http://localhost:5173`, choose the Google button and sign in as an allowed test user. Test linking/unlinking from Account → Login & security. Google-only accounts set a first password through the password-reset email flow before unlinking Google.
+
+The JavaScript callback sends the Google ID token to the server for signature, audience and verified-email checks. Automated tests inject a mock verifier and intercept Google browser resources; they never call Google, even when the developer's `.env` has a client ID. Actual Google account sign-in remains a manual check. Without `GOOGLE_CLIENT_ID`, the button is hidden.
+
+References: [Google Identity Services setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid), [server ID-token verification](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token).
 
 `API_PROXY_TARGET` is an optional **development tooling** override for Vite's API/WebSocket proxy; the E2E runner uses port 3100. It is not a value embedded in the browser build.
 
@@ -62,3 +99,13 @@ Phase 4 photo uploads use `CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_
 Zero-key mode uses the simulated adapter; all gates run without Stripe keys. Supply the complete test trio (`STRIPE_SECRET_KEY=sk_test_…`, `STRIPE_PUBLISHABLE_KEY=pk_test_…`, `STRIPE_WEBHOOK_SECRET=whsec_…`) to select Stripe; partial/live-key configuration is rejected. Forward Stripe test webhooks to `/api/payments/webhook` and use its signing secret. The frontend obtains the publishable key from `/api/config` and renders the Payment Element; server-side confirmation waits for `payment_intent.succeeded`.
 
 This phase's `.env` contained no Stripe keys. Verification uses a mocked Stripe SDK for PaymentIntent/refund calls and locally generated signed payloads for the actual Stripe signature parser. Tests cover bad signatures, live-mode rejection, identity/amount/currency mismatches, duplicate events, late-refund stable keys and interrupted transaction retries. No real Stripe network flow is claimed and no gate requires credentials. References: [Stripe webhooks](https://docs.stripe.com/webhooks), [PaymentIntents](https://docs.stripe.com/api/payment_intents/create), [refunds](https://docs.stripe.com/api/refunds/create), [idempotency](https://docs.stripe.com/api/idempotent_requests).
+
+## Authenticator and lost-device demonstration
+
+Keep `TWO_FACTOR_ENCRYPTION_KEY` stable in the root `.env` when using a persistent development database. The development auto-generated fallback prints a loud warning that stored 2FA secrets **won’t decrypt after a restart**. Do not rotate this key casually: existing secrets need the original key. If it is lost, users can still consume unused backup codes; an authenticated administrator can perform the audited recovery below. Back up application configuration securely outside the repository.
+
+On Login & security, choose **Set up authenticator**, scan the QR code or enter the manual setup key, then confirm a current six-digit code within ten minutes. Save the ten one-time codes using **Copy backup codes** or **Download codes (.txt)**. They are shown once; regeneration invalidates every previous code. Password or Google login then requires the authenticator/backup challenge. Only verified accounts can enable 2FA. Password accounts disable with their password; Google-only accounts disable with an authenticator code.
+
+For a lost device with no usable backup code, an admin opens **Users → User 360 → Reset 2FA**, supplies a factual support reason and confirms recent authentication. Verify the account owner through the support process first. Recovery revokes every target session, clears pending/enabled secrets and backup hashes, records the reason in the audit history and emails the user. Administrators see status and devices only. The user signs in again and enrolls a new authenticator.
+
+The fourth development/test demo account and its intentionally public authenticator secret are documented in README and printed only by the development/test seed banner. Never reuse that secret for a real account. Normal production seeding excludes the fourth identity. Automated tests use isolated databases, dummy encryption keys, locally generated TOTP and mocked Google verification; they never read root provider keys or call Google.

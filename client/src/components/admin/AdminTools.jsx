@@ -1,3 +1,4 @@
+import { RecentAuthenticationPrompt } from '../auth/RecentAuthenticationPrompt.jsx';
 import { formatDate, formatCount } from '../../lib/format.js';
 import { EmptyState } from '../ui/EmptyState.jsx';
 import { Select } from '../ui/Select.jsx';
@@ -86,6 +87,7 @@ export function AdminAction({
   explanation,
   disabled = false,
   variant = 'secondary',
+  onCompleted,
 }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
@@ -113,6 +115,7 @@ export function AdminAction({
       });
       setOpen(false);
       setDone(`${label} completed`);
+      onCompleted?.(`${label} completed`);
     } catch {
       /* Keep the entered reason and show the server error. */
     }
@@ -130,7 +133,7 @@ export function AdminAction({
       >
         {label}
       </Button>
-      {done && (
+      {done && !onCompleted && (
         <p role="status" className="action-result">
           {done}
         </p>
@@ -147,6 +150,15 @@ export function AdminAction({
             required
           />
           {mutation.error && <p role="alert">{mutation.error.message}</p>}
+          {mutation.error?.code === 'RECENT_AUTH_REQUIRED' && (
+            <RecentAuthenticationPrompt
+              onConfirmed={() => {
+                mutation.reset();
+                setDone('Identity confirmed. Confirm your action again.');
+              }}
+            />
+          )}
+          {done && open && <p role="status">{done}</p>}
           <Button type="submit" disabled={mutation.isPending}>
             {mutation.isPending ? 'Applying…' : 'Confirm'}
           </Button>

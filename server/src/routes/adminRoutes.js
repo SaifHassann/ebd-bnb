@@ -1,3 +1,5 @@
+import { adminReset } from '../controllers/securityController.js';
+import { requireRecentAuth } from '../middleware/recentAuth.js';
 import * as reporting from '../controllers/reportingController.js';
 import {
   analyticsQuerySchema,
@@ -32,6 +34,16 @@ import * as controller from '../controllers/adminController.js';
 import { auth, requireRole, requireVerified } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 export const adminRoutes = [
+  {
+    method: 'delete',
+    path: '/admin/users/:id/2fa',
+    role: 'admin',
+    recent: true,
+    query: emptyQuerySchema,
+    body: reasonBodySchema,
+    params: listingIdParamsSchema,
+    controller: adminReset,
+  },
   {
     method: 'get',
     path: '/admin/stats',
@@ -288,6 +300,7 @@ export function createAdminRouter() {
   for (const route of adminRoutes)
     router[route.method](
       route.path,
+      ...(route.recent ? [requireRecentAuth] : []),
       ...(route.params ? [validate(route.params, 'params')] : []),
       validate(route.query, 'query'),
       ...(route.body ? [validate(route.body)] : []),

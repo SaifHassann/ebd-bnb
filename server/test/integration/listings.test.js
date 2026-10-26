@@ -39,7 +39,7 @@ it('auto-seeds exactly 45 Egyptian + 8 Berlin listings, demo host owns six and t
   expect(await Listing.countDocuments({ 'address.country': 'Egypt' })).toBe(45);
   expect(await Listing.countDocuments({ 'address.country': 'Germany' })).toBe(8);
   expect(await Listing.countDocuments({ hostId: fixtureId(2) })).toBe(6);
-  expect(await User.countDocuments()).toBe(45);
+  expect(await User.countDocuments()).toBe(46);
   for (const title of ['Nile View Apartment', 'Beach House', 'Desert Eco-Lodge'])
     expect(await Listing.exists({ title, hostId: fixtureId(2) })).toBeTruthy();
   for (const { email, password } of demoAccounts) {
@@ -265,7 +265,7 @@ it('root seed/make-admin commands work against an explicitly selected disposable
   );
   const run = promisify(execFile);
   const seeded = await run(process.execPath, [command, 'seed'], { env: childEnv });
-  expect(seeded.stdout).toContain('Seeded 45 users and 53 listings');
+  expect(seeded.stdout).toContain('Seeded 46 users and 53 listings');
   const promoted = await run(process.execPath, [command, 'make-admin', 'guest@ebdbnb.test'], {
     env: childEnv,
   });

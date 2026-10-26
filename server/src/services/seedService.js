@@ -1,3 +1,4 @@
+import { encryptSecret } from '../utils/twoFactorCrypto.js';
 import { seedOperations } from './seedOperationsService.js';
 import { seedMessaging } from './seedMessagingService.js';
 import { seedReviews } from './seedReviewService.js';
@@ -22,13 +23,13 @@ import { User } from '../models/User.js';
 import { Listing } from '../models/Listing.js';
 import { PriceOverride } from '../models/PriceOverride.js';
 import { ReservedNight } from '../models/ReservedNight.js';
-import { buildFixtures, demoAccounts } from '../../seed/fixtures.js';
+import { buildFixtures, demoAccounts, secureDemoAccount, fixtureId } from '../../seed/fixtures.js';
 import { promoteAdmin } from './adminService.js';
 import { now } from '../utils/clock.js';
 import { prepareSeedPhotos, listingPhotos } from '../../seed/photos.js';
 import { seedBookings } from './seedBookingService.js';
 
-export async function seedDatabase({ privacySecret, currency, fees }) {
+export async function seedDatabase({ privacySecret, currency, fees, secureDemoKey }) {
   const fixtures = buildFixtures(now(), privacySecret);
   const photos = await prepareSeedPhotos();
   fixtures.listings.forEach((listing, index) => {
@@ -67,6 +68,21 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
   for (const user of fixtures.users)
     if (user.roles.includes('host')) user.preferredMode = 'hosting';
   await User.insertMany(fixtures.users);
+  if (secureDemoKey)
+    await User.create({
+      _id: fixtureId(46),
+      firstName: 'Lina',
+      lastName: 'Secure',
+      email: secureDemoAccount.email,
+      passwordHash: await bcrypt.hash(secureDemoAccount.password, 12),
+      emailVerifiedAt: now(),
+      roles: ['guest'],
+      twoFactor: {
+        enabled: true,
+        secretEnc: encryptSecret(secureDemoAccount.secret, secureDemoKey, fixtureId(46)),
+        backupCodeHashes: [],
+      },
+    });
   await promoteAdmin('admin@ebdbnb.test');
   await Listing.insertMany(fixtures.listings);
   await PriceOverride.insertMany(fixtures.overrides);
@@ -75,9 +91,12 @@ export async function seedDatabase({ privacySecret, currency, fees }) {
   await seedReviews({ currency, fees });
   await seedMessaging();
   await seedOperations({ currency, fees });
-  return { users: fixtures.users.length, listings: fixtures.listings.length };
+  return {
+    users: fixtures.users.length + (secureDemoKey ? 1 : 0),
+    listings: fixtures.listings.length,
+  };
 }
 
-export function demoBanner() {
-  return `DEMO ACCOUNTS (development/test only):\n${demoAccounts.map(({ email, password }) => `${email} / ${password}`).join('\n')}`;
+export function demoBanner({ secure = false } = {}) {
+  return `DEMO ACCOUNTS (development/test only):\n${demoAccounts.map(({ email, password }) => `${email} / ${password}`).join('\n')}${secure ? `\n${secureDemoAccount.email} / ${secureDemoAccount.password}\nPUBLIC DEMO TOTP SETUP SECRET (development/test only): ${secureDemoAccount.secret}` : ''}`;
 }

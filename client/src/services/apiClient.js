@@ -76,6 +76,8 @@ function refresh() {
 const entrypoints = new Set([
   '/auth/register',
   '/auth/login',
+  '/auth/google',
+  '/auth/login/2fa',
   '/auth/refresh',
   '/auth/email-verification/confirmation',
   '/auth/password-reset',

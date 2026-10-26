@@ -72,14 +72,17 @@ export function parseEnv(source, { warn = console.warn } = {}) {
       else {
         env[field] = randomBytes(32).toString('base64');
         warn(
-          `DEVELOPMENT ONLY: ${field} generated ephemerally; restarting invalidates dependent data.`,
+          field === 'TWO_FACTOR_ENCRYPTION_KEY'
+            ? "WARNING — DEVELOPMENT ONLY: TWO_FACTOR_ENCRYPTION_KEY generated ephemerally. Stored 2FA secrets won't decrypt after a restart. Set a stable key in .env."
+            : `DEVELOPMENT ONLY: ${field} generated ephemerally; restarting invalidates dependent data.`,
         );
       }
     } else if (
       field === 'JWT_ACCESS_SECRET'
         ? Buffer.byteLength(env[field]) < 32
         : !/^[A-Za-z0-9+/]{43}=$/.test(env[field]) ||
-          Buffer.from(env[field], 'base64').length !== 32
+          Buffer.from(env[field], 'base64').length !== 32 ||
+          Buffer.from(env[field], 'base64').toString('base64') !== env[field]
     )
       problems.add(field);
   }
@@ -93,6 +96,11 @@ export function parseEnv(source, { warn = console.warn } = {}) {
     if (env.STRIPE_WEBHOOK_SECRET && !env.STRIPE_WEBHOOK_SECRET.startsWith('whsec_'))
       problems.add('STRIPE_WEBHOOK_SECRET');
   }
+  if (
+    env.GOOGLE_CLIENT_ID &&
+    !/^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/i.test(env.GOOGLE_CLIENT_ID)
+  )
+    problems.add('GOOGLE_CLIENT_ID');
   if (env.CLOUDINARY_URL && !env.CLOUDINARY_URL.startsWith('cloudinary://'))
     problems.add('CLOUDINARY_URL');
   if (env.SMTP_HOST || env.NODE_ENV === 'production') {

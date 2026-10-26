@@ -30,7 +30,7 @@
 | 6 | Reviews, wishlists, profiles, account | P0/P1 | ✅ | `feat(phase-6): double-blind reviews, wishlists, profiles and account hub` |
 | 7 | Messaging and notifications | P1 | ✅ | `feat(phase-7): real-time messaging, notification center, email notifications` |
 | 8 | Host dashboard and admin console | P0/P1 | ✅ | `feat(phase-8): host today/earnings/insights, superhost, admin console with audit log` |
-| 9 | Advanced auth | P1 | ☐ | |
+| 9 | Advanced auth | P1 | ✅ | `feat(phase-9): google sign-in, TOTP two-factor, session management` |
 | 10 | Hardening and QA | P0 | ☐ | |
 | 11 | Deployment and documentation | P0 | ☐ | |
 | 12 | P2 polish (only if 0–11 are all green) | P2 | ☐ | |
@@ -81,7 +81,7 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 | Photo attribution (`/photo-credits`, linked from the marketplace footer) | built | built | built | built | built |
 | Signup/login/verify/reset (AUTH-1/2/5/6) | built | built | built | built | built |
 | Self session/me/logout (AUTH-3/4/7/13 HTTP + sockets) | forbidden | built (2/5), immediate session-family revocation | built, same | built, same | built, same |
-| Google, TOTP, devices/revoke, password/link changes, recent reauthentication (AUTH-8–11/14; `/account/login-security`) | planned (9), sign-in only | planned (9), TOTP forbidden until verified | planned (9), self | planned (9), self | planned (9), self |
+| Google, TOTP, devices/revoke, password/link changes, recent reauthentication (AUTH-8–11/14; `/account/login-security`, `/login/2fa`) | built (9), sign-in/challenge only | built (9), self; TOTP setup/enable forbidden until verified | built (9), self | built (9), self | built (9), self |
 | New-device security email (AUTH-12) | forbidden | planned (12) | planned (12) | planned (12) | planned (12) |
 | Own draft CRUD (`/hosting/listings`, `/hosting/listings/new`, `/hosting/listings/:id/edit/basics`, LST-1/OQ-40) | forbidden | forbidden | built | built | built; owner override |
 | Full wizard/edit steps, photos/reorder/cover/captions/delete, location/geocode, pricing/settings, completeness, publish/unlist/relist (LST-2–6/8; `/hosting/listings/:id/edit/:step`) | forbidden | forbidden | built (4), own onboarding; host/mode on direct publication or approval | built (4), own | built (4), audited override |
@@ -122,7 +122,7 @@ Legend: **built** = implemented and reachable; **planned (phase)** = approved bu
 | Early-bird/last-minute promotions (HST-12) | planned (12), prices visible | planned (12), prices visible | planned (12), guest quote/own draft | planned (12), owner rules | planned (12), authorized override |
 | Platform fees/banner (`/admin/settings`, ADM-7); announcement on built shells | built effective config/banner (2b) | same | same | same | built (2b/4), edit and approval toggle |
 | Listing approval queue/decision (ADM-8) | forbidden | forbidden | built (4), submit own draft | built (4), submit own | built (4/7), approve/reject with durable host notification and email |
-| User 360/profile/roles/sessions/force sign-out/notes/reset (`/admin/users/:id`, ADM-9) | forbidden | forbidden | forbidden | forbidden | built (2b/5/8), guest/host bookings, payments/refunds, reports filed/against, notes, sessions and admin actions |
+| User 360/profile/roles/sessions/force sign-out/notes/reset (`/admin/users/:id`, ADM-9) | forbidden | forbidden | forbidden | forbidden | built (2b/5/8/9), guest/host bookings, payments/refunds, reports filed/against, notes, safe devices/Google/2FA status; recent-auth reasoned 2FA reset revokes all sessions and emails/audits |
 | Goodwill partial refund/ledger/audit (ADM-10) | forbidden | forbidden | forbidden | forbidden | built (8) |
 | Analytics/CSV bookings/GMV/cities/cancellations/conversion (ADM-11) | forbidden | forbidden | forbidden | forbidden | built (8) |
 | Report moderation hide review/message/suspend listing/user and undo (ADM-12) | forbidden | forbidden | forbidden | forbidden | built (8) |
@@ -733,7 +733,39 @@ Recharts 3.10.1 is the approved Phase 8 chart dependency. Reporting uses explici
 Phase 8 is complete with no active blockers or new open questions. HST-1–4/11, ADM-1/4/5/10/11/12, remaining ADM-3/9 context, PLT-5, Superhost, ledger reporting and OQ-07/48/49/50 are verified. Phase 9 remains unstarted.
 
 ## Phase 9 — Advanced auth
-**SPEC:** AUTH-8…11.
+**SPEC:** AUTH-8…11, AUTH-14, OQ-42/43.
+
+### Continuation baseline and environment audit — 2026-10-26
+
+Starting checkout `0fbc4d1`, clean. Read AGENTS, SPEC, this plan and UI guidelines. Baseline universal gates PASS: lint/lint:ui, build, 348 server + 33 client tests, 311 Postman requests / 404 assertions, all 50 cumulative browser journeys including seven roles and all 370 mobile route cases. The initial sandboxed test launch could not open listeners (EPERM); it was stopped and restarted with local execution permission. No application repair was needed. Phase 9 application implementation begins after this green baseline. Logs: `/tmp/ebd-phase9-baseline-{lint,build,test,postman,e2e}.log`.
+
+Read-only root `.env` audit: no unknown variable names. `LOCATION_PRIVACY_SECRET` is the only invalid field: it contains 32 bytes in hexadecimal and must be converted to canonical base64 (44 characters ending in `=`), preserving those bytes. `JWT_ACCESS_SECRET`, `TWO_FACTOR_ENCRYPTION_KEY` and the expected Google web-client-ID format pass. No values were printed or copied into tracked files; `.env` was not edited. Missing optional development entries: `MONGODB_URI`, `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLOUDINARY_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `GEOCODER_USER_AGENT`, `GEOCODER_URL`. They may remain omitted for the local fallback/default behavior. `PIXABAY_API_KEY` belongs to the documented curation script, not runtime env validation. The example/setup guide now explain formats and Google branding, test users and both localhost origins.
+
+User-authorized Phase 9 additions: User 360 exposes only 2FA/Google status and safe device information; an admin 2FA reset requires the same recent-authentication middleware plus a reason, clears all target 2FA data, revokes all target sessions, sends mandatory security email and records a transactional audit. A fourth development-only demo identity `secure@ebdbnb.test` has enabled TOTP, with deliberately public demo credentials/setup secret in the development banner and README. Ordinary user secrets/backup codes and root environment values are never logged or exposed to admins. Login/security, challenge, QR, one-time backup-code copy/download, sessions and recent-auth UI join the browser/UI audit; final screenshots cover all five requested states.
+
+### Implementation and focused checks
+
+Implemented injectable Google verification/linking with takeover cleanup, AES-GCM pending/active TOTP, single-use five-attempt login challenges, atomically consumed hashed backup codes, one recent-auth middleware, password/security emails, safe device lists/revocation and audited admin recovery. The development-only fourth seed account preserves existing fixture IDs. AUTH-13 remains one indexed session lookup and now also updates last activity; its assertion was changed to spy on the atomic update, preserving the exact-one lookup/index expectations.
+
+Focused evidence: all 16 security integration tests and 30 security/environment unit tests pass. Full `npm test` passed 371 server tests in 40 files and 36 client tests in 13 files; the final client suite passes 37 tests after adding the nested-dialog regression. The complete server coverage rerun passes all 371 tests, including the strengthened admin-reset assertion for an unexpired challenge. J10 passes its entire mobile/axe flow after repairing a nested form and stopping reauthentication submit/cancel events from reaching the original action. Admin recovery success feedback lives on User 360 so it survives removal of the reset action.
+
+### Final verification — 2026-10-26
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| Universal unit/integration/client | PASS | 371 server tests / 40 files; 37 client tests / 13 files; security integration includes all linking cases, takeover cleanup, TOTP expiry/replay/backup concurrency, session revocation and password-change gates |
+| Coverage | PASS | 96.55% overall server lines / 96.93% service lines, above 80% / 90%; all 371 server tests pass in the coverage run |
+| Browser journeys and roles | PASS | 53 unique journeys across 16 specs, all seven role tests, 75 routes × five identities = 375 mobile crawl cases; zero serious/critical axe violations on checked screens |
+| Browser repair provenance | PASS | Initial cumulative run 51/53; repaired security and shared-dialog foundation checks 7/7. Consolidated native report `.cache/e2e-phase9-final-20261026` / `playwright-report/index.html` uses the latest result per spec; earlier reports retained |
+| Postman | PASS | 350 requests, 456 assertions, 356 prerequest scripts, zero failures; user-authorized unchanged caffeinated run completed in 2m 14.2s |
+| Static/build/supply chain | PASS | lint including lint:ui, format:check and production build; `npm audit --omit=dev` reports zero production vulnerabilities |
+| Production smoke | PASS | Isolated production-local health/config/listings 3/3; SMTP delivery is separately tested with the injected transport (the local capture server uses a deliberately closed SMTP port) |
+| Screenshots | PASS | All ten captures visually inspected: Google login, QR setup, backup codes, challenge and sessions at 375/1280 px; one container/h1, no horizontal overflow or undersized targets, zero page errors; `docs/screenshots/phase9/manifest.json` |
+| Environment and documentation | PASS | Root `.env` remains untouched; names-only audit and exact LOCATION_PRIVACY_SECRET conversion guidance; example/setup/API/walkthrough/architecture/role matrix/UI audit updated; no live Google consent claim |
+
+Logs are `/tmp/ebd-phase9-{test,client,coverage,postman,e2e,e2e-repair,lint,format-check,build,screenshots}.log`. Automated Google verification and rendering remain mocked and never contact Google. Real branding/test-user/origin setup and consent are manual steps documented in SETUP_KEYS.
+
+Phase 9 is complete with no active implementation blockers. The user's private environment still needs the documented LOCATION_PRIVACY_SECRET encoding correction before normal development startup; the application gates use isolated environments. The final in-memory audit checked 86 changed files and found no root secret/provider values. `.env` remains ignored and unmodified. Phase 10 remains unstarted. The local phase commit uses the exact subject below; no push or remote deployment is included.
 
 **Steps**
 - **Google:** sign-in with the linking rules (verifier injectable for tests); link/unlink in Login & security.
@@ -796,6 +828,8 @@ Commit per item: `feat(p2): …`
 
 ## Progress log
 
+- 2026-10-26 — Phase 9 complete after the green Phase 8 baseline. Implemented AUTH-8–11/14 and OQ-42/43, Login & security, Google linking, encrypted TOTP/QR/backup codes, challenge login, recent authentication, safe device controls, audited admin lost-device recovery and the fourth development-only secure demo account. Final evidence: 371 server +37 client tests, 96.55% overall /96.93% service line coverage, 350 Postman requests/456 assertions, 53 unique browser journeys including seven role tests and 375 mobile route cases, lint/lint:ui/format/build, zero production dependency vulnerabilities, production smoke 3/3 and ten inspected 375/1280 captures. Cumulative browser repairs and explicitly approved retry exceptions are documented without weakened assertions. Root `.env` was not changed; the names-only audit and exact encoding correction are documented. Updated setup/example/API/walkthrough/architecture/README, role matrix, UI audit and verification matrix. Phase 10 unstarted. Local commit subject: `feat(phase-9): google sign-in, TOTP two-factor, session management`.
+
 - 2026-10-26 — Phase 8 complete, extending the Phase 2b admin console and existing ledger, bookings, reviews and messaging. Added actionable Today, ledger earnings/CSV/simulated preferences, insights/Superhost, admin dashboard/analytics, booking refunds/cancellation, reversible reports, User 360 sections and OQ-07 seed. Verified 348 server +33 client tests, 96.28% overall /96.71% service line coverage, 311 Postman requests/404 assertions, lint/lint:ui/format/build, all 50 unique browser journeys including seven roles and 370 mobile route cases, production smoke 3/3 and 14 inspected 375/1280 captures. The cumulative browser run initially passed 48/50; both hosting journeys and both review journeys passed after the documented seed-selector repairs, with explicit user approval for the final J7 correction. Role matrix, UI audit, API, walkthrough, architecture and README updated. No active blockers or new open questions; Phase 9 unstarted. Local commit subject: `feat(phase-8): host today/earnings/insights, superhost, admin console with audit log`.
 
 - 2026-10-26 — Phase 7 complete after reconfirming the Phase 6 universal baseline and fixing shared toast contrast. Added one participant-scoped live inbox in both shells, stay/guest panels, permanent pre-booking masks, seen receipts and synchronized unread nav/bell/title, reconnect recovery, quick replies, durable scheduled-message preview/send/cancel/history, preferences and 21 HTML/text email types. Extended the Phase 5 foundation and realistic seed. Final evidence: 329 server + 33 client tests; 96.11% server / 96.67% service line coverage; all 47 unique browser journeys (46/47 initially, then both UI-state tests green after the required unread-title assertion update), including seven roles and 325 mobile route cases; 268 Postman requests / 353 assertions; lint/lint:ui/format/build; production smoke 3/3; 12 inspected 375/1280 UI captures and 42 email renders. Updated role matrix, UI audit, API, walkthrough, architecture and README. No active blockers or new open questions; Phase 8 unstarted. Local commit subject: `feat(phase-7): real-time messaging, notification center, email notifications`.
@@ -834,6 +868,11 @@ Commit per item: `feat(p2): …`
 - 2026-10-22 — Phase 2 complete: Phase 1 universal baseline reconfirmed; Node floor housekeeping committed separately as `cdd6c31`. Auth core, email adapters/mailbox, draft writes/UI, booking schema/deletion guards, client refresh/guards and cumulative Postman/docs are implemented. Both snapshot regressions were resolved after explicit user-authorized exceptions, preserving original assertions and adding nested-mutation/location-editing checks. Final isolated `npm test` passes 146 server and 15 client tests; cumulative E2E passes 13 journeys and Postman passes 77 assertions. Lint/format/build, production-local smoke 3/3, screenshots/docs and production dependency audit pass. Final coverage is 95.10% server lines / 98.73% service lines. No active blockers or new open questions. Next: Phase 3 guest browsing/search on user continuation; not started here.
 
 ## Decision log
+
+- 2026-10-26 — Phase 9 uses an injectable Google verifier and locally intercepted browser SDK/config so automation never calls Google. Production uses Google Identity Services ID tokens with audience and verified-email checks. The unverified-account takeover removes the password and all existing sessions, tokens and 2FA; first-password setup reuses the reset-email flow (OQ-42).
+- 2026-10-26 — Encrypt pending/active TOTP secrets with AES-256-GCM and owner-bound authenticated data. Store only backup-code hashes, consume them transactionally, and keep plaintext setup/backup material in short-lived component state. Reuse one ten-minute recent-authentication middleware; refresh does not renew that age. AUTH-13 preserves one indexed session lookup while recording last activity. The missing development encryption-key warning explicitly states that stored 2FA secrets will not decrypt after restart.
+- 2026-10-26 — The user's Phase 9 additions authorize reasoned, recently authenticated admin 2FA reset with all-session/challenge revocation, mandatory email and a transactional audit. User 360 exposes only safe status/device fields. The fourth secure demo account and its deliberately public TOTP setup secret are development/test-only; production-local seeding omits that identity. SPEC.md remains unchanged; the authorized extension is recorded here and in API documentation.
+- 2026-10-26 — Root `.env` is audited in memory without printing or copying values. Preserve the existing LOCATION_PRIVACY_SECRET bytes while converting hexadecimal to canonical base64; document a clipboard-only local conversion for the user. Missing optional provider/database entries can remain omitted during development. All verification uses isolated environments and databases.
 
 - 2026-10-26 — Phase 8 keeps the Phase 2b admin foundation and Phase 5 ledger/lifecycle. Earnings group by check-in year/month; analytics use the booking-created cohort; insights use complete UTC reporting dates and retained local-date night history. Successful and pending refunds reserve the cap, signed final outcomes settle/reverse ledger adjustments, and every admin mutation remains transactional with audit. No new accounting storage or availability snapshots were introduced.
 - 2026-10-26 — OQ-48 requires preserving past nights even after cancellation during an ongoing stay. Release only today/future nights in the booked timezone; retain the existing expiry-conditional helper interface. Exact-date host/admin regressions verify inventory and historical occupancy while refunds close the ledger.
@@ -1041,6 +1080,12 @@ Estimates assume one developer, existing components and automated tests; they ar
 
 ## Blockers
 
+- Resolved 2026-10-26 — Phase 9 security error-state verification reached the two-attempt guardrail. The first retry-policy edit missed the single-line `useSecurity` query; the user approved explicitly setting `retry: false`. That alone did not resolve the failure: the trace proved a cancelled StrictMode request consumed the one-use 500 interceptor before the remount received a real 200. The user then approved retaining the outage through the error assertion and removing that exact handler before Try again. Every assertion remains, and real API recovery now passes. Separately, the added Escape check exposed native cancel propagation between portaled dialogs; stopping propagation preserves the pending action. The client regression, full J10 mobile/axe journey and four foundation checks pass.
+
+- Resolved 2026-10-26 — Phase 9 Postman login-pacing scripts timed out on two runs despite all 350 requests/456 assertions passing. Power logs confirmed maintenance sleep and lid-open wake, matching missed cron executions and a 55.2-second request stall. Work paused under the guardrail; the user explicitly approved the unchanged collection under `caffeinate -i` and keeping the Mac awake. The final run passes 350 requests, 456 assertions and 356 prerequest scripts with zero failures in 2m 14.2s; assertions and the 65-second timeout are unchanged. The earlier CryptoJS sandbox-name collision was separately resolved with a scoped helper.
+
+- Resolved 2026-10-26 — Phase 9 lint twice reported `no-unexpected-multiline` because Prettier separated `request(app)` from `[method]`. Work paused under the guardrail, then the user explicitly approved assigning `request(app)` to a local `client` variable before the dynamic method call. The fix preserves all assertions; lint/lint:ui and the complete security integration suite pass.
+
 - Resolved 2026-10-26 — Phase 8 J7 selection reached the two-attempt limit. The richer seed adds a second eligible guest, so the original global Review guest locator was ambiguous. The first repair incorrectly scoped by `article`; screenshot/source confirmed pending reviews use `Card`’s default `div.ui-card`, with Nour Adel and Nile View Apartment visible. The user explicitly approved scoping `.reviews-grid > .ui-card` by the exact Nour Adel heading while retaining the listing-name and every double-blind/publication/response/report assertion. Both review journeys now pass (53.9 seconds; J7 13.2 seconds). Both hosting journeys also pass after their separate exact-title selector correction. No assertion was weakened, skipped or removed.
 
 - Resolved 2026-10-25 — Phase 5 J2 timed out twice waiting for Reserve. The trace established that date entry started on the home search before the lazy listing route finished. The user explicitly authorized the confirmed repair: assert the exact destination listing heading before date entry. The unchanged payment, privacy, cancellation and receipt assertions now pass (J2 + J5, 12.8 seconds); no assertion was weakened or removed. Controlled trip fields also retain edits while URL navigation is pending.
@@ -1140,6 +1185,20 @@ Full-page mobile evidence uses a viewport tall enough for the document so the fi
 
 Final production-local smoke passes health/config/listings and all 12 refreshed captures meet one-container/one-h1, no-overflow and 44 px-target measurements, with zero browser page errors. All ten requested captures and the additional scheduled-message pair were visually inspected. Inspection found an unnecessarily tall host conversation list; the desktop list is now a bounded, keyboard-focusable scrolling pane while mobile keeps its stacked thread and context. The final captures verify the repair. Email layouts pass width/link-target measurements for 42 captures; both contact sheets were inspected. No high or medium Phase 7 UI findings remain open.
 
+### Phase 9 UI audit — complete
+
+| Route/state | Viewports / identities | Verification and disposition |
+| --- | --- | --- |
+| `/login`, `/signup`, Google configured/unconfigured | 375/1280, visitor | Native GIS component reads runtime config; hidden-provider client test passes; mocked SDK loading/error/retry tests pass; real consent uses manual SETUP_KEYS instructions |
+| `/login/2fa`, challenge and missing/expired challenge | 375/1280, visitor | Separate page and one h1/container; J10 checks no authenticated cookies before TOTP, wrong code and valid TOTP; route added to five-role crawl; both production captures inspected |
+| `/account/login-security`, QR and backup codes | 375/1280, verified guest | J10 passes actual QR enrollment, copy, .txt contents, code dismissal, regeneration and disabling; one-time material stays in component memory; recent prompt passes mobile geometry/axe and Escape preserves the underlying action; both card captures inspected |
+| `/account/login-security`, devices/password/recent auth | 375/1280, guest | J10 passes second-device revocation, access/refresh rejection, current-device revoke and password change; recent prompt is portaled outside forms and stops submit propagation; sessions captures show desktop and mobile devices |
+| `/account/login-security`, loading/error/retry | 375, host | Loading/error/retry now pass with a persistent simulated outage, then real API recovery; cancelled StrictMode requests cannot consume the outage |
+| `/admin/users/:id`, safe status/recovery | 1280, admin | Actual reset after recent-auth prompt, retained reason, persistent success, all-session revoke, mandatory email and exact action/target audit-cell assertion pass |
+| Five requested screenshot states | 375/1280 | All ten production-local captures measured and visually inspected; Google SDK/config locally mocked, all factor/session operations use the real API. Tall mobile card framing was corrected so fixed navigation and offscreen skip links do not overlap the captured content. Manifest records disposable credentials and zero page errors |
+
+Evidence: [Phase 9 screenshot manifest](docs/screenshots/phase9/manifest.json), [all mobile/desktop image links](README.md#advanced-login-and-security-phase-9). Measurements run at the normal 960 px viewport height before expanding the capture canvas. No high or medium Phase 9 UI findings remain open.
+
 ### Phase 8 UI audit — complete
 
 | Route / identity | Widths | Verified behavior | Capture evidence / status |
@@ -1163,7 +1222,7 @@ All 14 final production captures have exactly one PageContainer and h1, no horiz
 
 | ID | P | Phase | Tests | E2E | Status |
 |---|---|---|---|---|---|
-| UI-C1 | P0 | UI pass | `Layout.test.jsx`, `nav-config.test.js`, `format.test.js`; `npm run lint:ui` | `ui-contract.spec.js`: 370 mobile route/role cases plus shell geometry; original width audit and Phase 6/7/8 production manifests | ✅ |
+| UI-C1 | P0 | UI pass | `Layout.test.jsx`, `nav-config.test.js`, `format.test.js`; `npm run lint:ui` | `ui-contract.spec.js`: 375 mobile route/role cases plus shell geometry; original width audit and Phase 6/7/8/9 production manifests | ✅ |
 | UI-C2 | P0 | UI pass | Shared state components and route headings | `ui-states.spec.js`: loading, empty, retry, session error, confirmation and mobile overlays; 32 audit findings with before/after images | ✅ |
 | ROLE-1 | P0 | 2b–12 | `server/test/integration/admin.test.js`: persisted mode; current role matrix | `e2e/roles.spec.js`: all five identities, exact nav, separate shells, mode and mobile Profile; future tabs remain planned | ◐ |
 | ROLE-2 | P0 | 2b–12 | `server/test/integration/admin.test.js`: discovered admin/host route table and verified-owner exceptions; living role matrix | `e2e/roles.spec.js`: every built restricted page + API, menu/navigation; gate expands each phase | ◐ |
@@ -1176,7 +1235,7 @@ All 14 final production captures have exactly one PageContainer and h1, no horiz
 | HST-12 | P2 | 12 | | | ☐ |
 | ADM-7 | P1 | 2b/4 | `admin.test.js`: defaults, persisted fees/banner, strict validation, unchanged snapshots, audit rollback; `hosting.test.js`: approval toggle; `PricingPreview.test.jsx` | `e2e/admin.spec.js`: open-preview refresh/banner; `hosting.spec.js`: toggle via Settings | ✅ |
 | ADM-8 | P1 | 4/5–7 | `hosting.test.js`: queue, decisions, feedback, grants, stale edits, inactive owner, audit rollback and durable approval/rejection notifications | `hosting.spec.js`: approval on, rejection/correction/resubmission/approval, visibility and host-mode grant | ✅ |
-| ADM-9 | P1 | 2b/5/8 | `admin.test.js`, `bookingExperience.test.js`, `adminOperations.test.js`: identity, sessions, notes, guest/host bookings, payment/refund and filed/against report pagination/privacy | `admin.spec.js`, `bookings.spec.js`, `operations.spec.js`: User 360 → trip/receipt, admin booking actions and reports | ✅ |
+| ADM-9 | P1 | 2b/5/8/9 | `admin.test.js`, `bookingExperience.test.js`, `adminOperations.test.js`, `security.test.js`: identity, safe sessions/provider/factor flags, notes, bookings/payments/reports; recent-auth reasoned recovery revokes all sessions and unexpired challenges, emails and audits without secrets | `admin.spec.js`, `bookings.spec.js`, `operations.spec.js`, `security.spec.js`: User 360 context/actions; lost-device reset retains reason through reauthentication and verifies email/audit/revocation | ✅ |
 | ADM-10 | P1 | 8 | `adminOperations.test.js`: cap, concurrent/stale retries, pending/failure settlement and exact ledger/audit; `stripe.test.js`: signed final refund events | `operations.spec.js`: goodwill refund → full cancellation → audit; provider outcomes remain visible | ✅ |
 | ADM-11 | P1 | 8 | `reporting.test.js`: raw-booking/payment/ledger/view/user reconciliation for every KPI, daily/city series, CSV and zero denominators | `operations.spec.js`: analytics dates, no-data and axe; chart tables and CSV reachable | ✅ |
 | ADM-12 | P1 | 8 | `adminOperations.test.js`: all four target types, audit rollback, original eligibility, preserved bookings/masks and later-decision restoration guard | `operations.spec.js` J9: report → suspend → restore → resolve → reporter notification | ✅ |
@@ -1187,10 +1246,10 @@ All 14 final production captures have exactly one PageContainer and h1, no horiz
 | AUTH-5 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
 | AUTH-6 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
 | AUTH-7 | P0 | 2 | `server/test/integration/auth.test.js`; `apiClient.test.js`, `Guards.test.jsx` where applicable | `e2e/auth.spec.js`: J1/J8, resend/guards/logout | ✅ |
-| AUTH-8 | P1 | 9 | | | ☐ |
-| AUTH-9 | P1 | 9 | | J10 | ☐ |
-| AUTH-10 | P1 | 9 | | | ☐ |
-| AUTH-11 | P1 | 9 | | | ☐ |
+| AUTH-8 | P1 | 9 | `security.test.js`: injected Google verifier, audience/email checks, new/verified/unverified linking, takeover cleanup; `GoogleButton.test.jsx`: hidden without config, callback and SDK retry | `security.spec.js`: locally mocked Google button; production captures; manual Google Auth Platform instructions in SETUP_KEYS | ✅ |
+| AUTH-9 | P1 | 9 | `security.test.js`: encrypted pending/active secrets, verified-only enrollment, wrong/expired/replayed/five-attempt challenges, password/Google factors, atomic backup consumption/regeneration and disable | `security.spec.js` J10: QR → enable → copy/download codes → challenge → backup use → regenerate/disable; 375/1280 captures | ✅ |
+| AUTH-10 | P1 | 9 | `security.test.js`: safe parsed devices, family creation/last-used/current metadata, owned revoke/all-others, immediate access/refresh invalidation | `security.spec.js` J10: second-device revoke and current-device logout; sessions captures | ✅ |
+| AUTH-11 | P1 | 9 | `security.test.js`: current-password change/revoke-others, Google link/unlink password guard and mandatory security emails; existing refresh-reuse email regression | `security.spec.js` J10: password change and new-password login; Google component mocked; manual linking instructions | ✅ |
 | AUTH-12 | P2 | 12 | | | ☐ |
 | ACC-1 | P0 | 6 | `community.test.js`: strict self fields, public exclusions, decoded/cropped 400 px avatar and production guard | `account.spec.js`: edit/save/upload/public profile; initials in production captures | ✅ |
 | ACC-2 | P1 | 6 | `community.test.js`, `reviews.test.js`: public allowlist, active listings, visible received reviews | `reviews.spec.js`, `account.spec.js`: public links, privacy, reviews/empty/axe | ✅ |
@@ -1265,7 +1324,7 @@ All 14 final production captures have exactly one PageContainer and h1, no horiz
 | PLT-4 | P0 | 0–1 | `startup.test.js`, `listings.test.js`: memory boot/auto-seed/credentials/cleanup; Postman startup banner | `e2e/foundation.spec.js`, `e2e/listings.spec.js` | ✅ |
 | PLT-5 | P1 | 5–8 | `bookingExperience.test.js`, `reviews.test.js`, `adminOperations.test.js`: authorized listing/user/review/message reports and complete handling | Existing public/participant report menus plus `operations.spec.js` J9; four open target types and resolved seed history | ✅ |
 | AUTH-13 | P0 | 2/5 | `auth.test.js`, `bookingSockets.test.js`: shared family auth, logout/forced revocation, expiry and origin checks; `apiClient.test.js` refresh serialization | `auth.spec.js`, `roles.spec.js`, `bookings.spec.js`: current auth boundaries/reconnect | ✅ |
-| AUTH-14 | P1 | 9 | | | ☐ |
+| AUTH-14 | P1 | 9 | `security.test.js`: common ten-minute guard, refresh preserves authentication age, password/Google plus established factor, takeover token cleanup and Google-only first-password reset | `security.spec.js`: J10 and admin reset reauthenticate, retain pending action/reason, handle Escape; `primitives.test.jsx` nested-dialog regression | ✅ |
 | BKG-10 | P0 | 5 | `bookings.test.js`, `payments.test.js`: create/pay repeated keys and changed reuse; transition CAS guards | `bookings.spec.js`: retry after decline preserves reservation | ✅ |
 | BKG-11 | P0 | 5 | `bookings.test.js`, `reservations.test.js`: no-cron expiry, attempt cleanup, accepted-request expiry, self-booking and capped deadlines | `bookings.spec.js`: both countdowns and withdrawal | ✅ |
 | PAY-6 | P1 | 5 | `payments.test.js`, `stripe.test.js`: event identity/amount/currency, raw signatures, atomic processed marker, retry and provider keys | SDK mocked; zero-key gates remain independent of Stripe credentials | ✅ |

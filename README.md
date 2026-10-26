@@ -16,11 +16,14 @@ Open [localhost:5173](http://localhost:5173). The API runs on port 3000; Vite pr
 
 The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints these verified demo accounts. Their passwords are bcrypt-hashed at cost 12; sign in from the Account menu.
 
-| Account | Email             | Password      |
-| ------- | ----------------- | ------------- |
-| Guest   | guest@ebdbnb.test | Nile!Stay602  |
-| Host    | host@ebdbnb.test  | Cedar!Home602 |
-| Admin   | admin@ebdbnb.test | Atlas!Desk602 |
+| Account                          | Email              | Password       |
+| -------------------------------- | ------------------ | -------------- |
+| Guest                            | guest@ebdbnb.test  | Nile!Stay602   |
+| Host                             | host@ebdbnb.test   | Cedar!Home602  |
+| Admin                            | admin@ebdbnb.test  | Atlas!Desk602  |
+| Secure demo (2FA; dev/test only) | secure@ebdbnb.test | Cobalt!Lock602 |
+
+The secure demo’s **public TOTP setup secret** is `GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ`. Add it to an authenticator as a time-based SHA-1 account with six digits and a 30-second period (issuer **ebd bn'b**, account **secure@ebdbnb.test**). This deliberately public seed identity exists only in development/test seeding and its setup secret is printed in the dev banner. Never use this secret for a real account. A stable `TWO_FACTOR_ENCRYPTION_KEY` in `.env` protects saved authenticators; the ephemeral fallback warns that secrets will not decrypt after restart.
 
 The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. The reviewed property photographs are bundled as WebP masters and credited in [CREDITS.md](CREDITS.md). They illustrate fictional listings, rather than the advertised addresses. Seeding and startup regenerate missing responsive derivatives locally without changing a persistent database; browsing these photos needs no external image service. Nour’s demo account has one upcoming confirmed trip, two completed stays, one cancelled booking and one pending request on Salma’s listing. One completed stay has a published review in both directions; the other remains inside its review window. Inventory, ledger records, conversations and notifications are coherent and all stay dates are relative to the injected clock. Phase 6 adds double-blind review writing, 150 published reviews backed by legitimate historical stays, shared wishlist hearts, public profiles and an account hub.
 
@@ -66,13 +69,13 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-No remote deployment has been performed. Phase 7 is complete with 329 server and 33 client tests; 96.11% server/96.67% service line coverage; all 47 unique cumulative browser journeys, including seven role tests and 325 mobile route cases (the legacy title assertion was updated to check the exact unread count and both affected UI-state tests rechecked); 268 Postman requests/353 assertions; and lint/lint:ui/format/build. Production-local health/config/listings smoke passed, and all twelve 375/1280 screenshots were measured and visually inspected. All 21 email types have HTML/text alternatives and 42 responsive renders. See [PLANS.md](PLANS.md) for the complete verification and remaining phases.
+Phase 9 is complete with 371 server and 37 client tests; 96.55% server/96.93% service line coverage; all 53 unique browser journeys, including seven role tests and 375 mobile route cases; 350 Postman requests/456 assertions; and lint/lint:ui/format/build. The cumulative browser run passed 51/53, followed by all seven repaired security/foundation checks; the consolidated report retains the latest result per spec. Production-local health/config/listings smoke passed, and all ten Phase 9 captures at 375/1280 px were measured and visually inspected. Production dependency audit reports zero vulnerabilities. Google verification/rendering is mocked in automation; real consent setup is manual. No remote deployment has been performed. See [PLANS.md](PLANS.md) for complete evidence and the remaining phases.
 
-### Role workspaces (through Phase 7)
+### Role workspaces (through Phase 9)
 
 - Traveling: **Explore**, **Wishlists**, **Trips**, **Inbox** and **Profile** (the account hub) for signed-in users; visitors have Explore and the Profile/login menu. Verified guests can select **Switch to hosting** and create drafts before becoming hosts.
-- Hosting: **Listings**, **Reservations**, **Calendar**, **Inbox** and **Reviews** for hosts, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user; draft-only guests see Listings and Inbox.
-- Admin: avatar → **Admin console** (admins only), or the demo admin's default landing page. **Users**, **Listings**, **Audit log**, **Settings** are working destinations with search, moderation, session controls and audited fees/banner changes.
+- Hosting: **Today**, **Listings**, **Reservations**, **Calendar**, **Inbox**, **Reviews**, **Earnings** and **Insights** for hosts, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user; draft-only guests see Listings and Inbox.
+- Admin: avatar → **Admin console** (admins only), or the demo admin's default landing page. **Dashboard**, **Users**, **Listings**, **Review queue**, **Bookings**, **Reports**, **Analytics**, **Audit log** and **Settings** provide search, moderation, safe User 360 security/recovery, session controls and audited operational changes.
 
 Future tabs appear only when their features ship. The complete current/planned/forbidden role matrix is in [PLANS.md](PLANS.md). Run `npm run test:e2e -- e2e/roles.spec.js` for the five-role navigation/access gate; the cumulative server suite includes the API authorization table and transaction/snapshot tests. Do not run database-heavy suites simultaneously on the development laptop.
 
@@ -138,3 +141,19 @@ Phase 8 screenshot evidence (375 / 1280 px):
 | Analytics       | [375 px](docs/screenshots/phase8/analytics-375.png)       | [1280 px](docs/screenshots/phase8/analytics-1280.png)       |
 | User 360        | [375 px](docs/screenshots/phase8/user-360-375.png)        | [1280 px](docs/screenshots/phase8/user-360-1280.png)        |
 | Reports queue   | [375 px](docs/screenshots/phase8/reports-queue-375.png)   | [1280 px](docs/screenshots/phase8/reports-queue-1280.png)   |
+
+### Advanced login and security (Phase 9)
+
+Account → **Login & security** provides current-password changes, Google link/unlink, authenticator QR setup, one-time backup codes with copy/text download, and active-device revocation. Sensitive changes prompt for your password or linked Google identity after ten minutes; enabled 2FA is required too. Signing in with 2FA opens a separate challenge before issuing session cookies. Google-only users set a first password using the reset email. Admin User 360 shows safe factor/provider status and supports reasoned, audited lost-device recovery with all-session revocation and mandatory email. See [Google and authenticator setup](docs/SETUP_KEYS.md) for manual provider configuration.
+
+Reproduce the five requested Phase 9 screenshot states at 375/1280 pixels with `npm run build && node scripts/phase9-screenshots.js`. Google button rendering is locally mocked for automated captures; QR, backup codes, challenges and sessions use the real isolated application API.
+
+| Surface                     | Mobile                                                         | Desktop                                                          |
+| --------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Login with Google button    | [375 px](docs/screenshots/phase9/login-google-375.png)         | [1280 px](docs/screenshots/phase9/login-google-1280.png)         |
+| Authenticator setup and QR  | [375 px](docs/screenshots/phase9/two-factor-setup-375.png)     | [1280 px](docs/screenshots/phase9/two-factor-setup-1280.png)     |
+| Two-factor challenge        | [375 px](docs/screenshots/phase9/two-factor-challenge-375.png) | [1280 px](docs/screenshots/phase9/two-factor-challenge-1280.png) |
+| One-time backup codes       | [375 px](docs/screenshots/phase9/backup-codes-375.png)         | [1280 px](docs/screenshots/phase9/backup-codes-1280.png)         |
+| Active sessions and devices | [375 px](docs/screenshots/phase9/sessions-375.png)             | [1280 px](docs/screenshots/phase9/sessions-1280.png)             |
+
+The [capture manifest](docs/screenshots/phase9/manifest.json) records layout measurements and the isolated environment. Visible QR/backup material belongs to the discarded capture database.

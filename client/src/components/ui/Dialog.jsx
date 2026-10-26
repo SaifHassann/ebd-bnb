@@ -38,6 +38,8 @@ export function Dialog({ open, onClose, title, children, className = '' }) {
       onKeyDown={trapFocus}
       onCancel={(event) => {
         event.preventDefault();
+        // Cancelling an inner dialog must preserve the underlying action.
+        event.stopPropagation();
         onClose();
       }}
     >

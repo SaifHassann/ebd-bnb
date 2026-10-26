@@ -27,7 +27,13 @@ const userSchema = new Schema(
     verificationSendCount: { type: Number, default: 0, select: false },
     twoFactor: {
       type: new Schema(
-        { enabled: Boolean, secretEnc: String, backupCodeHashes: [String] },
+        {
+          enabled: Boolean,
+          secretEnc: String,
+          backupCodeHashes: [String],
+          pendingSecretEnc: String,
+          pendingExpiresAt: Date,
+        },
         { _id: false },
       ),
       select: false,

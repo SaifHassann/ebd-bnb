@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -58,4 +59,27 @@ describe('accessible primitives', () => {
     expect(dialog).not.toHaveAttribute('open');
     expect(trigger).toHaveFocus();
   });
+});
+
+it('cancelling a portaled inner dialog preserves the underlying pending action', () => {
+  const outerClose = vi.fn(),
+    innerClose = vi.fn();
+  render(
+    <Dialog open title="Pending action" onClose={outerClose}>
+      <Input label="Reason" defaultValue="Keep this reason" />
+      {createPortal(
+        <Dialog open title="Recent authentication" onClose={innerClose}>
+          <Input label="Password" />
+        </Dialog>,
+        document.body,
+      )}
+    </Dialog>,
+  );
+  fireEvent(
+    screen.getByRole('dialog', { name: 'Recent authentication' }),
+    new Event('cancel', { cancelable: true, bubbles: true }),
+  );
+  expect(innerClose).toHaveBeenCalledOnce();
+  expect(outerClose).not.toHaveBeenCalled();
+  expect(screen.getByLabelText('Reason')).toHaveValue('Keep this reason');
 });

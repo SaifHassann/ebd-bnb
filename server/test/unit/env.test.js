@@ -14,6 +14,10 @@ describe('environment validation', () => {
         .size,
     ).toBe(3);
     expect(JSON.stringify(warn.mock.calls)).not.toContain(env.JWT_ACCESS_SECRET);
+    expect(JSON.stringify(warn.mock.calls)).toContain(
+      "Stored 2FA secrets won't decrypt after a restart",
+    );
+    expect(JSON.stringify(warn.mock.calls)).not.toContain(env.TWO_FACTOR_ENCRYPTION_KEY);
   });
   it('accepts complete production config and strips non-public environment variables', () => {
     const env = parseEnv({ ...productionSource, UNRELATED_SECRET: 'hidden' });
@@ -44,6 +48,7 @@ describe('environment validation', () => {
     { NODE_ENV: 'other' },
     { MONGODB_URI: 'https://database' },
     { TWO_FACTOR_ENCRYPTION_KEY: 'short' },
+    { GOOGLE_CLIENT_ID: 'wrong-client-format' },
     { GEOCODER_USER_AGENT: 'no-contact' },
   ])('rejects invalid fields %j without echoing values', (override) => {
     expect(() => parseEnv({ ...productionSource, ...override })).toThrow(/environment fields/);

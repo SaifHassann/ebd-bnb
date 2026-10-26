@@ -33,6 +33,7 @@ export async function createSession(userId, meta, env, transaction) {
         userAgent: meta.userAgent,
         ip: meta.ip,
         authenticatedAt: now(),
+        startedAt: now(),
         lastUsedAt: now(),
         expiresAt: new Date(now().getTime() + 30 * 86400000),
       },
@@ -60,12 +61,16 @@ export async function authenticate(token, env) {
   if (typeof claims.sid !== 'string' || !/^[a-f\d]{24}$/.test(claims.sub))
     throw new AppError(401, 'UNAUTHENTICATED', 'Please sign in');
   // One indexed family lookup on every request makes revocation immediate, including old access JWTs after rotation.
-  const session = await Session.findOne({
-    familyId: claims.sid,
-    userId: claims.sub,
-    revokedAt: null,
-    expiresAt: trusted({ $gt: now() }),
-  }).lean();
+  const session = await Session.findOneAndUpdate(
+    {
+      familyId: claims.sid,
+      userId: claims.sub,
+      revokedAt: null,
+      expiresAt: trusted({ $gt: now() }),
+    },
+    { $set: { lastUsedAt: now() } },
+    { returnDocument: 'after' },
+  ).lean();
   if (!session) throw new AppError(401, 'SESSION_REVOKED', 'Please sign in again');
   const user = await User.findById(claims.sub).select(selfUserProjection).lean();
   assertActive(user);
@@ -121,6 +126,7 @@ export async function refreshSession(token, context) {
           ip: current.ip,
           lastUsedAt: now(),
           authenticatedAt: current.authenticatedAt,
+          startedAt: current.startedAt || current.createdAt,
           expiresAt: new Date(now().getTime() + 30 * 86400000),
         },
       ],

@@ -26,6 +26,12 @@ export const demoAccounts = [
     roles: ['guest'],
   },
 ];
+// Public demonstration credentials only; never seed this account in production.
+export const secureDemoAccount = {
+  email: 'secure@ebdbnb.test',
+  password: 'Cobalt!Lock602',
+  secret: 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',
+};
 export const fixtureId = (number) => number.toString(16).padStart(24, '0');
 const places = [
   ['Cairo', 'Cairo', 'Zamalek', 31.2243, 30.0617, 'Nile views'],

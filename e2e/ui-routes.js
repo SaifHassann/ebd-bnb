@@ -46,6 +46,7 @@ export function auditRoutes(draftId = seedListing) {
     ['scheduled-history', '/hosting/scheduled-messages?tab=history'],
     ...[
       'login',
+      'login/2fa',
       'signup',
       'forgot-password',
       'reset-password',

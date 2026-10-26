@@ -6024,7 +6024,7 @@
       ]
     },
     {
-      "name": "Phase 7 \u2014 messaging, host tools and preferences",
+      "name": "Phase 7 — messaging, host tools and preferences",
       "item": [
         {
           "name": "Visitor cannot read inbox",
@@ -8020,6 +8020,1237 @@
                 "value": "{{appUrl}}"
               }
             ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phase 9 — Google, two-factor and device security",
+      "description": "Zero-key run. TOTP is generated locally from a public demo or fresh setup secret; Google verification cases use injected unit/integration mocks and never contact Google. No credentials are exported.",
+      "item": [
+        {
+          "name": "Anonymous security is protected",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/security",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Anonymous sessions are protected",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/sessions",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Google disabled without client id",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/google",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"credential\": \"mock-no-network\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Disabled provider',()=>pm.expect(pm.response.json().code).to.eql('GOOGLE_DISABLED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Google input",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/google",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid challenge input",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Secure demo requires second factor",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"secure@ebdbnb.test\", \"password\": \"Cobalt!Lock602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Only challenge returned',()=>pm.expect(pm.response.json()).to.have.all.keys('twoFactorRequired','challengeToken'));",
+                  "pm.collectionVariables.set('p9Challenge',pm.response.json().challengeToken);",
+                  "pm.collectionVariables.set('p9Secret','GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Challenge does not grant account access",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong backup code",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"challengeToken\": \"{{p9Challenge}}\", \"code\": \"0000-0000-0000-0000\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TOTP completes sign-in",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"challengeToken\": \"{{p9Challenge}}\", \"code\": \"{{p9Totp}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const totpCrypto = require('crypto-js');",
+                  "const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';",
+                  "const secret = pm.collectionVariables.get('p9Secret');",
+                  "let bits = ''; for (const character of secret) bits += alphabet.indexOf(character).toString(2).padStart(5, '0');",
+                  "let hex = ''; for (let i=0;i+8<=bits.length;i+=8) hex += parseInt(bits.slice(i,i+8),2).toString(16).padStart(2,'0');",
+                  "const counter = Math.floor(Date.now()/30000).toString(16).padStart(16,'0');",
+                  "const digest = totpCrypto.HmacSHA1(totpCrypto.enc.Hex.parse(counter),totpCrypto.enc.Hex.parse(hex)).toString();",
+                  "const offset = parseInt(digest.slice(-1),16)*2;",
+                  "pm.collectionVariables.set('p9Totp',String((parseInt(digest.slice(offset,offset+8),16)&0x7fffffff)%1000000).padStart(6,'0'));",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Signed in securely',()=>pm.expect(pm.response.json().user.email).to.eql('secure@ebdbnb.test'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Challenge replay rejected",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"challengeToken\": \"{{p9Challenge}}\", \"code\": \"{{p9Totp}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Security summary excludes secrets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/security",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Safe status only',()=>pm.expect(pm.response.json()).to.have.all.keys('hasPassword','googleLinked','twoFactorEnabled','backupCodesRemaining','recentlyAuthenticated'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reauthenticate with password and factor",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/reauthentication",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\": \"Cobalt!Lock602\", \"code\": \"{{p9Totp}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const totpCrypto = require('crypto-js');",
+                  "const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';",
+                  "const secret = pm.collectionVariables.get('p9Secret');",
+                  "let bits = ''; for (const character of secret) bits += alphabet.indexOf(character).toString(2).padStart(5, '0');",
+                  "let hex = ''; for (let i=0;i+8<=bits.length;i+=8) hex += parseInt(bits.slice(i,i+8),2).toString(16).padStart(2,'0');",
+                  "const counter = Math.floor(Date.now()/30000).toString(16).padStart(16,'0');",
+                  "const digest = totpCrypto.HmacSHA1(totpCrypto.enc.Hex.parse(counter),totpCrypto.enc.Hex.parse(hex)).toString();",
+                  "const offset = parseInt(digest.slice(-1),16)*2;",
+                  "pm.collectionVariables.set('p9Totp',String((parseInt(digest.slice(offset,offset+8),16)&0x7fffffff)%1000000).padStart(6,'0'));",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List own devices",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/sessions",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Current device',()=>pm.expect(pm.response.json().data[0].current).to.eql(true));",
+                  "pm.collectionVariables.set('p9Session',pm.response.json().data[0]._id);",
+                  "pm.test('Safe device DTO',()=>{pm.expect(pm.response.json().data[0]).not.to.have.property('ip');pm.expect(pm.response.json().data[0]).not.to.have.property('refreshTokenHash');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed session id",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/auth/sessions/bad",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing session",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/auth/sessions/ffffffffffffffffffffffff",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Disable seeded authenticator",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/auth/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\": \"Cobalt!Lock602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prepare encrypted authenticator",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/2fa/setup",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('p9Secret',pm.response.json().secret);",
+                  "pm.test('URI and QR',()=>{pm.expect(pm.response.json().otpauthUri).to.match(/^otpauth:/);pm.expect(pm.response.json().qrCode).to.match(/^data:image\\/png;base64,/);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Enable with authenticator",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"{{p9Totp}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const totpCrypto = require('crypto-js');",
+                  "const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';",
+                  "const secret = pm.collectionVariables.get('p9Secret');",
+                  "let bits = ''; for (const character of secret) bits += alphabet.indexOf(character).toString(2).padStart(5, '0');",
+                  "let hex = ''; for (let i=0;i+8<=bits.length;i+=8) hex += parseInt(bits.slice(i,i+8),2).toString(16).padStart(2,'0');",
+                  "const counter = Math.floor(Date.now()/30000).toString(16).padStart(16,'0');",
+                  "const digest = totpCrypto.HmacSHA1(totpCrypto.enc.Hex.parse(counter),totpCrypto.enc.Hex.parse(hex)).toString();",
+                  "const offset = parseInt(digest.slice(-1),16)*2;",
+                  "pm.collectionVariables.set('p9Totp',String((parseInt(digest.slice(offset,offset+8),16)&0x7fffffff)%1000000).padStart(6,'0'));",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Ten one-time codes',()=>pm.expect(pm.response.json().backupCodes).to.have.length(10));",
+                  "pm.collectionVariables.set('p9Backup',pm.response.json().backupCodes[0]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replace all backup codes",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/2fa/backup-codes",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('New code set',()=>{pm.expect(pm.response.json().backupCodes).to.have.length(10);pm.expect(pm.response.json().backupCodes).not.to.include(pm.collectionVariables.get('p9Backup'));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Disable with password",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/auth/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\": \"Cobalt!Lock602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/auth/password",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"currentPassword\": \"Cobalt!Lock602\", \"password\": \"Harbour!Postman602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Google linking disabled without provider",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/google-link",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"credential\": \"mock-no-network\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409',()=>pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Google unlink keeps password access",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/auth/google-link",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoke every other device",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/auth/sessions",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoke this device",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/auth/sessions/{{p9Session}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoked refresh cannot return",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/refresh",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New password signs in",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"secure@ebdbnb.test\", \"password\": \"Harbour!Postman602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set up recovery scenario",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/2fa/setup",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('p9Secret',pm.response.json().secret);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Enable recovery scenario",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"{{p9Totp}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const totpCrypto = require('crypto-js');",
+                  "const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';",
+                  "const secret = pm.collectionVariables.get('p9Secret');",
+                  "let bits = ''; for (const character of secret) bits += alphabet.indexOf(character).toString(2).padStart(5, '0');",
+                  "let hex = ''; for (let i=0;i+8<=bits.length;i+=8) hex += parseInt(bits.slice(i,i+8),2).toString(16).padStart(2,'0');",
+                  "const counter = Math.floor(Date.now()/30000).toString(16).padStart(16,'0');",
+                  "const digest = totpCrypto.HmacSHA1(totpCrypto.enc.Hex.parse(counter),totpCrypto.enc.Hex.parse(hex)).toString();",
+                  "const offset = parseInt(digest.slice(-1),16)*2;",
+                  "pm.collectionVariables.set('p9Totp',String((parseInt(digest.slice(offset,offset+8),16)&0x7fffffff)%1000000).padStart(6,'0'));",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 201',()=>pm.response.to.have.status(201));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest cannot reset 2FA as admin",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/00000000000000000000002e/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Not authorized\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 403',()=>pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign out secure demo",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin recovery login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@ebdbnb.test\", \"password\": \"Atlas!Desk602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200',()=>pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset requires a reason",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/00000000000000000000002e/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin resets lost authenticator",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/00000000000000000000002e/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Lost device; identity confirmed through support.\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "User 360 exposes safe status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users/00000000000000000000002e",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Reset reflected',()=>pm.expect(pm.response.json().security).to.eql({twoFactorEnabled:false,googleLinked:false}));",
+                  "pm.test('No private factors',()=>pm.expect(JSON.stringify(pm.response.json())).not.to.match(/secretEnc|backupCodeHashes|pendingSecret/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recovery writes audit history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/audit-logs?targetType=user&targetId=00000000000000000000002e",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Recovery audited',()=>pm.expect(pm.response.json().data.some(x=>x.action==='user.two-factor.reset')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeated recovery conflicts",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/00000000000000000000002e/2fa",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Already recovered\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 409',()=>pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recovery security email",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dev/mail",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Security email sent',()=>pm.expect(JSON.stringify(pm.response.json())).to.include('Two-factor authentication reset by support'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin sign out",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
           },
           "event": [
             {

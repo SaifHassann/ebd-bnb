@@ -14,6 +14,8 @@ const post =
 export const authActions = {
   register: post('register'),
   login: post('login'),
+  google: post('google'),
+  challenge: post('login/2fa'),
   logout: post('logout'),
   resend: post('email-verification'),
   verify: post('email-verification/confirmation'),

@@ -9,7 +9,7 @@ export const useMe = () =>
     refetchInterval: 30000,
   });
 export const useAuthAction = (action) =>
-  useMutation({ mutationFn: authActions[action], retry: false });
+  useMutation({ mutationFn: authActions[action], retry: false, gcTime: 0 });
 export const useMail = (page) =>
   useQuery({
     queryKey: ['mail', page],

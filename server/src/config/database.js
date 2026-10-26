@@ -19,6 +19,7 @@ export async function connectDatabase(env, logger) {
       const { seedDatabase, demoBanner } = await import('../services/seedService.js');
       await seedDatabase({
         privacySecret: env.LOCATION_PRIVACY_SECRET,
+        secureDemoKey: env.TWO_FACTOR_ENCRYPTION_KEY,
         currency: env.CURRENCY,
         fees: {
           guestBps: env.SERVICE_FEE_GUEST_BPS,
@@ -26,7 +27,7 @@ export async function connectDatabase(env, logger) {
           taxBps: env.TAX_BPS,
         },
       });
-      logger.warn(demoBanner());
+      logger.warn(demoBanner({ secure: true }));
     }
     return async () => {
       await mongoose.disconnect();

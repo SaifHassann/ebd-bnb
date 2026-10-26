@@ -1,12 +1,13 @@
 import { MailCheck } from 'lucide-react';
 import { PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
-import { useSearchParams, Link } from 'react-router';
+import { useSearchParams, useNavigate, Link } from 'react-router';
 import { tokenSchema } from '@ebd/shared';
 import { useAuthAction } from '../../hooks/useAuthQueries.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { safeRedirect } from '../../components/auth/Guards.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 export function VerifyEmailPage() {
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const token = params.get('token');
   const valid = tokenSchema.safeParse(token).success;
@@ -17,7 +18,16 @@ export function VerifyEmailPage() {
       const result = await verify.mutateAsync({
         token,
       });
-      acceptUser(result.user);
+      if (result.twoFactorRequired) {
+        acceptUser(null);
+        navigate('/login/2fa', {
+          state: {
+            challengeToken: result.challengeToken,
+            redirect: safeRedirect(sessionStorage.getItem('ebd-return-to')),
+          },
+          replace: true,
+        });
+      } else acceptUser(result.user);
     } catch {
       /* The mutation state renders the actionable error below. */
     }

@@ -76,14 +76,18 @@ function Sessions({ id }) {
                   <tr>
                     <th>Device</th>
                     <th>Signed in</th>
-                    <th>Last refreshed</th>
+                    <th>Last active</th>
                     <th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {result.data.map((session) => (
                     <tr key={session._id}>
-                      <td className="device-cell">{session.userAgent || 'Unknown device'}</td>
+                      <td className="device-cell">
+                        {session.browser} on {session.operatingSystem}
+                        <br />
+                        {session.device} · {session.approximateIp}
+                      </td>
                       <td>{timestamp(session.authenticatedAt)}</td>
                       <td>{timestamp(session.lastUsedAt)}</td>
                       <td>
@@ -179,6 +183,7 @@ function Notes({ id }) {
   );
 }
 export function UserPage() {
+  const [securityMessage, setSecurityMessage] = useState('');
   const { id } = useParams();
   const query = useAdminRead(`/users/${id}`);
   return (
@@ -213,6 +218,14 @@ export function UserPage() {
                   <dd>{user.emailVerifiedAt ? timestamp(user.emailVerifiedAt) : 'Unverified'}</dd>
                 </div>
                 <div>
+                  <dt>Two-factor authentication</dt>
+                  <dd>{user.security.twoFactorEnabled ? 'Enabled' : 'Disabled'}</dd>
+                </div>
+                <div>
+                  <dt>Google sign-in</dt>
+                  <dd>{user.security.googleLinked ? 'Linked' : 'Not linked'}</dd>
+                </div>
+                <div>
                   <dt>Joined</dt>
                   <dd>{timestamp(user.createdAt)}</dd>
                 </div>
@@ -225,7 +238,18 @@ export function UserPage() {
               </dl>
               {user.bio && <p>{user.bio}</p>}
               {user.suspendedReason && <p>Suspension reason: {user.suspendedReason}</p>}
+              {securityMessage && <p role="status">{securityMessage}</p>}
               <Inline className="admin-actions">
+                {user.security.twoFactorEnabled && (
+                  <AdminAction
+                    label="Reset 2FA"
+                    onCompleted={setSecurityMessage}
+                    path={`/users/${id}/2fa`}
+                    method="DELETE"
+                    variant="danger"
+                    explanation="Remove the lost authenticator and all backup codes. Every device will be signed out immediately. The user receives a security email and your reason is saved in the audit log. Confirm the account owner’s identity before proceeding."
+                  />
+                )}
                 {!user.roles.includes('admin') && user.status !== 'deleted' && (
                   <AdminAction
                     label={user.status === 'suspended' ? 'Reactivate user' : 'Suspend user'}

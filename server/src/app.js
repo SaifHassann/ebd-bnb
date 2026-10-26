@@ -1,3 +1,5 @@
+import { createSecurityRouter } from './routes/securityRoutes.js';
+import { createGoogleVerifier } from './providers/google/index.js';
 import { createHostReportingRouter } from './routes/hostReportingRoutes.js';
 import { createProfileRouter } from './routes/profileRoutes.js';
 import { createHostMessagingRouter } from './routes/hostMessagingRoutes.js';
@@ -31,10 +33,12 @@ export function createApp({
   logger,
   emailTransport,
   paymentProvider,
+  googleVerifier,
   clientDirectory = fileURLToPath(new URL('../../client/dist', import.meta.url)),
 }) {
   const app = express();
   app.locals.env = env;
+  app.locals.googleVerifier = googleVerifier ?? createGoogleVerifier(env);
   app.locals.logger = logger;
   app.locals.payments = paymentProvider ?? createPaymentProvider(env);
   app.locals.email = createEmailProvider(env, {
@@ -60,11 +64,12 @@ export function createApp({
   });
   app.use(
     helmet({
+      crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
           scriptSrc: ["'self'", 'https://js.stripe.com', 'https://accounts.google.com'],
-          styleSrc: ["'self'", "'unsafe-inline'"],
+          styleSrc: ["'self'", "'unsafe-inline'", 'https://accounts.google.com/gsi/style'],
           imgSrc: [
             "'self'",
             'data:',
@@ -103,6 +108,7 @@ export function createApp({
   });
   app.use('/api', createPlatformRouter());
   app.use('/api', createAuthRouter());
+  app.use('/api', createSecurityRouter());
   if (env.NODE_ENV !== 'production') app.use('/api', createMailRouter());
   app.use('/api', createListingRouter());
   app.use('/api', createAdminRouter());

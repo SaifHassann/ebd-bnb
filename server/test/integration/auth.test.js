@@ -344,7 +344,7 @@ it('AUTH-13 session indexes exist; every authenticated request performs one inde
   }).explain('executionStats');
   expect(JSON.stringify(plan.queryPlanner.winningPlan)).toContain('IXSCAN');
   const { vi } = await import('vitest');
-  const lookup = vi.spyOn(Session, 'findOne');
+  const lookup = vi.spyOn(Session, 'findOneAndUpdate');
   await request(app).get('/api/auth/me').set('Cookie', cookie(login)).expect(200);
   expect(lookup).toHaveBeenCalledTimes(1);
   lookup.mockRestore();

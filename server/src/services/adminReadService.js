@@ -1,3 +1,4 @@
+import { deviceDto } from '../utils/deviceDto.js';
 import mongoose from 'mongoose';
 import { User } from '../models/User.js';
 import { Listing } from '../models/Listing.js';
@@ -24,14 +25,21 @@ export async function pageOf(Model, filter, { page, limit }, projection) {
 }
 export async function findAdminUser(id, transaction = null) {
   const user = await User.findById(id)
-    .select(`${selfUserProjection} +suspendedReason`)
+    .select(`${selfUserProjection} +suspendedReason +googleId +twoFactor`)
     .session(transaction);
   if (!user) throw new AppError(404, 'USER_NOT_FOUND', 'User not found');
   return user;
 }
 export async function getAdminUser(id) {
   const user = await findAdminUser(id);
-  return { ...selfUser(user), suspendedReason: user.suspendedReason };
+  return {
+    ...selfUser(user),
+    suspendedReason: user.suspendedReason,
+    security: {
+      twoFactorEnabled: Boolean(user.twoFactor?.enabled),
+      googleLinked: Boolean(user.googleId),
+    },
+  };
 }
 export async function listAdminUsers(query) {
   const filter = {};
@@ -58,12 +66,16 @@ export async function listAdminListings(query) {
 }
 export async function listAdminSessions(id, query) {
   await findAdminUser(id);
-  return pageOf(
+  const result = await pageOf(
     Session,
     { userId: id, revokedAt: null, expiresAt: trusted({ $gt: now() }) },
     query,
-    'userAgent lastUsedAt authenticatedAt expiresAt createdAt',
+    'userAgent ip startedAt lastUsedAt authenticatedAt expiresAt createdAt',
   );
+  return {
+    ...result,
+    data: result.data.map((value) => ({ ...deviceDto(value), userAgent: value.userAgent })),
+  };
 }
 export async function listAdminNotes(id, query) {
   await findAdminUser(id);

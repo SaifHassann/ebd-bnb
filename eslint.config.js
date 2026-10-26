@@ -22,6 +22,7 @@ export default [
       'scripts/phase6-screenshots.js',
       'scripts/phase7-screenshots.js',
       'scripts/phase8-screenshots.js',
+      'scripts/phase9-screenshots.js',
       'scripts/email-previews.js',
     ],
     languageOptions: { globals: globals.browser },

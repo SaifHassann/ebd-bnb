@@ -26,6 +26,7 @@ try {
     console.warn('Dropping and reseeding the database selected by MONGODB_URI.');
     const counts = await seedDatabase({
       privacySecret: env.LOCATION_PRIVACY_SECRET,
+      secureDemoKey: env.NODE_ENV !== 'production' ? env.TWO_FACTOR_ENCRYPTION_KEY : undefined,
       currency: env.CURRENCY,
       fees: {
         guestBps: env.SERVICE_FEE_GUEST_BPS,

@@ -1,3 +1,5 @@
+import { GoogleButton } from '../../components/auth/GoogleButton.jsx';
+import { loginDestination } from '../../lib/loginDestination.js';
 import { Card } from '../../components/ui/Card.jsx';
 import { PageHeader, FormRow, PageContainer, Stack } from '../../components/layout/Layout.jsx';
 import { useState } from 'react';
@@ -56,6 +58,7 @@ function AuthForm({ pathname }) {
   const [params] = useSearchParams();
   const definition = forms[pathname];
   const mutation = useAuthAction(definition.action);
+  const google = useAuthAction('google');
   const { acceptUser } = useAuth();
   const { features } = useConfig();
   const navigate = useNavigate();
@@ -85,17 +88,18 @@ function AuthForm({ pathname }) {
   const submit = handleSubmit(async (values) => {
     try {
       const result = await mutation.mutateAsync(values);
-      if (result.user) {
+      if (result.twoFactorRequired) {
+        acceptUser(null);
+        navigate('/login/2fa', {
+          state: {
+            challengeToken: result.challengeToken,
+            redirect: params.has('redirect') ? redirect : null,
+          },
+          replace: true,
+        });
+      } else if (result.user) {
         acceptUser(result.user);
-        const landing =
-          result.user.roles.includes('admin') && !result.user.modeChosenAt
-            ? '/admin'
-            : result.user.preferredMode === 'hosting' && result.user.emailVerifiedAt
-              ? result.user.roles.includes('host')
-                ? '/hosting'
-                : '/hosting/listings'
-              : '/';
-        navigate(params.has('redirect') ? redirect : landing, {
+        navigate(params.has('redirect') ? redirect : loginDestination(result.user), {
           replace: true,
         });
       } else {
@@ -107,6 +111,28 @@ function AuthForm({ pathname }) {
       if (error.retryAfter) startCountdown(error.retryAfter);
     }
   });
+  async function googleSignIn(credential) {
+    try {
+      const result = await google.mutateAsync({ credential });
+      if (result.twoFactorRequired) {
+        acceptUser(null);
+        navigate('/login/2fa', {
+          state: {
+            challengeToken: result.challengeToken,
+            redirect: params.has('redirect') ? redirect : null,
+          },
+          replace: true,
+        });
+      } else {
+        acceptUser(result.user);
+        navigate(params.has('redirect') ? redirect : loginDestination(result.user), {
+          replace: true,
+        });
+      }
+    } catch {
+      /* Render the provider error and preserve the password form. */
+    }
+  }
   return (
     <PageContainer className="auth-layout">
       <div className="auth-intro">
@@ -122,6 +148,15 @@ function AuthForm({ pathname }) {
         </Link>
       </div>
       <Card className="form-card">
+        {(pathname === '/login' || signup) && !finished && (
+          <>
+            <GoogleButton
+              onCredential={googleSignIn}
+              disabled={google.isPending || mutation.isPending}
+            />
+            {google.error && <p role="alert">{google.error.message}</p>}
+          </>
+        )}
         {finished ? (
           <Stack role="status">
             <h2 className="heading-card">{signup ? 'Check your inbox' : 'You’re all set'}</h2>
@@ -195,7 +230,7 @@ function AuthForm({ pathname }) {
               </p>
             )}
             {seconds > 0 && <p role="status">Try again in {seconds} seconds.</p>}
-            <Button type="submit" disabled={mutation.isPending || seconds > 0}>
+            <Button type="submit" disabled={mutation.isPending || google.isPending || seconds > 0}>
               {mutation.isPending ? 'Please wait…' : definition.label}
             </Button>
             {pathname === '/login' && (

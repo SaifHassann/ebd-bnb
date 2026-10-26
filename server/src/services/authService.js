@@ -1,13 +1,13 @@
 import mongoose from 'mongoose';
+import { completeLogin } from './authChallengeService.js';
 import bcrypt from 'bcryptjs';
 import { passwordIssues } from '@ebd/shared';
 import { User } from '../models/User.js';
 import { AuthToken } from '../models/AuthToken.js';
-import { selfUser } from '../utils/userDto.js';
 import { now } from '../utils/clock.js';
 import { AppError } from '../utils/AppError.js';
 import { opaqueToken, hashToken } from '../utils/authCrypto.js';
-import { createSession, revokeUserSessions, assertActive } from './sessionService.js';
+import { revokeUserSessions, assertActive } from './sessionService.js';
 import { sendEmail } from './emailService.js';
 import { persistNotification, deliverNotification } from './notificationService.js';
 const trusted = mongoose.trusted;
@@ -94,7 +94,7 @@ export async function register(input, context) {
 export async function login(input, meta, context) {
   const outcome = await mongoose.connection.transaction(async (transaction) => {
     const user = await User.findOne({ email: input.email })
-      .select('+passwordHash +failedLogins +lockUntil')
+      .select('+passwordHash +failedLogins +lockUntil +twoFactor')
       .session(transaction);
     if (!user) {
       await bcrypt.compare(input.password, await dummyHash);
@@ -118,10 +118,7 @@ export async function login(input, meta, context) {
     user.failedLogins = 0;
     user.lockUntil = undefined;
     await user.save({ session: transaction });
-    return {
-      user: selfUser(user),
-      ...(await createSession(user._id, meta, context.env, transaction)),
-    };
+    return completeLogin(user, meta, context, transaction);
   });
   if (outcome.locked)
     throw limited(
@@ -177,14 +174,11 @@ async function consumeToken(token, type, transaction) {
 export async function verifyEmail(token, meta, context) {
   return mongoose.connection.transaction(async (transaction) => {
     const record = await consumeToken(token, 'verify_email', transaction);
-    const user = await User.findById(record.userId).session(transaction);
+    const user = await User.findById(record.userId).select('+twoFactor').session(transaction);
     assertActive(user);
     user.emailVerifiedAt = now();
     await user.save({ session: transaction });
-    return {
-      user: selfUser(user),
-      ...(await createSession(user._id, meta, context.env, transaction)),
-    };
+    return completeLogin(user, meta, context, transaction);
   });
 }
 export async function createPasswordResetToken(user, transaction) {
