@@ -1,3 +1,4 @@
+import { Card } from '../ui/Card.jsx';
 import { useState } from 'react';
 import { useHostingAction } from '../../hooks/useHosting.js';
 import { Button } from '../ui/Button.jsx';
@@ -6,7 +7,7 @@ export function CalendarExport({ id }) {
   const [feed, setFeed] = useState('');
   const token = useHostingAction('rotateCalendar');
   return (
-    <section className="form-card" id="calendar-export">
+    <Card className="form-card" id="calendar-export" as="section">
       <h2>Export availability</h2>
       <p>
         Anyone with this secret iCal link can read unavailable dates. It contains no guest identity,
@@ -17,7 +18,13 @@ export function CalendarExport({ id }) {
         disabled={token.isPending}
         onClick={async () => {
           try {
-            setFeed((await token.mutateAsync({ id })).url);
+            setFeed(
+              (
+                await token.mutateAsync({
+                  id,
+                })
+              ).url,
+            );
           } catch {
             /* Preserve the previous link and show the error. */
           }
@@ -38,6 +45,6 @@ export function CalendarExport({ id }) {
           </p>
         </>
       )}
-    </section>
+    </Card>
   );
 }

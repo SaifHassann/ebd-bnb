@@ -1,0 +1,116 @@
+import { Fragment, useState } from 'react';
+import { Link, NavLink, Outlet } from 'react-router';
+import {
+  Compass,
+  Luggage,
+  UserRound,
+  House,
+  CalendarDays,
+  Users,
+  ClipboardCheck,
+  History,
+  Settings,
+} from 'lucide-react';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { AvatarMenu } from '../auth/AvatarMenu.jsx';
+import { UnverifiedBanner } from '../auth/UnverifiedBanner.jsx';
+import { NotificationBell } from '../booking/NotificationBell.jsx';
+import { Toast } from '../ui/Toast.jsx';
+import { Wordmark } from './Wordmark.jsx';
+import { ModeSwitch } from './ModeSwitch.jsx';
+import { Announcement } from './Announcement.jsx';
+import { navConfig, navigationFor, utilitiesFor, shellPositions } from './nav-config.js';
+const icons = {
+  Compass,
+  Luggage,
+  UserRound,
+  House,
+  CalendarDays,
+  Users,
+  ClipboardCheck,
+  History,
+  Settings,
+};
+export function Shell({ mode, footer }) {
+  const { user } = useAuth();
+  const [profileOpen, setProfileOpen] = useState(false);
+  const config = navConfig[mode];
+  const items = navigationFor(mode, user);
+  const utilities = {
+    'mode-switch': <ModeSwitch mode={mode === 'traveling' ? 'hosting' : 'traveling'} />,
+    notifications: <NotificationBell />,
+    avatar: <AvatarMenu profileOpen={profileOpen} closeProfile={() => setProfileOpen(false)} />,
+  };
+  function navigation(mobile = false) {
+    return (
+      <nav
+        className={mobile ? 'shell-mobile-nav' : 'shell-primary'}
+        aria-label={mobile ? 'Mobile navigation' : config.navigationLabel}
+      >
+        {items.map((item) => {
+          const Icon = icons[item.icon];
+          const content = (
+            <>
+              {mobile && <Icon size={20} aria-hidden="true" />}
+              <span>{item.label}</span>
+            </>
+          );
+          return item.action ? (
+            <button key={item.key} onClick={() => setProfileOpen(true)}>
+              {content}
+            </button>
+          ) : (
+            <NavLink key={item.key} to={item.to} end={item.end}>
+              {content}
+            </NavLink>
+          );
+        })}
+      </nav>
+    );
+  }
+  const slots = {
+    brand: (
+      <Link
+        to={config.home}
+        className="shell-brand"
+        data-shell-slot="brand"
+        aria-label={mode === 'traveling' ? "ebd bn'b home" : `ebd bn'b ${config.label}`}
+      >
+        <Wordmark />
+        {mode !== 'traveling' && <span className="shell-mode">{config.label}</span>}
+      </Link>
+    ),
+    primary: <div data-shell-slot="primary">{navigation()}</div>,
+    utilities: (
+      <div className="shell-utilities" data-shell-slot="utilities">
+        {utilitiesFor(mode, user).map((key) => (
+          <div key={key} data-utility={key}>
+            {utilities[key]}
+          </div>
+        ))}
+      </div>
+    ),
+  };
+  return (
+    <div className={`shell ${mode}-shell`} data-shell={mode}>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <header className={`shell-header ${mode === 'traveling' ? 'site-header' : ''}`}>
+        <div className="shell-header-inner">
+          {shellPositions.map((position) => (
+            <Fragment key={position}>{slots[position]}</Fragment>
+          ))}
+        </div>
+      </header>
+      <Announcement />
+      <main id="main-content" tabIndex={-1}>
+        {mode === 'traveling' && <UnverifiedBanner />}
+        <Outlet />
+      </main>
+      {footer}
+      {navigation(true)}
+      <Toast />
+    </div>
+  );
+}

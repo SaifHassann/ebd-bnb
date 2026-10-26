@@ -1,19 +1,22 @@
+import { Card } from '../ui/Card.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ListingPhoto } from './ListingPhoto.jsx';
 import { useConfig } from '../../context/ConfigContext.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, formatCount } from '../../lib/format.js';
 import { label, tripParams } from '../../lib/search.js';
 export function ListingCard({ listing, values = {}, onHover = () => {} }) {
   const [photo, setPhoto] = useState(0);
   const { currency } = useConfig();
   return (
-    <article
+    <Card
       className="listing-card"
       onMouseEnter={() => onHover(listing._id)}
       onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(listing._id)}
       onBlur={() => onHover(null)}
+      as="article"
+      padding={false}
     >
       <div className="card-image">
         <Link aria-hidden="true" tabIndex={-1} to={`/rooms/${listing._id}?${tripParams(values)}`}>
@@ -43,35 +46,37 @@ export function ListingCard({ listing, values = {}, onHover = () => {} }) {
           </div>
         )}
       </div>
-      <Link to={`/rooms/${listing._id}?${tripParams(values)}`}>
-        <h3>{listing.title}</h3>
-      </Link>
-      <p>
-        {label(listing.propertyType)} in {listing.neighbourhood || listing.address.city}
-      </p>
-      <p className="muted">
-        {listing.address.city} ·{' '}
-        {listing.ratingSummary.count < 3
-          ? 'New'
-          : `★ ${listing.ratingSummary.avg.toFixed(2)} (${listing.ratingSummary.count})`}
-      </p>
-      <p>
-        <strong>
-          {formatMoney(
-            listing.quote
-              ? Math.round(listing.quote.discounted / listing.quote.nights)
-              : listing.pricePerNight,
-            currency,
-          )}
-        </strong>{' '}
-        / night
-      </p>
-      {listing.quote && (
+      <div className="card-content">
+        <Link to={`/rooms/${listing._id}?${tripParams(values)}`}>
+          <h3>{listing.title}</h3>
+        </Link>
         <p>
-          {formatMoney(listing.quote.total, currency)} total · {listing.quote.nights} nights,
-          including fees
+          {label(listing.propertyType)} in {listing.neighbourhood || listing.address.city}
         </p>
-      )}
-    </article>
+        <p className="muted">
+          {listing.address.city} ·{' '}
+          {listing.ratingSummary.count < 3
+            ? 'New'
+            : `★ ${listing.ratingSummary.avg.toFixed(2)} (${formatCount(listing.ratingSummary.count)})`}
+        </p>
+        <p>
+          <strong>
+            {formatMoney(
+              listing.quote
+                ? Math.round(listing.quote.discounted / listing.quote.nights)
+                : listing.pricePerNight,
+              currency,
+            )}
+          </strong>{' '}
+          / night
+        </p>
+        {listing.quote && (
+          <p>
+            {formatMoney(listing.quote.total, currency)} total ·{' '}
+            {formatCount(listing.quote.nights, 'night')}, including fees
+          </p>
+        )}
+      </div>
+    </Card>
   );
 }

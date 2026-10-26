@@ -89,7 +89,8 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       page.getByRole('navigation', { name: label, exact: true }).locator('a,button'),
     ).toHaveText(expected);
     if (['host', 'admin'].includes(identity)) {
-      await expect(page.locator('.site-header,.site-footer,.mobile-nav')).toHaveCount(0);
+      await expect(page.locator('.site-header,.site-footer')).toHaveCount(0);
+      await expect(page.locator('.shell-mobile-nav')).toHaveCount(1);
       if (identity === 'admin')
         await expect(page.getByText('Admin', { exact: true })).toBeVisible();
     }

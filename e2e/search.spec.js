@@ -23,8 +23,8 @@ test('J2 discovery: URL search, live filters, map, carousel, detail gallery and 
   const modal = page.getByRole('dialog', { name: 'Filters' });
   await modal.getByLabel('Property type', { exact: true }).selectOption('apartment');
   await modal.getByLabel('Wifi', { exact: true }).check();
-  await expect(modal.getByRole('button', { name: /Show \d+ places/ })).toBeEnabled();
-  await modal.getByRole('button', { name: /Show \d+ places/ }).click();
+  await expect(modal.getByRole('button', { name: 'Show 1 place', exact: true })).toBeEnabled();
+  await modal.getByRole('button', { name: 'Show 1 place', exact: true }).click();
   await expect(page).toHaveURL(/propertyType=apartment/);
   await expect(page).toHaveURL(/amenities=wifi/);
   await expect(page.locator('.listing-card').first()).toContainText('total');
@@ -75,6 +75,23 @@ test('mobile map toggle, empty dates and recoverable quote failure remain usable
   await expect(page.locator('.listing-card')).toHaveCount(8);
   await page.getByRole('button', { name: 'Map', exact: true }).click();
   await expect(page.locator('.results-map')).toBeVisible();
+  await expect(page.locator('.results-map .leaflet-marker-icon')).toHaveCount(8);
+  await expect
+    .poll(async () =>
+      page.locator('.results-map').evaluate((region) => {
+        const map = region.querySelector('.leaflet-container').getBoundingClientRect();
+        return [...region.querySelectorAll('.leaflet-marker-icon')].every((marker) => {
+          const rect = marker.getBoundingClientRect();
+          return (
+            rect.left >= map.left &&
+            rect.right <= map.right &&
+            rect.top >= map.top &&
+            rect.bottom <= map.bottom
+          );
+        });
+      }),
+    )
+    .toBe(true);
   await page.getByRole('button', { name: 'List', exact: true }).click();
   await page.goto('/rooms/0000000000000000000003e9');
   await expect(page.getByText('Select dates to see your total.')).toBeVisible();

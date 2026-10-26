@@ -1,3 +1,4 @@
+import { PageHeader, Toolbar, PageContainer } from '../../components/layout/Layout.jsx';
 import { Link } from 'react-router';
 import { useAdminRead } from '../../hooks/useAdmin.js';
 import {
@@ -13,11 +14,15 @@ export function AuditPage() {
   const filters = useFilters();
   const query = useAdminRead('/audit-logs', filters.query);
   return (
-    <section className="admin-page">
-      <p className="eyebrow">ACCOUNTABILITY</p>
-      <h1>Audit log</h1>
-      <p>A record of administrative changes, their reasons and their authors.</p>
-      <form className="admin-filters" onSubmit={filters.submit}>
+    <PageContainer className="admin-page">
+      <PageHeader
+        eyebrow={<>ACCOUNTABILITY</>}
+        subtitle={<>A record of administrative changes, their reasons and their authors.</>}
+      >
+        Audit log
+      </PageHeader>
+
+      <Toolbar className="admin-filters" onSubmit={filters.submit} as="form">
         <Input
           name="action"
           label="Action"
@@ -32,11 +37,17 @@ export function AuditPage() {
         />
         <Input name="targetId" label="Target ID" defaultValue={filters.query.targetId} />
         <Button type="submit">Apply filters</Button>
-      </form>
+      </Toolbar>
       <QueryView query={query} empty="No audit entries match these filters.">
         {(result) => (
           <>
-            <div className="table-scroll">
+            <p className="scroll-hint">Scroll horizontally to see all columns.</p>
+            <div
+              className="table-scroll"
+              role="region"
+              aria-label="Scrollable results table"
+              tabIndex={0}
+            >
               <table>
                 <caption>Administrative audit entries</caption>
                 <thead>
@@ -67,7 +78,14 @@ export function AuditPage() {
                         <details>
                           <summary>Before / after</summary>
                           <pre>
-                            {JSON.stringify({ before: entry.before, after: entry.after }, null, 2)}
+                            {JSON.stringify(
+                              {
+                                before: entry.before,
+                                after: entry.after,
+                              },
+                              null,
+                              2,
+                            )}
                           </pre>
                         </details>
                       </td>
@@ -80,6 +98,6 @@ export function AuditPage() {
           </>
         )}
       </QueryView>
-    </section>
+    </PageContainer>
   );
 }

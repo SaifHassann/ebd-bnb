@@ -7,6 +7,7 @@ export function Input({ id, label, error, hint, ...props }) {
     <div className="field">
       <label htmlFor={inputId}>{label}</label>
       <input
+        className="ui-control"
         id={inputId}
         aria-invalid={Boolean(error)}
         aria-describedby={error || hint ? helpId : undefined}

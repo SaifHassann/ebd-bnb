@@ -1,3 +1,5 @@
+import { MailCheck } from 'lucide-react';
+import { PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
 import { useSearchParams, Link } from 'react-router';
 import { tokenSchema } from '@ebd/shared';
 import { useAuthAction } from '../../hooks/useAuthQueries.js';
@@ -12,16 +14,20 @@ export function VerifyEmailPage() {
   const { acceptUser } = useAuth();
   const confirm = async () => {
     try {
-      const result = await verify.mutateAsync({ token });
+      const result = await verify.mutateAsync({
+        token,
+      });
       acceptUser(result.user);
     } catch {
       /* The mutation state renders the actionable error below. */
     }
   };
   return (
-    <section className="content-page narrow">
-      <p className="eyebrow">EMAIL VERIFICATION</p>
-      <h1>{verify.isSuccess ? 'You’re verified and signed in' : 'Confirm your email'}</h1>
+    <PageContainer className="content-page narrow" width="narrow">
+      <MailCheck className="state-icon" size={40} aria-hidden="true" />
+      <PageHeader eyebrow={<>EMAIL VERIFICATION</>}>
+        {verify.isSuccess ? 'You’re verified and signed in' : 'Confirm your email'}
+      </PageHeader>
       {verify.isSuccess ? (
         <>
           <p>You can now create listings and use your account.</p>
@@ -62,6 +68,6 @@ export function VerifyEmailPage() {
           )}
         </>
       )}
-    </section>
+    </PageContainer>
   );
 }

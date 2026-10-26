@@ -1,3 +1,5 @@
+import { PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
+import { Card } from '../../components/ui/Card.jsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -34,7 +36,7 @@ function GuidebookForm({ data }) {
     }
   });
   return (
-    <form className="booking-panel booking-form" onSubmit={submit}>
+    <Card className="booking-panel booking-form" onSubmit={submit} as="form">
       <h2>{data.title || 'Untitled listing'}</h2>
       <p>Your guidebook is private. Confirmed guests see the latest version on their trip page.</p>
       <Input
@@ -64,20 +66,20 @@ function GuidebookForm({ data }) {
       <Button type="submit" disabled={action.isPending}>
         {action.isPending ? 'Saving…' : 'Save guidebook'}
       </Button>
-    </form>
+    </Card>
   );
 }
 export function GuidebookPage() {
   const { id } = useParams(),
     query = useBookingRead(`/hosting/listings/${id}/guidebook`);
   return (
-    <section className="content-page narrow">
+    <PageContainer className="content-page narrow" width="narrow">
       <Link className="text-link" to="/hosting/listings">
         ← My listings
       </Link>
-      <p className="eyebrow">HELP GUESTS FEEL AT HOME</p>
-      <h1>Guest guidebook</h1>
+
+      <PageHeader eyebrow={<>HELP GUESTS FEEL AT HOME</>}>Guest guidebook</PageHeader>
       <BookingView query={query}>{(data) => <GuidebookForm key={id} data={data} />}</BookingView>
-    </section>
+    </PageContainer>
   );
 }

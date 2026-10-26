@@ -1,3 +1,5 @@
+import { formatCount } from '../../lib/format.js';
+import { FormRow } from '../layout/Layout.jsx';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useDestinations } from '../../hooks/useListings.js';
@@ -7,7 +9,7 @@ import { Button } from '../ui/Button.jsx';
 import { Dialog } from '../ui/Dialog.jsx';
 export function GuestFields({ values, onChange }) {
   return (
-    <div className="guest-fields">
+    <FormRow className="guest-fields">
       {[
         ['adults', 'Adults', 1, 16],
         ['children', 'Children', 0, 15],
@@ -22,10 +24,14 @@ export function GuestFields({ values, onChange }) {
           min={min}
           max={max}
           value={values[key] ?? min}
-          onChange={(e) => onChange({ ...values, [key]: e.target.value })}
+          onChange={(e) =>
+            onChange({
+              [key]: e.target.value,
+            })
+          }
         />
       ))}
-    </div>
+    </FormRow>
   );
 }
 export function SearchPill() {
@@ -39,7 +45,13 @@ function SearchForm({ initial }) {
   const destinations = useDestinations(values.q ?? '');
   function submit(event) {
     event.preventDefault();
-    navigate(`/s?${searchParams({ ...values, page: undefined, limit: undefined })}`);
+    navigate(
+      `/s?${searchParams({
+        ...values,
+        page: undefined,
+        limit: undefined,
+      })}`,
+    );
   }
   return (
     <form className="search-pill" role="search" aria-label="Find stays" onSubmit={submit}>
@@ -51,7 +63,12 @@ function SearchForm({ initial }) {
           maxLength={100}
           list="destinations"
           value={values.q ?? ''}
-          onChange={(e) => setValues({ ...values, q: e.target.value })}
+          onChange={(e) =>
+            setValues({
+              ...values,
+              q: e.target.value,
+            })
+          }
         />
         <datalist id="destinations">
           {destinations.data?.data.map((v) => (
@@ -67,22 +84,40 @@ function SearchForm({ initial }) {
         name="checkIn"
         type="date"
         value={values.checkIn ?? ''}
-        onChange={(e) => setValues({ ...values, checkIn: e.target.value })}
+        onChange={(e) =>
+          setValues({
+            ...values,
+            checkIn: e.target.value,
+          })
+        }
       />
       <Input
         label="Checkout"
         name="checkOut"
         type="date"
         value={values.checkOut ?? ''}
-        onChange={(e) => setValues({ ...values, checkOut: e.target.value })}
+        onChange={(e) =>
+          setValues({
+            ...values,
+            checkOut: e.target.value,
+          })
+        }
       />
       <Button variant="secondary" onClick={() => setOpen(true)}>
-        Who · {Number(values.adults ?? 1) + Number(values.children ?? 0)} guests
+        Who · {formatCount(Number(values.adults ?? 1) + Number(values.children ?? 0), 'guest')}
       </Button>
       <Button type="submit">Find stays</Button>
       <Dialog title="Who is coming?" open={open} onClose={() => setOpen(false)}>
         <p>Adults and children count toward capacity. Infants and pets are counted separately.</p>
-        <GuestFields values={values} onChange={setValues} />
+        <GuestFields
+          values={values}
+          onChange={(patch) =>
+            setValues((current) => ({
+              ...current,
+              ...patch,
+            }))
+          }
+        />
         <Button onClick={() => setOpen(false)}>Done</Button>
       </Dialog>
     </form>

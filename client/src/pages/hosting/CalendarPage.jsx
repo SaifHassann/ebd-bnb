@@ -1,10 +1,13 @@
+import { Card } from '../../components/ui/Card.jsx';
+import { Select } from '../../components/ui/Select.jsx';
+import { PageHeader, FormRow, Inline, PageContainer } from '../../components/layout/Layout.jsx';
 import { CalendarExport } from '../../components/hosting/CalendarExport.jsx';
 import { useState } from 'react';
 import { useParams, Link, Navigate, useNavigate } from 'react-router';
 import { addDays, parseDateOnly } from '@ebd/shared';
 import { useHostCalendar, useHostingAction } from '../../hooks/useHosting.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, formatDate } from '../../lib/format.js';
 import { Button } from '../../components/ui/Button.jsx';
 import { Input } from '../../components/ui/Input.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
@@ -30,7 +33,12 @@ export function CalendarPage() {
     [action, setAction] = useState('block'),
     [price, setPrice] = useState(''),
     [message, setMessage] = useState('');
-  const query = useHostCalendar({ id, start: month, end: shiftMonth(month, 1), page });
+  const query = useHostCalendar({
+    id,
+    start: month,
+    end: shiftMonth(month, 1),
+    page,
+  });
   const edit = useHostingAction('editCalendar');
   const rows = query.data ? (id ? [query.data] : query.data.data) : [];
   function select(date) {
@@ -41,17 +49,24 @@ export function CalendarPage() {
   }
   if (query.error?.status === 403) return <Navigate to="/access-denied" replace />;
   return (
-    <section className="content-page host-calendar">
+    <PageContainer className="content-page host-calendar">
       <Link className="text-link" to="/hosting/listings">
         ← My listings
       </Link>
-      <p className="eyebrow">MAKE ROOM FOR YOUR NEXT GUEST</p>
-      <h1>{id ? 'Listing calendar' : 'Host calendar'}</h1>
-      <p>
-        Booked nights show the guest’s first name. Past, booked and held nights are read-only. A
-        range ends on checkout day.
-      </p>
-      <div className="calendar-toolbar">
+
+      <PageHeader
+        eyebrow={<>MAKE ROOM FOR YOUR NEXT GUEST</>}
+        subtitle={
+          <>
+            Booked nights show the guest’s first name. Past, booked and held nights are read-only. A
+            range ends on checkout day.
+          </>
+        }
+      >
+        {id ? 'Listing calendar' : 'Host calendar'}
+      </PageHeader>
+
+      <Inline className="calendar-toolbar">
         <Button
           variant="secondary"
           aria-label="Previous month"
@@ -59,13 +74,7 @@ export function CalendarPage() {
         >
           ←
         </Button>
-        <h2>
-          {parseDateOnly(month).toLocaleDateString('en', {
-            month: 'long',
-            year: 'numeric',
-            timeZone: 'UTC',
-          })}
-        </h2>
+        <h2>{formatDate(month, 'month')}</h2>
         <Button
           variant="secondary"
           aria-label="Next month"
@@ -73,7 +82,7 @@ export function CalendarPage() {
         >
           →
         </Button>
-      </div>
+      </Inline>
       <p className="calendar-legend">
         <span>○ Available</span>
         <span>▧ Blocked</span>
@@ -91,35 +100,50 @@ export function CalendarPage() {
       ) : id ? (
         <>
           <h2>{rows[0].title}</h2>
-          <div className="host-month-grid">
-            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
-              <strong key={day}>{day}</strong>
-            ))}
-            {Array.from({ length: parseDateOnly(month).getUTCDay() }, (_, i) => (
-              <span key={`blank-${i}`} />
-            ))}
-            {rows[0].nights.map((night) => (
-              <button
-                key={night.date}
-                className={`host-night ${night.kind} ${night.date >= start && night.date < (end || addDays(start || night.date, 1)) ? 'selected' : ''}`}
-                disabled={night.readOnly && !night.bookingId}
-                aria-label={`${night.date} ${night.kind}${night.guestName ? ` ${night.guestName}` : ''}`}
-                onClick={() =>
-                  night.bookingId
-                    ? navigate(reservationPath(rows[0], night.bookingId))
-                    : select(night.date)
-                }
-              >
-                <strong>{Number(night.date.slice(-2))}</strong>
-                <span>{night.guestName || night.kind}</span>
-                <small>
-                  {night.price === null ? 'No price' : formatMoney(night.price, currency)}
-                  {night.customPrice ? ' *' : ''}
-                </small>
-              </button>
-            ))}
+          <p className="scroll-hint">
+            Scroll the calendar horizontally to see every day and price.
+          </p>
+          <div
+            className="host-month-scroll"
+            role="region"
+            aria-label="Listing month calendar"
+            tabIndex={0}
+          >
+            <div className="host-month-grid">
+              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+                <strong key={day}>{day}</strong>
+              ))}
+              {Array.from(
+                {
+                  length: parseDateOnly(month).getUTCDay(),
+                },
+                (_, i) => (
+                  <span key={`blank-${i}`} />
+                ),
+              )}
+              {rows[0].nights.map((night) => (
+                <button
+                  key={night.date}
+                  className={`host-night ${night.kind} ${night.date >= start && night.date < (end || addDays(start || night.date, 1)) ? 'selected' : ''}`}
+                  disabled={night.readOnly && !night.bookingId}
+                  aria-label={`${night.date} ${night.kind}${night.guestName ? ` ${night.guestName}` : ''}`}
+                  onClick={() =>
+                    night.bookingId
+                      ? navigate(reservationPath(rows[0], night.bookingId))
+                      : select(night.date)
+                  }
+                >
+                  <strong>{Number(night.date.slice(-2))}</strong>
+                  <span>{night.guestName || night.kind}</span>
+                  <small>
+                    {night.price === null ? 'No price' : formatMoney(night.price, currency)}
+                    {night.customPrice ? ' *' : ''}
+                  </small>
+                </button>
+              ))}
+            </div>
           </div>
-          <form
+          <Card
             className="calendar-editor form-card"
             onSubmit={async (event) => {
               event.preventDefault();
@@ -131,7 +155,11 @@ export function CalendarPage() {
                     start,
                     end,
                     action,
-                    ...(action === 'price' ? { price: Math.round(Number(price) * 100) } : {}),
+                    ...(action === 'price'
+                      ? {
+                          price: Math.round(Number(price) * 100),
+                        }
+                      : {}),
                   },
                 });
                 setMessage('Calendar updated');
@@ -139,9 +167,10 @@ export function CalendarPage() {
                 /* Error stays beside the range controls. */
               }
             }}
+            as="form"
           >
             <h2>Edit nights</h2>
-            <div className="form-row">
+            <FormRow className="form-row">
               <Input
                 label="First night"
                 type="date"
@@ -158,10 +187,10 @@ export function CalendarPage() {
                 value={end}
                 onChange={(e) => setEnd(e.target.value)}
               />
-            </div>
+            </FormRow>
             <div className="field">
               <label htmlFor="calendar-action">Action</label>
-              <select
+              <Select
                 id="calendar-action"
                 value={action}
                 onChange={(e) => setAction(e.target.value)}
@@ -170,7 +199,7 @@ export function CalendarPage() {
                 <option value="unblock">Unblock nights</option>
                 <option value="price">Set nightly price</option>
                 <option value="reset_price">Reset nightly price</option>
-              </select>
+              </Select>
             </div>
             {action === 'price' && (
               <Input
@@ -188,11 +217,12 @@ export function CalendarPage() {
             <Button type="submit" disabled={edit.isPending}>
               {edit.isPending ? 'Saving…' : 'Apply to range'}
             </Button>
-          </form>
+          </Card>
           <CalendarExport id={id} />
         </>
       ) : (
         <>
+          <p className="scroll-hint">Scroll horizontally to see every night and price.</p>
           <div
             className="multi-calendar-scroll"
             tabIndex={0}
@@ -205,7 +235,7 @@ export function CalendarPage() {
                   <th>Listing</th>
                   {rows[0].nights.map((n) => (
                     <th key={n.date} scope="col">
-                      {n.date.slice(5)}
+                      {formatDate(n.date, 'short')}
                     </th>
                   ))}
                 </tr>
@@ -233,7 +263,7 @@ export function CalendarPage() {
               </tbody>
             </table>
           </div>
-          <div className="form-actions">
+          <Inline className="form-actions">
             <Button variant="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>
               Previous listings
             </Button>
@@ -247,9 +277,9 @@ export function CalendarPage() {
             >
               Next listings
             </Button>
-          </div>
+          </Inline>
         </>
       )}
-    </section>
+    </PageContainer>
   );
 }

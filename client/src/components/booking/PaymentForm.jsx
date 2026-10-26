@@ -1,3 +1,4 @@
+import { Badge } from '../ui/Badge.jsx';
 import { useMemo, useState } from 'react';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
@@ -14,7 +15,9 @@ function SimulatedPayment({ payment, onPaid }) {
   const action = useBookingAction();
   const submit = async (event) => {
     event.preventDefault();
-    const parsed = testCardSchema.safeParse({ cardNumber });
+    const parsed = testCardSchema.safeParse({
+      cardNumber,
+    });
     if (!parsed.success) {
       setValidation('Use a documented test card below.');
       return;
@@ -34,7 +37,7 @@ function SimulatedPayment({ payment, onPaid }) {
   };
   return (
     <form className="booking-form test-payment" onSubmit={submit}>
-      <span className="test-badge">TEST MODE</span>
+      <Badge className="test-badge">TEST MODE</Badge>
       <h2>Simulated payment</h2>
       <p>No real money moves. Use only these test cards.</p>
       <ul className="test-cards">
@@ -82,7 +85,9 @@ function StripeFields({ booking, onPaid }) {
     try {
       const result = await stripe.confirmPayment({
         elements,
-        confirmParams: { return_url: `${window.location.origin}/trips/${booking._id}` },
+        confirmParams: {
+          return_url: `${window.location.origin}/trips/${booking._id}`,
+        },
         redirect: 'if_required',
       });
       if (result.error) setError(result.error.message);
@@ -98,7 +103,7 @@ function StripeFields({ booking, onPaid }) {
   };
   return (
     <form className="booking-form" onSubmit={submit}>
-      <span className="test-badge">TEST MODE · STRIPE</span>
+      <Badge className="test-badge">TEST MODE · STRIPE</Badge>
       <h2>Secure test payment</h2>
       <PaymentElement />
       {error && <p role="alert">{error}</p>}
@@ -124,7 +129,12 @@ export function PaymentForm({ booking, onPaid }) {
         payment.provider === 'simulated' ? (
           <SimulatedPayment payment={payment} onPaid={onPaid} />
         ) : (
-          <Elements stripe={stripe} options={{ clientSecret: payment.clientSecret }}>
+          <Elements
+            stripe={stripe}
+            options={{
+              clientSecret: payment.clientSecret,
+            }}
+          >
             <StripeFields booking={booking} onPaid={onPaid} />
           </Elements>
         )

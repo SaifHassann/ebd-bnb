@@ -1,3 +1,5 @@
+import { formatDate } from '../../lib/format.js';
+import { PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useMail } from '../../hooks/useAuthQueries.js';
@@ -11,9 +13,8 @@ export function MailPage() {
   const query = useMail(page);
   const email = query.data?.data.find((mail) => mail._id === selected);
   return (
-    <section className="content-page">
-      <p className="eyebrow">DEVELOPMENT ONLY</p>
-      <h1>Development mailbox</h1>
+    <PageContainer className="content-page">
+      <PageHeader eyebrow={<>DEVELOPMENT ONLY</>}>Development mailbox</PageHeader>
       <p className="mail-warning">
         Local test emails for every account are visible here. This mailbox is unavailable in
         production.
@@ -46,7 +47,7 @@ export function MailPage() {
                   >
                     <strong>{mail.subject}</strong>
                     <span>{mail.to}</span>
-                    <time>{new Date(mail.createdAt).toLocaleString()}</time>
+                    <time>{formatDate(mail.createdAt, 'datetime')}</time>
                   </button>
                 </li>
               ))}
@@ -100,6 +101,6 @@ export function MailPage() {
           )}
         </div>
       )}
-    </section>
+    </PageContainer>
   );
 }

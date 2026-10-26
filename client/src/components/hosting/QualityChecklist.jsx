@@ -1,9 +1,10 @@
+import { Section } from '../layout/Layout.jsx';
 import { Link } from 'react-router';
 import { listingQuality } from '@ebd/shared';
 export function QualityChecklist({ listing, onNavigate }) {
   const quality = listingQuality(listing);
   return (
-    <section className="quality-panel" aria-label="Listing quality">
+    <Section className="quality-panel" aria-label="Listing quality" as="section">
       <h2>
         Quality score <strong>{quality.score}/100</strong>
       </h2>
@@ -33,6 +34,6 @@ export function QualityChecklist({ listing, onNavigate }) {
         A guide to a stronger listing. You need 5 photos to publish; 8 earns the photo
         recommendation.
       </p>
-    </section>
+    </Section>
   );
 }

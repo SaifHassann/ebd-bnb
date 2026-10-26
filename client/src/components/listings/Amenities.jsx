@@ -13,7 +13,6 @@ import {
   FireExtinguisher,
   Cross,
 } from 'lucide-react';
-
 const amenities = {
   wifi: ['Wi-Fi', Wifi],
   kitchen: ['Kitchen', CookingPot],
@@ -29,7 +28,6 @@ const amenities = {
   fire_extinguisher: ['Fire extinguisher', FireExtinguisher],
   first_aid_kit: ['First aid kit', Cross],
 };
-
 export function Amenities({ items }) {
   return (
     <ul className="amenity-list">

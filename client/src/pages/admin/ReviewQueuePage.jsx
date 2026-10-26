@@ -1,3 +1,7 @@
+import { formatCount } from '../../lib/format.js';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { PageHeader, Inline, PageContainer } from '../../components/layout/Layout.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useAdminRead, useAdminWrite } from '../../hooks/useAdmin.js';
@@ -11,7 +15,9 @@ export function ReviewQueuePage() {
     [selected, setSelected] = useState(null),
     [reason, setReason] = useState(''),
     [message, setMessage] = useState('');
-  const query = useAdminRead('/listing-reviews', { page }),
+  const query = useAdminRead('/listing-reviews', {
+      page,
+    }),
     mutation = useAdminWrite();
   const decide = async (event) => {
     event.preventDefault();
@@ -19,7 +25,10 @@ export function ReviewQueuePage() {
       await mutation.mutateAsync({
         path: `/listing-reviews/${selected.listing._id}/decision`,
         method: 'POST',
-        body: { decision: selected.decision, reason },
+        body: {
+          decision: selected.decision,
+          reason,
+        },
       });
       setMessage(
         selected.decision === 'approve'
@@ -33,40 +42,46 @@ export function ReviewQueuePage() {
     }
   };
   return (
-    <section className="admin-page">
-      <p className="eyebrow">LISTING STANDARDS</p>
-      <h1>Review queue</h1>
-      <p>
-        Review submitted spaces, then approve publication or return a draft with actionable
-        feedback.
-      </p>
+    <PageContainer className="admin-page">
+      <PageHeader
+        eyebrow={<>LISTING STANDARDS</>}
+        subtitle={
+          <>
+            Review submitted spaces, then approve publication or return a draft with actionable
+            feedback.
+          </>
+        }
+      >
+        Review queue
+      </PageHeader>
+
       {message && <p role="status">{message}</p>}
       <QueryView query={query} empty="All caught up — no listings are awaiting review.">
         {({ data, total }) => (
           <>
             {!data.length ? (
-              <div className="admin-panel">
+              <Card className="admin-panel">
                 <h2>All caught up</h2>
                 <p>No listings are awaiting review.</p>
-              </div>
+              </Card>
             ) : (
               <div className="review-queue">
                 {data.map((listing) => (
-                  <article key={listing._id} className="admin-panel">
+                  <Card key={listing._id} className="admin-panel" as="article">
                     <ListingPhoto
                       src={listing.photos[0]?.url}
                       widths={listing.photos[0]?.widths}
                       alt={listing.photos[0]?.caption || listing.title}
                     />
-                    <span className="status-badge">pending_review</span>
+                    <Badge className="status-badge">pending_review</Badge>
                     <h2>{listing.title}</h2>
                     <p>
-                      {listing.address?.city}, {listing.address?.country} · {listing.photos.length}{' '}
-                      photos
+                      {listing.address?.city}, {listing.address?.country} ·{' '}
+                      {formatCount(listing.photos.length, 'photo')}
                     </p>
                     <p>Quality score: {listing.quality.score}/100</p>
                     <p>{listing.description}</p>
-                    <div className="form-actions">
+                    <Inline className="form-actions">
                       <Link
                         className="text-link"
                         to={`/hosting/listings/${listing._id}/edit/review`}
@@ -80,18 +95,21 @@ export function ReviewQueuePage() {
                           onClick={() => {
                             mutation.reset();
                             setReason('');
-                            setSelected({ listing, decision });
+                            setSelected({
+                              listing,
+                              decision,
+                            });
                           }}
                         >
                           {decision === 'approve' ? 'Approve' : 'Reject'}
                         </Button>
                       ))}
-                    </div>
-                  </article>
+                    </Inline>
+                  </Card>
                 ))}
               </div>
             )}
-            <div className="form-actions">
+            <Inline className="form-actions">
               <Button variant="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>
                 Previous
               </Button>
@@ -105,7 +123,7 @@ export function ReviewQueuePage() {
               >
                 Next
               </Button>
-            </div>
+            </Inline>
           </>
         )}
       </QueryView>
@@ -132,6 +150,6 @@ export function ReviewQueuePage() {
           </Button>
         </form>
       </Dialog>
-    </section>
+    </PageContainer>
   );
 }

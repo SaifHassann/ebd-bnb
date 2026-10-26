@@ -1,0 +1,9 @@
+# UI audit evidence
+
+The route matrix is `e2e/ui-routes.js`: 45 views × five identities × three widths (375, 768, 1280 px), at 900 px viewport height. Each of `before/` and `after/` contains 675 named JPEGs and a manifest of requested/resolved routes, browser title, headings, page-container count, document width and measured interactive targets. Denied routes show the actual sign-in/verification/access response. Images use disposable seeded accounts and data.
+
+`states/` supplements the route captures with loading, empty, retryable error, account error, confirmation, modal, map, calendar, quote and footer views. `comparisons/` pairs the three shells at mobile and desktop widths (before left, after right). The full issue log, fixes and verification results are in `PLANS.md` → UI audit; the shared contract is `docs/UI_GUIDELINES.md`.
+
+Reproduce with `node scripts/ui-audit.js before|after`. The runner resumes records already present in the chosen manifest. Remove only that manifest to request a full recapture; preserve the original before images when reviewing later work. `node scripts/ui-audit-sheets.js before|after` creates 45 contact sheets under ignored `.cache/ui-audit-review/` for visual review. `node scripts/ui-audit-compare.js` validates the final manifest and generates the six shell comparisons. `npm run test:e2e -- e2e/ui-states.spec.js` reproduces supplemental state captures.
+
+The before set follows the baseline booking timing repairs and precedes all visual changes. Three extra before session-error images preserve the guard failure state encountered during the initial audit. Anonymous route captures were retaken with one navigation per route to respect the unchanged refresh limiter. Seeds use clock-relative dates; timestamps, transient deadlines and generated draft IDs can differ between runs. The final after set waits for redirect/query rendering, fonts and photos before capture.

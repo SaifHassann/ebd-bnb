@@ -1,3 +1,7 @@
+import { formatDate } from '../../lib/format.js';
+import { Card } from '../../components/ui/Card.jsx';
+import { PageHeader, Inline, Stack, PageContainer } from '../../components/layout/Layout.jsx';
+import { Badge } from '../../components/ui/Badge.jsx';
 import { lazy, Suspense, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -15,7 +19,9 @@ import { ReportButton } from '../../components/booking/ReportDialog.jsx';
 import { PriceBreakdown } from '../../components/listings/QuoteWidget.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 const TripMap = lazy(() =>
-  import('../../components/booking/TripMap.jsx').then((m) => ({ default: m.TripMap })),
+  import('../../components/booking/TripMap.jsx').then((m) => ({
+    default: m.TripMap,
+  })),
 );
 export function TripContent({ booking, refetch }) {
   const { user } = useAuth(),
@@ -28,22 +34,27 @@ export function TripContent({ booking, refetch }) {
     <>
       <div className="trip-hero">
         <div>
-          <span className={`status-badge status-${booking.status}`}>
+          <Badge className={`status-badge status-${booking.status}`}>
             {statusLabel(booking.status)}
-          </span>
-          <h1>{booking.bookedTerms.title}</h1>
-          <p>
-            {booking.bookedTerms.address.city}, {booking.bookedTerms.address.country} ·{' '}
-            {booking.code}
-          </p>
+          </Badge>
+          <PageHeader
+            subtitle={
+              <>
+                {booking.bookedTerms.address.city}, {booking.bookedTerms.address.country} ·{' '}
+                {booking.code}
+              </>
+            }
+          >
+            {booking.bookedTerms.title}
+          </PageHeader>
         </div>
         {booking.bookedTerms.photos[0] && (
           <img src={booking.bookedTerms.photos[0]} alt={booking.bookedTerms.title} />
         )}
       </div>
       <div className="checkout-grid">
-        <div className="booking-stack">
-          <section className="booking-panel">
+        <Stack className="booking-stack">
+          <Card className="booking-panel" as="section">
             <h2>Your stay</h2>
             <BookingFacts booking={booking} />
             {['requested', 'pending_payment'].includes(booking.status) && (
@@ -66,7 +77,11 @@ export function TripContent({ booking, refetch }) {
               <Button
                 variant="secondary"
                 disabled={action.isPending}
-                onClick={() => action.mutate({ path: `/bookings/${booking._id}/withdrawal` })}
+                onClick={() =>
+                  action.mutate({
+                    path: `/bookings/${booking._id}/withdrawal`,
+                  })
+                }
               >
                 Withdraw request
               </Button>
@@ -78,9 +93,9 @@ export function TripContent({ booking, refetch }) {
               </p>
             )}
             {action.error && <p role="alert">{action.error.message}</p>}
-          </section>
+          </Card>
           {booking.guidebook && (
-            <section className="booking-panel guidebook">
+            <Card className="booking-panel guidebook" as="section">
               <p className="eyebrow">READY FOR YOUR ARRIVAL</p>
               <h2>Check-in & guidebook</h2>
               <p>
@@ -118,9 +133,9 @@ export function TripContent({ booking, refetch }) {
                 {booking.guidebook.recommendations ||
                   'Ask your host for their favourite local spots.'}
               </p>
-            </section>
+            </Card>
           )}
-          <section className="booking-panel">
+          <Card className="booking-panel" as="section">
             <h2>Your host</h2>
             <p>
               <strong>
@@ -129,7 +144,7 @@ export function TripContent({ booking, refetch }) {
               · {booking.host?.emailVerifiedAt ? 'Email verified' : 'Email not verified'}
             </p>
             {booking.host?.bio && <p>{booking.host.bio}</p>}
-            <div className="form-actions">
+            <Inline className="form-actions">
               {booking.conversationId && [booking.guestId, booking.hostId].includes(user._id) && (
                 <Button variant="secondary" onClick={() => setMessage(true)}>
                   Message host
@@ -143,23 +158,23 @@ export function TripContent({ booking, refetch }) {
                   title="Report host"
                 />
               )}
-            </div>
-          </section>
-          <section className="booking-panel">
+            </Inline>
+          </Card>
+          <Card className="booking-panel" as="section">
             <h2>Reservation timeline</h2>
             <ol className="booking-timeline">
               {booking.statusHistory.map((h, index) => (
                 <li key={index}>
                   <strong>{statusLabel(h.status)}</strong>
-                  <time dateTime={h.at}>{new Date(h.at).toLocaleString()}</time>
+                  <time dateTime={h.at}>{formatDate(h.at, 'datetime')}</time>
                   {h.reason && <p>{h.reason.replaceAll('_', ' ')}</p>}
                 </li>
               ))}
             </ol>
-          </section>
-        </div>
-        <aside className="booking-stack">
-          <section className="booking-panel">
+          </Card>
+        </Stack>
+        <Stack className="booking-stack" as="aside">
+          <Card className="booking-panel" as="section">
             <h2>Price details</h2>
             <PriceBreakdown quote={booking.priceSnapshot} />
             {booking.payment?.paidAt && (
@@ -167,28 +182,30 @@ export function TripContent({ booking, refetch }) {
                 View receipt →
               </Link>
             )}
-          </section>
-          <section className="booking-panel">
+          </Card>
+          <Card className="booking-panel" as="section">
             <h2>Changes & support</h2>
             <PolicySummary policy={booking.policySnapshot} />
-            {booking.canCancel && isGuest && (
-              <Button variant="secondary" onClick={() => setCancel(true)}>
-                Cancel reservation
-              </Button>
-            )}
-            {booking.contactSupport && isGuest && (
-              <p>Check-in has started. Contact support for help with this reservation.</p>
-            )}
-            {isParticipant && (
-              <ReportButton
-                targetType="listing"
-                targetId={booking.listingId}
-                bookingId={booking._id}
-              />
-            )}
+            <Inline className="form-actions">
+              {booking.canCancel && isGuest && (
+                <Button variant="secondary" onClick={() => setCancel(true)}>
+                  Cancel reservation
+                </Button>
+              )}
+              {booking.contactSupport && isGuest && (
+                <p>Check-in has started. Contact support for help with this reservation.</p>
+              )}
+              {isParticipant && (
+                <ReportButton
+                  targetType="listing"
+                  targetId={booking.listingId}
+                  bookingId={booking._id}
+                />
+              )}
+            </Inline>
             {booking.cancellation && <p>Cancelled: {booking.cancellation.reason}</p>}
-          </section>
-        </aside>
+          </Card>
+        </Stack>
       </div>
       {cancel && (
         <CancellationDialog booking={booking} onClose={() => setCancel(false)} onDone={refetch} />
@@ -208,13 +225,14 @@ export function TripPage() {
       },
     );
   return (
-    <section className="content-page booking-page">
+    <PageContainer className="content-page booking-page">
       <Link className="text-link" to="/trips">
         ← Your trips
       </Link>
+      {!query.data && <PageHeader title="Trip details" />}
       <BookingView query={query}>
         {(booking) => <TripContent booking={booking} refetch={query.refetch} />}
       </BookingView>
-    </section>
+    </PageContainer>
   );
 }

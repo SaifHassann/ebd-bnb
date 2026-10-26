@@ -5,8 +5,8 @@ import 'leaflet/dist/leaflet.css';
 const icon = L.divIcon({
   className: 'host-pin',
   html: '<span aria-hidden="true">●</span>',
-  iconSize: [32, 32],
-  iconAnchor: [16, 16],
+  iconSize: [44, 44],
+  iconAnchor: [22, 22],
 });
 function Pin({ position, onChange }) {
   const map = useMap();
@@ -23,7 +23,9 @@ function Pin({ position, onChange }) {
       position={position}
       draggable
       icon={icon}
-      eventHandlers={{ dragend: (event) => onChange(event.target.getLatLng()) }}
+      eventHandlers={{
+        dragend: (event) => onChange(event.target.getLatLng()),
+      }}
     />
   );
 }
@@ -44,7 +46,9 @@ export function LocationPin({ latitude, longitude, onChange }) {
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            eventHandlers={{ tileerror: () => setFailed(true) }}
+            eventHandlers={{
+              tileerror: () => setFailed(true),
+            }}
           />
           <Pin position={position} onChange={onChange} />
         </MapContainer>

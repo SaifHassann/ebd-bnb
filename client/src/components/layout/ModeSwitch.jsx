@@ -1,3 +1,4 @@
+import { ArrowLeftRight } from 'lucide-react';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -15,8 +16,13 @@ export function ModeSwitch({ mode }) {
   if (!user?.emailVerifiedAt && mode === 'hosting') return null;
   return (
     <div className="mode-switch">
-      <button disabled={mutation.isPending} onClick={() => mutation.mutate(mode)}>
-        {mutation.isPending ? 'Switching…' : `Switch to ${mode}`}
+      <button
+        aria-label={mutation.isPending ? 'Switching…' : `Switch to ${mode}`}
+        disabled={mutation.isPending}
+        onClick={() => mutation.mutate(mode)}
+      >
+        <ArrowLeftRight size={20} aria-hidden="true" />
+        <span>{mutation.isPending ? 'Switching…' : `Switch to ${mode}`}</span>
       </button>
       {mutation.error && <p role="alert">{mutation.error.message}</p>}
     </div>

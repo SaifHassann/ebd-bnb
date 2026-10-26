@@ -1,3 +1,6 @@
+import { formatDate } from '../../lib/format.js';
+import { PageHeader, Inline, PageContainer } from '../../components/layout/Layout.jsx';
+import { Card } from '../../components/ui/Card.jsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { noteSchema } from '@ebd/shared';
@@ -8,9 +11,12 @@ import { Button } from '../../components/ui/Button.jsx';
 import { statusLabel } from '../../components/booking/BookingUi.jsx';
 function UserBookings({ id, role }) {
   const [page, setPage] = useState(1),
-    query = useAdminRead(`/users/${id}/bookings`, { role, page });
+    query = useAdminRead(`/users/${id}/bookings`, {
+      role,
+      page,
+    });
   return (
-    <section className="admin-panel">
+    <Card className="admin-panel" as="section">
       <h2>Bookings as {role}</h2>
       <QueryView query={query} empty={`No bookings as ${role}.`}>
         {(result) => (
@@ -22,7 +28,7 @@ function UserBookings({ id, role }) {
                     {b.code} · {b.bookedTerms.title}
                   </Link>
                   <p>
-                    {b.checkIn} → {b.checkOut} · {statusLabel(b.status)}
+                    {formatDate(b.checkIn)} → {formatDate(b.checkOut)} · {statusLabel(b.status)}
                   </p>
                 </li>
               ))}
@@ -31,14 +37,16 @@ function UserBookings({ id, role }) {
           </>
         )}
       </QueryView>
-    </section>
+    </Card>
   );
 }
 function Sessions({ id }) {
   const [page, setPage] = useState(1);
-  const query = useAdminRead(`/users/${id}/sessions`, { page });
+  const query = useAdminRead(`/users/${id}/sessions`, {
+    page,
+  });
   return (
-    <section className="admin-panel">
+    <Card className="admin-panel" as="section">
       <h2>Active sessions</h2>
       <QueryView query={query} empty="No active sessions.">
         {(result) => (
@@ -49,7 +57,13 @@ function Sessions({ id }) {
               method="DELETE"
               explanation="All devices will need to log in again immediately."
             />
-            <div className="table-scroll">
+            <p className="scroll-hint">Scroll horizontally to see all columns.</p>
+            <div
+              className="table-scroll"
+              role="region"
+              aria-label="Scrollable results table"
+              tabIndex={0}
+            >
               <table>
                 <caption>Signed-in devices</caption>
                 <thead>
@@ -83,7 +97,7 @@ function Sessions({ id }) {
           </>
         )}
       </QueryView>
-    </section>
+    </Card>
   );
 }
 function Notes({ id }) {
@@ -91,19 +105,27 @@ function Notes({ id }) {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
-  const query = useAdminRead(`/users/${id}/notes`, { page });
+  const query = useAdminRead(`/users/${id}/notes`, {
+    page,
+  });
   const mutation = useAdminWrite();
   const submit = async (event) => {
     event.preventDefault();
     setSaved(false);
-    const parsed = noteSchema.safeParse({ text });
+    const parsed = noteSchema.safeParse({
+      text,
+    });
     if (!parsed.success) {
       setError(parsed.error.issues[0].message);
       return;
     }
     setError('');
     try {
-      await mutation.mutateAsync({ path: `/users/${id}/notes`, method: 'POST', body: parsed.data });
+      await mutation.mutateAsync({
+        path: `/users/${id}/notes`,
+        method: 'POST',
+        body: parsed.data,
+      });
       setText('');
       setSaved(true);
     } catch {
@@ -111,7 +133,7 @@ function Notes({ id }) {
     }
   };
   return (
-    <section className="admin-panel">
+    <Card className="admin-panel" as="section">
       <h2>Internal notes</h2>
       <p>Visible only to administrators. Keep notes factual and relevant.</p>
       <form onSubmit={submit} className="admin-note-form">
@@ -147,25 +169,25 @@ function Notes({ id }) {
           </>
         )}
       </QueryView>
-    </section>
+    </Card>
   );
 }
 export function UserPage() {
   const { id } = useParams();
   const query = useAdminRead(`/users/${id}`);
   return (
-    <section className="admin-page">
+    <PageContainer className="admin-page">
       <Link to="/admin/users" className="text-link">
         ← Users
       </Link>
-      <p className="eyebrow">USER 360</p>
+      {!query.data && <PageHeader title="User profile" eyebrow="USER 360" />}
       <QueryView query={query}>
         {(user) => (
           <>
-            <h1>
+            <PageHeader eyebrow="USER 360">
               {user.firstName} {user.lastName}
-            </h1>
-            <section className="admin-panel">
+            </PageHeader>
+            <Card className="admin-panel" as="section">
               <h2>Profile & access</h2>
               <dl className="profile-facts">
                 <div>
@@ -197,12 +219,14 @@ export function UserPage() {
               </dl>
               {user.bio && <p>{user.bio}</p>}
               {user.suspendedReason && <p>Suspension reason: {user.suspendedReason}</p>}
-              <div className="admin-actions">
+              <Inline className="admin-actions">
                 {!user.roles.includes('admin') && user.status !== 'deleted' && (
                   <AdminAction
                     label={user.status === 'suspended' ? 'Reactivate user' : 'Suspend user'}
                     path={`/users/${id}`}
-                    body={{ status: user.status === 'suspended' ? 'active' : 'suspended' }}
+                    body={{
+                      status: user.status === 'suspended' ? 'active' : 'suspended',
+                    }}
                     explanation={
                       user.status === 'suspended'
                         ? 'Allow new logins. Revoked sessions stay revoked.'
@@ -218,8 +242,8 @@ export function UserPage() {
                     explanation="Send a single-use reset link to the account email. The link expires after 30 minutes."
                   />
                 )}
-              </div>
-            </section>
+              </Inline>
+            </Card>
             <Sessions key={`sessions-${id}`} id={id} />
             <UserListings key={`listings-${id}`} userId={id} />
             <UserBookings key={`guest-bookings-${id}`} id={id} role="guest" />
@@ -228,6 +252,6 @@ export function UserPage() {
           </>
         )}
       </QueryView>
-    </section>
+    </PageContainer>
   );
 }

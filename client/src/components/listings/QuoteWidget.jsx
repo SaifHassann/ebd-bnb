@@ -1,6 +1,8 @@
+import { Card } from '../ui/Card.jsx';
+import { FormRow } from '../layout/Layout.jsx';
 import { useQuote } from '../../hooks/useListings.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, formatCount, formatDate } from '../../lib/format.js';
 import { GuestFields } from './SearchPill.jsx';
 import { Input } from '../ui/Input.jsx';
 import { ErrorState } from '../ui/ErrorState.jsx';
@@ -13,12 +15,12 @@ export function PriceBreakdown({ quote }) {
     <div className="price-breakdown">
       <details>
         <summary>
-          {quote.nights} nights · {formatMoney(quote.accommodation, currency)}
+          {formatCount(quote.nights, 'night')} · {formatMoney(quote.accommodation, currency)}
         </summary>
         <ul>
           {quote.perNight.map((n) => (
             <li key={n.date}>
-              {n.date}
+              {formatDate(n.date)}
               <span>{formatMoney(n.price, currency)}</span>
             </li>
           ))}
@@ -35,7 +37,7 @@ export function PriceBreakdown({ quote }) {
           <div key={key}>
             <dt>{title}</dt>
             <dd>
-              {key === 'lengthDiscount' ? '−' : ''}
+              {key === 'lengthDiscount' && quote[key] > 0 ? '−' : ''}
               {formatMoney(quote[key], currency)}
             </dd>
           </div>
@@ -47,26 +49,34 @@ export function PriceBreakdown({ quote }) {
 export function QuoteWidget({ listing, trip, onChange }) {
   const quote = useQuote(listing._id, trip);
   return (
-    <aside className="quote-widget" aria-label="Price your stay">
+    <Card className="quote-widget" aria-label="Price your stay" as="aside">
       <h2>Price your stay</h2>
       <p>
         {listing.settings.minNights}–{listing.settings.maxNights} nights ·{' '}
         {listing.settings.instantBook ? 'Instant book' : 'Request to book'}
       </p>
-      <div className="form-grid">
+      <FormRow className="form-grid">
         <Input
           label="Check-in"
           type="date"
           value={trip.checkIn ?? ''}
-          onChange={(e) => onChange({ ...trip, checkIn: e.target.value })}
+          onChange={(e) =>
+            onChange({
+              checkIn: e.target.value,
+            })
+          }
         />
         <Input
           label="Checkout"
           type="date"
           value={trip.checkOut ?? ''}
-          onChange={(e) => onChange({ ...trip, checkOut: e.target.value })}
+          onChange={(e) =>
+            onChange({
+              checkOut: e.target.value,
+            })
+          }
         />
-      </div>
+      </FormRow>
       <GuestFields values={trip} onChange={onChange} />
       {!trip.checkIn || !trip.checkOut ? (
         <p>Select dates to see your total.</p>
@@ -90,6 +100,6 @@ export function QuoteWidget({ listing, trip, onChange }) {
           <p className="muted">You won’t be charged yet.</p>
         </div>
       )}
-    </aside>
+    </Card>
   );
 }

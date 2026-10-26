@@ -31,6 +31,8 @@ test('J2 + J5 instant checkout, documented declines, confirmed private trip, can
   ).toBeVisible();
   await page.getByLabel('Check-in', { exact: true }).fill(addDays(today, 70));
   await page.getByLabel('Checkout', { exact: true }).fill(addDays(today, 73));
+  await expect(page.getByLabel('Check-in', { exact: true })).toHaveValue(addDays(today, 70));
+  await expect(page.getByLabel('Checkout', { exact: true })).toHaveValue(addDays(today, 73));
   await page.getByRole('link', { name: 'Reserve', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Review your trip' })).toBeVisible();
   await page
@@ -121,6 +123,7 @@ test('J4 request review and masked message before acceptance, then guest payment
       .getByLabel('Your message')
       .fill('Happy to welcome you. Contact host@example.com or +20 101 234 5678.');
     await host.getByRole('button', { name: 'Send message', exact: true }).click();
+    await expect(host.getByLabel('Your message')).toHaveValue('');
     await expect(host.getByRole('dialog').getByText(/Happy to welcome you/)).toContainText(
       '[hidden until booking is confirmed]',
     );

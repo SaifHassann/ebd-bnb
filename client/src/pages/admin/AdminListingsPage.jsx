@@ -1,3 +1,4 @@
+import { PageHeader, Toolbar, PageContainer } from '../../components/layout/Layout.jsx';
 import { LISTING_STATUSES } from '@ebd/shared';
 import { useAdminRead } from '../../hooks/useAdmin.js';
 import { QueryView, Pager, useFilters, SelectFilter } from '../../components/admin/AdminTools.jsx';
@@ -8,11 +9,15 @@ export function AdminListingsPage() {
   const filters = useFilters();
   const query = useAdminRead('/listings', filters.query);
   return (
-    <section className="admin-page">
-      <p className="eyebrow">PLACES & STANDARDS</p>
-      <h1>Listings</h1>
-      <p>Review listings and manage their public visibility.</p>
-      <form className="admin-filters" onSubmit={filters.submit}>
+    <PageContainer className="admin-page">
+      <PageHeader
+        eyebrow={<>PLACES & STANDARDS</>}
+        subtitle={<>Review listings and manage their public visibility.</>}
+      >
+        Listings
+      </PageHeader>
+
+      <Toolbar className="admin-filters" onSubmit={filters.submit} as="form">
         <Input
           label="Search listings"
           name="q"
@@ -26,7 +31,7 @@ export function AdminListingsPage() {
           value={filters.query.status}
         />
         <Button type="submit">Apply filters</Button>
-      </form>
+      </Toolbar>
       <QueryView query={query} empty="No listings match these filters.">
         {(result) => (
           <>
@@ -35,6 +40,6 @@ export function AdminListingsPage() {
           </>
         )}
       </QueryView>
-    </section>
+    </PageContainer>
   );
 }

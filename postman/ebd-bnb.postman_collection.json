@@ -284,7 +284,8 @@
           "name": "Photo attribution",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/photo-credits"
+            "url": "{{baseUrl}}/photo-credits",
+            "header": [{ "key": "Accept", "value": "text/plain" }]
           },
           "event": [
             {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMapEvents } from 'react-leaflet';
 import { divIcon } from 'leaflet';
@@ -6,8 +6,9 @@ import 'leaflet/dist/leaflet.css';
 import { formatMoney } from '../../lib/format.js';
 import { tripParams } from '../../lib/search.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
-function MapEvents({ onBounds }) {
-  useMapEvents({
+function MapEvents({ onBounds, initialBounds, maxZoom }) {
+  const bounds = useRef(initialBounds);
+  const map = useMapEvents({
     moveend(event) {
       const b = event.target.getBounds();
       onBounds?.(
@@ -22,6 +23,27 @@ function MapEvents({ onBounds }) {
       );
     },
   });
+  useEffect(() => {
+    let frame;
+    let fitted = false;
+    // Leaflet can mount while the mobile map is hidden (a zero-sized container).
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry.contentRect.width || !entry.contentRect.height) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        map.invalidateSize();
+        if (!fitted) {
+          map.fitBounds(bounds.current, { padding: [40, 40], maxZoom });
+          fitted = true;
+        }
+      });
+    });
+    observer.observe(map.getContainer());
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [map, maxZoom]);
   return null;
 }
 export function ListingMap({ listings, active, values = {}, onBounds, approximate = false }) {
@@ -46,22 +68,34 @@ export function ListingMap({ listings, active, values = {}, onBounds, approximat
       )}
       <MapContainer
         bounds={points.map((p) => p.point)}
-        boundsOptions={{ padding: [40, 40], maxZoom: approximate ? 13 : 12 }}
+        boundsOptions={{
+          padding: [40, 40],
+          maxZoom: approximate ? 13 : 12,
+        }}
         scrollWheelZoom={false}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          eventHandlers={{ tileerror: () => setTileError(true) }}
+          eventHandlers={{
+            tileerror: () => setTileError(true),
+          }}
         />
-        <MapEvents onBounds={onBounds} />
+        <MapEvents
+          onBounds={onBounds}
+          initialBounds={points.map((p) => p.point)}
+          maxZoom={approximate ? 13 : 12}
+        />
         {points.map((l) =>
           approximate ? (
             <Circle
               key={l._id}
               center={l.point}
               radius={450}
-              pathOptions={{ color: '#176b60', fillOpacity: 0.2 }}
+              pathOptions={{
+                color: '#176b60',
+                fillOpacity: 0.2,
+              }}
             />
           ) : (
             <Marker
@@ -71,8 +105,8 @@ export function ListingMap({ listings, active, values = {}, onBounds, approximat
               icon={divIcon({
                 className: `price-pin ${active === l._id ? 'active' : ''}`,
                 html: `<span>${formatMoney(l.quote ? Math.round(l.quote.discounted / l.quote.nights) : l.pricePerNight, currency)}</span>`,
-                iconSize: [80, 32],
-                iconAnchor: [40, 16],
+                iconSize: [80, 44],
+                iconAnchor: [40, 22],
               })}
             >
               <Popup>

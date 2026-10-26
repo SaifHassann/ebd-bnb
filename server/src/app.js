@@ -105,7 +105,9 @@ export function createApp({
   app.use('/api', createBookingExperienceRouter());
   app.use('/api', notFound);
   app.use('/uploads', express.static(uploadsDirectory, { immutable: true, maxAge: '1y' }));
-  app.get('/photo-credits', (_req, res) => {
+  app.get('/photo-credits', (req, res, next) => {
+    res.vary('Accept');
+    if (env.NODE_ENV === 'production' && req.get('Accept')?.includes('text/html')) return next();
     res.type('text/plain').sendFile(fileURLToPath(new URL('../../CREDITS.md', import.meta.url)));
   });
   if (env.NODE_ENV === 'production') {

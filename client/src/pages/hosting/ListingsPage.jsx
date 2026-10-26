@@ -1,3 +1,6 @@
+import { Card } from '../../components/ui/Card.jsx';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { PageHeader, Inline, PageContainer } from '../../components/layout/Layout.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { QualityChecklist } from '../../components/hosting/QualityChecklist.jsx';
 import { ListingPhoto } from '../../components/listings/ListingPhoto.jsx';
@@ -6,7 +9,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useDrafts, useDraftMutation } from '../../hooks/useDrafts.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, formatCount } from '../../lib/format.js';
 import { Button } from '../../components/ui/Button.jsx';
 import { Dialog } from '../../components/ui/Dialog.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
@@ -30,17 +33,21 @@ export function ListingsPage() {
     }
   };
   return (
-    <section className="content-page">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">YOUR SPACES</p>
-          <h1>My listings</h1>
-        </div>
-        <Link className="button button-primary" to="/hosting/listings/new">
-          Create a listing
-        </Link>
-      </div>
-      <p>Keep your ideas in one place. Save and return to your listing whenever you’re ready.</p>
+    <PageContainer className="content-page">
+      <PageHeader
+        eyebrow={<>YOUR SPACES</>}
+        actions={
+          <Link className="button button-primary" to="/hosting/listings/new">
+            Create a listing
+          </Link>
+        }
+        subtitle={
+          <>Keep your ideas in one place. Save and return to your listing whenever you’re ready.</>
+        }
+      >
+        My listings
+      </PageHeader>
+
       {unlist.error && <p role="alert">{unlist.error.message}</p>}
       {query.isPending ? (
         <Skeleton className="boot-skeleton" />
@@ -55,13 +62,13 @@ export function ListingsPage() {
         <>
           <div className="draft-grid">
             {query.data.data.map((listing) => (
-              <article className="draft-card" key={listing._id}>
+              <Card className="draft-card" key={listing._id} as="article">
                 <ListingPhoto
                   src={listing.photos[0]?.url}
                   widths={listing.photos[0]?.widths}
                   alt={listing.photos[0]?.caption || listing.title || 'Your listing'}
                 />
-                <span className="status-badge">{listing.status}</span>
+                <Badge className="status-badge">{listing.status}</Badge>
                 <h2>{listing.title || 'Untitled listing'}</h2>
                 <p>{listing.description || 'Add a description to tell guests about your space.'}</p>
                 <p>
@@ -71,13 +78,13 @@ export function ListingsPage() {
                 </p>
                 <p>
                   {listing.missingSteps.length
-                    ? `${listing.missingSteps.length} required steps to complete`
+                    ? `${formatCount(listing.missingSteps.length, 'required step')} to complete`
                     : listing.status === 'listed'
                       ? 'Published and complete'
                       : 'Ready to publish'}{' '}
                   ·{' '}
                   {listing.ratingSummary.count
-                    ? `${listing.ratingSummary.avg.toFixed(1)} (${listing.ratingSummary.count} reviews)`
+                    ? `${listing.ratingSummary.avg.toFixed(1)} (${formatCount(listing.ratingSummary.count, 'review')})`
                     : 'New · no reviews'}
                 </p>
                 {listing.reviewFeedback && (
@@ -86,7 +93,7 @@ export function ListingsPage() {
                   </p>
                 )}
                 <QualityChecklist listing={listing} />
-                <div className="form-actions">
+                <Inline className="form-actions">
                   <Link className="text-link" to={`/hosting/listings/${listing._id}/guidebook`}>
                     Guest guidebook
                   </Link>
@@ -108,7 +115,11 @@ export function ListingsPage() {
                     <Button
                       variant="secondary"
                       disabled={unlist.isPending}
-                      onClick={() => unlist.mutate({ id: listing._id })}
+                      onClick={() =>
+                        unlist.mutate({
+                          id: listing._id,
+                        })
+                      }
                     >
                       {listing.status === 'pending_review' ? 'Withdraw submission' : 'Unlist'}
                     </Button>
@@ -127,8 +138,8 @@ export function ListingsPage() {
                   >
                     Delete
                   </Button>
-                </div>
-              </article>
+                </Inline>
+              </Card>
             ))}
           </div>
           <div className="listing-pagination">
@@ -164,15 +175,15 @@ export function ListingsPage() {
             {remove.error.message}
           </p>
         )}
-        <div className="form-actions">
-          <Button onClick={confirm} disabled={remove.isPending}>
+        <Inline className="form-actions">
+          <Button variant="danger" onClick={confirm} disabled={remove.isPending}>
             {remove.isPending ? 'Deleting…' : 'Delete listing'}
           </Button>
           <Button variant="secondary" onClick={() => setSelected(null)} disabled={remove.isPending}>
             Keep listing
           </Button>
-        </div>
+        </Inline>
       </Dialog>
-    </section>
+    </PageContainer>
   );
 }

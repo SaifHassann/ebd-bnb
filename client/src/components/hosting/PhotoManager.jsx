@@ -1,3 +1,7 @@
+import { EmptyState } from '../ui/EmptyState.jsx';
+import { Card } from '../ui/Card.jsx';
+import { Input } from '../ui/Input.jsx';
+import { Inline, Section } from '../layout/Layout.jsx';
 import { useState } from 'react';
 import { useHostingAction } from '../../hooks/useHosting.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
@@ -23,13 +27,19 @@ export function PhotoManager({ listing }) {
   };
   const reorder = (from, to) =>
     run(async () => {
-      const changed = photos.map((p) => ({ id: p._id, caption: p.caption || '' }));
+      const changed = photos.map((p) => ({
+        id: p._id,
+        caption: p.caption || '',
+      }));
       changed.splice(to, 0, changed.splice(from, 1)[0]);
-      await order.mutateAsync({ id: listing._id, photos: changed });
+      await order.mutateAsync({
+        id: listing._id,
+        photos: changed,
+      });
     });
   return (
-    <section>
-      <h2>Show guests around</h2>
+    <Section as="section">
+      <h3>Show guests around</h3>
       <p>
         JPEG, PNG or WebP · up to 8 MB each · 5–30 photos. Drag to reorder; the first photo is your
         cover. Move buttons work with a keyboard.
@@ -50,7 +60,11 @@ export function PhotoManager({ listing }) {
               await run(async () => {
                 if (files.length + photos.length > 30)
                   throw new Error('Choose at most 30 photos in total.');
-                for (const file of files) await upload.mutateAsync({ id: listing._id, file });
+                for (const file of files)
+                  await upload.mutateAsync({
+                    id: listing._id,
+                    file,
+                  });
               });
               setUploading(false);
             }}
@@ -67,10 +81,13 @@ export function PhotoManager({ listing }) {
           {error}
         </p>
       )}
-      {photos.length === 0 && <p>No photos yet. Add your first view of the space.</p>}
+      {photos.length === 0 && (
+        <EmptyState title="No photos yet" message="Add your first view of the space." />
+      )}
       <div className="photo-manager">
         {photos.map((photo, index) => (
-          <article
+          <Card
+            as="article"
             key={photo._id}
             draggable={!busy}
             onDragStart={() => setDrag(index)}
@@ -87,8 +104,8 @@ export function PhotoManager({ listing }) {
               alt={photo.caption || `Listing photo ${index + 1}`}
             />
             <strong>{index === 0 ? 'Cover photo' : `Photo ${index + 1}`}</strong>
-            <label htmlFor={`caption-${photo._id}`}>Caption {index + 1}</label>
-            <input
+            <Input
+              label={`Caption ${index + 1}`}
               id={`caption-${photo._id}`}
               maxLength={200}
               defaultValue={photo.caption}
@@ -106,7 +123,7 @@ export function PhotoManager({ listing }) {
                   );
               }}
             />
-            <div className="form-actions">
+            <Inline className="form-actions">
               <Button
                 variant="secondary"
                 disabled={busy || index === 0}
@@ -134,15 +151,20 @@ export function PhotoManager({ listing }) {
                 variant="secondary"
                 disabled={busy}
                 onClick={() =>
-                  run(() => remove.mutateAsync({ id: listing._id, photoId: photo._id }))
+                  run(() =>
+                    remove.mutateAsync({
+                      id: listing._id,
+                      photoId: photo._id,
+                    }),
+                  )
                 }
               >
                 Delete photo {index + 1}
               </Button>
-            </div>
-          </article>
+            </Inline>
+          </Card>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

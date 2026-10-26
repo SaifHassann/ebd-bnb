@@ -1,3 +1,4 @@
+import { PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
 import { useState } from 'react';
 import { NotificationList } from '../../components/booking/NotificationList.jsx';
 import { useBookingRead, useBookingAction } from '../../hooks/useBookings.js';
@@ -6,16 +7,24 @@ import { Pager } from '../../components/admin/AdminTools.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 export function NotificationsPage() {
   const [page, setPage] = useState(1),
-    query = useBookingRead('/notifications', { page }),
+    query = useBookingRead('/notifications', {
+      page,
+    }),
     action = useBookingAction();
   return (
-    <section className="content-page narrow">
-      <p className="eyebrow">THE LATEST ON YOUR STAYS</p>
-      <h1>Notifications</h1>
+    <PageContainer className="content-page narrow" width="narrow">
+      <PageHeader eyebrow={<>THE LATEST ON YOUR STAYS</>}>Notifications</PageHeader>
       <Button
         variant="secondary"
         disabled={action.isPending}
-        onClick={() => action.mutate({ path: '/notifications/read', body: { all: true } })}
+        onClick={() =>
+          action.mutate({
+            path: '/notifications/read',
+            body: {
+              all: true,
+            },
+          })
+        }
       >
         Mark all as read
       </Button>
@@ -31,6 +40,6 @@ export function NotificationsPage() {
           </>
         )}
       </BookingView>
-    </section>
+    </PageContainer>
   );
 }

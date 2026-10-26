@@ -2,6 +2,7 @@ import { Navigate, Outlet, useLocation } from 'react-router';
 import { useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { RouteLoading } from '../layout/RouteLoading.jsx';
+import { PageContainer, PageHeader } from '../layout/Layout.jsx';
 import { ErrorState } from '../ui/ErrorState.jsx';
 export function safeRedirect(value) {
   return typeof value === 'string' &&
@@ -16,7 +17,13 @@ export function RequireAuth({ children }) {
   const { user, loading, error, retry } = useAuth();
   const location = useLocation();
   if (loading) return <RouteLoading />;
-  if (error) return <ErrorState message={error.message} onRetry={retry} />;
+  if (error)
+    return (
+      <PageContainer width="narrow">
+        <PageHeader title="Account unavailable" />
+        <ErrorState message={error.message} onRetry={retry} />
+      </PageContainer>
+    );
   if (!user)
     return (
       <Navigate

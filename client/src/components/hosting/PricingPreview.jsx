@@ -1,3 +1,4 @@
+import { FormRow, Section } from '../layout/Layout.jsx';
 import { useState } from 'react';
 import { calculatePrice, addDays } from '@ebd/shared';
 import { useConfig } from '../../context/ConfigContext.jsx';
@@ -14,17 +15,20 @@ export function PricingPreview({ price, pricing = {} }) {
     quote = calculatePrice({
       checkIn,
       checkOut,
-      pricing: { ...pricing, pricePerNight: Math.round(Number(price) * 100) },
+      pricing: {
+        ...pricing,
+        pricePerNight: Math.round(Number(price) * 100),
+      },
       fees,
     });
   } catch (failure) {
     error = failure.message;
   }
   return (
-    <section className="pricing-preview" aria-label="Pricing preview">
+    <Section className="pricing-preview" aria-label="Pricing preview" as="section">
       <h2>Pricing preview</h2>
       <p className="muted">An estimate using your rates and current platform fees.</p>
-      <div className="form-row">
+      <FormRow className="form-row">
         <Input
           label="Preview check-in"
           type="date"
@@ -37,7 +41,7 @@ export function PricingPreview({ price, pricing = {} }) {
           value={checkOut}
           onChange={(e) => setCheckOut(e.target.value)}
         />
-      </div>
+      </FormRow>
       {error ? (
         <p role="status">{error}</p>
       ) : (
@@ -60,6 +64,6 @@ export function PricingPreview({ price, pricing = {} }) {
           ))}
         </dl>
       )}
-    </section>
+    </Section>
   );
 }

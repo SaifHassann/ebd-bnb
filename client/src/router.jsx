@@ -206,6 +206,12 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('./pages/dev/MailPage.jsx')).MailPage }),
       },
       {
+        path: 'photo-credits',
+        lazy: async () => ({
+          Component: (await import('./pages/credits/CreditsPage.jsx')).CreditsPage,
+        }),
+      },
+      {
         path: '*',
         lazy: async () => ({
           Component: (await import('./pages/error/NotFoundPage.jsx')).NotFoundPage,

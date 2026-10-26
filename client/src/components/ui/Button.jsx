@@ -1,7 +1,18 @@
 import { clsx } from 'clsx';
-export function Button({ className, variant = 'primary', type = 'button', children, ...props }) {
+export function Button({
+  className,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  children,
+  ...props
+}) {
   return (
-    <button type={type} className={clsx('button', `button-${variant}`, className)} {...props}>
+    <button
+      type={type}
+      className={clsx('button', `button-${variant}`, `button-${size}`, className)}
+      {...props}
+    >
       {children}
     </button>
   );

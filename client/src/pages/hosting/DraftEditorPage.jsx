@@ -1,3 +1,7 @@
+import { formatCount } from '../../lib/format.js';
+import { Card } from '../../components/ui/Card.jsx';
+import { PageHeader, FormRow, Inline, PageContainer } from '../../components/layout/Layout.jsx';
+import { Select } from '../../components/ui/Select.jsx';
 import { CalendarExport } from '../../components/hosting/CalendarExport.jsx';
 import { ListingPhoto } from '../../components/listings/ListingPhoto.jsx';
 import { lazy, Suspense, useRef, useState, useEffect } from 'react';
@@ -24,7 +28,9 @@ import { PricingPreview } from '../../components/hosting/PricingPreview.jsx';
 import { QualityChecklist } from '../../components/hosting/QualityChecklist.jsx';
 import { PhotoManager } from '../../components/hosting/PhotoManager.jsx';
 const LocationPin = lazy(() =>
-  import('../../components/hosting/LocationPin.jsx').then((m) => ({ default: m.LocationPin })),
+  import('../../components/hosting/LocationPin.jsx').then((m) => ({
+    default: m.LocationPin,
+  })),
 );
 const groups = {
   property: ['propertyType', 'roomType'],
@@ -65,8 +71,21 @@ function defaults(listing) {
     },
     checkInInstructions: '',
     ...listing,
-    address: { line1: '', city: '', region: '', country: '', postalCode: '', ...listing?.address },
-    capacity: { guests: 1, bedrooms: 0, beds: 1, bathrooms: 1, ...listing?.capacity },
+    address: {
+      line1: '',
+      city: '',
+      region: '',
+      country: '',
+      postalCode: '',
+      ...listing?.address,
+    },
+    capacity: {
+      guests: 1,
+      bedrooms: 0,
+      beds: 1,
+      bathrooms: 1,
+      ...listing?.capacity,
+    },
     latitude: listing?.location?.coordinates[1] ?? '',
     longitude: listing?.location?.coordinates[0] ?? '',
     ...(listing?.pricing
@@ -135,7 +154,9 @@ function Wizard({ listing, step }) {
     update = useDraftMutation('updateDraft');
   const publish = useHostingAction('publishListing'),
     geocoder = useHostingAction('geocode');
-  const { register, watch, getValues, setValue } = useForm({ defaultValues: defaults(listing) });
+  const { register, watch, getValues, setValue } = useForm({
+    defaultValues: defaults(listing),
+  });
   const values = watch();
   const [error, setError] = useState(''),
     [saving, setSaving] = useState(false),
@@ -150,6 +171,14 @@ function Wizard({ listing, step }) {
     WIZARD_STEPS.findIndex(([key]) => key === step),
   );
   const actualStep = WIZARD_STEPS[current][0];
+  const stepNavigation = useRef(null);
+  useEffect(() => {
+    const nav = stepNavigation.current;
+    const active = nav?.querySelector('[aria-current="step"]');
+    if (active && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+    }
+  }, [actualStep]);
   async function save() {
     clearTimeout(timer.current);
     timer.current = undefined;
@@ -169,7 +198,12 @@ function Wizard({ listing, step }) {
     const task = sequence.current
       .catch(() => {})
       .then(() =>
-        listing ? update.mutateAsync({ id: listing._id, body }) : create.mutateAsync(body),
+        listing
+          ? update.mutateAsync({
+              id: listing._id,
+              body,
+            })
+          : create.mutateAsync(body),
       );
     sequence.current = task;
     try {
@@ -218,7 +252,9 @@ function Wizard({ listing, step }) {
         props.type === 'number' &&
           !name.startsWith('pricing.') &&
           !['latitude', 'longitude'].includes(name)
-          ? { valueAsNumber: true }
+          ? {
+              valueAsNumber: true,
+            }
           : {},
       )}
     />
@@ -226,14 +262,24 @@ function Wizard({ listing, step }) {
   const select = (name, label, options, numeric = false) => (
     <div className="field" key={name}>
       <label htmlFor={name}>{label}</label>
-      <select id={name} {...register(name, numeric ? { valueAsNumber: true } : {})}>
+      <Select
+        id={name}
+        {...register(
+          name,
+          numeric
+            ? {
+                valueAsNumber: true,
+              }
+            : {},
+        )}
+      >
         {!numeric && !name.startsWith('settings.') && <option value="">Choose a type</option>}
         {options.map((o) => (
           <option key={o} value={o}>
             {String(o).replaceAll('_', ' ')}
           </option>
         ))}
-      </select>
+      </Select>
     </div>
   );
   const checkbox = (name, label) => (
@@ -264,13 +310,19 @@ function Wizard({ listing, step }) {
   return (
     <div className="wizard-layout">
       <aside className="wizard-sidebar">
-        <p className="eyebrow">YOUR SPACE, YOUR STORY</p>
-        <h1>{listing ? 'Edit your listing' : 'Start your listing'}</h1>
-        <p>
-          Step {current + 1} of 9 · {WIZARD_STEPS[current][1]}
-        </p>
+        <PageHeader
+          eyebrow={<>YOUR SPACE, YOUR STORY</>}
+          subtitle={
+            <>
+              Step {current + 1} of 9 · {WIZARD_STEPS[current][1]}
+            </>
+          }
+        >
+          {listing ? 'Edit your listing' : 'Start your listing'}
+        </PageHeader>
+
         <progress max={9} value={current + 1} aria-label="Wizard progress" />
-        <nav aria-label="Listing steps">
+        <nav ref={stepNavigation} aria-label="Listing steps">
           {WIZARD_STEPS.map(([key, title], index) => (
             <Button
               key={key}
@@ -288,12 +340,13 @@ function Wizard({ listing, step }) {
         </p>
       </aside>
       <div className="wizard-main">
-        <form
+        <Card
           className="form-card"
           onSubmit={(e) => {
             e.preventDefault();
             go(WIZARD_STEPS[Math.min(current + 1, 8)][0]);
           }}
+          as="form"
         >
           <h2>{WIZARD_STEPS[current][1]}</h2>
           {listing?.reviewFeedback && (
@@ -353,8 +406,12 @@ function Wizard({ listing, step }) {
                       type="button"
                       variant="secondary"
                       onClick={() => {
-                        setValue('latitude', result.latitude, { shouldDirty: true });
-                        setValue('longitude', result.longitude, { shouldDirty: true });
+                        setValue('latitude', result.latitude, {
+                          shouldDirty: true,
+                        });
+                        setValue('longitude', result.longitude, {
+                          shouldDirty: true,
+                        });
                       }}
                     >
                       {result.label}
@@ -369,20 +426,29 @@ function Wizard({ listing, step }) {
                   latitude={values.latitude}
                   longitude={values.longitude}
                   onChange={({ lat, lng }) => {
-                    setValue('latitude', Number(lat.toFixed(6)), { shouldDirty: true });
-                    setValue('longitude', Number(lng.toFixed(6)), { shouldDirty: true });
+                    setValue('latitude', Number(lat.toFixed(6)), {
+                      shouldDirty: true,
+                    });
+                    setValue('longitude', Number(lng.toFixed(6)), {
+                      shouldDirty: true,
+                    });
                   }}
                 />
               </Suspense>
-              <div className="form-row">
-                {field('latitude', 'Latitude', { type: 'number', step: 'any', min: -90, max: 90 })}
+              <FormRow className="form-row">
+                {field('latitude', 'Latitude', {
+                  type: 'number',
+                  step: 'any',
+                  min: -90,
+                  max: 90,
+                })}
                 {field('longitude', 'Longitude', {
                   type: 'number',
                   step: 'any',
                   min: -180,
                   max: 180,
                 })}
-              </div>
+              </FormRow>
             </>
           )}
           {actualStep === 'capacity' && (
@@ -439,7 +505,9 @@ function Wizard({ listing, step }) {
           {actualStep === 'photos' && listing && <PhotoManager listing={listing} />}
           {actualStep === 'basics' && (
             <>
-              {field('title', 'Title', { maxLength: 50 })}
+              {field('title', 'Title', {
+                maxLength: 50,
+              })}
               {textArea('description', 'Description', 500)}
             </>
           )}
@@ -478,7 +546,7 @@ function Wizard({ listing, step }) {
           {actualStep === 'settings' && (
             <>
               {checkbox('settings.instantBook', 'Instant book (uncheck for requests)')}
-              <div className="form-row">
+              <FormRow className="form-row">
                 {field('settings.minNights', 'Minimum nights', {
                   type: 'number',
                   min: 1,
@@ -489,18 +557,24 @@ function Wizard({ listing, step }) {
                   min: 1,
                   max: 366,
                 })}
-              </div>
+              </FormRow>
               {field('settings.advanceNoticeDays', 'Advance notice (days)', {
                 type: 'number',
                 min: 0,
                 max: 7,
               })}
               {select('settings.bookingWindowMonths', 'Booking window (months)', [3, 6, 12], true)}
-              <div className="form-row">
-                {field('settings.checkInFrom', 'Check-in from', { type: 'time' })}
-                {field('settings.checkInTo', 'Check-in until', { type: 'time' })}
-                {field('settings.checkOut', 'Checkout time', { type: 'time' })}
-              </div>
+              <FormRow className="form-row">
+                {field('settings.checkInFrom', 'Check-in from', {
+                  type: 'time',
+                })}
+                {field('settings.checkInTo', 'Check-in until', {
+                  type: 'time',
+                })}
+                {field('settings.checkOut', 'Checkout time', {
+                  type: 'time',
+                })}
+              </FormRow>
               {select('settings.cancellationPolicy', 'Cancellation policy', CANCELLATION_POLICIES)}
               <h3>House rules</h3>
               <p>Maximum guests: {values.capacity?.guests}. Change this in Capacity.</p>
@@ -514,7 +588,9 @@ function Wizard({ listing, step }) {
               {checkbox('safety.carbonMonoxideAlarm', 'Carbon monoxide alarm')}
               {checkbox('safety.exteriorCamera', 'Exterior security camera')}
               {values.safety?.exteriorCamera &&
-                field('safety.cameraDetails', 'Exterior camera details', { maxLength: 500 })}
+                field('safety.cameraDetails', 'Exterior camera details', {
+                  maxLength: 500,
+                })}
               {textArea('checkInInstructions', 'Private check-in instructions', 2000)}
             </>
           )}
@@ -524,11 +600,18 @@ function Wizard({ listing, step }) {
                 <h3>{listing.title || 'Untitled listing'}</h3>
                 <p>{listing.description || 'Add a description.'}</p>
                 <p>
-                  {listing.propertyType} · {listing.roomType} · {listing.capacity?.guests ?? '—'}{' '}
-                  guests · {listing.address?.city}
+                  {[
+                    listing.propertyType || 'Choose a property type',
+                    listing.roomType || 'Choose a room type',
+                    listing.capacity?.guests
+                      ? formatCount(listing.capacity.guests, 'guest')
+                      : 'Set guest capacity',
+                    listing.address?.city || 'Add a city',
+                  ].join(' · ')}
                 </p>
                 <p>
-                  {listing.photos?.length ?? 0} photos · {listing.amenities?.length ?? 0} amenities
+                  {formatCount(listing.photos?.length ?? 0, 'photo')} ·{' '}
+                  {formatCount(listing.amenities?.length ?? 0, 'amenity')}
                 </p>
                 <p>Status: {listing.status}</p>
               </div>
@@ -543,8 +626,10 @@ function Wizard({ listing, step }) {
                 ))}
               </div>
               <p>
-                <strong>Private address:</strong> {listing.address?.line1}, {listing.address?.city},{' '}
-                {listing.address?.country}
+                <strong>Private address:</strong>{' '}
+                {[listing.address?.line1, listing.address?.city, listing.address?.country]
+                  .filter(Boolean)
+                  .join(', ') || 'Add your property address.'}
               </p>
               <p>
                 {listing.timezone} · {listing.settings.cancellationPolicy} cancellation ·{' '}
@@ -578,7 +663,9 @@ function Wizard({ listing, step }) {
                 onClick={async () => {
                   setError('');
                   try {
-                    const result = await publish.mutateAsync({ id: listing._id });
+                    const result = await publish.mutateAsync({
+                      id: listing._id,
+                    });
                     acceptUser(result.user);
                     navigate('/hosting/listings');
                   } catch (e) {
@@ -600,7 +687,7 @@ function Wizard({ listing, step }) {
               {error}
             </p>
           )}
-          <div className="wizard-actions">
+          <Inline className="wizard-actions">
             {current > 0 && (
               <Button
                 type="button"
@@ -624,8 +711,8 @@ function Wizard({ listing, step }) {
             >
               Save and exit
             </Button>
-          </div>
-        </form>
+          </Inline>
+        </Card>
         {listing && <QualityChecklist listing={listing} onNavigate={go} />}
         {listing && actualStep === 'review' && <CalendarExport id={listing._id} />}
       </div>
@@ -643,7 +730,10 @@ function NewDraft() {
     pending.current ??= mutateAsync({});
     pending.current
       .then((draft) => {
-        if (active) navigate(`/hosting/listings/${draft._id}/edit/property`, { replace: true });
+        if (active)
+          navigate(`/hosting/listings/${draft._id}/edit/property`, {
+            replace: true,
+          });
       })
       .catch(() => {});
     return () => {
@@ -651,8 +741,8 @@ function NewDraft() {
     };
   }, [mutateAsync, navigate, attempt]);
   return (
-    <section className="content-page">
-      <h1>Start your listing</h1>
+    <PageContainer className="content-page">
+      <PageHeader>Start your listing</PageHeader>
       {error ? (
         <ErrorState
           message={error.message}
@@ -668,7 +758,7 @@ function NewDraft() {
           <Skeleton className="boot-skeleton" />
         </>
       )}
-    </section>
+    </PageContainer>
   );
 }
 export function DraftEditorPage() {
@@ -677,10 +767,11 @@ export function DraftEditorPage() {
   if (!id) return <NewDraft />;
   if (query.error?.status === 403) return <Navigate to="/access-denied" replace />;
   return (
-    <section className="content-page wizard-page">
+    <PageContainer className="content-page wizard-page">
       <Link className="text-link" to="/hosting/listings">
         ← My listings
       </Link>
+      {!query.data && <PageHeader title="Edit your listing" />}
       {id && query.isPending ? (
         <Skeleton className="boot-skeleton" />
       ) : id && query.isError ? (
@@ -688,6 +779,6 @@ export function DraftEditorPage() {
       ) : (
         <Wizard key={`${id || 'new'}-${step}`} listing={query.data} step={step} />
       )}
-    </section>
+    </PageContainer>
   );
 }

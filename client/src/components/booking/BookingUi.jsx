@@ -1,9 +1,11 @@
+import { Card } from '../ui/Card.jsx';
+import { Badge } from '../ui/Badge.jsx';
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { Skeleton } from '../ui/Skeleton.jsx';
 import { ErrorState } from '../ui/ErrorState.jsx';
 import { EmptyState } from '../ui/EmptyState.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, formatDate, formatCount } from '../../lib/format.js';
 import { label } from '../../lib/search.js';
 export function BookingView({ query, children, empty = 'No reservations in this tab yet.' }) {
   if (query.isPending)
@@ -43,20 +45,20 @@ export function Deadline({ at, onExpire }) {
           : 'Time expired · refreshing status'}
       </strong>
       <br />
-      <small>Deadline: {new Date(at).toLocaleString()}</small>
+      <small>Deadline: {formatDate(at, 'datetime')}</small>
     </p>
   );
 }
 export function BookingCard({ booking, host = false }) {
   return (
-    <article className="trip-card">
+    <Card className="trip-card" as="article" padding={false}>
       {booking.bookedTerms.photos[0] && (
         <img src={booking.bookedTerms.photos[0]} alt={booking.bookedTerms.title} />
       )}
       <div>
-        <span className={`status-badge status-${booking.status}`}>
+        <Badge className={`status-badge status-${booking.status}`}>
           {statusLabel(booking.status)}
-        </span>
+        </Badge>
         <h2>
           <Link
             to={host ? `/hosting/reservations?booking=${booking._id}` : `/trips/${booking._id}`}
@@ -65,10 +67,11 @@ export function BookingCard({ booking, host = false }) {
           </Link>
         </h2>
         <p>
-          {booking.checkIn} → {booking.checkOut} · {booking.nights} nights
+          {formatDate(booking.checkIn)} → {formatDate(booking.checkOut)} ·{' '}
+          {formatCount(booking.nights, 'night')}
         </p>
         <p>
-          {booking.guests.adults + booking.guests.children} guests ·{' '}
+          {formatCount(booking.guests.adults + booking.guests.children, 'guest')} ·{' '}
           {booking.bookedTerms.address.city}
         </p>
         <p>
@@ -78,7 +81,7 @@ export function BookingCard({ booking, host = false }) {
           · {booking.code}
         </p>
       </div>
-    </article>
+    </Card>
   );
 }
 export function BookingFacts({ booking }) {
@@ -87,7 +90,7 @@ export function BookingFacts({ booking }) {
       <div>
         <dt>Check-in</dt>
         <dd>
-          {booking.checkIn}
+          {formatDate(booking.checkIn)}
           <small>
             {booking.bookedTerms.checkInFrom}–{booking.bookedTerms.checkInTo}
           </small>
@@ -96,17 +99,18 @@ export function BookingFacts({ booking }) {
       <div>
         <dt>Checkout</dt>
         <dd>
-          {booking.checkOut}
+          {formatDate(booking.checkOut)}
           <small>By {booking.bookedTerms.checkOut}</small>
         </dd>
       </div>
       <div>
         <dt>Guests</dt>
         <dd>
-          {booking.guests.adults} {booking.guests.adults === 1 ? 'adult' : 'adults'} ·{' '}
-          {booking.guests.children} {booking.guests.children === 1 ? 'child' : 'children'}
+          {formatCount(booking.guests.adults, 'adult')} ·{' '}
+          {formatCount(booking.guests.children, 'child')}
           <small>
-            {booking.guests.infants} infants · {booking.guests.pets} pets
+            {formatCount(booking.guests.infants, 'infant')} ·{' '}
+            {formatCount(booking.guests.pets, 'pet')}
           </small>
         </dd>
       </div>

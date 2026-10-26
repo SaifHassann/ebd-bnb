@@ -5,7 +5,7 @@ import { Dialog } from '../ui/Dialog.jsx';
 import { Button } from '../ui/Button.jsx';
 import { Input } from '../ui/Input.jsx';
 import { BookingView } from './BookingUi.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, formatDate } from '../../lib/format.js';
 export function CancellationDialog({ booking, onClose, onDone }) {
   const query = useBookingRead(`/bookings/${booking._id}/cancellation`),
     action = useBookingAction();
@@ -15,7 +15,10 @@ export function CancellationDialog({ booking, onClose, onDone }) {
   const preview = changed ?? query.data;
   const submit = async (event) => {
     event.preventDefault();
-    const parsed = cancellationSchema.safeParse({ version: preview.version, reason });
+    const parsed = cancellationSchema.safeParse({
+      version: preview.version,
+      reason,
+    });
     if (!parsed.success) {
       setValidation(parsed.error.issues[0].message);
       return;
@@ -44,7 +47,8 @@ export function CancellationDialog({ booking, onClose, onDone }) {
               </p>
             )}
             <p>
-              {booking.bookedTerms.title} · {booking.checkIn}–{booking.checkOut}
+              {booking.bookedTerms.title} · {formatDate(booking.checkIn)}–
+              {formatDate(booking.checkOut)}
             </p>
             <dl className="refund-lines">
               {[
@@ -71,7 +75,7 @@ export function CancellationDialog({ booking, onClose, onDone }) {
               error={validation}
             />
             {action.error && <p role="alert">{action.error.message}</p>}
-            <Button type="submit" disabled={action.isPending}>
+            <Button variant="danger" type="submit" disabled={action.isPending}>
               {action.isPending
                 ? 'Cancelling…'
                 : changed

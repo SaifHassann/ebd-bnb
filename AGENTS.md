@@ -94,6 +94,7 @@ docs/                WALKTHROUGH.md, ARCHITECTURE.md, API.md, SETUP_KEYS.md, DEP
 - Express 5 forwards rejected promises from async handlers to the error middleware. Do not add try/catch wrappers or `express-async-handler` just to call `next(err)`.
 
 **Client**
+- Follow docs/UI_GUIDELINES.md; new screens must use the layout primitives.
 - `pages/` are route screens, `components/` are reusable pieces, `services/` make the HTTP calls, `hooks/` wrap services in TanStack Query. Components never call `fetch` directly.
 - Every screen has loading (skeletons), empty and error states. Mobile-first and responsive. Keyboard accessible, labelled inputs, visible focus, WCAG AA contrast.
 - The UI reads runtime config (`GET /api/config`: enabled providers, public keys, feature flags). Do not bake environment-specific values into the build.

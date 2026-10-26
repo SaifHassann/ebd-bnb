@@ -1,3 +1,5 @@
+import { Card } from '../../components/ui/Card.jsx';
+import { PageHeader, FormRow, PageContainer, Stack } from '../../components/layout/Layout.jsx';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -70,7 +72,11 @@ function AuthForm({ pathname }) {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(definition.schema),
-    defaultValues: reset ? { token: params.get('token') ?? '' } : {},
+    defaultValues: reset
+      ? {
+          token: params.get('token') ?? '',
+        }
+      : {},
   });
   const password = watch('password') ?? '';
   const email = watch('email') ?? '';
@@ -87,7 +93,9 @@ function AuthForm({ pathname }) {
             : result.user.preferredMode === 'hosting' && result.user.emailVerifiedAt
               ? '/hosting/listings'
               : '/';
-        navigate(params.has('redirect') ? redirect : landing, { replace: true });
+        navigate(params.has('redirect') ? redirect : landing, {
+          replace: true,
+        });
       } else {
         if (signup) sessionStorage.setItem('ebd-return-to', redirect);
         if (reset) acceptUser(null);
@@ -98,11 +106,12 @@ function AuthForm({ pathname }) {
     }
   });
   return (
-    <section className="auth-layout">
+    <PageContainer className="auth-layout">
       <div className="auth-intro">
-        <p className="eyebrow">A PLACE TO BELONG</p>
-        <h1>{definition.title}</h1>
-        <p>{definition.description}</p>
+        <PageHeader eyebrow={<>A PLACE TO BELONG</>} subtitle={<>{definition.description}</>}>
+          {definition.title}
+        </PageHeader>
+
         <div className="auth-decoration" aria-hidden="true">
           ✳
         </div>
@@ -110,10 +119,10 @@ function AuthForm({ pathname }) {
           Explore places to stay →
         </Link>
       </div>
-      <div className="form-card">
+      <Card className="form-card">
         {finished ? (
-          <div role="status">
-            <h2>{signup ? 'Check your inbox' : 'You’re all set'}</h2>
+          <Stack role="status">
+            <h2 className="heading-card">{signup ? 'Check your inbox' : 'You’re all set'}</h2>
             <p>{finished}</p>
             {!features.smtp && (
               <Link className="button button-primary" to="/dev/mail">
@@ -123,12 +132,12 @@ function AuthForm({ pathname }) {
             <Link className="text-link" to={`/login?redirect=${encodeURIComponent(redirect)}`}>
               Back to log in
             </Link>
-          </div>
+          </Stack>
         ) : (
           <form onSubmit={submit} noValidate>
-            <h2>{definition.label}</h2>
+            <h2 className="heading-card">{definition.label}</h2>
             {signup && (
-              <div className="form-row">
+              <FormRow className="form-row">
                 <Input
                   label="First name"
                   autoComplete="given-name"
@@ -141,7 +150,7 @@ function AuthForm({ pathname }) {
                   {...register('lastName')}
                   error={errors.lastName?.message}
                 />
-              </div>
+              </FormRow>
             )}
             {!reset && (
               <Input
@@ -218,7 +227,7 @@ function AuthForm({ pathname }) {
             )}
           </form>
         )}
-      </div>
-    </section>
+      </Card>
+    </PageContainer>
   );
 }

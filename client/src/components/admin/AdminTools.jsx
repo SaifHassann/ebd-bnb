@@ -1,3 +1,6 @@
+import { formatDate, formatCount } from '../../lib/format.js';
+import { EmptyState } from '../ui/EmptyState.jsx';
+import { Select } from '../ui/Select.jsx';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { reasonBodySchema } from '@ebd/shared';
@@ -16,19 +19,14 @@ export function QueryView({ query, children, empty = 'No results found.' }) {
       </div>
     );
   if (query.isError) return <ErrorState message={query.error.message} onRetry={query.refetch} />;
-  if (query.data.data?.length === 0)
-    return (
-      <p className="admin-empty" role="status">
-        {empty}
-      </p>
-    );
+  if (query.data.data?.length === 0) return <EmptyState title="Nothing to show" message={empty} />;
   return children(query.data);
 }
 export function Pager({ result, onPage }) {
   return (
     <nav className="admin-pager" aria-label="Results pagination">
       <span>
-        {result.total} results · Page {result.page} of{' '}
+        {formatCount(result.total, 'result')} · Page {result.page} of{' '}
         {Math.max(1, Math.ceil(result.total / result.limit))}
       </span>
       <Button
@@ -57,18 +55,26 @@ export function useFilters() {
       Object.fromEntries([...new FormData(event.currentTarget)].filter(([, v]) => v !== '')),
     );
   };
-  return { query, submit, page: (page) => setParams({ ...query, page }) };
+  return {
+    query,
+    submit,
+    page: (page) =>
+      setParams({
+        ...query,
+        page,
+      }),
+  };
 }
 export function SelectFilter({ name, label, values, value = '' }) {
   return (
     <div className="field">
       <label htmlFor={`filter-${name}`}>{label}</label>
-      <select id={`filter-${name}`} name={name} defaultValue={value}>
+      <Select id={`filter-${name}`} name={name} defaultValue={value}>
         <option value="">All</option>
         {values.map((value) => (
           <option key={value}>{value}</option>
         ))}
-      </select>
+      </Select>
     </div>
   );
 }
@@ -80,14 +86,23 @@ export function AdminAction({ label, path, method, body = {}, explanation, disab
   const mutation = useAdminWrite();
   const submit = async (event) => {
     event.preventDefault();
-    const parsed = reasonBodySchema.safeParse({ reason });
+    const parsed = reasonBodySchema.safeParse({
+      reason,
+    });
     if (!parsed.success) {
       setError(parsed.error.issues[0].message);
       return;
     }
     setError('');
     try {
-      await mutation.mutateAsync({ path, method, body: { ...body, ...parsed.data } });
+      await mutation.mutateAsync({
+        path,
+        method,
+        body: {
+          ...body,
+          ...parsed.data,
+        },
+      });
       setOpen(false);
       setDone(`${label} completed`);
     } catch {
@@ -132,4 +147,4 @@ export function AdminAction({ label, path, method, body = {}, explanation, disab
     </>
   );
 }
-export const timestamp = (value) => new Date(value).toLocaleString();
+export const timestamp = (value) => formatDate(value, 'datetime');

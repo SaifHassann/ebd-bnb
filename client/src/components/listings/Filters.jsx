@@ -1,3 +1,6 @@
+import { formatCount } from '../../lib/format.js';
+import { Select } from '../ui/Select.jsx';
+import { FormRow, Inline } from '../layout/Layout.jsx';
 import { useState } from 'react';
 import { AMENITY_GROUPS, PROPERTY_TYPES, ROOM_TYPES } from '@ebd/shared';
 import { useListings } from '../../hooks/useListings.js';
@@ -21,13 +24,21 @@ const filterKeys = [
 export function Filters({ values, onApply, onClose }) {
   const { currency } = useConfig();
   const [draft, setDraft] = useState(values);
-  const count = useListings({ ...draft, page: 1, limit: 1 });
-  const update = (key, value) => setDraft({ ...draft, [key]: value });
+  const count = useListings({
+    ...draft,
+    page: 1,
+    limit: 1,
+  });
+  const update = (key, value) =>
+    setDraft({
+      ...draft,
+      [key]: value,
+    });
   const amenities = (draft.amenities ?? '').split(',').filter(Boolean);
   return (
     <Dialog title="Filters" open onClose={onClose}>
       <p>With dates, the range applies after length discounts, before fees.</p>
-      <div className="form-grid">
+      <FormRow className="form-grid">
         <Input
           label={`Minimum nightly price (${currency})`}
           type="number"
@@ -62,7 +73,7 @@ export function Filters({ values, onApply, onClose }) {
             )
           }
         />
-      </div>
+      </FormRow>
       <Input
         label={`Maximum price slider (${currency})`}
         type="range"
@@ -77,14 +88,14 @@ export function Filters({ values, onApply, onClose }) {
           )
         }
       />
-      <div className="form-grid">
+      <FormRow className="form-grid">
         {[
           ['roomType', 'Type of place', ROOM_TYPES],
           ['propertyType', 'Property type', PROPERTY_TYPES],
         ].map(([key, title, options]) => (
           <div className="field" key={key}>
             <label htmlFor={`filter-${key}`}>{title}</label>
-            <select
+            <Select
               id={`filter-${key}`}
               value={draft[key] ?? ''}
               onChange={(e) => update(key, e.target.value)}
@@ -95,7 +106,7 @@ export function Filters({ values, onApply, onClose }) {
                   {label(v)}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         ))}
         {['bedrooms', 'beds', 'bathrooms'].map((key) => (
@@ -110,7 +121,7 @@ export function Filters({ values, onApply, onClose }) {
             onChange={(e) => update(key, e.target.value)}
           />
         ))}
-      </div>
+      </FormRow>
       {Object.entries(AMENITY_GROUPS).map(([group, items]) => (
         <fieldset key={group}>
           <legend>{group}</legend>
@@ -152,7 +163,7 @@ export function Filters({ values, onApply, onClose }) {
         ))}
       </div>
       {count.isError && <p role="alert">{count.error.message}</p>}
-      <div className="actions">
+      <Inline className="actions">
         <Button
           variant="secondary"
           onClick={() =>
@@ -166,9 +177,11 @@ export function Filters({ values, onApply, onClose }) {
           Clear all
         </Button>
         <Button disabled={count.isPending || count.isError} onClick={() => onApply(draft)}>
-          {count.isPending ? 'Counting places…' : `Show ${count.data?.total ?? 0} places`}
+          {count.isPending
+            ? 'Counting places…'
+            : `Show ${formatCount(count.data?.total ?? 0, 'place')}`}
         </Button>
-      </div>
+      </Inline>
     </Dialog>
   );
 }

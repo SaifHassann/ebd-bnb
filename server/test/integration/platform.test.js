@@ -125,6 +125,17 @@ describe('platform and HTTP boundaries', () => {
       .get('/nope')
       .expect(200)
       .expect(/ebd test shell/);
+    await request(production)
+      .get('/photo-credits')
+      .set('Accept', 'text/html')
+      .expect(200)
+      .expect(/ebd test shell/);
+    await request(production)
+      .get('/photo-credits')
+      .set('Accept', 'text/plain')
+      .expect(200)
+      .expect('Content-Type', /text\/plain/)
+      .expect(/Property photography credits/);
     await request(production).get('/api/nope').expect(404).expect('Content-Type', /json/);
     await request(production).get('/missing.js').expect(404);
     await request(production).get('/api/dev/mail').expect(404);

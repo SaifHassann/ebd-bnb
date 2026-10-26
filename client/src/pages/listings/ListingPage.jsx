@@ -1,9 +1,10 @@
-import { lazy, Suspense, useState } from 'react';
+import { PageHeader, Inline, Section, PageContainer } from '../../components/layout/Layout.jsx';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 import { useListing } from '../../hooks/useListings.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
-import { formatMoney, plural } from '../../lib/format.js';
+import { formatMoney, plural, formatCount, formatDate } from '../../lib/format.js';
 import { tripParams, label } from '../../lib/search.js';
 import { Amenities } from '../../components/listings/Amenities.jsx';
 import { AvailabilityCalendar } from '../../components/listings/AvailabilityCalendar.jsx';
@@ -16,7 +17,9 @@ import { ListingPhoto } from '../../components/listings/ListingPhoto.jsx';
 import { Dialog } from '../../components/ui/Dialog.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 const ListingMap = lazy(() =>
-  import('../../components/listings/ListingMap.jsx').then((m) => ({ default: m.ListingMap })),
+  import('../../components/listings/ListingMap.jsx').then((m) => ({
+    default: m.ListingMap,
+  })),
 );
 const policies = {
   flexible:
@@ -39,17 +42,49 @@ export function ListingPage() {
     ...Object.fromEntries(tripParams(Object.fromEntries(params))),
   };
   const search = params.toString();
-  const [tripState, setTripState] = useState({ search, values: urlTrip });
-  // Local edits are immediate; external URL navigation restores its own trip before rendering.
-  if (tripState.search !== search) setTripState({ search, values: urlTrip });
-  const trip = tripState.search === search ? tripState.values : urlTrip;
+  const [tripState, setTripState] = useState({
+    search,
+    values: urlTrip,
+  });
+  const edits = useRef({
+    values: null,
+    searches: new Set(),
+  });
+  // Router navigation can acknowledge an earlier edit after the next field changes.
+  // Keep local edits until acknowledged; external/back navigation restores its URL.
+  let trip = tripState.values;
+  if (tripState.search !== search) {
+    if (edits.current.searches.has(search)) edits.current.searches.delete(search);
+    else {
+      trip = urlTrip;
+      edits.current.values = null;
+      edits.current.searches.clear();
+    }
+    setTripState({
+      search,
+      values: trip,
+    });
+  }
   const [gallery, setGallery] = useState(false);
   const [photo, setPhoto] = useState(0);
   const [amenities, setAmenities] = useState(false);
   const listing = query.data;
-  function updateTrip(next) {
-    setTripState((current) => ({ ...current, values: next }));
-    setParams(tripParams(next), { replace: true, flushSync: true });
+  function updateTrip(patch) {
+    const next = {
+      ...(edits.current.values ?? trip),
+      ...patch,
+    };
+    const target = tripParams(next);
+    edits.current.values = next;
+    edits.current.searches.add(target.toString());
+    setTripState({
+      search,
+      values: next,
+    });
+    setParams(target, {
+      replace: true,
+      flushSync: true,
+    });
   }
   async function share() {
     try {
@@ -60,10 +95,11 @@ export function ListingPage() {
     }
   }
   return (
-    <section className="listing-detail">
+    <PageContainer className="listing-detail">
       <Link className="hero-link" to="/">
         ← Back to explore
       </Link>
+      {!listing && <PageHeader title={query.isError ? 'Stay unavailable' : 'Your stay'} />}
       {query.isPending ? (
         <div role="status">
           <p>Loading stay…</p>
@@ -81,15 +117,20 @@ export function ListingPage() {
         )
       ) : (
         <>
-          <p className="eyebrow">
-            {listing.neighbourhood} · {listing.address.city}
-          </p>
-          <div className="detail-heading">
-            <h1>{listing.title}</h1>
-            <Button variant="secondary" onClick={share}>
-              Share · Copy link
-            </Button>
-          </div>
+          <PageHeader
+            eyebrow={
+              <>
+                {listing.neighbourhood} · {listing.address.city}
+              </>
+            }
+            actions={
+              <Button variant="secondary" onClick={share}>
+                Share · Copy link
+              </Button>
+            }
+          >
+            {listing.title}
+          </PageHeader>
           <p>
             {label(listing.roomType)} {label(listing.propertyType).toLowerCase()} ·{' '}
             {plural(listing.capacity.guests, 'guest')} ·{' '}
@@ -116,7 +157,7 @@ export function ListingPage() {
             ))}
           </div>
           <Button variant="secondary" onClick={() => setGallery(true)}>
-            Show all {listing.photos.length} photos
+            Show all {formatCount(listing.photos.length, 'photo')}
           </Button>
           <Dialog
             title={`${listing.title} · ${photo + 1} of ${listing.photos.length}`}
@@ -131,7 +172,7 @@ export function ListingPage() {
               sizes="100vw"
             />
             <p>{listing.photos[photo]?.caption}</p>
-            <div className="actions">
+            <Inline className="actions">
               <Button
                 variant="secondary"
                 aria-label="Previous gallery photo"
@@ -148,19 +189,19 @@ export function ListingPage() {
               >
                 Next →
               </Button>
-            </div>
+            </Inline>
           </Dialog>
           {listing.photos.some((p) => p.url.startsWith('/uploads/seed-')) && (
             <p className="muted">Demo listing · Photographs are illustrative.</p>
           )}
           <div className="detail-columns">
             <div className="detail-main">
-              <section className="host-card">
+              <Section className="host-card" as="section">
                 <h2>Hosted by {listing.host.firstName}</h2>
                 <p>
                   {listing.host.superhost ? 'Superhost · ' : ''}
                   {listing.host.hostingSince
-                    ? `Hosting since ${new Date(listing.host.hostingSince).getUTCFullYear()}`
+                    ? `Hosting since ${formatDate(listing.host.hostingSince, 'year')}`
                     : 'New host'}
                 </p>
                 <p>
@@ -169,7 +210,7 @@ export function ListingPage() {
                     ? 'No data'
                     : `${Math.round(listing.host.responseRate * 100)}%`}
                 </p>
-              </section>
+              </Section>
               <p className="listing-description">{listing.description}</p>
               <h2>About your stay</h2>
               <p>
@@ -180,7 +221,7 @@ export function ListingPage() {
               <Amenities items={listing.amenities.slice(0, 10)} />
               {listing.amenities.length > 10 && (
                 <Button variant="secondary" onClick={() => setAmenities(true)}>
-                  Show all {listing.amenities.length} amenities
+                  Show all {formatCount(listing.amenities.length, 'amenity')}
                 </Button>
               )}
               <Dialog title="All amenities" open={amenities} onClose={() => setAmenities(false)}>
@@ -202,13 +243,13 @@ export function ListingPage() {
               </Suspense>
               <h2>Things to know</h2>
               <div className="stay-rules">
-                <section>
+                <Section as="section">
                   <h3>House rules</h3>
                   <p>
                     Check-in: {listing.settings.checkInFrom}–{listing.settings.checkInTo}. Checkout:{' '}
                     {listing.settings.checkOut} ({listing.timezone}).
                   </p>
-                  <p>Maximum {listing.capacity.guests} overnight guests.</p>
+                  <p>Maximum {formatCount(listing.capacity.guests, 'overnight guest')}.</p>
                   {['pets', 'smoking', 'events'].map((key) => (
                     <p key={key}>
                       {label(key)}: {listing.houseRules[key] ? 'Allowed' : 'Not allowed'}
@@ -218,8 +259,8 @@ export function ListingPage() {
                     <p>Quiet hours: {listing.houseRules.quietHours}</p>
                   )}
                   <p>{listing.houseRules.additional}</p>
-                </section>
-                <section>
+                </Section>
+                <Section as="section">
                   <h3>Cancellation policy</h3>
                   <p>{label(listing.settings.cancellationPolicy)}</p>
                   <p>{policies[listing.settings.cancellationPolicy]}</p>
@@ -227,8 +268,8 @@ export function ListingPage() {
                     Taxes are refunded in proportion to refunded charges. No guest cancellation
                     after check-in.
                   </p>
-                </section>
-                <section>
+                </Section>
+                <Section as="section">
                   <h3>Safety</h3>
                   {[
                     ['smokeAlarm', 'Smoke alarm'],
@@ -245,7 +286,7 @@ export function ListingPage() {
                     </p>
                   ))}
                   {listing.safety?.exteriorCamera && <p>{listing.safety.cameraDetails}</p>}
-                </section>
+                </Section>
               </div>
             </div>
             <QuoteWidget listing={listing} trip={trip} onChange={updateTrip} />
@@ -253,6 +294,6 @@ export function ListingPage() {
           </div>
         </>
       )}
-    </section>
+    </PageContainer>
   );
 }

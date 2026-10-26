@@ -1,3 +1,5 @@
+import { Card } from '../../components/ui/Card.jsx';
+import { FormRow, PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,25 +17,31 @@ function SettingsForm({ settings }) {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(settingsSchema),
-    defaultValues: { ...settings, reason: '' },
+    defaultValues: {
+      ...settings,
+      reason: '',
+    },
   });
   const submit = handleSubmit(async (body) => {
     setSaved(false);
     try {
-      await mutation.mutateAsync({ path: '/settings', body });
+      await mutation.mutateAsync({
+        path: '/settings',
+        body,
+      });
       setSaved(true);
     } catch {
       /* Retain the edited settings for retry. */
     }
   });
   return (
-    <form className="admin-panel settings-form" onSubmit={submit} noValidate>
+    <Card className="admin-panel settings-form" onSubmit={submit} noValidate as="form">
       <h2>Fees & tax</h2>
       <p>
         Basis points: 100 = 1%. New quotes use these values; existing booking snapshots stay
         unchanged.
       </p>
-      <div className="form-row">
+      <FormRow className="form-row">
         {[
           ['guestBps', 'Guest fee (bps)'],
           ['hostBps', 'Host fee (bps)'],
@@ -46,11 +54,13 @@ function SettingsForm({ settings }) {
             min={0}
             max={10000}
             step={1}
-            {...register(`fees.${key}`, { valueAsNumber: true })}
+            {...register(`fees.${key}`, {
+              valueAsNumber: true,
+            })}
             error={errors.fees?.[key]?.message}
           />
         ))}
-      </div>
+      </FormRow>
       <h2>Listing approval</h2>
       <label className="checkbox-label">
         <input type="checkbox" {...register('approvalRequired')} />
@@ -81,16 +91,15 @@ function SettingsForm({ settings }) {
       <Button type="submit" disabled={mutation.isPending}>
         {mutation.isPending ? 'Saving…' : 'Save settings'}
       </Button>
-    </form>
+    </Card>
   );
 }
 export function SettingsPage() {
   const query = useAdminRead('/settings');
   return (
-    <section className="admin-page">
-      <p className="eyebrow">PLATFORM CONTROLS</p>
-      <h1>Settings</h1>
+    <PageContainer className="admin-page">
+      <PageHeader eyebrow={<>PLATFORM CONTROLS</>}>Settings</PageHeader>
       <QueryView query={query}>{(settings) => <SettingsForm settings={settings} />}</QueryView>
-    </section>
+    </PageContainer>
   );
 }

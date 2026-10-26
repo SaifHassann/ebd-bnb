@@ -1,32 +1,35 @@
+import { Card } from '../../components/ui/Card.jsx';
+import { PageHeader, Stack, PageContainer } from '../../components/layout/Layout.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useBookingRead } from '../../hooks/useBookings.js';
 import { BookingView } from '../../components/booking/BookingUi.jsx';
 import { Pager } from '../../components/admin/AdminTools.jsx';
-import { formatMoney } from '../../lib/format.js';
+import { formatMoney, formatDate } from '../../lib/format.js';
 export function PaymentsPage() {
   const [page, setPage] = useState(1),
-    query = useBookingRead('/payments', { page });
+    query = useBookingRead('/payments', {
+      page,
+    });
   return (
-    <section className="content-page booking-page">
-      <p className="eyebrow">YOUR PAYMENT RECORDS</p>
-      <h1>Payments & receipts</h1>
+    <PageContainer className="content-page booking-page">
+      <PageHeader eyebrow={<>YOUR PAYMENT RECORDS</>}>Payments & receipts</PageHeader>
       <BookingView
         query={query}
         empty="Your payments and refunds will appear here after your first payment."
       >
         {(result) => (
           <>
-            <div className="booking-stack">
+            <Stack className="booking-stack">
               {result.data.map((b) => (
-                <article className="booking-panel payment-row" key={b._id}>
+                <Card className="booking-panel payment-row" key={b._id} as="article">
                   <div>
                     <h2>{b.bookedTerms.title}</h2>
                     <p>
-                      {b.checkIn} → {b.checkOut} · {b.code}
+                      {formatDate(b.checkIn)} → {formatDate(b.checkOut)} · {b.code}
                     </p>
                     <p>
-                      {b.payment.method} · {new Date(b.payment.paidAt).toLocaleDateString()}
+                      {b.payment.method} · {formatDate(b.payment.paidAt, 'date')}
                     </p>
                     {b.refunds.map((r, i) => (
                       <p key={i}>
@@ -40,13 +43,13 @@ export function PaymentsPage() {
                       <Link to={`/trips/${b._id}/receipt`}>View receipt</Link>
                     </p>
                   </div>
-                </article>
+                </Card>
               ))}
-            </div>
+            </Stack>
             <Pager result={result} onPage={setPage} />
           </>
         )}
       </BookingView>
-    </section>
+    </PageContainer>
   );
 }

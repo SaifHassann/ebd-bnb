@@ -150,7 +150,7 @@ try {
       }
       if (role === 'admin' && name === 'mobile') {
         await workspace
-          .getByRole('navigation', { name: 'Admin navigation' })
+          .getByRole('navigation', { name: 'Mobile navigation' })
           .getByRole('link', { name: 'Settings', exact: true })
           .click();
         await workspace.getByRole('button', { name: 'Save settings' }).waitFor();

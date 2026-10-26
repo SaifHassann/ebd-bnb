@@ -12,12 +12,18 @@ export function TripMap({ location }) {
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          eventHandlers={{ tileerror: () => setFailed(true) }}
+          eventHandlers={{
+            tileerror: () => setFailed(true),
+          }}
         />
         <Marker
           position={point}
           title="Your confirmed stay"
-          icon={divIcon({ className: 'stay-pin', html: '<span>⌂</span>', iconSize: [32, 32] })}
+          icon={divIcon({
+            className: 'stay-pin',
+            html: '<span>⌂</span>',
+            iconSize: [44, 44],
+          })}
         />
       </MapContainer>
     </div>

@@ -1,3 +1,5 @@
+import { Badge } from '../../components/ui/Badge.jsx';
+import { PageHeader, Toolbar, PageContainer } from '../../components/layout/Layout.jsx';
 import { Link } from 'react-router';
 import { useAdminRead } from '../../hooks/useAdmin.js';
 import { QueryView, Pager, useFilters, SelectFilter } from '../../components/admin/AdminTools.jsx';
@@ -7,11 +9,15 @@ export function UsersPage() {
   const filters = useFilters();
   const query = useAdminRead('/users', filters.query);
   return (
-    <section className="admin-page">
-      <p className="eyebrow">PEOPLE & TRUST</p>
-      <h1>Users</h1>
-      <p>Find an account, review its activity and manage access.</p>
-      <form className="admin-filters" onSubmit={filters.submit}>
+    <PageContainer className="admin-page">
+      <PageHeader
+        eyebrow={<>PEOPLE & TRUST</>}
+        subtitle={<>Find an account, review its activity and manage access.</>}
+      >
+        Users
+      </PageHeader>
+
+      <Toolbar className="admin-filters" onSubmit={filters.submit} as="form">
         <Input
           label="Search users"
           name="q"
@@ -31,11 +37,17 @@ export function UsersPage() {
           value={filters.query.status}
         />
         <Button type="submit">Apply filters</Button>
-      </form>
+      </Toolbar>
       <QueryView query={query} empty="No users match these filters.">
         {(result) => (
           <>
-            <div className="table-scroll">
+            <p className="scroll-hint">Scroll horizontally to see all columns.</p>
+            <div
+              className="table-scroll"
+              role="region"
+              aria-label="Scrollable results table"
+              tabIndex={0}
+            >
               <table>
                 <caption>User accounts</caption>
                 <thead>
@@ -59,7 +71,7 @@ export function UsersPage() {
                       <td>{user.roles.join(', ')}</td>
                       <td>{user.emailVerifiedAt ? 'Verified' : 'Unverified'}</td>
                       <td>
-                        <span className={`status-chip ${user.status}`}>{user.status}</span>
+                        <Badge className={`status-chip ${user.status}`}>{user.status}</Badge>
                       </td>
                     </tr>
                   ))}
@@ -70,6 +82,6 @@ export function UsersPage() {
           </>
         )}
       </QueryView>
-    </section>
+    </PageContainer>
   );
 }

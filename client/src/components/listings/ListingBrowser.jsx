@@ -1,3 +1,6 @@
+import { formatCount } from '../../lib/format.js';
+import { Toolbar } from '../layout/Layout.jsx';
+import { Select } from '../ui/Select.jsx';
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -11,7 +14,11 @@ import { EmptyState } from '../ui/EmptyState.jsx';
 import { SearchPill } from './SearchPill.jsx';
 import { ListingCard } from './ListingCard.jsx';
 import { Filters } from './Filters.jsx';
-const ListingMap = lazy(() => import('./ListingMap.jsx').then((m) => ({ default: m.ListingMap })));
+const ListingMap = lazy(() =>
+  import('./ListingMap.jsx').then((m) => ({
+    default: m.ListingMap,
+  })),
+);
 export function ListingBrowser({ results = false }) {
   const [params, setParams] = useSearchParams();
   const values = readSearch(params);
@@ -24,7 +31,14 @@ export function ListingBrowser({ results = false }) {
     queryKey: ['listings-infinite', values],
     initialPageParam: 1,
     queryFn: ({ pageParam, signal }) =>
-      listListings({ ...values, page: pageParam, limit: 12 }, signal),
+      listListings(
+        {
+          ...values,
+          page: pageParam,
+          limit: 12,
+        },
+        signal,
+      ),
     getNextPageParam: (last) => (last.page * last.limit < last.total ? last.page + 1 : undefined),
     retry: 1,
   });
@@ -34,7 +48,9 @@ export function ListingBrowser({ results = false }) {
       (entries) => {
         if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) fetchNextPage();
       },
-      { rootMargin: '120px' },
+      {
+        rootMargin: '120px',
+      },
     );
     if (sentinel.current) observer.observe(sentinel.current);
     return () => observer.disconnect();
@@ -42,35 +58,59 @@ export function ListingBrowser({ results = false }) {
   const listings = query.data?.pages.flatMap((p) => p.data) ?? [];
   const total = query.data?.pages[0].total ?? 0;
   function apply(next) {
-    setParams(searchParams({ ...next, page: undefined, limit: undefined }));
+    setParams(
+      searchParams({
+        ...next,
+        page: undefined,
+        limit: undefined,
+      }),
+    );
     setFilters(false);
   }
   return (
     <>
       <SearchPill />
       <div className="category-chips" aria-label="Stay categories">
-        <button aria-pressed={!values.category} onClick={() => apply({ ...values, category: '' })}>
+        <button
+          aria-pressed={!values.category}
+          onClick={() =>
+            apply({
+              ...values,
+              category: '',
+            })
+          }
+        >
           All stays
         </button>
         {CATEGORIES.map((c) => (
           <button
             key={c}
             aria-pressed={values.category === c}
-            onClick={() => apply({ ...values, category: c })}
+            onClick={() =>
+              apply({
+                ...values,
+                category: c,
+              })
+            }
           >
             {c}
           </button>
         ))}
       </div>
-      <div className="results-toolbar">
+      <Toolbar className="results-toolbar">
         <Button variant="secondary" onClick={() => setFilters(true)}>
           Filters
         </Button>
         <label>
           Sort by{' '}
-          <select
+          <Select
             value={values.sort ?? 'recommended'}
-            onChange={(e) => apply({ ...values, sort: e.target.value })}
+            onChange={(e) =>
+              apply({
+                ...values,
+                sort: e.target.value,
+              })
+            }
           >
             {[
               ['recommended', 'Recommended'],
@@ -83,7 +123,7 @@ export function ListingBrowser({ results = false }) {
                 {title}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         {results && (
           <>
@@ -99,13 +139,21 @@ export function ListingBrowser({ results = false }) {
               Search as I move the map
             </label>
             {values.bbox && (
-              <Button variant="secondary" onClick={() => apply({ ...values, bbox: '' })}>
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  apply({
+                    ...values,
+                    bbox: '',
+                  })
+                }
+              >
                 Clear map area
               </Button>
             )}
           </>
         )}
-      </div>
+      </Toolbar>
       {filters && <Filters values={values} onClose={() => setFilters(false)} onApply={apply} />}
       {query.isPending ? (
         <div role="status" aria-label="Loading stays">
@@ -129,7 +177,7 @@ export function ListingBrowser({ results = false }) {
       ) : (
         <>
           <p role="status" className="muted">
-            {total} places to explore
+            {formatCount(total, 'place')} to explore
           </p>
           <div className={results ? `search-split ${mobileMap ? 'show-map' : ''}` : ''}>
             <div className="results-list">
@@ -154,7 +202,7 @@ export function ListingBrowser({ results = false }) {
                   </Button>
                 )}
                 <p>
-                  Showing {listings.length} of {total} stays
+                  Showing {formatCount(listings.length)} of {formatCount(total, 'stay')}
                 </p>
               </div>
             </div>
@@ -166,7 +214,15 @@ export function ListingBrowser({ results = false }) {
                     listings={listings}
                     values={values}
                     active={active}
-                    onBounds={move ? (bbox) => apply({ ...values, bbox }) : undefined}
+                    onBounds={
+                      move
+                        ? (bbox) =>
+                            apply({
+                              ...values,
+                              bbox,
+                            })
+                        : undefined
+                    }
                   />
                 </Suspense>
               </aside>

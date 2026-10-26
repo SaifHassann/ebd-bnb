@@ -1,5 +1,4 @@
 import { useState } from 'react';
-
 export function ListingPhoto({
   src,
   widths,

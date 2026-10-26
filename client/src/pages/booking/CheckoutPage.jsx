@@ -1,3 +1,5 @@
+import { Card } from '../../components/ui/Card.jsx';
+import { FormRow, PageHeader, PageContainer } from '../../components/layout/Layout.jsx';
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -34,11 +36,17 @@ function CheckoutDetails({ listing, trip }) {
     quote = useQuote(listing._id, values),
     mutation = useBookingAction(),
     navigate = useNavigate();
-  const identity = useRef({ input: '', key: '' });
+  const identity = useRef({
+    input: '',
+    key: '',
+  });
   const submit = form.handleSubmit(async (body) => {
     const serialized = JSON.stringify(body);
     if (identity.current.input !== serialized)
-      identity.current = { input: serialized, key: crypto.randomUUID() };
+      identity.current = {
+        input: serialized,
+        key: crypto.randomUUID(),
+      };
     try {
       const booking = await mutation.mutateAsync({
         path: '/bookings',
@@ -56,9 +64,9 @@ function CheckoutDetails({ listing, trip }) {
   });
   return (
     <div className="checkout-grid">
-      <form className="booking-form booking-panel" onSubmit={submit}>
+      <Card className="booking-form booking-panel" onSubmit={submit} as="form">
         <h2>Your trip</h2>
-        <div className="form-grid">
+        <FormRow className="form-grid">
           <Input
             label="Check-in"
             type="date"
@@ -81,7 +89,7 @@ function CheckoutDetails({ listing, trip }) {
               error={form.formState.errors[key]?.message}
             />
           ))}
-        </div>
+        </FormRow>
         <label htmlFor="message-to-host">
           Message to host{!listing.settings.instantBook && ' (required)'}
         </label>
@@ -111,8 +119,8 @@ function CheckoutDetails({ listing, trip }) {
           You won’t be charged yet.
           {!listing.settings.instantBook && ' Your host has up to 24 hours to respond.'}
         </p>
-      </form>
-      <aside className="booking-panel checkout-summary">
+      </Card>
+      <Card className="booking-panel checkout-summary" as="aside">
         <img className="booking-cover" src={listing.photos[0]?.url} alt={listing.title} />
         <h2>{listing.title}</h2>
         <p>
@@ -123,14 +131,20 @@ function CheckoutDetails({ listing, trip }) {
         ) : (
           <BookingView query={quote}>{(price) => <PriceBreakdown quote={price} />}</BookingView>
         )}
-      </aside>
+      </Card>
     </div>
   );
 }
 function HeldCheckout({ id }) {
   const navigate = useNavigate(),
     [waiting, setWaiting] = useState(false);
-  const query = useBookingRead(`/bookings/${id}`, {}, { refetchInterval: 2000 });
+  const query = useBookingRead(
+    `/bookings/${id}`,
+    {},
+    {
+      refetchInterval: 2000,
+    },
+  );
   const onPaid = async () => {
     const result = await query.refetch();
     if (result.data?.status !== 'pending_payment') navigate(`/trips/${id}`);
@@ -141,12 +155,12 @@ function HeldCheckout({ id }) {
       {(booking) =>
         booking.status === 'pending_payment' ? (
           <div className="checkout-grid">
-            <section className="booking-panel">
+            <Card className="booking-panel" as="section">
               <Deadline at={booking.holdExpiresAt} onExpire={query.refetch} />
               <PaymentForm booking={booking} onPaid={onPaid} />
               {waiting && <p role="status">Waiting for payment verification…</p>}
-            </section>
-            <aside className="booking-panel checkout-summary">
+            </Card>
+            <Card className="booking-panel checkout-summary" as="aside">
               <img
                 className="booking-cover"
                 src={booking.bookedTerms.photos[0]}
@@ -157,16 +171,16 @@ function HeldCheckout({ id }) {
               <PriceBreakdown quote={booking.priceSnapshot} />
               <PolicySummary policy={booking.policySnapshot} />
               <Link to={`/trips/${booking._id}`}>View reservation</Link>
-            </aside>
+            </Card>
           </div>
         ) : (
-          <section className="booking-panel">
+          <Card className="booking-panel" as="section">
             <h2>{statusLabel(booking.status)}</h2>
             <p>Your reservation status has changed.</p>
             <Link className="button button-primary" to={`/trips/${id}`}>
               View trip
             </Link>
-          </section>
+          </Card>
         )
       }
     </BookingView>
@@ -177,12 +191,12 @@ export function CheckoutPage() {
     [params] = useSearchParams();
   const query = useListing(listingId);
   return (
-    <section className="content-page booking-page">
+    <PageContainer className="content-page booking-page">
       <Link to={`/rooms/${listingId}`} className="text-link">
         ← Back to the listing
       </Link>
-      <p className="eyebrow">YOUR NEXT PLACE TO BELONG</p>
-      <h1>Review your trip</h1>
+
+      <PageHeader eyebrow={<>YOUR NEXT PLACE TO BELONG</>}>Review your trip</PageHeader>
       {params.get('reservation') ? (
         <HeldCheckout key={params.get('reservation')} id={params.get('reservation')} />
       ) : (
@@ -190,6 +204,6 @@ export function CheckoutPage() {
           {(listing) => <CheckoutDetails listing={listing} trip={Object.fromEntries(params)} />}
         </BookingView>
       )}
-    </section>
+    </PageContainer>
   );
 }

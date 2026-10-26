@@ -1,3 +1,5 @@
+import { formatDate } from '../../lib/format.js';
+import { Inline } from '../layout/Layout.jsx';
 import { useId, useState } from 'react';
 import { messageSchema } from '@ebd/shared';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -13,18 +15,31 @@ export function MessagesDialog({ booking, onClose, host = false }) {
     [before, setBefore] = useState(''),
     [validation, setValidation] = useState('');
   const path = `/conversations/${booking.conversationId}/messages`;
-  const query = useBookingRead(path, { before }, { refetchInterval: 5000 }),
+  const query = useBookingRead(
+      path,
+      {
+        before,
+      },
+      {
+        refetchInterval: 5000,
+      },
+    ),
     action = useBookingAction();
   const submit = async (event) => {
     event.preventDefault();
-    const parsed = messageSchema.safeParse({ body: text });
+    const parsed = messageSchema.safeParse({
+      body: text,
+    });
     if (!parsed.success) {
       setValidation(parsed.error.issues[0].message);
       return;
     }
     setValidation('');
     try {
-      await action.mutateAsync({ path, body: parsed.data });
+      await action.mutateAsync({
+        path,
+        body: parsed.data,
+      });
       setText('');
       setBefore('');
     } catch {
@@ -42,7 +57,7 @@ export function MessagesDialog({ booking, onClose, host = false }) {
       <BookingView query={query} empty="Start the conversation below.">
         {(result) => (
           <>
-            <div className="form-actions">
+            <Inline className="form-actions">
               {result.nextCursor && (
                 <Button variant="secondary" onClick={() => setBefore(result.nextCursor)}>
                   Older messages
@@ -53,7 +68,7 @@ export function MessagesDialog({ booking, onClose, host = false }) {
                   Latest messages
                 </Button>
               )}
-            </div>
+            </Inline>
             <ol className="reservation-messages">
               {result.data.map((m) => (
                 <li
@@ -74,7 +89,7 @@ export function MessagesDialog({ booking, onClose, host = false }) {
                         : host
                           ? booking.guest.firstName
                           : booking.host.firstName}{' '}
-                    · {new Date(m.createdAt).toLocaleString()}
+                    · {formatDate(m.createdAt, 'datetime')}
                   </small>
                   <p>{m.body}</p>
                   {m.kind === 'text' && m.senderId !== user._id && (

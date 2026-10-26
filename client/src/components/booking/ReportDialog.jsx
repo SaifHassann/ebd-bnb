@@ -1,3 +1,4 @@
+import { Select } from '../ui/Select.jsx';
 import { useId, useState } from 'react';
 import { REPORT_REASONS, reportSchema } from '@ebd/shared';
 import { useBookingAction } from '../../hooks/useBookings.js';
@@ -16,7 +17,11 @@ export function ReportButton({ targetType, targetId, bookingId, title = 'Contact
       </Button>
       {open && (
         <ReportDialog
-          context={{ targetType, targetId, bookingId }}
+          context={{
+            targetType,
+            targetId,
+            bookingId,
+          }}
           onClose={() => setOpen(false)}
         />
       )}
@@ -31,14 +36,21 @@ export function ReportDialog({ context, onClose }) {
   const action = useBookingAction();
   const submit = async (event) => {
     event.preventDefault();
-    const parsed = reportSchema.safeParse({ ...context, reason, details });
+    const parsed = reportSchema.safeParse({
+      ...context,
+      reason,
+      details,
+    });
     if (!parsed.success) {
       setValidation(parsed.error.issues[0].message);
       return;
     }
     setValidation('');
     try {
-      await action.mutateAsync({ path: '/reports', body: parsed.data });
+      await action.mutateAsync({
+        path: '/reports',
+        body: parsed.data,
+      });
     } catch {
       /* Preserve the report for retry. */
     }
@@ -54,13 +66,13 @@ export function ReportDialog({ context, onClose }) {
         <form className="booking-form" onSubmit={submit}>
           <p>Tell us what happened. Your report is shared with the support team.</p>
           <label htmlFor={`${id}-reason`}>Reason</label>
-          <select id={`${id}-reason`} value={reason} onChange={(e) => setReason(e.target.value)}>
+          <Select id={`${id}-reason`} value={reason} onChange={(e) => setReason(e.target.value)}>
             {REPORT_REASONS.map((r) => (
               <option key={r} value={r}>
                 {label(r)}
               </option>
             ))}
-          </select>
+          </Select>
           <label htmlFor={`${id}-details`}>Details</label>
           <textarea
             id={`${id}-details`}
