@@ -67,3 +67,29 @@ it('a partial provider failure cleans up uploaded variants and never falls back 
     destroy.mockRestore();
   }
 });
+
+it('preserves shared seed variants when a repeated Cloudinary upload partially fails', async () => {
+  let count = 0;
+  const upload = vi
+    .spyOn(cloudinary.uploader, 'upload_stream')
+    .mockImplementation((_options, callback) => ({
+      end() {
+        if (++count === 2) callback(new Error('provider offline'));
+        else callback(null, { secure_url: 'https://res.cloudinary.com/test/shared.webp' });
+      },
+    }));
+  const destroy = vi.spyOn(cloudinary.uploader, 'destroy').mockResolvedValue({ result: 'ok' });
+  try {
+    await expect(
+      createCloudinaryStorage('cloudinary://key:secret@test').save(
+        'seed-v1-shared',
+        [400, 800].map((width) => ({ width, data: Buffer.from('processed') })),
+        { cleanupOnError: false },
+      ),
+    ).rejects.toThrow('provider offline');
+    expect(destroy).not.toHaveBeenCalled();
+  } finally {
+    upload.mockRestore();
+    destroy.mockRestore();
+  }
+});

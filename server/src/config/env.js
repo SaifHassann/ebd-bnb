@@ -34,6 +34,8 @@ const schema = z.object({
   STRIPE_PUBLISHABLE_KEY: optionalText,
   STRIPE_WEBHOOK_SECRET: optionalText,
   CLOUDINARY_URL: optionalText,
+  BREVO_API_KEY: optionalText,
+  SEED_ADMIN_PASSWORD: optionalText,
   SMTP_HOST: optionalText,
   SMTP_PORT: integer(587, 1, 65535),
   SMTP_USER: optionalText,
@@ -103,7 +105,9 @@ export function parseEnv(source, { warn = console.warn } = {}) {
     problems.add('GOOGLE_CLIENT_ID');
   if (env.CLOUDINARY_URL && !env.CLOUDINARY_URL.startsWith('cloudinary://'))
     problems.add('CLOUDINARY_URL');
-  if (env.SMTP_HOST || env.NODE_ENV === 'production') {
+  if (env.BREVO_API_KEY) {
+    if (!env.EMAIL_FROM) problems.add('EMAIL_FROM');
+  } else if (env.SMTP_HOST || env.NODE_ENV === 'production') {
     for (const field of ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'EMAIL_FROM'])
       if (!env[field]) problems.add(field);
   } else if (env.SMTP_USER || env.SMTP_PASS || env.EMAIL_FROM) problems.add('SMTP_HOST');

@@ -10,6 +10,7 @@ const config = {
     stripe: false,
     cloudinary: false,
     smtp: false,
+    brevo: false,
     google: false,
     uploads: true,
     geocoding: false,

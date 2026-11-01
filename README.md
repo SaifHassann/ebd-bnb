@@ -20,14 +20,16 @@ The disposable database auto-seeds 45 Egyptian and 8 Berlin listings and prints 
 | -------------------------------- | ------------------ | -------------- |
 | Guest                            | guest@ebdbnb.test  | Nile!Stay602   |
 | Host                             | host@ebdbnb.test   | Cedar!Home602  |
-| Admin                            | admin@ebdbnb.test  | Atlas!Desk602  |
+| Admin (local development only)   | admin@ebdbnb.test  | Atlas!Desk602  |
 | Secure demo (2FA; dev/test only) | secure@ebdbnb.test | Cobalt!Lock602 |
+
+Production uses the same guest/host demo credentials, but its admin password is private `SEED_ADMIN_PASSWORD` and is never printed or documented. The secure demo is excluded from production.
 
 The secure demo’s **public TOTP setup secret** is `GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ`. Add it to an authenticator as a time-based SHA-1 account with six digits and a 30-second period (issuer **ebd bn'b**, account **secure@ebdbnb.test**). This deliberately public seed identity exists only in development/test seeding and its setup secret is printed in the dev banner. Never use this secret for a real account. A stable `TWO_FACTOR_ENCRYPTION_KEY` in `.env` protects saved authenticators; the ephemeral fallback warns that secrets will not decrypt after restart.
 
 The demo host owns six listings, including **Nile View Apartment**, **Beach House** and **Desert Eco-Lodge**. The reviewed property photographs are bundled as WebP masters and credited in [CREDITS.md](CREDITS.md). They illustrate fictional listings, rather than the advertised addresses. Seeding and startup regenerate missing responsive derivatives locally without changing a persistent database; browsing these photos needs no external image service. Nour’s demo account has one upcoming confirmed trip, two completed stays, one cancelled booking and one pending request on Salma’s listing. One completed stay has a published review in both directions; the other remains inside its review window. Inventory, ledger records, conversations and notifications are coherent and all stay dates are relative to the injected clock. Phase 6 adds double-blind review writing, 150 published reviews backed by legitimate historical stays, shared wishlist hearts, public profiles and an account hub.
 
-## Commands available now
+## Commands
 
 | Command                                        | Purpose                                                                       |
 | ---------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -41,11 +43,11 @@ The demo host owns six listings, including **Nile View Apartment**, **Beach Hous
 | `npm run test:e2e`                             | Chromium checks with fresh DB and isolated ports 3100/5273                    |
 | `npm run test:postman`                         | Newman with fresh DB and an ephemeral API port                                |
 | `npm run test:coverage`                        | Server V8 coverage report and configured thresholds                           |
-| `npm run smoke -- --url http://localhost:3000` | Health/config/listings contract checks                                        |
+| `npm run smoke -- --url http://localhost:3000` | Health, email config, photos, SPA/assets and production boundary checks       |
 | `npm run screenshots`                          | Built production-local screenshots into `docs/screenshots`                    |
 | `npm run photos:fetch`                         | One-time optional property-photo discovery and explicit visual/license review |
 
-Before browser tests or screenshots, run `npx playwright install chromium`. Build before screenshots or production-local preview. `npm run seed` drops and reseeds the database named by `MONGODB_URI`; `npm run make-admin -- <email>` adds the admin role to an existing active account. Both require an explicit URI and load root `.env`; neither silently creates a throwaway database. Seed and CLI use the same internal promotion service, with no public admin-grant endpoint. Normal startup with an explicit URI never drops or seeds it.
+Before browser tests or screenshots, run `npx playwright install chromium`. Build before screenshots or production-local preview. `npm run seed` checks known seed identities, then drops and reseeds the database named by `MONGODB_URI`; it refuses non-seed users unless `--force` is supplied. Production requires a private `SEED_ADMIN_PASSWORD`; `npm run make-admin -- <email>` adds the admin role to an existing active account. Both require an explicit URI; development loads root `.env`, while production commands use explicit environment values or the private environment file in [DEPLOYMENT.md](docs/DEPLOYMENT.md). Neither silently creates a throwaway database. Seed and CLI use the same internal promotion service, with no public admin-grant endpoint. Normal startup with an explicit URI never drops or seeds it.
 
 ## Try the zero-key account flow
 
@@ -55,11 +57,15 @@ Use Account → Sign up, then Open development mailbox → Verify your email →
 
 ![Desktop home](docs/screenshots/home-desktop.png)
 
+![Guest checkout in TEST MODE](docs/screenshots/checkout-test-mode-desktop.png)
+
+![Host calendar](docs/screenshots/host-calendar-desktop.png)
+
 The mobile layout has bottom navigation, and the About dialog supports keyboard focus trapping, Escape and focus restoration. Config loads from the server and has a skeleton, failure state and retry.
 
 ## Configuration and documentation
 
-Copy `.env.example` to `.env` only to override defaults. It documents every planned provider variable; [provider setup](docs/SETUP_KEYS.md) explains which are used now and which accompany later phases. Development/test is the zero-key path; production needs a persistent MongoDB URI, stable secrets and SMTP configuration, with Cloudinary required to enable uploads.
+Copy `.env.example` to `.env` only to override defaults. It documents provider settings; [provider setup](docs/SETUP_KEYS.md) explains configuration and fallbacks. Development/test is the zero-key path; production requires persistent MongoDB, newly generated stable secrets and working Brevo or SMTP. Render Free uses Brevo HTTPS because SMTP ports are blocked. Cloudinary enables persistent user uploads; bundled seed photos also work without it.
 
 - [Execution plan and verification matrix](PLANS.md)
 - [Product specification](SPEC.md)
@@ -69,9 +75,11 @@ Copy `.env.example` to `.env` only to override defaults. It documents every plan
 - [Production/local deployment](docs/DEPLOYMENT.md)
 - [Postman collection](postman/ebd-bnb.postman_collection.json)
 
-Phase 9 is complete with 371 server and 37 client tests; 96.55% server/96.93% service line coverage; all 53 unique browser journeys, including seven role tests and 375 mobile route cases; 350 Postman requests/456 assertions; and lint/lint:ui/format/build. The cumulative browser run passed 51/53, followed by all seven repaired security/foundation checks; the consolidated report retains the latest result per spec. Production-local health/config/listings smoke passed, and all ten Phase 9 captures at 375/1280 px were measured and visually inspected. Production dependency audit reports zero vulnerabilities. Google verification/rendering is mocked in automation; real consent setup is manual. No remote deployment has been performed. See [PLANS.md](PLANS.md) for complete evidence and the remaining phases.
+The P0/P1 product and Phase 11 deployment tooling are implemented. Follow the [click-by-click deployment checklist](docs/DEPLOYMENT.md) for one Render Free service plus Atlas M0 in Frankfurt. Live deployment remains unverified (DEP-1 ◐) until the deployed URL passes smoke and real email delivery. [PLANS.md](PLANS.md) records gate counts and GitHub CI evidence. Database-heavy suites run sequentially; Google/Brevo/Stripe calls are mocked in automation.
 
-### Role workspaces (through Phase 9)
+`npm run check:docs` verifies relative links. After `npm run build`, `npm run verify:production` boots a disposable production server with an owned HTTP email fixture and runs smoke; `npm run prod:local` keeps that preview open for manual inspection.
+
+### Role workspaces (through Phase 11)
 
 - Traveling: **Explore**, **Wishlists**, **Trips**, **Inbox** and **Profile** (the account hub) for signed-in users; visitors have Explore and the Profile/login menu. Verified guests can select **Switch to hosting** and create drafts before becoming hosts.
 - Hosting: **Today**, **Listings**, **Reservations**, **Calendar**, **Inbox**, **Reviews**, **Earnings** and **Insights** for hosts, live fee-aware pricing preview, and **Switch to traveling**. The mode is remembered per user; draft-only guests see Listings and Inbox.

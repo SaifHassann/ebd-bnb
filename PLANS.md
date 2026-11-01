@@ -32,7 +32,7 @@
 | 8 | Host dashboard and admin console | P0/P1 | ✅ | `feat(phase-8): host today/earnings/insights, superhost, admin console with audit log` |
 | 9 | Advanced auth | P1 | ✅ | `feat(phase-9): google sign-in, TOTP two-factor, session management` |
 | 10 | Hardening and QA | P0 | ✅ | `test(phase-10): hardening, full E2E suite, accessibility and route audit` |
-| 11 | Deployment and documentation | P0 | ☐ | |
+| 11 | Deployment and documentation | P0 | ◐ | Implementation and verification in progress; live DEP-1 remains separate |
 | 12 | P2 polish (only if 0–11 are all green) | P2 | ☐ | |
 
 ---
@@ -838,6 +838,21 @@ Requested Phase 10 expansion: table-driven IDOR/injection/mass-assignment and st
 - Full final gate: `npm run lint && npm test && npm run test:e2e && npm run test:postman && npm run build`.
 - **Commit:** `docs(phase-11): deployment config, architecture, walkthrough, API reference`
 
+### Phase 11 verification — in progress, 2026-11-01
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Phase 10 universal baseline | PASS | Lint; 882 server +37 client; 66 E2E including 1,500 route cells; 370 requests/496 assertions; build 211,906 gzip bytes; existing Ubuntu CI [41321345176](https://github.com/SaifHassann/ebd-bnb/actions/runs/41321345176) |
+| Focused email/seed/startup regression | PASS | 53 tests across email providers, storage adapters, production seed, startup and authentication; mocked Brevo signup/verification and safe HTTP errors; no real provider calls |
+| Runtime config client regression | PASS | Both ConfigContext loading/recovery cases |
+| API and documentation | PASS | Exact 140 mounted method/path contracts; 2 registry tests; 206 relative links across 13 Markdown files; seven architecture diagrams and 30 source-linked examiner answers |
+| Postman examples | PASS | 370 requests/497 assertions; 240 saved successful responses with one-use credentials/email content removed; six additional source-checked illustrative contracts in API.md |
+| Preliminary production build | PASS | 211,942/250,000 initial gzip JavaScript bytes; 49 route modules; 111 files scanned, no secrets |
+| Production proof | PASS | Exact `npm run prod:local` + `npm run smoke -- --url http://localhost:3000`: 9/9 checks; verify:production also passes 7 production Postman requests/12 assertions. Normal production readiness uses an isolated HTTP email fixture and disposable DB; clean shutdown verified |
+| Full final gates | Pending complete run | First attempt found the new Cloudinary seed test exceeded 30 seconds; the derivative-cache/bounded-batch repair passes all 13 affected tests, including Cloudinary seeding in 13.5 seconds, without changing assertions/timeouts. Preserved `/tmp/ebd-phase11-final-test-first-attempt.log`; full suite restarts on the CI candidate |
+| Phase 11 Ubuntu CI | Authorized, pending run | User explicitly approved pushing the temporary codex/phase-11-ci branch; final phase commit remains local |
+| Live deployment / DEP-1 | ◐ | User creates accounts/deploys using DEPLOYMENT.md; deployed URL, actual delivery and live smoke remain unverified |
+
 ## Phase 12 — P2 polish (only if Phases 0–11 are all ✅)
 In this order, each item with its own tests:
 1. ACC-4 privacy export/delete
@@ -855,6 +870,8 @@ Commit per item: `feat(p2): …`
 ---
 
 ## Progress log
+
+- 2026-11-01 — Phase 11 baseline confirmed before applying changes: lint, 882 server +37 client tests, 66 E2E (all 1,500 route cells and mobile/role gates), 370 Newman requests/496 assertions, build/secret budget PASS. Logs: `/tmp/ebd-phase11-baseline-{lint,test,e2e,postman,build}.log`. Existing Phase 10 Ubuntu CI [41321345176](https://github.com/SaifHassann/ebd-bnb/actions/runs/41321345176) is green. Phase 11 work now adds Brevo production readiness, guarded production seed/photos, Render/Ubuntu install configuration, production smoke and final documentation. Final Phase 11 checks are pending; DEP-1 stays ◐ until user deployment/live verification.
 
 - 2026-11-01 — Phase 10 complete after reconfirming the Phase 9 universal gates. The user-approved upload path correction passes all 497 security cases (234 injection, 73 write-contract, 42 email-template, 72 IDOR/atomicity, 74 HTTP write/upload and 2 production checks); all three browser XSS/sandbox regressions pass. Three complete consecutive rounds pass on identical source: 882 server +37 client, 370 Newman requests/496 assertions and 66 browser cases per round, including seven role tests, all 1,500 route cells, the original 375-case mobile crawl and axe gates. Coverage is 96.66% overall /97.08% services; ten actual query plans use indexes; initial JS is 211,906 gzip bytes with a clear 111-file secret scan. Nine transitive dependency families are patched; fresh production/critical audits are zero and every retained development finding is justified. Fixed startup index/seed work, operator rejection, atomic/case-normalized notification ownership, engine floors, audit navigation/diagnostic attribution, fixtures, screenshot image loading/framing and the inbox retry race; the full finding log is in docs/qa/security-audit.md. The clamshell-interrupted and retry-race attempts are excluded from the successful streak. Final production smoke 3/3, refreshed screenshots and six representative visual inspections pass. Role/UI/route matrices, API, walkthrough, supply-chain dispositions and verification history are current; no active blocker. Phase 11 remains unstarted. Local commit subject: `test(phase-10): hardening, full E2E suite, accessibility and route audit`.
 
@@ -902,6 +919,13 @@ Commit per item: `feat(p2): …`
 - 2026-10-22 — Phase 2 complete: Phase 1 universal baseline reconfirmed; Node floor housekeeping committed separately as `cdd6c31`. Auth core, email adapters/mailbox, draft writes/UI, booking schema/deletion guards, client refresh/guards and cumulative Postman/docs are implemented. Both snapshot regressions were resolved after explicit user-authorized exceptions, preserving original assertions and adding nested-mutation/location-editing checks. Final isolated `npm test` passes 146 server and 15 client tests; cumulative E2E passes 13 journeys and Postman passes 77 assertions. Lint/format/build, production-local smoke 3/3, screenshots/docs and production dependency audit pass. Final coverage is 95.10% server lines / 98.73% service lines. No active blockers or new open questions. Next: Phase 3 guest browsing/search on user continuation; not started here.
 
 ## Decision log
+
+- 2026-11-01 — User explicitly authorized pushing a temporary `codex/phase-11-ci` branch for the required Ubuntu checks. A disposable CI candidate commit preserves the final one-phase commit on local main; final application/test source will be compared with the passing candidate. Do not push the final main commit or deploy.
+- 2026-11-01 — The first full Phase 11 run exposed a new Cloudinary seed test timeout (30.013 s); the same focused test had passed. A provider-mocked diagnostic measured 16.290 s spent re-encoding all 76 masters before database seeding. Reuse the existing content-addressed sharp derivatives for Cloudinary and process cold assets in bounded batches of four, settling the whole batch before reporting any failure. No test timeout/assertion changes; the interrupted run is not a pass.
+
+- 2026-11-01 — User-authorized Phase 11 deployment refinement: one Render Free web service and Atlas M0 in Frankfurt. Brevo transactional HTTPS via built-in fetch takes precedence when BREVO_API_KEY is set; SMTP remains for other hosts and development mailbox for zero-key local work. Production validates provider readiness before listening. This refines OQ-52’s SMTP wording for Render’s blocked outbound SMTP ports; SPEC.md remains unchanged. Checked current official Brevo account/sender/send API, Render free/Node/Blueprint docs, Atlas, Cloudinary and Google setup documentation. No dependency added.
+- 2026-11-01 — Production build includes devDependencies with the exact command `npm ci --include=dev && npm run build`; Render and Ubuntu CI set MONGOMS_DISABLE_POSTINSTALL=1 and select Node through .nvmrc. Explicit production seed takes SEED_ADMIN_PASSWORD, suppresses the public TOTP identity, checks exact seed user identities twice before reset, and requires --force to erase non-seed users. Cloudinary-configured seed uploads shared deterministic variants before reset; runtime boot regenerates committed local derivatives for deployments without Cloudinary. Production seed configuration never loads the development .env.
+- 2026-11-01 — Keep production startup honest in zero-key proof: only the disposable local launcher owns a loopback HTTP Brevo fixture and injects fetch into the same adapter/readiness path. Normal production has no endpoint override. The real mounting registry drives the API documentation comparison. Postman production smoke is a separate read-only collection; the destructive cumulative suite remains disposable/local.
 
 - 2026-11-01 — The user explicitly approved applying the prepared `fileURLToPath` correction and rerunning the upload regression. Applied exactly that two-line path/import correction with all original assertions unchanged; resume the complete security suite, coverage and then the three-run gate. The exception applies to the documented fixture-path blocker and does not waive any phase gate.
 
@@ -1134,6 +1158,8 @@ User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mec
 
 ## Open questions
 
+- 2026-11-01 — OQ-52 refinement approved directly by this task: “working email provider” is Brevo HTTPS on Render or SMTP on a host permitting it; no production dev-mailbox fallback. Required boot readiness and live inbox verification are distinct. No SPEC edit made.
+
 - OQ-68 resolved by the explicit 2026-10-26 user request — **Shared shell presentation:** apply one brand/primary/utilities layout and common mobile tab-bar behavior to Traveling, Hosting and Admin, superseding the earlier admin-sidebar/no-mobile-tabs presentation in SPEC §6. This is an authorized UI-only exception; SPEC.md is unchanged, permissions and routes remain intact, and no Phase 6/7 features are introduced.
 OQ-01–OQ-61 and the 2026-10-23 role upgrade are approved. Further recommendations are recorded here after Phase 2b and remain unbuilt.
 
@@ -1150,7 +1176,7 @@ Estimates assume one developer, existing components and automated tests; they ar
 
 ## Blockers
 
-Current Phase 10 state: **no active blocker**. The approved upload fixture correction passes all 497 security tests; coverage passes at 96.66% overall /97.08% services. Three complete consecutive full-suite runs pass on the corrected source. The following entries preserve resolved failure and approval history; neither invalid stability attempt counts toward the three-pass streak.
+Current Phase 11 state: **no active blocker**. The new seed timeout has a focused passing repair (13/13 affected tests); full local and Ubuntu verification remain pending. The Postman example exporter now handles CSV/calendar/plain-text and explicitly omits binary image bytes. Historical Phase 10 state: **no active blocker**. The approved upload fixture correction passes all 497 security tests; coverage passes at 96.66% overall /97.08% services. Three complete consecutive full-suite runs pass on the corrected source. The following entries preserve resolved failure and approval history; neither invalid stability attempt counts toward the three-pass streak.
 
 - Resolved 2026-11-01 — The awake-machine stability attempt exposed a first failure in the existing mobile notification/inbox recovery test. The trace records the injected inbox 500 at 03:51:56.663 UTC, followed by a real 200 only 101 ms later: removing the interceptor before Playwright clicked Try again let the intentional socket-connect invalidation recover automatically and detach the button. Preserve the outage through all background requests until a captured real retry-button click, then assert the real 200 and visible conversation list. All original assertions and the 30-second timeout remain; focused verification passes all three messaging journeys (the repaired case takes 7.2 seconds). The failed round is excluded and archived at `.cache/phase10/stability-interrupted-retry-fixture/`, with its exact trace at `.cache/phase10/messaging-retry-failure/`. The restarted streak passes all three complete rounds; this exact retry journey passes in 7.4, 8.2 and 9.1 seconds. No partial round counts.
 

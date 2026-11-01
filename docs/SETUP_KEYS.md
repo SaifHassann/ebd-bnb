@@ -1,6 +1,6 @@
 # Configuration and provider setup
 
-The application selects payment, storage, email and geocoding adapters from server configuration. The browser reads public provider availability through `/api/config`; restarting the server applies configuration without rebuilding the client. Phase 9 adds Google identity and authenticator setup.
+The application selects payment, storage, email and geocoding adapters from server configuration. The browser reads public provider availability through `/api/config`; restarting the server applies configuration without rebuilding the client. Google identity and authenticator setup share the same runtime configuration. Follow [DEPLOYMENT.md](DEPLOYMENT.md) for the complete Render/Atlas production checklist.
 
 Development requires no keys or `.env`. Copy `.env.example` when changing settings; it is safe to commit the example but `.env` is ignored.
 
@@ -18,7 +18,10 @@ Development requires no keys or `.env`. Copy `.env.example` when changing settin
 | LOG_LEVEL                                                          | info; pino level or silent                                                                                          |
 | STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY / STRIPE_WEBHOOK_SECRET | complete test-key trio or all absent; partial/live configuration rejected                                           |
 | CLOUDINARY_URL                                                     | Cloudinary URL; absent disables production upload eligibility                                                       |
-| SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / EMAIL_FROM         | host/auth/from complete when SMTP configured; port 587; required in production                                      |
+| BREVO_API_KEY / EMAIL_FROM                                         | Brevo transactional API key and active verified sender; takes precedence over SMTP                                  |
+| SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS                      | complete SMTP credentials on other hosts; port 587; production needs Brevo or SMTP                                  |
+| SEED_ADMIN_PASSWORD                                                | private strong administrator password; required only for production seeding, never printed                          |
+| MONGOMS_DISABLE_POSTINSTALL                                        | set 1 on Render/CI to prevent Mongo binary download during npm install                                              |
 | GOOGLE_CLIENT_ID                                                   | absent means Google button hidden; web client ID: `digits-client.apps.googleusercontent.com`                        |
 | GEOCODER_USER_AGENT                                                | descriptive identity including contact email; absent means manual pin fallback                                      |
 | GEOCODER_URL                                                       | `https://nominatim.openstreetmap.org/search`; explicit Find on map requests only                                    |
@@ -30,11 +33,11 @@ Generate each secret independently:
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-Never paste generated secrets into tracked documents. SMTP/dev mailbox is documented below; Phase 4 documents Cloudinary/geocoding, Phase 5 Stripe CLI/webhooks and Phase 9 Google/TOTP setup against their actual implementations.
+Never paste generated secrets into tracked documents. Generate fresh production values; never copy development secrets. Brevo/SMTP/mailbox, Cloudinary/geocoding, Stripe and Google/TOTP setup are documented below.
 
 `TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET` must each decode to exactly 32 bytes, represented as 44 base64 characters ending in `=`. A 64-character hexadecimal key is a different encoding: convert its existing bytes from hex to base64 locally, then replace only that variable in your private `.env`. Do not paste the value into chat or tracked files. `JWT_ACCESS_SECRET` instead accepts a string of at least 32 bytes. Keep all three independent and stable. Missing development secrets are generated ephemerally; **2FA secrets encrypted with a generated key will not decrypt after a restart**. Production requires all three stable keys.
 
-Omitting optional provider variables is valid in development: no MongoDB URI uses the disposable seeded replica set, no Stripe trio uses TEST MODE payments, no Cloudinary uses local uploads, no SMTP uses the local mailbox, and no geocoder identity uses manual pin placement. `SMTP_PORT` defaults to 587 and `GEOCODER_URL` defaults to `https://nominatim.openstreetmap.org/search`. `PIXABAY_API_KEY` is recognized only by the separate curation script, not `config/env.js`.
+Omitting optional provider variables is valid in development: no MongoDB URI uses the disposable seeded replica set, no Stripe trio uses TEST MODE payments, no Cloudinary uses local uploads, no Brevo or SMTP uses the local mailbox, and no geocoder identity uses manual pin placement. `SMTP_PORT` defaults to 587 and `GEOCODER_URL` defaults to `https://nominatim.openstreetmap.org/search`. `PIXABAY_API_KEY` is recognized only by the separate curation script, not `config/env.js`.
 
 ### Correct an existing hexadecimal location key on macOS
 
@@ -59,30 +62,42 @@ Paste over only the value after `LOCATION_PRIVACY_SECRET=` in your editor and sa
 ## Google Auth Platform setup
 
 1. Select your project in Google Cloud Console → **Google Auth Platform**. In **Branding**, set the app name to **ebd bn'b**, choose a support email and developer contact, and save. Supply your actual homepage/privacy links and authorized domains for a published deployment.
-2. In **Audience**, choose the appropriate audience. For an external app in Testing, add the Google accounts you will use under **Test users**. Use only the basic sign-in profile/email scopes; this app does not request Google API access.
+2. In **Audience**, choose the appropriate audience. For an external app in Testing, add demonstration accounts under **Test users** where Google requires them. Basic `openid`, email and profile sign-in has an exception to the usual test-user/expiry restrictions; this app requests no other Google API scopes. Publishing changes audience availability and may require branding/domain verification; it is separate from adding an authorized origin. See [Google audience rules](https://support.google.com/cloud/answer/15549945).
 3. In **Clients**, create or open a **Web application** OAuth client. Add **both** `http://localhost` and `http://localhost:5173` under **Authorized JavaScript origins**. Origins have no path. Add your exact HTTPS production origin separately when deploying; `127.0.0.1` is a different origin.
 4. Put the web client ID in `GOOGLE_CLIENT_ID` in the private root `.env`. No Google client secret is used. Keep `APP_URL` aligned with the browser origin and restart `npm run dev`.
 5. Open the app at `http://localhost:5173`, choose the Google button and sign in as an allowed test user. Test linking/unlinking from Account → Login & security. Google-only accounts set a first password through the password-reset email flow before unlinking Google.
 
 The JavaScript callback sends the Google ID token to the server for signature, audience and verified-email checks. Automated tests inject a mock verifier and intercept Google browser resources; they never call Google, even when the developer's `.env` has a client ID. Actual Google account sign-in remains a manual check. Without `GOOGLE_CLIENT_ID`, the button is hidden.
 
+If publishing requires branding verification, supply public homepage/privacy-policy URLs on a verified domain. The app’s `/account/privacy` screen is authenticated and is not a public policy URL. Testing/basic sign-in and branded production verification are separate choices.
+
 References: [Google Identity Services setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid), [server ID-token verification](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token).
 
 `API_PROXY_TARGET` is an optional **development tooling** override for Vite's API/WebSocket proxy; the E2E runner uses port 3100. It is not a value embedded in the browser build.
 
-The full zero-key path needs network access for package/binary downloads and map tiles; it is not an offline promise. `prod:local` uses dummy SMTP settings on loopback for configuration/routing and seeded catalogue checks, and cannot deliver real email. Use development mode for mailbox signup/reset; production delivery is exercised through an injected SMTP transport in integration tests.
+The full zero-key path needs network access for package/binary downloads and map tiles; it is not an offline promise. `prod:local` and `verify:production` own an isolated loopback HTTP email fixture and mock credentials. They exercise the real production email adapter/readiness path without sending mail. The normal production entry point has no URL override.
 
-## SMTP and the development mailbox
+## Brevo HTTP email, SMTP and the development mailbox
 
-Without SMTP variables, run `npm run dev` and use Account → Development mailbox. Sign up or request a reset, select your email, and use its explicit verification/reset link. All local accounts are visible; never run this development server as a public service. Production always returns 404 for `/api/dev/mail` and requires SMTP.
+1. For Render Free, create a [Brevo account](https://app.brevo.com/) and complete transactional-email activation. In **Settings → Senders, Domains & Dedicated IPs → Senders**, add a sender, open its verification email and confirm it. Domain authentication is preferable for delivery reliability.
+2. Open **SMTP & API → API keys**, generate a transactional API key and save it in your password manager. Set `BREVO_API_KEY` and set `EMAIL_FROM` to the exact active sender address. This is an API key, not an SMTP password. Keep `APP_URL` equal to the browser's origin so links/origin checks agree.
+3. Restart. Production checks `GET /v3/account` for transactional activation and `GET /v3/senders` for the selected active sender before listening. Sending uses `POST https://api.brevo.com/v3/smtp/email` with the `api-key` header, sender, recipient, subject and escaped HTML/plain text; a successful response is 201 with a message ID. Failures/timeouts are sanitized.
+4. Use signup/verification and password reset with a real inbox you own, then inspect Brevo's transactional log. Readiness alone does not prove inbox delivery. Brevo's API IP protection can reject changing Render egress addresses: check authorized-IP/blocking settings if a valid key receives an authorization error. See [Brevo API reference](https://developers.brevo.com/reference/send-transac-email), [sender setup](https://developers.brevo.com/docs/getting-started-with-senders-and-domains) and [IP security](https://developers.brevo.com/docs/ip-security).
 
-For delivery, set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and EMAIL_FROM using your provider's SMTP credentials and a permitted sender. Port 465 uses TLS immediately; other ports require STARTTLS. Set APP_URL to the browser's public origin so generated links and the Origin/Referer check agree, then restart the server. Send a signup/reset from the UI and check the provider's delivery log/inbox; delivery failures record only EMAIL_DELIVERY_FAILED, without secrets or recipient/token values.
+When `BREVO_API_KEY` is set it wins over SMTP. For other hosts, leave it absent and configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `EMAIL_FROM`. Port 465 uses immediate TLS; other ports require STARTTLS. Production verifies connectivity/authentication before listening. Render Free blocks ports 25/465/587, so do not choose SMTP there. See [Render Free limitations](https://render.com/docs/free).
 
-SMTP adapter tests inject a transport and verify sender, escaped HTML, plain text and disabled file/URL access. They do not claim a real SMTP delivery without account credentials. Production sessions use Secure cookies; deploy with HTTPS and a stable JWT_ACCESS_SECRET or restarts will sign out access tokens.
+With neither provider, `npm run dev` exposes **Account → Development mailbox**. Signup/reset messages and explicit safe action links complete the local flow; all local accounts' messages are visible. The mailbox is unavailable in production, which refuses missing/unready delivery configuration. SMTP tests inject a transport; Brevo tests inject fetch and check exact payload/status handling without external calls. Post-commit delivery failures log only sanitized codes and cannot reveal account existence.
+
+## Cloudinary uploads and geocoding
+
+1. Create a Cloudinary account/product environment. Open **Settings → API Keys**, locate your cloud name and generate a new production API key/secret pair, then copy the environment URL into private `CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME`.
+2. Restart the app. As a verified user, open **Hosting → Listings → Create a listing → Photos**, upload a JPEG/PNG/WebP and inspect its responsive variants. With no Cloudinary key, development uses local disk; production disables new uploads with an explicit message.
+3. For the production seed, pass the same `CLOUDINARY_URL` on the laptop. It uploads the committed reviewed photos and records HTTPS URLs; without it the application serves its bundled seed derivatives from `/uploads/` and recreates them after ephemeral-disk restarts. This does not enable arbitrary production local uploads. See [Cloudinary credentials](https://cloudinary.com/documentation/finding_your_credentials_tutorial).
+4. Geocoding needs no API key. Set a descriptive `GEOCODER_USER_AGENT` with a real contact email to enable **Find on map**, and retain the default `GEOCODER_URL` unless deliberately changing providers. Manual coordinates/pin placement works without configuration. Requests are explicit, cached and serialized to at most one per second; never use the public Nominatim service for autocomplete. See [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/).
 
 ## Property photo curation
 
-Bundled masters and their exact attribution live in `server/seed/assets/photos/` and root `CREDITS.md`. Normal seeding and browsing use these local assets without calling photo providers. Startup also regenerates missing bundled derivatives after an ephemeral-disk restart; it does not reseed a configured persistent database. Acquisition is a separate maintainer workflow. See PLANS for the review evidence and current verification status.
+Bundled masters and their exact attribution live in `server/seed/assets/photos/` and root `CREDITS.md`. Normal development seeding uses these local assets without calling acquisition providers; configured production seeding uploads derivatives to Cloudinary. Startup also regenerates missing bundled derivatives after an ephemeral-disk restart; it does not reseed a configured persistent database. Acquisition is a separate maintainer workflow. See PLANS for the review evidence and current verification status.
 
 Run `npm run photos:fetch` only when refreshing the curated image collection. The script loads the ignored local `.env`; `PIXABAY_API_KEY` selects Pixabay, otherwise it calls Openverse anonymously. It caches search metadata and candidate WebPs in ignored `.cache/photos/` and resumes those cached searches. `npm run photos:fetch -- --query "Nubian guesthouse"` limits discovery to one search. Errors stop acquisition without automatic retries; honor provider Retry-After limits before resuming. Keys and authenticated request URLs are never written to metadata or logs.
 
@@ -94,11 +109,16 @@ Review **every downloaded candidate**, opening full-size images whenever people,
 
 Phase 4 photo uploads use `CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME` in production. Keep it in server environment secrets only. With no key, development/test use the same processed WebP variants on local disk; production clearly disables new uploads. Use a contact-bearing `GEOCODER_USER_AGENT` to enable the explicit Find on map action. `GEOCODER_URL` defaults to the configured Nominatim search endpoint and can be replaced without rebuilding. Follow the [provider policy](https://operations.osmfoundation.org/policies/nominatim/): explicit queries only, no autocomplete, caching, attribution, and at most one request per second. Without configuration, coordinates and the draggable pin work directly.
 
-## Phase 5 Stripe verification
+## Optional Stripe test payments
 
-Zero-key mode uses the simulated adapter; all gates run without Stripe keys. Supply the complete test trio (`STRIPE_SECRET_KEY=sk_test_…`, `STRIPE_PUBLISHABLE_KEY=pk_test_…`, `STRIPE_WEBHOOK_SECRET=whsec_…`) to select Stripe; partial/live-key configuration is rejected. Forward Stripe test webhooks to `/api/payments/webhook` and use its signing secret. The frontend obtains the publishable key from `/api/config` and renders the Payment Element; server-side confirmation waits for `payment_intent.succeeded`.
+Zero-key mode uses the clearly labelled simulated adapter. To use Stripe:
 
-This phase's `.env` contained no Stripe keys. Verification uses a mocked Stripe SDK for PaymentIntent/refund calls and locally generated signed payloads for the actual Stripe signature parser. Tests cover bad signatures, live-mode rejection, identity/amount/currency mismatches, duplicate events, late-refund stable keys and interrupted transaction retries. No real Stripe network flow is claimed and no gate requires credentials. References: [Stripe webhooks](https://docs.stripe.com/webhooks), [PaymentIntents](https://docs.stripe.com/api/payment_intents/create), [refunds](https://docs.stripe.com/api/refunds/create), [idempotency](https://docs.stripe.com/api/idempotent_requests).
+1. Create/sign in to a Stripe account and select its **test environment**. Copy the test secret and publishable keys into `STRIPE_SECRET_KEY` and `STRIPE_PUBLISHABLE_KEY`.
+2. Install/sign in to the official Stripe CLI and run `stripe listen --forward-to localhost:3000/api/payments/webhook`. Put the displayed local `whsec_…` in `STRIPE_WEBHOOK_SECRET` and restart the app. Treat CLI output as private; do not paste signing secrets into source or chat.
+3. Complete a real application booking with the test Payment Element; wait for the signed success webhook and confirmed trip. A generic `stripe trigger` fixture without this application's booking metadata is not a valid booking payment.
+4. On production create a separate HTTPS webhook endpoint `https://<service>.onrender.com/api/payments/webhook` with `payment_intent.succeeded`, `payment_intent.payment_failed`, `refund.updated`, `refund.failed`. Use that endpoint's signing secret, not the CLI secret. Exercise cancellation and duplicate webhook delivery in the Stripe test dashboard.
+
+The complete test-key trio selects Stripe; partial/live keys fail validation. The browser reads only the publishable key from runtime config. Automated tests mock PaymentIntent/refund HTTP and generate signed payloads for the actual signature parser; they cover identity/amount/currency mismatches, live-mode rejection, duplicates, late refunds and interrupted retries. References: [Stripe CLI webhook testing](https://docs.stripe.com/webhooks/test), [webhooks](https://docs.stripe.com/webhooks), [PaymentIntents](https://docs.stripe.com/api/payment_intents/create), [refunds](https://docs.stripe.com/api/refunds/create), [idempotency](https://docs.stripe.com/api/idempotent_requests).
 
 ## Authenticator and lost-device demonstration
 

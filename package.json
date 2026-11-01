@@ -32,7 +32,9 @@
     "test:stability": "node scripts/stability.js",
     "test:security": "npm exec -w server -- vitest run test/unit/securityInput.test.js test/unit/securityContracts.test.js test/integration/securityRegression.test.js test/integration/productionSecurity.test.js",
     "audit:routes": "node scripts/route-audit-report.js",
-    "audit:dependencies": "node scripts/audit-dependencies.js"
+    "audit:dependencies": "node scripts/audit-dependencies.js",
+    "check:docs": "node scripts/check-docs.js",
+    "verify:production": "node scripts/verify-production.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

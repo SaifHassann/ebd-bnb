@@ -17,7 +17,7 @@ export function createCloudinaryStorage(url) {
         .end(data);
     });
   return {
-    async save(key, variants) {
+    async save(key, variants, { cleanupOnError = true } = {}) {
       const widths = {};
       const saved = [];
       try {
@@ -29,7 +29,8 @@ export function createCloudinaryStorage(url) {
         }
         return { url: widths[Math.max(...variants.map((v) => v.width))], widths, publicId: key };
       } catch (error) {
-        await Promise.allSettled(saved.map((id) => cloudinary.uploader.destroy(id, options)));
+        if (cleanupOnError)
+          await Promise.allSettled(saved.map((id) => cloudinary.uploader.destroy(id, options)));
         throw error;
       }
     },

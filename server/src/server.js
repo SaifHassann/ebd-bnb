@@ -9,8 +9,9 @@ import { createApp } from './app.js';
 import { prepareSeedPhotos } from '../seed/photos.js';
 import { startBookingJobs } from './jobs/bookings.js';
 import { attachSockets } from './sockets/index.js';
+import { EmailProviderError } from './providers/email/brevo.js';
 
-export async function startServer(source = process.env) {
+export async function startServer(source = process.env, emailOptions = {}) {
   const env = parseEnv(source);
   const logger = createLogger(env);
   let closeDatabase;
@@ -30,11 +31,22 @@ export async function startServer(source = process.env) {
       await closeDatabase?.();
     })());
   try {
+    const app = createApp({ env, logger, ...emailOptions });
+    if (env.NODE_ENV === 'production') {
+      try {
+        await app.locals.email.verify();
+      } catch {
+        throw new EmailProviderError(
+          env.BREVO_API_KEY
+            ? 'Brevo verification failed. Check BREVO_API_KEY, EMAIL_FROM, sender verification and transactional email activation.'
+            : 'SMTP verification failed. Check SMTP credentials, TLS and outbound connectivity.',
+        );
+      }
+    }
     closeDatabase = await connectDatabase(env, logger);
     // Bundled seed photos survive ephemeral deployments without reseeding a persistent database.
     await prepareSeedPhotos();
     // L2.6: a real HTTP server gives Socket.IO an attachment point in Phase 5.
-    const app = createApp({ env, logger });
     server = createServer(app);
     io = attachSockets(server, app.locals);
     await new Promise((resolve, reject) => {
@@ -50,10 +62,10 @@ export async function startServer(source = process.env) {
   }
 }
 
-export async function runServer() {
+export async function runServer(emailOptions = {}) {
   dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)), quiet: true });
   try {
-    const running = await startServer();
+    const running = await startServer(process.env, emailOptions);
     process.send?.({ type: 'ready', port: running.server.address().port });
     for (const signal of ['SIGINT', 'SIGTERM'])
       process.once(signal, () => {
@@ -69,7 +81,7 @@ export async function runServer() {
   } catch (error) {
     // Validation messages contain field names only; database errors can contain credentials.
     console.error(
-      error instanceof EnvironmentError
+      error instanceof EnvironmentError || error instanceof EmailProviderError
         ? error.message
         : 'Startup failed; check database connectivity and configuration.',
     );

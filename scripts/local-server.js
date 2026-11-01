@@ -3,6 +3,8 @@ import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
+import { startEmailTestServer } from './email-test-server.js';
+import { demoAccounts } from '../server/seed/fixtures.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export async function startLocalServer({
@@ -13,6 +15,7 @@ export async function startLocalServer({
 } = {}) {
   let memory;
   let child;
+  let emailServer;
   let stopping;
   const stop = () =>
     (stopping ??= (async () => {
@@ -27,6 +30,7 @@ export async function startLocalServer({
         }
       }
       await memory?.stop();
+      await emailServer?.close();
     })());
   try {
     const env = {
@@ -40,6 +44,8 @@ export async function startLocalServer({
       STRIPE_PUBLISHABLE_KEY: '',
       STRIPE_WEBHOOK_SECRET: '',
       CLOUDINARY_URL: '',
+      BREVO_API_KEY: '',
+      SEED_ADMIN_PASSWORD: '',
       SMTP_HOST: '',
       SMTP_USER: '',
       SMTP_PASS: '',
@@ -57,25 +63,39 @@ export async function startLocalServer({
       const { seedDatabase } = await import('../server/src/services/seedService.js');
       await mongoose.connect(env.MONGODB_URI, { autoIndex: false, autoCreate: false });
       try {
-        await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET, identityOnly });
+        await seedDatabase({
+          privacySecret: env.LOCATION_PRIVACY_SECRET,
+          identityOnly,
+          production,
+          // This database is disposable; capture scripts use the documented local identity.
+          adminPassword: demoAccounts[2].password,
+        });
       } finally {
         await mongoose.disconnect();
       }
-      // Local-only test configuration; delivery is tested with an injected SMTP transport.
-      if (production)
+      if (production) {
+        emailServer = await startEmailTestServer();
         Object.assign(env, {
-          SMTP_HOST: '127.0.0.1',
-          SMTP_PORT: '9',
-          SMTP_USER: 'local-test',
-          SMTP_PASS: 'local-test',
-          EMAIL_FROM: 'test@ebdbnb.test',
+          BREVO_API_KEY: emailServer.key,
+          EMAIL_FROM: emailServer.sender,
+          EBD_LOCAL_EMAIL_URL: emailServer.url,
         });
+      }
     }
-    child = fork(fileURLToPath(new URL('../server/src/server.js', import.meta.url)), [], {
-      cwd: root,
-      env,
-      silent: true,
-    });
+    child = fork(
+      fileURLToPath(
+        new URL(
+          production ? './local-production-server.js' : '../server/src/server.js',
+          import.meta.url,
+        ),
+      ),
+      [],
+      {
+        cwd: root,
+        env,
+        silent: true,
+      },
+    );
     child.stdout.pipe(process.stdout);
     child.stderr.pipe(process.stderr);
     const url = await new Promise((resolve, reject) => {

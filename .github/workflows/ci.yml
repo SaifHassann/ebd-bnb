@@ -4,24 +4,34 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      MONGOMS_DISABLE_POSTINSTALL: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - name: Clean Linux install with production NODE_ENV
+        run: npm ci --include=dev
+        env:
+          NODE_ENV: production
+      - run: node scripts/check-native.js
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps chromium
       - run: npm run lint
+      - run: npm run check:docs
       - run: npm run audit:dependencies
       - run: npm run test:coverage
       - run: npm run test -w client
       - run: npm run test:postman
       - run: npm run build
+        env:
+          NODE_ENV: production
+      - run: npm run verify:production
       - run: npm run test:e2e
       - run: npm run audit:routes
       - uses: actions/upload-artifact@v4

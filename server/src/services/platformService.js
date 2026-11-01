@@ -25,7 +25,8 @@ export async function getPublicConfig(env) {
     features: {
       stripe,
       cloudinary: Boolean(env.CLOUDINARY_URL),
-      smtp: Boolean(env.SMTP_HOST),
+      smtp: !env.BREVO_API_KEY && Boolean(env.SMTP_HOST),
+      brevo: Boolean(env.BREVO_API_KEY),
       google: Boolean(env.GOOGLE_CLIENT_ID),
       uploads: env.NODE_ENV !== 'production' || Boolean(env.CLOUDINARY_URL),
       geocoding: Boolean(env.GEOCODER_USER_AGENT),

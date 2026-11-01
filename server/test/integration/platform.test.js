@@ -51,6 +51,7 @@ describe('platform and HTTP boundaries', () => {
         stripe: false,
         cloudinary: false,
         smtp: false,
+        brevo: false,
         google: false,
         uploads: true,
         geocoding: false,
