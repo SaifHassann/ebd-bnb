@@ -1,6 +1,6 @@
 # Walkthrough — explain the code, not just the screen
 
-This document covers implemented Phases 0–6, with real paths, flows and verification evidence.
+This document explains the implemented P0/P1 product through Phase 11, with real paths, request flows, course mappings and verification evidence. Phase headings identify when a capability was introduced; all described capabilities are now implemented unless explicitly marked P2.
 
 The seed review moves catalogue copy into `server/seed/catalogue.js`: 53 named properties have explicit location-appropriate prices and property types, with descriptions, capacities and amenities derived from those curated entries. `fixtures.js` retains deterministic IDs, geographic distribution and the three original lab listings. `Amenities.jsx` renders labels and decorative icons, while `format.js` handles singular/plural counts. The gallery uses four columns with a two-column cover to fill its five-photo mosaic; one detail-page caption identifies the demo listing. `server/seed/photos.js` assigns reviewed photographs by property type and cover suitability. The shared sharp processor creates 400/800/1600 maximum-width WebP variants, removes metadata, and reports actual widths for responsive `srcset`. Content-addressed local storage makes repeat seeds deterministic; startup rebuilds missing bundled derivatives without reseeding persistent data; only reviewed masters are tracked in Git. Acquisition licenses and review evidence are in CREDITS and the asset manifest; verification is recorded in PLANS.
 
@@ -16,9 +16,9 @@ The root engine floor is Node 24.15.0, matching the actual Node 24 minimum of th
 
 ## L1.8 MERN and L2.6 the HTTP module
 
-MongoDB is the database, Express handles HTTP, React renders the browser UI and Node executes the server. `server/src/server.js` explicitly creates an HTTP server around the Express app, preserving the attachment point for authenticated Socket.IO in Phase 5.
+MongoDB is the database, Express handles HTTP, React renders the browser UI and Node executes the server. `server/src/server.js` explicitly creates an HTTP server around the Express app, providing the attachment point for authenticated Socket.IO.
 
-`server/src/config/database.js` connects Mongoose to the supplied URI or starts a disposable replica set in development/test. A replica set allows later transactions; a newly created disposable database is seeded before startup is declared ready, and the warning prints the demo accounts. An explicit URI is never auto-seeded.
+`server/src/config/database.js` connects Mongoose to the supplied URI or starts a disposable replica set in development/test. A replica set enables multi-document transactions; a newly created disposable database is seeded before startup is declared ready, and the warning prints the demo accounts. An explicit URI is never auto-seeded.
 
 For a disposable database, automatic index creation is disabled before the seed drops the database; the seed explicitly creates every schema index afterward. Historical listing summaries are computed concurrently because each updates a different listing, removing serial database waits while preserving the fixtures and startup test limits.
 
@@ -38,13 +38,13 @@ Vitest, Supertest, mongodb-memory-server and Newman support tests/development; t
 
 ## Configuration and public contracts
 
-`server/src/config/env.js` parses configuration once and reports invalid field names without echoing values. Development generates missing secrets with warnings; production rejects missing database, stable secrets, public origin or SMTP configuration, while partial Stripe settings fail in every mode.
+`server/src/config/env.js` parses configuration once and reports invalid field names without echoing values. Development generates missing secrets with warnings; production rejects missing database, stable secrets, public origin or Brevo/SMTP configuration, while partial Stripe settings fail in every mode.
 
 `server/src/services/platformService.js` exposes only currency, fees, feature eligibility and public provider identifiers. Provider flags describe configuration and do not enable unfinished UI routes; uploads are implemented in Phase 4 and auth in Phase 2.
 
 ## Middleware and security
 
-`server/src/middleware/originCheck.js` compares the browser Origin (or Referer fallback) to APP_URL for mutations, rejecting missing/mismatched origins. The future signature-verified webhook must be mounted before origin checking and JSON parsing because its raw bytes are required for verification.
+`server/src/middleware/originCheck.js` compares the browser Origin (or Referer fallback) to APP_URL for mutations, rejecting missing/mismatched origins. The signature-verified Stripe webhook is mounted before origin checking and JSON parsing because its raw bytes are required for verification.
 
 `validate.js` stores parsed data in `req.validated`; it never assigns to Express 5's read-only `req.query`. Shared strict schemas reject unknown/operator-shaped inputs, and Mongoose sanitizeFilter is enabled as a separate defense.
 
@@ -54,7 +54,7 @@ Helmet applies a resource-specific CSP and other response headers. Production AP
 
 ## Clock and shutdown
 
-`server/src/utils/clock.js` returns a defensive Date copy and supports a test-controlled reader. Business services/jobs will use it for expiry decisions; process uptime remains a diagnostic duration rather than a business clock.
+`server/src/utils/clock.js` returns a defensive Date copy and supports a test-controlled reader. Business services/jobs use it for expiry decisions; process uptime remains a diagnostic duration rather than a business clock.
 
 Startup installs SIGINT/SIGTERM handlers that stop accepting HTTP traffic, close idle connections, disconnect MongoDB and stop its owned in-memory server. A bounded shutdown deadline prevents abandoned test/watch processes from hanging indefinitely.
 
@@ -81,7 +81,7 @@ Input associates its label/help/error with its control; Button preserves disable
 - `e2e/foundation.spec.js`: real browser navigation, focus, mobile layout, retry and axe.
 - `postman/ebd-bnb.postman_collection.json`: HTTP status and platform contract assertions.
 
-Final examiner questions and additional course mappings are completed against actual later-phase code, as required by Phase 11.
+The final section provides 30 examiner questions with model answers and direct source links.
 
 ## Official references used for Phase 0
 
@@ -123,11 +123,11 @@ The listing service uses lean reads, positive projections and an allowlisted DTO
 
 ## Seed lifecycle and admin CLI
 
-`server/seed/fixtures.js` uses Faker seed 602, fixed IDs, realistic city coordinates and the injected clock; only the three demo accounts have documented login credentials. `services/seedService.js` hashes those passwords at bcrypt cost 12, resets the selected database, creates indexes and inserts 45 users, 53 listings, one future price override and one future host block; booking/review/ledger fixtures arrive with their owning phases.
+`server/seed/fixtures.js` uses Faker seed 602, fixed IDs, realistic city coordinates and the injected clock. `server/src/services/seedService.js` hashes passwords at bcrypt cost 12, creates indexes and inserts 45 base users, 53 listings and coherent booking/review/ledger/message/report fixtures. Development/test adds the deliberately public secure demo; production excludes it, requires `SEED_ADMIN_PASSWORD` and never prints the admin password or TOTP secret. Exact ID/email checks refuse a destructive reset when a non-seed user exists, unless the operator explicitly supplies `--force`.
 
 `npm run seed` explicitly targets MONGODB_URI, while memory startup automatically invokes the same service only for the fresh database it owns. `npm run make-admin -- <email>` and seed both call `services/adminService.js` for an idempotent active-account promotion; no HTTP route can grant admin.
 
-Photos are reviewed, locally bundled property photographs illustrating fictional listings. The footer links to provider/author/source/license credits; seed startup and photo delivery do not call third-party image services. Phase 6 computes catalogue ratings from the 150 published review fixtures and their legitimate completed stays; listings with no published guest reviews show New.
+Photos are reviewed, locally bundled property photographs illustrating fictional listings. The footer links to provider/author/source/license credits; runtime startup regenerates local derivatives without calling image providers. Explicit production seeding uploads to Cloudinary when configured; otherwise the bundled derivatives remain reachable under `/uploads/`. Phase 6 computes catalogue ratings from the 150 published review fixtures and their legitimate completed stays; listings with no published guest reviews show New.
 
 ## Phase 1 evidence
 
@@ -159,7 +159,7 @@ The client also recovers a missing access cookie after its browser Max-Age expir
 
 ## Email adapter and zero-key journeys
 
-`providers/email/index.js` uses Nodemailer SMTP with TLS when configured or delegates local persistence to `services/emailService.js`, the only layer accessing `models/DevEmail.js`. One responsive HTML template escapes text and supplies a plain-text alternative; provider failures emit only a redacted error code, so signup/reset cannot disclose account existence through delivery errors.
+`server/src/providers/email/index.js` prefers Brevo HTTP when `BREVO_API_KEY` is present, otherwise uses Nodemailer SMTP with TLS when configured or delegates local persistence to `services/emailService.js`, the only layer accessing `models/DevEmail.js`. One responsive HTML template escapes text and supplies a plain-text alternative; provider failures emit only a redacted error code, so signup/reset cannot disclose account existence through delivery errors.
 
 The dev mailbox is mounted only outside production and the UI labels its all-account visibility explicitly. HTML renders in a sandbox with no script or same-origin capability, with explicit safe action links, so a student can complete signup/verification and reset without any external keys.
 
@@ -167,9 +167,9 @@ The dev mailbox is mounted only outside production and the UI labels its all-acc
 
 `listingWriteService.js` supplies create/update/delete and private own-list reads for verified guests; public Phase 1 list/detail DTOs remain restricted. Shared partial schemas discard explicitly protected fields, strictly validate the rest and merge nested allowlisted changes without replacing siblings or allowing a suspension override.
 
-A draft is usable before a guest becomes a host, through Account → My listings → Create/Edit/Delete. Complete wizard, photo upload and publication remain Phase 4 responsibilities; Phase 2 exposes only working draft actions and displays loading, empty, error, confirmation and retry states.
+A draft is usable before a guest becomes a host, through Account → My listings → Create/Edit/Delete. The wizard, photo upload and publication extend the same ownership path. Screens display loading, empty, error, confirmation and retry states.
 
-`models/Booking.js` now defines the complete future booking record, money/policy/booked-location/time snapshots and required indexes, without exposing a booking API early. Deletion guards read fixture-backed requests, holds and confirmed stays using the overridable clock, soft-delete listings with history and leave existing booking snapshots unchanged when listing fields change. Snapshot children and array elements set both Mongoose's query-casting immutable option and document-setter flag. Booked location uses a fresh schema from the shared point definition, avoiding a cloned positional-path cache while leaving listing coordinates editable. Regression tests cover titles, totals, policy, nightly prices, photos, address and coordinates.
+`models/Booking.js` defines the complete booking record, money/policy/booked-location/time snapshots and required indexes. Deletion guards read fixture-backed requests, holds and confirmed stays using the overridable clock, soft-delete listings with history and leave existing booking snapshots unchanged when listing fields change. Snapshot children and array elements set both Mongoose's query-casting immutable option and document-setter flag. Booked location uses a fresh schema from the shared point definition, avoiding a cloned positional-path cache while leaving listing coordinates editable. Regression tests cover titles, totals, policy, nightly prices, photos, address and coordinates.
 
 ## Authentication UI and guards
 
@@ -275,7 +275,7 @@ Unread badges and the browser title read one server-authoritative count response
 
 As Salma, use **Inbox → Quick replies** to create a template with the three supported placeholders. In a thread, choose **Quick reply**, inspect the substituted preview, then use/edit/send it. On a confirmed upcoming stay choose **Schedule a message**, preview its real text/time and confirm. **Scheduled messages** lists upcoming occurrences with cancellation and terminal history. Listing-local date conversion, a durable occurrence key, transactional eligibility and saved text prevent duplicate/private sends after retries, cancellation or account ineligibility (Lab5 persistence and state invariants).
 
-Notification records commit with their event; delivery uses the existing email adapter afterwards. Offline message email claims a persisted recipient timestamp inside the same transaction, enforcing one email/conversation/15 minutes across concurrency and restarts. `email-previews.js` renders the shared responsive layout for all 21 catalog types with text alternatives; files and 375/640 px captures live in `docs/screenshots/emails/`. SMTP and the development mailbox receive the same content. Review reminders and report decisions have templates but their producers remain in Phases 12/8.
+Notification records commit with their event; delivery uses the existing email adapter afterwards. Offline message email claims a persisted recipient timestamp inside the same transaction, enforcing one email/conversation/15 minutes across concurrency and restarts. `email-previews.js` renders the shared responsive layout for all 21 catalog types with text alternatives; files and 375/640 px captures live in `docs/screenshots/emails/`. Brevo, SMTP and the development mailbox receive the same content. Report decisions produce notifications in the implemented moderation flow; review reminders remain P2 (Phase 12).
 
 Verification: `messaging.test.js` uses real Socket.IO clients and tests privacy, participant ownership, cross-tab read delivery, durable throttles and email failure isolation. `hostMessaging.test.js` tests preview substitution/ownership, scheduling time, stale preview, duplicate workers, restart, cancellation and private-content suppression. `e2e/messaging.spec.js` supplies J6 plus host-tool and notification-preference journeys, with mobile axe checks. `roles.spec.js` and the 65-route/five-role UI crawl include the new destinations; Postman adds 38 status-tested requests. Production screenshot reproduction: `npm run build && node scripts/phase7-screenshots.js`; email reproduction: `node scripts/email-previews.js`.
 
@@ -318,3 +318,87 @@ Stored-XSS browser tests persist both script and image-event payloads through re
 `queryPlans.test.js` captures actual service queries during API requests, then uses MongoDB `explain('executionStats')` without hints. `docs/qa/query-plans.json` preserves winning plans and examined/returned counts. The expanded browser audit visits every route/view for five identities, two database states and two widths; `docs/qa/route-audit.md` and the per-cell JSON retain layout, control and network evidence. Expected access denials and deliberate absent records are distinguished from unexpected failures. Existing J1–J11 journeys continue to exercise stateful controls and axe checks. The three-run cumulative gate is counted only after code and dependencies are frozen.
 
 The final Phase 10 stability record is `docs/qa/stability.json`: all nine suite commands exit successfully across three consecutive rounds with the same source SHA256. Each round includes 882 server tests, 37 client tests, 370 Newman requests/496 assertions and 66 browser tests. An earlier machine-sleep interruption and an inbox outage-fixture race are documented and excluded. The corrected fixture keeps background reconnect reads failing until the actual retry-button click, then verifies a real API 200 and the restored conversation list; existing timeouts and assertions remain intact.
+
+## Beginner primers beyond Lecture 3
+
+**Mongoose** is the library connecting JavaScript objects to MongoDB documents. A schema describes stored fields and indexes; a model reads/writes a collection. A transaction commits several related writes together or none of them. See [Listing.js](../server/src/models/Listing.js) and [reservationService.js](../server/src/services/reservationService.js): the application still needs explicit ownership/business checks because a schema alone cannot decide who may book a stay.
+
+**JWTs, cookies and bcrypt** solve different problems. A JWT is a signed claim the server can verify; a cookie is the browser's transport/storage mechanism; bcrypt is a deliberately expensive one-way password check. HttpOnly prevents application JavaScript reading the cookie, while the server still checks an active stored session. [sessionService.js](../server/src/services/sessionService.js), [authCookies.js](../server/src/utils/authCookies.js) and [authService.js](../server/src/services/authService.js) implement those responsibilities separately.
+
+**WebSockets** keep a connection open so the server can notify a browser without waiting for its next request. Socket.IO supplies connection/event handling, but the database remains authoritative: a missed event is recovered by fetching fresh JSON. The attachment/authentication point is [sockets/index.js](../server/src/sockets/index.js); client recovery lives in [SocketContext.jsx](../client/src/context/SocketContext.jsx).
+
+**Webhooks** are HTTP calls from another service to our server. Stripe calls our webhook after a payment event, even if the guest has closed the browser. A signature proves which service sent the bytes; a unique processed-event record prevents duplicate effects. See [providers/payments/stripe.js](../server/src/providers/payments/stripe.js) and [paymentService.js](../server/src/services/paymentService.js).
+
+**TOTP** means time-based one-time password. The authenticator and server share a secret and independently calculate a six-digit code from the current time; the phone does not need a network connection to generate it. The secret must be recoverable by the server, so it is encrypted, while random recovery codes can be stored only as hashes. [twoFactorCrypto.js](../server/src/utils/twoFactorCrypto.js) handles the cryptography; [authChallengeService.js](../server/src/services/authChallengeService.js) limits attempts and makes login challenges single-use.
+
+## Phase 11 — deployment, adapters and verifiable documentation
+
+[server/src/providers/email/brevo.js](../server/src/providers/email/brevo.js) implements the same `send` contract as SMTP using built-in fetch. Before production listens, [server.js](../server/src/server.js) verifies the Brevo account's transactional activation and active sender, or SMTP connectivity/authentication. Provider bodies and keys never enter errors. [emailProviders.test.js](../server/test/unit/emailProviders.test.js) injects HTTP responses; no automated test needs a paid provider or sends real mail. Delivery is a post-commit side effect, so a later outage does not undo a booking or leak account existence through registration responses.
+
+[render.yaml](../render.yaml) defines one Frankfurt Free service. Its build includes devDependencies because Vite is a build tool even when Render sets `NODE_ENV=production`; `MONGOMS_DISABLE_POSTINSTALL=1` prevents the development Mongo binary download during installation. [.nvmrc](../.nvmrc) selects Node 24. The Ubuntu [CI job](../.github/workflows/ci.yml) performs the clean install, an actual sharp conversion, build and suites. [verify-production.js](../scripts/verify-production.js) runs normal production startup with a disposable database and an owned loopback HTTP email fixture, then checks assets, deep links, database health, photos and production-only boundaries. This applies L3.5 dependency/script lifecycle and L2.6 server startup; it is separate from live provider delivery.
+
+[seedService.js](../server/src/services/seedService.js) guards non-seed identities before Cloudinary upload and again before dropping data. [photos.js](../server/seed/photos.js) shares the actual sharp processor with host uploads. Cloudinary uploads reuse cached processed derivatives; cold-cache decoding/uploads run in bounded batches of four and settle before a failure returns. A Cloudinary failure leaves the existing database intact; deterministic shared seed assets are not removed on a partial retry. Production takes the administrator password only from the operator's environment, never an examiner handout. [productionSeed.test.js](../server/test/integration/productionSeed.test.js) checks password hashing, secret-free output, uploaded URLs, refusal and explicit force. These apply CRUD ownership, validation and separation of configuration from code.
+
+[API.md](API.md) documents the actual mount registry; [apiDocumentation.test.js](../server/test/unit/apiDocumentation.test.js) compares every method/path and all resource arrays. [check-docs.js](../scripts/check-docs.js) resolves relative links and Markdown anchors. [DEPLOYMENT.md](DEPLOYMENT.md) is the operator checklist; live DEP-1 remains partial until the user's deployed URL passes smoke and real delivery checks.
+
+## Examiner questions and model answers
+
+1. **What makes this a MERN application, and what runs where?** MongoDB stores documents, Express handles HTTP, React renders the browser DOM and Node runs the server. The entry points are [server/src/server.js](../server/src/server.js) and [client/src/main.jsx](../client/src/main.jsx); the browser talks JSON to one origin rather than accessing Mongo directly. This applies L1.5/L1.8.
+
+2. **Why are app creation and listening separate?** [server/src/app.js](../server/src/app.js) constructs Express without opening ports; [server/src/server.js](../server/src/server.js) owns validated configuration, email readiness, database, HTTP, sockets, jobs and shutdown. Supertest can import the app without accidentally starting production infrastructure (L3.2/L2.6).
+
+3. **Show MVC on a real request.** `POST /api/bookings` crosses [bookingRoutes.js](../server/src/routes/bookingRoutes.js), shared validation, [bookingController.js](../server/src/controllers/bookingController.js), then [bookingService.js](../server/src/services/bookingService.js). Only the service uses models; the controller selects 201 and JSON. This is the course's MVC split with business logic separated from HTTP (L2.2/L2.5).
+
+4. **How did the labs evolve into this project?** Lab arrays became [Listing.js](../server/src/models/Listing.js) documents and indexed service queries. The lab's `Number(req.params.id)` became ObjectId validation in [shared/src/schemas.js](../shared/src/schemas.js): malformed `abc` is 400, whereas a well-formed missing ID is 404. React screens and service modules replace one-off fetch/DOM logic (Labs 1–4).
+
+5. **Why workspaces and a lockfile?** [package.json](../package.json) connects server/client/shared packages; [package-lock.json](../package-lock.json) pins the dependency graph for `npm ci`. Local scripts find tools without global installs. A single [shared/src/index.js](../shared/src/index.js) exports validation contracts to both sides (L1.7/L2.7/L2.8).
+
+6. **Why use GET, POST, PATCH, PUT and DELETE differently?** Reads use GET; creation uses POST; partial edits use PATCH; complete range/avatar replacements use PUT; removal uses DELETE. State changes are noun resources such as `/cancellation`, not verb URLs. See [listingRoutes.js](../server/src/routes/listingRoutes.js), [bookingRoutes.js](../server/src/routes/bookingRoutes.js) and [API.md](API.md) (L2.4/L3.7).
+
+7. **Why not assign parsed values to req.query?** Express 5 exposes it as a read-only getter. [validate.js](../server/src/middleware/validate.js) stores schema output in `req.validated`, preventing operator/unknown-field injection while retaining Express's contract. Shared strict schemas and Mongoose sanitizeFilter are complementary defenses (L3.6).
+
+8. **How do asynchronous failures become JSON errors?** Express 5 forwards rejected async controllers to [errorHandler.js](../server/src/middleware/errorHandler.js). Business rules throw [AppError.js](../server/src/utils/AppError.js) with status/code/message; unexpected details remain private. No wrapper exists merely to call `next(error)` (L3.3).
+
+9. **Why is a password hashed but a TOTP secret encrypted?** Login can compare a bcrypt hash without recovering the password. TOTP verification needs the original secret, so [twoFactorCrypto.js](../server/src/utils/twoFactorCrypto.js) uses authenticated encryption bound to the owner. [authService.js](../server/src/services/authService.js) uses bcrypt cost 12 and shared password rules; neither value belongs in a public DTO.
+
+10. **What is in the access JWT, and why use cookies?** [sessionService.js](../server/src/services/sessionService.js) signs short-lived identity/session claims, not a password or full user record. [authCookies.js](../server/src/utils/authCookies.js) sets HttpOnly, SameSite and production Secure cookies. [originCheck.js](../server/src/middleware/originCheck.js) rejects mutation origins outside APP_URL (L3.4).
+
+11. **How does refresh-token theft get detected?** Each opaque token is stored only as a hash and rotates transactionally. Reuse of a rotated token revokes its family in [sessionService.js](../server/src/services/sessionService.js). [apiClient.js](../client/src/services/apiClient.js) coordinates refresh within/across tabs so legitimate concurrent requests do not race rotation.
+
+12. **Are client guards sufficient authorization?** No: they make navigation understandable. [Guards.jsx](../client/src/components/auth/Guards.jsx) redirects screens, while [auth.js](../server/src/middleware/auth.js) checks active sessions/roles/verification and services check resource ownership. [admin.test.js](../server/test/integration/admin.test.js) exercises metadata-driven API boundaries.
+
+13. **Why are money and percentages integers?** Floating-point currency calculations accumulate rounding surprises. [shared/src/pricing.js](../shared/src/pricing.js) uses minor units and basis points, rounding each fee line once. Server quotes and immutable booking snapshots prevent a browser from choosing its own total.
+
+14. **Why are stay dates strings and checkout excluded?** A stay occupies nights `[checkIn, checkOut)`, allowing back-to-back reservations. [shared/src/dates.js](../shared/src/dates.js) uses date-only/UTC helpers rather than the machine's timezone; booked arrival instants use the listing's IANA zone. [clock.js](../server/src/utils/clock.js) makes deadlines reproducible in tests.
+
+15. **How do two guests competing for the same dates get one winner?** [reservationService.js](../server/src/services/reservationService.js) locks the listing and inserts inventory transactionally; [ReservedNight.js](../server/src/models/ReservedNight.js) has a unique listing/date index. A conflicting acquisition aborts without partial nights and becomes 409.
+
+16. **What does idempotency mean here?** A replay with the same key and payload returns the original booking/payment; reusing the key for different input conflicts. [bookingService.js](../server/src/services/bookingService.js) and [paymentService.js](../server/src/services/paymentService.js) store request identity alongside their domain records, avoiding duplicate charges or a generic operation store.
+
+17. **Why does Stripe need the raw request body?** The signature authenticates exact bytes; parsing/re-encoding changes them. [app.js](../server/src/app.js) mounts the raw webhook before global JSON/origin middleware, and [providers/payments/stripe.js](../server/src/providers/payments/stripe.js) verifies Stripe's signature and rejects live events (L3.8).
+
+18. **How are duplicate or late payment events handled?** [paymentService.js](../server/src/services/paymentService.js) validates provider ID, amount and currency and records [ProcessedWebhookEvent.js](../server/src/models/ProcessedWebhookEvent.js) in the same committed transaction as effects. Late success only confirms after all nights are reacquired; otherwise an idempotent refund preserves terminal state.
+
+19. **Why retain booking snapshots after a listing edit?** The guest agreed to particular prices, policy and arrival terms. [Booking.js](../server/src/models/Booking.js) stores immutable snapshots, while [listingWriteService.js](../server/src/services/listingWriteService.js) edits the current listing. Receipts and refunds therefore remain based on the purchased contract.
+
+20. **How is a cancellation preview kept honest?** [cancellationService.js](../server/src/services/cancellationService.js) recalculates the policy-based amount and validates its preview version before execution. A changed amount returns 409 for reconfirmation; signed adjustments in [ledgerService.js](../server/src/services/ledgerService.js) preserve the financial history.
+
+21. **What if a WebSocket notification is missed?** Durable messages/notifications live in MongoDB; sockets carry invalidation signals. [server/src/sockets/index.js](../server/src/sockets/index.js) authenticates cookie sessions, while [client/src/context/SocketContext.jsx](../client/src/context/SocketContext.jsx) and query hooks refetch on reconnect/focus. Correctness does not depend on delivery of every socket event.
+
+22. **How are private conversations and scheduled messages protected?** [messagingService.js](../server/src/services/messagingService.js) checks participants and masks contact details before a confirmed relationship. [hostMessagingService.js](../server/src/services/hostMessagingService.js) snapshots scheduled text and rechecks the confirmed relationship at execution. Transactional unread counts and unique occurrence keys prevent duplicate sends.
+
+23. **What makes reviews double-blind?** [reviewService.js](../server/src/services/reviewService.js) authorizes each booking participant and allows one review per direction. [reviewLifecycleService.js](../server/src/services/reviewLifecycleService.js) publishes after both submit or the deadline, then recomputes visible aggregates. Pending content is not leaked to the other participant.
+
+24. **How do uploaded photos lose GPS metadata?** [providers/storage/images.js](../server/src/providers/storage/images.js) decodes/re-encodes with sharp into responsive WebP variants without copying EXIF. [photoService.js](../server/src/services/photoService.js) enforces ownership/count/size/type and uses local or Cloudinary storage. [scripts/check-native.js](../scripts/check-native.js) actually processes an image in Ubuntu CI.
+
+25. **What prevents an administrator's mutation from losing its audit?** [adminUserService.js](../server/src/services/adminUserService.js) and [adminListingService.js](../server/src/services/adminListingService.js) write the mutation and [AuditLog.js](../server/src/models/AuditLog.js) entry in one transaction. An audit failure aborts the change; metadata contains only allowlisted values, never credentials.
+
+26. **How do Google login and recent authentication differ?** [googleAuthService.js](../server/src/services/googleAuthService.js) validates provider identity/verified email and resolves the account safely. [recentAuth.js](../server/src/middleware/recentAuth.js) additionally requires a recent full authentication for sensitive changes; refresh does not extend that age. Established second factors are still required.
+
+27. **How does TOTP recovery avoid exposing the secret?** [twoFactorService.js](../server/src/services/twoFactorService.js) hashes one-use backup codes; [authChallengeService.js](../server/src/services/authChallengeService.js) consumes code/challenge atomically. Reasoned administrator recovery in [adminSecurityService.js](../server/src/services/adminSecurityService.js) clears factors and sessions with an audit and mandatory email, rather than revealing the secret.
+
+28. **Why use Brevo on Render, and what happens without keys?** Render Free blocks outbound SMTP ports. [providers/email/brevo.js](../server/src/providers/email/brevo.js) uses HTTPS fetch and verifies account/sender readiness; [providers/email/index.js](../server/src/providers/email/index.js) retains SMTP elsewhere and the dev mailbox locally. Production refuses missing/unready email; zero-key development still works end to end.
+
+29. **What makes the production seed safe and repeatable?** [seedService.js](../server/src/services/seedService.js) matches exact known user IDs/emails before destructive work, requires an explicit `--force` for non-seed users and takes a private production administrator password. [server/seed/photos.js](../server/seed/photos.js) produces Cloudinary or bundled URLs usable after deployment. It is a destructive reset with safeguards, not a migration.
+
+30. **What evidence would you show an examiner?** [PLANS.md](../PLANS.md) records actual gates, [ci.yml](../.github/workflows/ci.yml) runs Ubuntu install/native/build/tests, and [postman](../postman/ebd-bnb.postman_collection.json) has status assertions and saved responses. [apiDocumentation.test.js](../server/test/unit/apiDocumentation.test.js) checks mounted routes; [check-docs.js](../scripts/check-docs.js) checks links. [DEPLOYMENT.md](DEPLOYMENT.md) explicitly reserves live verification until the deployed URL, smoke and real email flow are checked.

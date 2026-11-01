@@ -28,6 +28,21 @@ import { promoteAdmin } from './adminService.js';
 import { now } from '../utils/clock.js';
 import { prepareSeedPhotos, listingPhotos } from '../../seed/photos.js';
 import { seedBookings } from './seedBookingService.js';
+import { passwordIssues } from '@ebd/shared';
+import { AppError } from '../utils/AppError.js';
+
+export async function assertSeedUsers(fixtures, force = false) {
+  if (force) return;
+  const identities = new Map(fixtures.users.map((user) => [String(user._id), user.email]));
+  identities.set(fixtureId(46), secureDemoAccount.email);
+  const users = await User.find().select('_id email').lean();
+  if (users.some((user) => identities.get(String(user._id)) !== user.email))
+    throw new AppError(
+      409,
+      'NON_SEED_USERS',
+      'Seed refused: this database contains non-seed users. Back up the database and pass --force only if you intend to erase it.',
+    );
+}
 
 export async function seedDatabase({
   privacySecret,
@@ -35,16 +50,34 @@ export async function seedDatabase({
   fees,
   secureDemoKey,
   identityOnly = false,
+  production = false,
+  adminPassword,
+  cloudinaryUrl,
+  force = false,
 }) {
+  if (production && (!adminPassword || passwordIssues(adminPassword, 'admin@ebdbnb.test').length))
+    throw new AppError(
+      400,
+      'SEED_ADMIN_PASSWORD_REQUIRED',
+      'Set a valid SEED_ADMIN_PASSWORD before production seeding (10+ characters, at most 72 UTF-8 bytes, no email name/common password).',
+    );
+  if (production) secureDemoKey = undefined;
   const fixtures = buildFixtures(now(), privacySecret);
+  await assertSeedUsers(fixtures, force);
   if (!identityOnly) {
-    const photos = await prepareSeedPhotos();
+    const photos = await prepareSeedPhotos({ cloudinaryUrl });
     fixtures.listings.forEach((listing, index) => {
       listing.photos = listingPhotos(photos, listing.propertyType, index);
     });
   }
-  const hashes = await Promise.all(demoAccounts.map(({ password }) => bcrypt.hash(password, 12)));
+  const hashes = await Promise.all(
+    demoAccounts.map(({ password }, index) =>
+      bcrypt.hash(index === 2 && adminPassword ? adminPassword : password, 12),
+    ),
+  );
   for (let index = 0; index < 3; index++) fixtures.users[index].passwordHash = hashes[index];
+  // Cloud uploads can take time; check again immediately before destructive work.
+  await assertSeedUsers(fixtures, force);
   await mongoose.connection.dropDatabase();
   const models = [
     ListingView,

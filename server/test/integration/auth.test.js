@@ -407,3 +407,47 @@ it('email adapter delivers SMTP with text/HTML and escapes input; fallback is fo
   );
   expect(logged).toEqual({ code: 'EMAIL_DELIVERY_FAILED' });
 });
+
+it('completes production signup and verification through mocked Brevo HTTP without a dev mailbox', async () => {
+  const delivered = [];
+  const production = testEnv({
+    ...productionSource,
+    BREVO_API_KEY: 'brevo-fixture-key',
+    SMTP_HOST: '',
+    SMTP_USER: '',
+    SMTP_PASS: '',
+  });
+  app = createApp({
+    env: production,
+    logger,
+    emailFetch: async (url, options) => {
+      expect(url).toBe('https://api.brevo.com/v3/smtp/email');
+      expect(options.headers['api-key']).toBe('brevo-fixture-key');
+      delivered.push(JSON.parse(options.body));
+      return new Response(JSON.stringify({ messageId: 'brevo-fixture-message' }), { status: 201 });
+    },
+  });
+  await request(app)
+    .post('/api/auth/register')
+    .set('Origin', production.APP_URL)
+    .send({ ...signup, firstName: '<Mina>' })
+    .expect(202);
+  expect(delivered).toHaveLength(1);
+  expect(delivered[0].sender.email).toBe(production.EMAIL_FROM);
+  expect(delivered[0].to).toEqual([{ email: signup.email }]);
+  expect(delivered[0].htmlContent).not.toContain('<Mina>');
+  expect(delivered[0].textContent).toContain(production.APP_URL + '/verify-email');
+  const token = delivered[0].textContent.match(/token=([a-f0-9]{64})/)[1];
+  const verified = await request(app)
+    .post('/api/auth/email-verification/confirmation')
+    .set('Origin', production.APP_URL)
+    .send({ token })
+    .expect(200);
+  expect(verified.body.user.emailVerifiedAt).toBeTruthy();
+  expect(verified.headers['set-cookie'].every((value) => value.includes('Secure'))).toBe(true);
+  expect(await DevEmail.countDocuments()).toBe(0);
+  await request(app).get('/api/dev/mail').expect(404);
+  const config = await request(app).get('/api/config').expect(200);
+  expect(config.body.features).toMatchObject({ brevo: true, smtp: false });
+  expect(JSON.stringify(config.body)).not.toContain('brevo-fixture-key');
+});

@@ -361,24 +361,6 @@
     "expectedConsole": [
       {
         "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
         "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
         "denial": {
           "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
@@ -529,7 +511,44 @@
       "problems": []
     },
     "expectedResponses": [],
-    "expectedConsole": [],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -2227,7 +2246,7 @@
     "width": 375,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6ae6d691e1edd24fcbd5de19/edit/property",
+    "resolved": "/hosting/listings/6ae778b60712aeef783334b1/edit/property",
     "metrics": {
       "title": "Edit your listing | ebd bn'b",
       "h1": [
@@ -2246,12 +2265,12 @@
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6ae6d691e1edd24fcbd5de19/edit/photos",
-        "/hosting/listings/6ae6d691e1edd24fcbd5de19/edit/photos",
-        "/hosting/listings/6ae6d691e1edd24fcbd5de19/edit/basics",
-        "/hosting/listings/6ae6d691e1edd24fcbd5de19/edit/amenities",
-        "/hosting/listings/6ae6d691e1edd24fcbd5de19/edit/settings",
-        "/hosting/listings/6ae6d691e1edd24fcbd5de19/edit/pricing",
+        "/hosting/listings/6ae778b60712aeef783334b1/edit/photos",
+        "/hosting/listings/6ae778b60712aeef783334b1/edit/photos",
+        "/hosting/listings/6ae778b60712aeef783334b1/edit/basics",
+        "/hosting/listings/6ae778b60712aeef783334b1/edit/amenities",
+        "/hosting/listings/6ae778b60712aeef783334b1/edit/settings",
+        "/hosting/listings/6ae778b60712aeef783334b1/edit/pricing",
         "/hosting/listings",
         "/hosting/calendar",
         "/hosting/inbox"
@@ -3257,7 +3276,7 @@
         "#main-content",
         "/admin",
         "/inbox",
-        "/admin/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/admin/users/6ae777eb0712aeef783334a6",
         "/admin/users/00000000000000000000002d",
         "/admin/users/00000000000000000000002c",
         "/admin/users/00000000000000000000002b",
@@ -5722,7 +5741,7 @@
     "width": 1280,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6ae6d6aee1edd24fcbd5de1a/edit/property",
+    "resolved": "/hosting/listings/6ae778d30712aeef783334b2/edit/property",
     "metrics": {
       "title": "Edit your listing | ebd bn'b",
       "h1": [
@@ -5744,12 +5763,12 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6ae6d6aee1edd24fcbd5de1a/edit/photos",
-        "/hosting/listings/6ae6d6aee1edd24fcbd5de1a/edit/photos",
-        "/hosting/listings/6ae6d6aee1edd24fcbd5de1a/edit/basics",
-        "/hosting/listings/6ae6d6aee1edd24fcbd5de1a/edit/amenities",
-        "/hosting/listings/6ae6d6aee1edd24fcbd5de1a/edit/settings",
-        "/hosting/listings/6ae6d6aee1edd24fcbd5de1a/edit/pricing"
+        "/hosting/listings/6ae778d30712aeef783334b2/edit/photos",
+        "/hosting/listings/6ae778d30712aeef783334b2/edit/photos",
+        "/hosting/listings/6ae778d30712aeef783334b2/edit/basics",
+        "/hosting/listings/6ae778d30712aeef783334b2/edit/amenities",
+        "/hosting/listings/6ae778d30712aeef783334b2/edit/settings",
+        "/hosting/listings/6ae778d30712aeef783334b2/edit/pricing"
       ],
       "problems": []
     },
@@ -6761,7 +6780,7 @@
         "/admin/audit",
         "/admin/settings",
         "/inbox",
-        "/admin/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/admin/users/6ae777eb0712aeef783334a6",
         "/admin/users/00000000000000000000002d",
         "/admin/users/00000000000000000000002c",
         "/admin/users/00000000000000000000002b",

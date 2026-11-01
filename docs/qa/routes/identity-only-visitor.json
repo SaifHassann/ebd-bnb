@@ -350,44 +350,7 @@
       "problems": []
     },
     "expectedResponses": [],
-    "expectedConsole": [
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/me",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/me",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/refresh",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/refresh",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      }
-    ],
+    "expectedConsole": [],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -3133,8 +3096,52 @@
       ],
       "problems": []
     },
-    "expectedResponses": [],
-    "expectedConsole": [],
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "status": 401,
+        "reason": "Visitor has no session"
+      },
+      {
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "status": 401,
+        "reason": "Visitor has no session"
+      },
+      {
+        "url": "http://127.0.0.1:5273/api/auth/refresh",
+        "status": 401,
+        "reason": "Visitor has no session"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/auth/me",
+          "status": 401,
+          "reason": "Visitor has no session"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/auth/me",
+          "status": 401,
+          "reason": "Visitor has no session"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:5273/api/auth/refresh",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/auth/refresh",
+          "status": 401,
+          "reason": "Visitor has no session"
+        }
+      }
+    ],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -3413,52 +3420,8 @@
       ],
       "problems": []
     },
-    "expectedResponses": [
-      {
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "status": 401,
-        "reason": "Visitor has no session"
-      },
-      {
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "status": 401,
-        "reason": "Visitor has no session"
-      },
-      {
-        "url": "http://127.0.0.1:5273/api/auth/refresh",
-        "status": 401,
-        "reason": "Visitor has no session"
-      }
-    ],
-    "expectedConsole": [
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/me",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/me",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/refresh",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/refresh",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      }
-    ],
+    "expectedResponses": [],
+    "expectedConsole": [],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],

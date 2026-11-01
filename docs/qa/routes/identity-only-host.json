@@ -311,26 +311,7 @@
       "problems": []
     },
     "expectedResponses": [],
-    "expectedConsole": [
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      }
-    ],
+    "expectedConsole": [],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -2298,7 +2279,7 @@
     "width": 375,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6ae6d657e1edd24fcbd5de16/edit/property",
+    "resolved": "/hosting/listings/6ae778780712aeef783334ae/edit/property",
     "metrics": {
       "title": "Edit your listing | ebd bn'b",
       "h1": [
@@ -2317,12 +2298,12 @@
         "/hosting",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6ae6d657e1edd24fcbd5de16/edit/photos",
-        "/hosting/listings/6ae6d657e1edd24fcbd5de16/edit/photos",
-        "/hosting/listings/6ae6d657e1edd24fcbd5de16/edit/basics",
-        "/hosting/listings/6ae6d657e1edd24fcbd5de16/edit/amenities",
-        "/hosting/listings/6ae6d657e1edd24fcbd5de16/edit/settings",
-        "/hosting/listings/6ae6d657e1edd24fcbd5de16/edit/pricing",
+        "/hosting/listings/6ae778780712aeef783334ae/edit/photos",
+        "/hosting/listings/6ae778780712aeef783334ae/edit/photos",
+        "/hosting/listings/6ae778780712aeef783334ae/edit/basics",
+        "/hosting/listings/6ae778780712aeef783334ae/edit/amenities",
+        "/hosting/listings/6ae778780712aeef783334ae/edit/settings",
+        "/hosting/listings/6ae778780712aeef783334ae/edit/pricing",
         "/hosting",
         "/hosting/listings",
         "/hosting/reservations",
@@ -5847,7 +5828,7 @@
     "width": 1280,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6ae6d672e1edd24fcbd5de17/edit/property",
+    "resolved": "/hosting/listings/6ae778970712aeef783334af/edit/property",
     "metrics": {
       "title": "Edit your listing | ebd bn'b",
       "h1": [
@@ -5874,12 +5855,12 @@
         "/hosting/insights",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6ae6d672e1edd24fcbd5de17/edit/photos",
-        "/hosting/listings/6ae6d672e1edd24fcbd5de17/edit/photos",
-        "/hosting/listings/6ae6d672e1edd24fcbd5de17/edit/basics",
-        "/hosting/listings/6ae6d672e1edd24fcbd5de17/edit/amenities",
-        "/hosting/listings/6ae6d672e1edd24fcbd5de17/edit/settings",
-        "/hosting/listings/6ae6d672e1edd24fcbd5de17/edit/pricing"
+        "/hosting/listings/6ae778970712aeef783334af/edit/photos",
+        "/hosting/listings/6ae778970712aeef783334af/edit/photos",
+        "/hosting/listings/6ae778970712aeef783334af/edit/basics",
+        "/hosting/listings/6ae778970712aeef783334af/edit/amenities",
+        "/hosting/listings/6ae778970712aeef783334af/edit/settings",
+        "/hosting/listings/6ae778970712aeef783334af/edit/pricing"
       ],
       "problems": []
     },

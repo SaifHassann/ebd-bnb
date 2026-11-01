@@ -32,6 +32,7 @@ export const publicConfigSchema = z.strictObject({
     stripe: z.boolean(),
     cloudinary: z.boolean(),
     smtp: z.boolean(),
+    brevo: z.boolean(),
     google: z.boolean(),
     uploads: z.boolean(),
     geocoding: z.boolean(),

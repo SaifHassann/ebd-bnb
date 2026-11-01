@@ -295,17 +295,7 @@
       "problems": []
     },
     "expectedResponses": [],
-    "expectedConsole": [
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      }
-    ],
+    "expectedConsole": [],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -489,7 +479,7 @@
         "#main-content",
         "/",
         "/inbox",
-        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/users/6ae777eb0712aeef783334a6",
         "/account/personal-info",
         "/account/login-security",
         "/account/notifications",
@@ -536,7 +526,7 @@
         "/",
         "/inbox",
         "/account",
-        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/users/6ae777eb0712aeef783334a6",
         "/photo-credits",
         "/",
         "/wishlists",
@@ -1193,7 +1183,53 @@
       "problems": []
     },
     "expectedResponses": [],
-    "expectedConsole": [],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -3808,7 +3844,7 @@
         "/inbox",
         "/account",
         "/inbox",
-        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/users/6ae777eb0712aeef783334a6",
         "/account/personal-info",
         "/account/login-security",
         "/account/notifications",
@@ -3855,7 +3891,7 @@
         "/account",
         "/inbox",
         "/account",
-        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/users/6ae777eb0712aeef783334a6",
         "/photo-credits"
       ],
       "problems": []

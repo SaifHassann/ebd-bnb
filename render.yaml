@@ -1,0 +1,44 @@
+# One free Node service; Atlas is provisioned separately in Frankfurt.
+# .nvmrc selects Node 24. Do not override it with NODE_VERSION/.node-version.
+services:
+  - type: web
+    name: ebd-bnb
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: '1'
+      - key: APP_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: TWO_FACTOR_ENCRYPTION_KEY
+        sync: false
+      - key: LOCATION_PRIVACY_SECRET
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: CURRENCY
+        value: USD
+      - key: SERVICE_FEE_GUEST_BPS
+        value: '1200'
+      - key: SERVICE_FEE_HOST_BPS
+        value: '300'
+      - key: TAX_BPS
+        value: '0'
+      - key: LOG_LEVEL
+        value: info

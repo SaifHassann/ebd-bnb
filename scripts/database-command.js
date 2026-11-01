@@ -6,26 +6,35 @@ import { connectDatabase } from '../server/src/config/database.js';
 import { promoteAdmin } from '../server/src/services/adminService.js';
 import { AppError } from '../server/src/utils/AppError.js';
 
-dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)), quiet: true });
+// Production commands use explicit operator configuration, never inherited dev .env keys.
+if (process.env.NODE_ENV !== 'production')
+  dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)), quiet: true });
 let close;
 try {
-  const [command, email, ...extra] = process.argv.slice(2);
+  const [command, ...args] = process.argv.slice(2);
+  const force = command === 'seed' && args.includes('--force');
+  const email = command === 'make-admin' ? args[0] : undefined;
   if (
     !['seed', 'make-admin'].includes(command) ||
-    extra.length ||
-    (command === 'seed' && email) ||
-    (command === 'make-admin' && !email)
+    (command === 'seed' && (args.length > 1 || (args.length === 1 && !force))) ||
+    (command === 'make-admin' && (!email || args.length !== 1))
   )
-    throw new Error('Usage: npm run seed OR npm run make-admin -- <email>');
+    throw new Error('Usage: npm run seed [-- --force] OR npm run make-admin -- <email>');
   if (!process.env.MONGODB_URI)
     throw new Error('MONGODB_URI is required; this command never creates a disposable database.');
   const env = parseEnv(process.env);
   close = await connectDatabase(env, createLogger(env));
   if (command === 'seed') {
     const { seedDatabase } = await import('../server/src/services/seedService.js');
-    console.warn('Dropping and reseeding the database selected by MONGODB_URI.');
+    console.warn(
+      'Seed targets the database selected by MONGODB_URI; non-seed users are protected unless --force is supplied.',
+    );
     const counts = await seedDatabase({
       privacySecret: env.LOCATION_PRIVACY_SECRET,
+      production: env.NODE_ENV === 'production',
+      adminPassword: env.SEED_ADMIN_PASSWORD,
+      cloudinaryUrl: env.CLOUDINARY_URL,
+      force,
       secureDemoKey: env.NODE_ENV !== 'production' ? env.TWO_FACTOR_ENCRYPTION_KEY : undefined,
       currency: env.CURRENCY,
       fees: {

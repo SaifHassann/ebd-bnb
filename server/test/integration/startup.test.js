@@ -74,11 +74,14 @@ it('regenerates missing bundled images in production without reseeding a persist
       .slice(0, 24);
     const filename = resolve(uploadsDirectory, `seed-v1-${digest}`, '400.webp');
     await rm(filename, { force: true });
-    running = await startServer({
-      ...testEnv(productionSource),
-      MONGODB_URI: memory.getUri(),
-      PORT: 0,
-    });
+    running = await startServer(
+      {
+        ...testEnv(productionSource),
+        MONGODB_URI: memory.getUri(),
+        PORT: 0,
+      },
+      { emailTransport: { verify: async () => true } },
+    );
     await access(filename);
     expect(await mongoose.connection.collection('preserved').findOne()).toMatchObject({
       value: 'keep',
@@ -94,4 +97,23 @@ it('regenerates missing bundled images in production without reseeding a persist
     await mongoose.disconnect();
     await memory.stop();
   }
+});
+
+it('refuses production readiness when the email provider fails without connecting a database or leaking secrets', async () => {
+  await expect(
+    startServer(
+      { ...productionSource, LOG_LEVEL: 'silent', PORT: 0 },
+      {
+        emailTransport: {
+          verify: async () => {
+            throw new Error('secret-password');
+          },
+        },
+      },
+    ),
+  ).rejects.toMatchObject({
+    code: 'EMAIL_PROVIDER_UNAVAILABLE',
+    message: 'SMTP verification failed. Check SMTP credentials, TLS and outbound connectivity.',
+  });
+  expect(mongoose.connection.readyState).toBe(0);
 });

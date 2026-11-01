@@ -1025,7 +1025,7 @@
     "name": "Inbox: message cursor",
     "collection": "messages",
     "filter": {
-      "conversationId": "6ae6d186003b26167a103647"
+      "conversationId": "6ae77442cc8753cc19cd770b"
     },
     "sort": {
       "_id": -1
@@ -1077,7 +1077,7 @@
             "direction": "forward",
             "indexBounds": {
               "conversationId": [
-                "[ObjectId('6ae6d186003b26167a103647'), ObjectId('6ae6d186003b26167a103647')]"
+                "[ObjectId('6ae77442cc8753cc19cd770b'), ObjectId('6ae77442cc8753cc19cd770b')]"
               ],
               "createdAt": [
                 "[MaxKey, MinKey]"
