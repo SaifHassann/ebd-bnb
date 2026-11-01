@@ -1,0 +1,103 @@
+{
+  "sourceSha256": "a2ccb43517c44c4dc24c097bd45fa02aaddd3f8c68624b441a96a7e59d1f0237",
+  "requiredConsecutivePasses": 3,
+  "completedConsecutivePasses": 3,
+  "runs": [
+    {
+      "run": 1,
+      "startedAt": "2026-11-01T03:57:30.154Z",
+      "commands": [
+        {
+          "script": "test",
+          "startedAt": "2026-11-01T03:57:30.228Z",
+          "finishedAt": "2026-11-01T04:08:32.255Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-1-test.log"
+        },
+        {
+          "script": "test:postman",
+          "startedAt": "2026-11-01T04:08:32.349Z",
+          "finishedAt": "2026-11-01T04:11:05.748Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-1-test-postman.log"
+        },
+        {
+          "script": "test:e2e",
+          "startedAt": "2026-11-01T04:11:05.844Z",
+          "finishedAt": "2026-11-01T04:42:54.145Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-1-test-e2e.log"
+        }
+      ],
+      "passed": true,
+      "finishedAt": "2026-11-01T04:42:54.364Z"
+    },
+    {
+      "run": 2,
+      "startedAt": "2026-11-01T04:42:54.365Z",
+      "commands": [
+        {
+          "script": "test",
+          "startedAt": "2026-11-01T04:42:54.609Z",
+          "finishedAt": "2026-11-01T04:55:53.303Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-2-test.log"
+        },
+        {
+          "script": "test:postman",
+          "startedAt": "2026-11-01T04:55:53.534Z",
+          "finishedAt": "2026-11-01T04:58:32.858Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-2-test-postman.log"
+        },
+        {
+          "script": "test:e2e",
+          "startedAt": "2026-11-01T04:58:32.984Z",
+          "finishedAt": "2026-11-01T05:32:52.219Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-2-test-e2e.log"
+        }
+      ],
+      "passed": true,
+      "finishedAt": "2026-11-01T05:32:52.381Z"
+    },
+    {
+      "run": 3,
+      "startedAt": "2026-11-01T05:32:52.381Z",
+      "commands": [
+        {
+          "script": "test",
+          "startedAt": "2026-11-01T05:32:52.516Z",
+          "finishedAt": "2026-11-01T05:45:21.937Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-3-test.log"
+        },
+        {
+          "script": "test:postman",
+          "startedAt": "2026-11-01T05:45:22.259Z",
+          "finishedAt": "2026-11-01T05:48:00.116Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-3-test-postman.log"
+        },
+        {
+          "script": "test:e2e",
+          "startedAt": "2026-11-01T05:48:00.230Z",
+          "finishedAt": "2026-11-01T06:22:05.351Z",
+          "exitCode": 0,
+          "signal": null,
+          "log": ".cache/phase10/stability/run-3-test-e2e.log"
+        }
+      ],
+      "passed": true,
+      "finishedAt": "2026-11-01T06:22:05.531Z"
+    }
+  ]
+}

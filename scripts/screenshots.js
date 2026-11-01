@@ -24,7 +24,16 @@ async function capture(page, name, dialog = false) {
     await page.locator('main').focus();
     await page.evaluate(() => window.scrollTo(0, 0));
   }
-  await page.screenshot({ path: `${directory}${name}.png`, fullPage: !dialog });
+  // Dock navigation after content only while exporting a full-page mobile PNG.
+  // Keep the real viewport: expanding it would trigger the catalogue's infinite loader.
+  await page.screenshot({
+    path: `${directory}${name}.png`,
+    fullPage: !dialog,
+    style:
+      !dialog && page.viewportSize().width < 768
+        ? '.shell-mobile-nav { position: static !important; }'
+        : undefined,
+  });
 }
 async function signIn(page, baseUrl, email, password, destination) {
   await page.goto(`${baseUrl}/login`);
@@ -56,7 +65,7 @@ try {
     await page.getByRole('status').filter({ hasText: '52 places' }).waitFor();
     await page.evaluate(() => document.fonts.ready);
     await waitForPhotos(page);
-    await page.screenshot({ path: `${directory}home-${name}.png`, fullPage: true });
+    await capture(page, `home-${name}`);
     if (name === 'desktop') {
       const today = new Date().toISOString().slice(0, 10);
       await page.getByRole('link', { name: /Nile View Apartment/ }).click();
@@ -68,17 +77,17 @@ try {
       await page.locator('main').focus();
       await page.evaluate(() => window.scrollTo(0, 0));
       await waitForPhotos(page);
-      await page.screenshot({ path: `${directory}listing-desktop.png`, fullPage: true });
+      await capture(page, 'listing-desktop');
       await page.goto(
         `${server.url}/s?q=Cairo&checkIn=${addDays(today, 60)}&checkOut=${addDays(today, 63)}`,
       );
       await page.getByRole('status').filter({ hasText: 'places to explore' }).waitFor();
       await page.locator('.results-map .leaflet-container').waitFor();
       await waitForPhotos(page);
-      await page.screenshot({ path: `${directory}search-map-desktop.png`, fullPage: true });
+      await capture(page, 'search-map-desktop');
       await page.goto(`${server.url}/nope`);
       await page.getByRole('heading', { name: 'This place is off the map.' }).waitFor();
-      await page.screenshot({ path: `${directory}not-found.png`, fullPage: true });
+      await capture(page, 'not-found');
     }
     await page.close();
     const guest = await browser.newPage({ viewport, reducedMotion: 'reduce' });
@@ -123,10 +132,7 @@ try {
       else await workspace.getByRole('heading', { name: 'Nile View Apartment' }).waitFor();
       await workspace.locator('main').focus();
       await workspace.evaluate(() => window.scrollTo(0, 0));
-      await workspace.screenshot({
-        path: `${directory}${role === 'admin' ? 'admin-users' : 'hosting-listings'}-${name}.png`,
-        fullPage: true,
-      });
+      await capture(workspace, `${role === 'admin' ? 'admin-users' : 'hosting-listings'}-${name}`);
       if (role === 'hosting') {
         await workspace.goto(`${server.url}/hosting/reservations?booking=000000000000000000011175`);
         await workspace.getByRole('heading', { name: 'Meet Nour Adel', exact: true }).waitFor();
@@ -144,10 +150,7 @@ try {
         await workspace.getByText('15/100', { exact: true }).waitFor();
         await workspace.locator('main').focus();
         await workspace.evaluate(() => window.scrollTo(0, 0));
-        await workspace.screenshot({
-          path: `${directory}hosting-preview-mobile.png`,
-          fullPage: true,
-        });
+        await capture(workspace, 'hosting-preview-mobile');
       }
       if (role === 'admin' && name === 'mobile') {
         await workspace
@@ -157,10 +160,7 @@ try {
         await workspace.getByRole('button', { name: 'Save settings' }).waitFor();
         await workspace.locator('main').focus();
         await workspace.evaluate(() => window.scrollTo(0, 0));
-        await workspace.screenshot({
-          path: `${directory}admin-settings-mobile.png`,
-          fullPage: true,
-        });
+        await capture(workspace, 'admin-settings-mobile');
       }
       await workspace.close();
     }

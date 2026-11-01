@@ -4,6 +4,7 @@ import { User } from '../models/User.js';
 import { pageOf } from './adminReadService.js';
 import { sendEmail } from './emailService.js';
 import { now } from '../utils/clock.js';
+import { AppError } from '../utils/AppError.js';
 const trusted = mongoose.trusted;
 
 export async function persistNotification(input, session = null) {
@@ -76,6 +77,16 @@ export async function unreadCount(user) {
   return { count, messages, total: count + messages };
 }
 export async function readNotifications(input, user, context) {
+  if (!input.all) {
+    const ids = [...new Set(input.ids.map((id) => id.toLowerCase()))];
+    const owned = await Notification.countDocuments({
+      userId: user._id,
+      _id: trusted({ $in: ids }),
+    });
+    // Ownership is immutable. Check the entire batch before making any change.
+    if (owned !== ids.length)
+      throw new AppError(404, 'NOTIFICATION_NOT_FOUND', 'Notification not found');
+  }
   const result = await Notification.updateMany(
     { userId: user._id, readAt: null, ...(input.all ? {} : { _id: trusted({ $in: input.ids }) }) },
     { $set: { readAt: now() } },

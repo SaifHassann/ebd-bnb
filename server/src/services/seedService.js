@@ -29,12 +29,20 @@ import { now } from '../utils/clock.js';
 import { prepareSeedPhotos, listingPhotos } from '../../seed/photos.js';
 import { seedBookings } from './seedBookingService.js';
 
-export async function seedDatabase({ privacySecret, currency, fees, secureDemoKey }) {
+export async function seedDatabase({
+  privacySecret,
+  currency,
+  fees,
+  secureDemoKey,
+  identityOnly = false,
+}) {
   const fixtures = buildFixtures(now(), privacySecret);
-  const photos = await prepareSeedPhotos();
-  fixtures.listings.forEach((listing, index) => {
-    listing.photos = listingPhotos(photos, listing.propertyType, index);
-  });
+  if (!identityOnly) {
+    const photos = await prepareSeedPhotos();
+    fixtures.listings.forEach((listing, index) => {
+      listing.photos = listingPhotos(photos, listing.propertyType, index);
+    });
+  }
   const hashes = await Promise.all(demoAccounts.map(({ password }) => bcrypt.hash(password, 12)));
   for (let index = 0; index < 3; index++) fixtures.users[index].passwordHash = hashes[index];
   await mongoose.connection.dropDatabase();
@@ -84,6 +92,11 @@ export async function seedDatabase({ privacySecret, currency, fees, secureDemoKe
       },
     });
   await promoteAdmin('admin@ebdbnb.test');
+  if (identityOnly) {
+    // The audit launcher owns this throwaway database. Keep only authentication identities.
+    await AuditLog.deleteMany({});
+    return { users: fixtures.users.length + (secureDemoKey ? 1 : 0), listings: 0 };
+  }
   await Listing.insertMany(fixtures.listings);
   await PriceOverride.insertMany(fixtures.overrides);
   await ReservedNight.insertMany(fixtures.reservedNights);

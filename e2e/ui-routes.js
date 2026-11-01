@@ -95,7 +95,7 @@ export function auditRoutes(draftId = seedListing) {
   ];
 }
 
-export async function auditIdentity(context, role, origin) {
+export async function auditIdentity(context, role, origin, { createDraft = true } = {}) {
   const headers = { Origin: origin };
   const credentials = {
     unverified: ['ui-pending@example.test', 'Pending!Stay602'],
@@ -117,7 +117,7 @@ export async function auditIdentity(context, role, origin) {
     data: { email, password },
   });
   if (response.status() !== 200) throw new Error(`Audit login ${role}: ${response.status()}`);
-  if (role !== 'guest') return seedListing;
+  if (role !== 'guest' || !createDraft) return seedListing;
   const draft = await context.request.post(`${origin}/api/listings`, {
     headers,
     data: { title: 'My first space' },

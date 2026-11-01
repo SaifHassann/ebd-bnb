@@ -1,0 +1,1091 @@
+[
+  {
+    "name": "Search: text",
+    "collection": "listings",
+    "filter": {
+      "status": "listed",
+      "deletedAt": null,
+      "hostId": {
+        "$in": [
+          "000000000000000000000001",
+          "000000000000000000000002",
+          "000000000000000000000003",
+          "000000000000000000000004",
+          "000000000000000000000005",
+          "000000000000000000000006",
+          "000000000000000000000007",
+          "000000000000000000000008",
+          "000000000000000000000009",
+          "00000000000000000000000a",
+          "00000000000000000000000b",
+          "00000000000000000000000c",
+          "00000000000000000000000d",
+          "00000000000000000000000e",
+          "00000000000000000000000f",
+          "000000000000000000000010",
+          "000000000000000000000011",
+          "000000000000000000000012",
+          "000000000000000000000013",
+          "000000000000000000000014",
+          "000000000000000000000015",
+          "000000000000000000000016",
+          "000000000000000000000017",
+          "000000000000000000000018",
+          "000000000000000000000019",
+          "00000000000000000000001a",
+          "00000000000000000000001b",
+          "00000000000000000000001c",
+          "00000000000000000000001d",
+          "00000000000000000000001e",
+          "00000000000000000000001f",
+          "000000000000000000000020",
+          "000000000000000000000021",
+          "000000000000000000000022",
+          "000000000000000000000023",
+          "000000000000000000000024",
+          "000000000000000000000025",
+          "000000000000000000000026",
+          "000000000000000000000027",
+          "000000000000000000000028",
+          "000000000000000000000029",
+          "00000000000000000000002a",
+          "00000000000000000000002b",
+          "00000000000000000000002c",
+          "00000000000000000000002d",
+          "00000000000000000000002e"
+        ]
+      },
+      "$text": {
+        "$search": "Berlin"
+      },
+      "capacity.guests": {
+        "$gte": 1
+      }
+    },
+    "indexes": [
+      "title_text_address.city_text_address.region_text_address.country_text"
+    ],
+    "stages": [
+      "PROJECTION_DEFAULT",
+      "FETCH",
+      "TEXT_MATCH",
+      "IXSCAN"
+    ],
+    "nReturned": 8,
+    "totalKeysExamined": 8,
+    "totalDocsExamined": 16,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "hostId": 1,
+        "title": 1,
+        "description": 1,
+        "propertyType": 1,
+        "roomType": 1,
+        "categories": 1,
+        "capacity": 1,
+        "amenities": 1,
+        "address.city": 1,
+        "address.region": 1,
+        "address.country": 1,
+        "neighbourhood": 1,
+        "publicLocation": 1,
+        "timezone": 1,
+        "photos.url": 1,
+        "photos.widths": 1,
+        "photos.caption": 1,
+        "photos.order": 1,
+        "pricing": 1,
+        "settings": 1,
+        "houseRules": 1,
+        "safety": 1,
+        "ratingSummary": 1,
+        "publishedAt": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "$and": [
+            {
+              "capacity.guests": {
+                "$gte": 1
+              }
+            },
+            {
+              "deletedAt": {
+                "$eq": null
+              }
+            },
+            {
+              "hostId": {
+                "$in": [
+                  "000000000000000000000001",
+                  "000000000000000000000002",
+                  "000000000000000000000003",
+                  "000000000000000000000004",
+                  "000000000000000000000005",
+                  "000000000000000000000006",
+                  "000000000000000000000007",
+                  "000000000000000000000008",
+                  "000000000000000000000009",
+                  "00000000000000000000000a",
+                  "00000000000000000000000b",
+                  "00000000000000000000000c",
+                  "00000000000000000000000d",
+                  "00000000000000000000000e",
+                  "00000000000000000000000f",
+                  "000000000000000000000010",
+                  "000000000000000000000011",
+                  "000000000000000000000012",
+                  "000000000000000000000013",
+                  "000000000000000000000014",
+                  "000000000000000000000015",
+                  "000000000000000000000016",
+                  "000000000000000000000017",
+                  "000000000000000000000018",
+                  "000000000000000000000019",
+                  "00000000000000000000001a",
+                  "00000000000000000000001b",
+                  "00000000000000000000001c",
+                  "00000000000000000000001d",
+                  "00000000000000000000001e",
+                  "00000000000000000000001f",
+                  "000000000000000000000020",
+                  "000000000000000000000021",
+                  "000000000000000000000022",
+                  "000000000000000000000023",
+                  "000000000000000000000024",
+                  "000000000000000000000025",
+                  "000000000000000000000026",
+                  "000000000000000000000027",
+                  "000000000000000000000028",
+                  "000000000000000000000029",
+                  "00000000000000000000002a",
+                  "00000000000000000000002b",
+                  "00000000000000000000002c",
+                  "00000000000000000000002d",
+                  "00000000000000000000002e"
+                ]
+              }
+            },
+            {
+              "status": {
+                "$eq": "listed"
+              }
+            }
+          ]
+        },
+        "inputStage": {
+          "stage": "TEXT_MATCH",
+          "indexPrefix": {},
+          "indexName": "title_text_address.city_text_address.region_text_address.country_text",
+          "parsedTextQuery": {
+            "terms": [
+              "berlin"
+            ],
+            "negatedTerms": [],
+            "phrases": [],
+            "negatedPhrases": []
+          },
+          "textIndexVersion": 3,
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "_fts": "text",
+                "_ftsx": 1
+              },
+              "indexName": "title_text_address.city_text_address.region_text_address.country_text",
+              "isMultiKey": true,
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "backward",
+              "indexBounds": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Search: map bounds",
+    "collection": "listings",
+    "filter": {
+      "status": "listed",
+      "deletedAt": null,
+      "hostId": {
+        "$in": [
+          "000000000000000000000001",
+          "000000000000000000000002",
+          "000000000000000000000003",
+          "000000000000000000000004",
+          "000000000000000000000005",
+          "000000000000000000000006",
+          "000000000000000000000007",
+          "000000000000000000000008",
+          "000000000000000000000009",
+          "00000000000000000000000a",
+          "00000000000000000000000b",
+          "00000000000000000000000c",
+          "00000000000000000000000d",
+          "00000000000000000000000e",
+          "00000000000000000000000f",
+          "000000000000000000000010",
+          "000000000000000000000011",
+          "000000000000000000000012",
+          "000000000000000000000013",
+          "000000000000000000000014",
+          "000000000000000000000015",
+          "000000000000000000000016",
+          "000000000000000000000017",
+          "000000000000000000000018",
+          "000000000000000000000019",
+          "00000000000000000000001a",
+          "00000000000000000000001b",
+          "00000000000000000000001c",
+          "00000000000000000000001d",
+          "00000000000000000000001e",
+          "00000000000000000000001f",
+          "000000000000000000000020",
+          "000000000000000000000021",
+          "000000000000000000000022",
+          "000000000000000000000023",
+          "000000000000000000000024",
+          "000000000000000000000025",
+          "000000000000000000000026",
+          "000000000000000000000027",
+          "000000000000000000000028",
+          "000000000000000000000029",
+          "00000000000000000000002a",
+          "00000000000000000000002b",
+          "00000000000000000000002c",
+          "00000000000000000000002d",
+          "00000000000000000000002e"
+        ]
+      },
+      "capacity.guests": {
+        "$gte": 1
+      },
+      "publicLocation": {
+        "$geoWithin": {
+          "$geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  13.2,
+                  52.4
+                ],
+                [
+                  13.6,
+                  52.4
+                ],
+                [
+                  13.6,
+                  52.7
+                ],
+                [
+                  13.2,
+                  52.7
+                ],
+                [
+                  13.2,
+                  52.4
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "indexes": [
+      "publicLocation_2dsphere"
+    ],
+    "stages": [
+      "PROJECTION_DEFAULT",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 8,
+    "totalKeysExamined": 8,
+    "totalDocsExamined": 8,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "hostId": 1,
+        "title": 1,
+        "description": 1,
+        "propertyType": 1,
+        "roomType": 1,
+        "categories": 1,
+        "capacity": 1,
+        "amenities": 1,
+        "address.city": 1,
+        "address.region": 1,
+        "address.country": 1,
+        "neighbourhood": 1,
+        "publicLocation": 1,
+        "timezone": 1,
+        "photos.url": 1,
+        "photos.widths": 1,
+        "photos.caption": 1,
+        "photos.order": 1,
+        "pricing": 1,
+        "settings": 1,
+        "houseRules": 1,
+        "safety": 1,
+        "ratingSummary": 1,
+        "publishedAt": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "$and": [
+            {
+              "publicLocation": {
+                "$geoWithin": {
+                  "$geometry": {
+                    "type": "Polygon",
+                    "coordinates": [
+                      [
+                        [
+                          13.2,
+                          52.4
+                        ],
+                        [
+                          13.6,
+                          52.4
+                        ],
+                        [
+                          13.6,
+                          52.7
+                        ],
+                        [
+                          13.2,
+                          52.7
+                        ],
+                        [
+                          13.2,
+                          52.4
+                        ]
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "capacity.guests": {
+                "$gte": 1
+              }
+            },
+            {
+              "deletedAt": {
+                "$eq": null
+              }
+            },
+            {
+              "hostId": {
+                "$in": [
+                  "000000000000000000000001",
+                  "000000000000000000000002",
+                  "000000000000000000000003",
+                  "000000000000000000000004",
+                  "000000000000000000000005",
+                  "000000000000000000000006",
+                  "000000000000000000000007",
+                  "000000000000000000000008",
+                  "000000000000000000000009",
+                  "00000000000000000000000a",
+                  "00000000000000000000000b",
+                  "00000000000000000000000c",
+                  "00000000000000000000000d",
+                  "00000000000000000000000e",
+                  "00000000000000000000000f",
+                  "000000000000000000000010",
+                  "000000000000000000000011",
+                  "000000000000000000000012",
+                  "000000000000000000000013",
+                  "000000000000000000000014",
+                  "000000000000000000000015",
+                  "000000000000000000000016",
+                  "000000000000000000000017",
+                  "000000000000000000000018",
+                  "000000000000000000000019",
+                  "00000000000000000000001a",
+                  "00000000000000000000001b",
+                  "00000000000000000000001c",
+                  "00000000000000000000001d",
+                  "00000000000000000000001e",
+                  "00000000000000000000001f",
+                  "000000000000000000000020",
+                  "000000000000000000000021",
+                  "000000000000000000000022",
+                  "000000000000000000000023",
+                  "000000000000000000000024",
+                  "000000000000000000000025",
+                  "000000000000000000000026",
+                  "000000000000000000000027",
+                  "000000000000000000000028",
+                  "000000000000000000000029",
+                  "00000000000000000000002a",
+                  "00000000000000000000002b",
+                  "00000000000000000000002c",
+                  "00000000000000000000002d",
+                  "00000000000000000000002e"
+                ]
+              }
+            },
+            {
+              "status": {
+                "$eq": "listed"
+              }
+            }
+          ]
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "publicLocation": "2dsphere"
+          },
+          "indexName": "publicLocation_2dsphere",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "publicLocation": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "publicLocation": [
+              "[5116089176692883456, 5116089176692883456]",
+              "[5163429749338406912, 5163429749338406912]",
+              "[5163438820309336064, 5163438820309336064]",
+              "[5163438957748289537, 5163439095187243007]",
+              "[5163439644943056896, 5163439644943056896]",
+              "[5163442943477940224, 5163442943477940224]",
+              "[5163447341524451328, 5163447341524451328]",
+              "[5163451739570962432, 5163451739570962432]",
+              "[5163451739570962433, 5163453938594217983]",
+              "[5163453938594217985, 5163456137617473535]",
+              "[5163456137617473537, 5163464933710495743]",
+              "[5163464933710495744, 5163464933710495744]",
+              "[5163464933710495745, 5163473729803517951]",
+              "[5163473729803517953, 5163475928826773503]",
+              "[5163475928826773505, 5163478127850029055]",
+              "[5163478127850029056, 5163478127850029056]",
+              "[5163588079012806656, 5163588079012806656]",
+              "[5163640855570939904, 5163640855570939904]",
+              "[5163654049710473216, 5163654049710473216]",
+              "[5163656248733728769, 5163658447756984319]",
+              "[5163658447756984320, 5163658447756984320]",
+              "[5163658447756984321, 5163660646780239871]",
+              "[5163662845803495424, 5163662845803495424]",
+              "[5163676039943028736, 5163676039943028736]",
+              "[5163728816501161984, 5163728816501161984]",
+              "[5163845364733706241, 5163847563756961791]",
+              "[5163847563756961792, 5163847563756961792]",
+              "[5163847563756961793, 5163849762780217343]",
+              "[5163851961803472896, 5163851961803472896]",
+              "[5163851961803472897, 5163854160826728447]",
+              "[5163854160826728449, 5163856359849983999]",
+              "[5163856359849984000, 5163856359849984000]",
+              "[5163856359849984001, 5163858558873239551]",
+              "[5163869553989517312, 5163869553989517312]",
+              "[5164502872687116288, 5164502872687116288]",
+              "[5165628772593958912, 5165628772593958912]",
+              "[5170132372221329408, 5170132372221329408]"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Availability: reserved nights",
+    "collection": "reservednights",
+    "filter": {
+      "listingId": {
+        "$in": [
+          "0000000000000000000003e9"
+        ]
+      },
+      "date": {
+        "$gte": "2028-07-01",
+        "$lt": "2028-08-01"
+      }
+    },
+    "indexes": [
+      "listingId_1_date_1"
+    ],
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 3,
+    "totalKeysExamined": 3,
+    "totalDocsExamined": 3,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "listingId": 1,
+          "date": 1
+        },
+        "indexName": "listingId_1_date_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "listingId": [],
+          "date": []
+        },
+        "isUnique": true,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "listingId": [
+            "[ObjectId('0000000000000000000003e9'), ObjectId('0000000000000000000003e9')]"
+          ],
+          "date": [
+            "[\"2028-07-01\", \"2028-08-01\")"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "Availability: price overrides",
+    "collection": "priceoverrides",
+    "filter": {
+      "listingId": {
+        "$in": [
+          "0000000000000000000003e9"
+        ]
+      },
+      "date": {
+        "$gte": "2028-06-01",
+        "$lt": "2028-08-01"
+      }
+    },
+    "indexes": [
+      "listingId_1_date_1"
+    ],
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 1,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "listingId": 1,
+          "date": 1
+        },
+        "indexName": "listingId_1_date_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "listingId": [],
+          "date": []
+        },
+        "isUnique": true,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "listingId": [
+            "[ObjectId('0000000000000000000003e9'), ObjectId('0000000000000000000003e9')]"
+          ],
+          "date": [
+            "[\"2028-06-01\", \"2028-08-01\")"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "Bookings: guest",
+    "collection": "bookings",
+    "filter": {
+      "guestId": "000000000000000000000001",
+      "status": {
+        "$in": [
+          "requested",
+          "pending_payment",
+          "confirmed"
+        ]
+      }
+    },
+    "sort": {
+      "checkIn": 1,
+      "_id": 1
+    },
+    "indexes": [
+      "guestId_1_checkIn_1"
+    ],
+    "stages": [
+      "PROJECTION_DEFAULT",
+      "SORT",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 2,
+    "totalKeysExamined": 5,
+    "totalDocsExamined": 5,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "payment.clientSecret": 0
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "checkIn": 1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 20,
+        "type": "simple",
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "status": {
+              "$in": [
+                "confirmed",
+                "pending_payment",
+                "requested"
+              ]
+            }
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "guestId": 1,
+              "checkIn": 1
+            },
+            "indexName": "guestId_1_checkIn_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "guestId": [],
+              "checkIn": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "guestId": [
+                "[ObjectId('000000000000000000000001'), ObjectId('000000000000000000000001')]"
+              ],
+              "checkIn": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Bookings: host",
+    "collection": "bookings",
+    "filter": {
+      "hostId": "000000000000000000000002",
+      "status": {
+        "$in": [
+          "pending_payment",
+          "confirmed"
+        ]
+      },
+      "bookedTerms.scheduledCheckInAt": {
+        "$gt": "2028-06-01T12:00:00.000Z"
+      }
+    },
+    "sort": {
+      "checkIn": 1,
+      "_id": 1
+    },
+    "indexes": [
+      "status_1"
+    ],
+    "stages": [
+      "PROJECTION_DEFAULT",
+      "SORT",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 2,
+    "totalKeysExamined": 6,
+    "totalDocsExamined": 5,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "payment.clientSecret": 0
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "checkIn": 1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 20,
+        "type": "simple",
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$and": [
+              {
+                "bookedTerms.scheduledCheckInAt": {
+                  "$gt": "2028-06-01T12:00:00.000Z"
+                }
+              },
+              {
+                "hostId": {
+                  "$eq": "000000000000000000000002"
+                }
+              }
+            ]
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "status": 1
+            },
+            "indexName": "status_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"confirmed\", \"confirmed\"]",
+                "[\"pending_payment\", \"pending_payment\"]"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Inbox: all",
+    "collection": "conversations",
+    "filter": {
+      "$or": [
+        {
+          "guestId": "000000000000000000000001"
+        },
+        {
+          "hostId": "000000000000000000000001"
+        }
+      ]
+    },
+    "sort": {
+      "lastMessageAt": -1,
+      "_id": -1
+    },
+    "indexes": [
+      "guestId_1_lastMessageAt_-1",
+      "hostId_1_lastMessageAt_-1"
+    ],
+    "stages": [
+      "SUBPLAN",
+      "SORT",
+      "FETCH",
+      "OR",
+      "IXSCAN"
+    ],
+    "nReturned": 4,
+    "totalKeysExamined": 4,
+    "totalDocsExamined": 4,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SUBPLAN",
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "lastMessageAt": -1,
+          "_id": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 20,
+        "type": "simple",
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "OR",
+            "inputStages": [
+              {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "guestId": 1,
+                  "lastMessageAt": -1
+                },
+                "indexName": "guestId_1_lastMessageAt_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "guestId": [],
+                  "lastMessageAt": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "guestId": [
+                    "[ObjectId('000000000000000000000001'), ObjectId('000000000000000000000001')]"
+                  ],
+                  "lastMessageAt": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              },
+              {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "hostId": 1,
+                  "lastMessageAt": -1
+                },
+                "indexName": "hostId_1_lastMessageAt_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "hostId": [],
+                  "lastMessageAt": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "hostId": [
+                    "[ObjectId('000000000000000000000001'), ObjectId('000000000000000000000001')]"
+                  ],
+                  "lastMessageAt": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Inbox: guest",
+    "collection": "conversations",
+    "filter": {
+      "guestId": "000000000000000000000001"
+    },
+    "sort": {
+      "lastMessageAt": -1,
+      "_id": -1
+    },
+    "indexes": [
+      "guestId_1_lastMessageAt_-1"
+    ],
+    "stages": [
+      "SORT",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 4,
+    "totalKeysExamined": 4,
+    "totalDocsExamined": 4,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "lastMessageAt": -1,
+        "_id": -1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 20,
+      "type": "simple",
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "guestId": 1,
+            "lastMessageAt": -1
+          },
+          "indexName": "guestId_1_lastMessageAt_-1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "guestId": [],
+            "lastMessageAt": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "guestId": [
+              "[ObjectId('000000000000000000000001'), ObjectId('000000000000000000000001')]"
+            ],
+            "lastMessageAt": [
+              "[MaxKey, MinKey]"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Inbox: host",
+    "collection": "conversations",
+    "filter": {
+      "hostId": "000000000000000000000002"
+    },
+    "sort": {
+      "lastMessageAt": -1,
+      "_id": -1
+    },
+    "indexes": [
+      "hostId_1_lastMessageAt_-1"
+    ],
+    "stages": [
+      "SORT",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 20,
+    "totalKeysExamined": 35,
+    "totalDocsExamined": 35,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "lastMessageAt": -1,
+        "_id": -1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 20,
+      "type": "simple",
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "hostId": 1,
+            "lastMessageAt": -1
+          },
+          "indexName": "hostId_1_lastMessageAt_-1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "hostId": [],
+            "lastMessageAt": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "hostId": [
+              "[ObjectId('000000000000000000000002'), ObjectId('000000000000000000000002')]"
+            ],
+            "lastMessageAt": [
+              "[MaxKey, MinKey]"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Inbox: message cursor",
+    "collection": "messages",
+    "filter": {
+      "conversationId": "6ae6d186003b26167a103647"
+    },
+    "sort": {
+      "_id": -1
+    },
+    "indexes": [
+      "conversationId_1_createdAt_-1"
+    ],
+    "stages": [
+      "PROJECTION_SIMPLE",
+      "SORT",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 6,
+    "totalKeysExamined": 6,
+    "totalDocsExamined": 6,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "moderationReportId": 0
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "_id": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 21,
+        "type": "simple",
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "conversationId": 1,
+              "createdAt": -1
+            },
+            "indexName": "conversationId_1_createdAt_-1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "conversationId": [],
+              "createdAt": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "conversationId": [
+                "[ObjectId('6ae6d186003b26167a103647'), ObjectId('6ae6d186003b26167a103647')]"
+              ],
+              "createdAt": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]

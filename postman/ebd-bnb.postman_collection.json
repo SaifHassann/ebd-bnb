@@ -4131,6 +4131,110 @@
           ]
         },
         {
+          "name": "Reject another user notification ID",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications/read",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ids\": [\"{{notificationId}}\"]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('No foreign data',()=>pm.expect(pm.response.json()).to.eql({error:'Notification not found',code:'NOTIFICATION_NOT_FOUND'}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host notification batch baseline",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications?limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const own=pm.response.json().data.find(n=>!n.readAt);pm.test('Own unread fixture exists',()=>pm.expect(own).to.be.ok);pm.collectionVariables.set('hostUnreadId',own._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject mixed notification ownership atomically",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications/read",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ids\": [\"{{hostUnreadId}}\", \"{{notificationId}}\"]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Ownership rejection',()=>pm.expect(pm.response.json().code).to.eql('NOTIFICATION_NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mixed batch left own notification unread",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications?limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('No partial update',()=>{const n=pm.response.json().data.find(n=>n._id===pm.collectionVariables.get('hostUnreadId'));pm.expect(n).to.be.ok;pm.expect(n.readAt).not.to.be.ok;});"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Pending host reservations",
           "request": {
             "method": "GET",
@@ -6024,7 +6128,7 @@
       ]
     },
     {
-      "name": "Phase 7 — messaging, host tools and preferences",
+      "name": "Phase 7 \u2014 messaging, host tools and preferences",
       "item": [
         {
           "name": "Visitor cannot read inbox",
@@ -8034,7 +8138,7 @@
       ]
     },
     {
-      "name": "Phase 9 — Google, two-factor and device security",
+      "name": "Phase 9 \u2014 Google, two-factor and device security",
       "description": "Zero-key run. TOTP is generated locally from a public demo or fresh setup secret; Google verification cases use injected unit/integration mocks and never contact Google. No credentials are exported.",
       "item": [
         {
@@ -9258,6 +9362,343 @@
               "script": {
                 "type": "text/javascript",
                 "exec": ["pm.test('HTTP 204',()=>pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phase 10 \u2014 security regression contracts",
+      "item": [
+        {
+          "name": "Reject $gt filter /listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?q=%7B%22%24gt%22%3A%22%22%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $gt filter /listings/destinations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/destinations?q=%7B%22%24gt%22%3A%22%22%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $gt filter /admin/users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users?q=%7B%22%24gt%22%3A%22%22%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $gt filter /admin/listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/listings?q=%7B%22%24gt%22%3A%22%22%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $gt filter /admin/bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/bookings?q=%7B%22%24gt%22%3A%22%22%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $gt filter /admin/audit-logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/audit-logs?action=%7B%22%24gt%22%3A%22%22%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $gt filter /geocode",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/geocode?q=%7B%22%24gt%22%3A%22%22%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $gt login body",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": {\"$gt\": \"\"}, \"password\": \"Nile!Stay602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('No login cookie',()=>pm.expect(pm.response.headers.get('Set-Cookie')).not.to.be.ok);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne filter /listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?q=%7B%22%24ne%22%3Anull%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne filter /listings/destinations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/destinations?q=%7B%22%24ne%22%3Anull%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne filter /admin/users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users?q=%7B%22%24ne%22%3Anull%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne filter /admin/listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/listings?q=%7B%22%24ne%22%3Anull%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne filter /admin/bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/bookings?q=%7B%22%24ne%22%3Anull%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne filter /admin/audit-logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/audit-logs?action=%7B%22%24ne%22%3Anull%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne filter /geocode",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/geocode?q=%7B%22%24ne%22%3Anull%7D"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Operator rejected without data',()=>{const r=pm.response.json();pm.expect(r.code).to.eql('VALIDATION_ERROR');pm.expect(r).not.to.have.property('data');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject $ne login body",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{appUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": {\"$ne\": null}, \"password\": \"Nile!Stay602\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('No login cookie',()=>pm.expect(pm.response.headers.get('Set-Cookie')).not.to.be.ok);"
+                ]
               }
             }
           ]

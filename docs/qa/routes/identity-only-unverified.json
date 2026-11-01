@@ -1,0 +1,6640 @@
+[
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "home",
+    "requested": "/",
+    "resolved": "/",
+    "metrics": {
+      "title": "A little closer to somewhere new. | ebd bn'b",
+      "h1": [
+        "A little closer tosomewhere new."
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 30,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "#stays",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "search",
+    "requested": "/s?q=Berlin",
+    "resolved": "/s",
+    "metrics": {
+      "title": "Places to make yourself at home | ebd bn'b",
+      "h1": [
+        "Places to make yourself at home"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 31,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "listing",
+    "requested": "/rooms/0000000000000000000003e9",
+    "resolved": "/rooms/0000000000000000000003e9",
+    "metrics": {
+      "title": "Stay unavailable | ebd bn'b",
+      "h1": [
+        "Stay unavailable"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "checkout",
+    "requested": "/book/0000000000000000000003e9?checkIn=2027-01-30&checkOut=2027-02-02&adults=2",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "trips",
+    "requested": "/trips",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "trips-past",
+    "requested": "/trips?tab=past",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "trips-cancelled",
+    "requested": "/trips?tab=cancelled",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "trip",
+    "requested": "/trips/000000000000000000011171",
+    "resolved": "/trips/000000000000000000011171",
+    "metrics": {
+      "title": "Trip details | ebd bn'b",
+      "h1": [
+        "Trip details"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/trips",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "receipt",
+    "requested": "/trips/000000000000000000011171/receipt",
+    "resolved": "/trips/000000000000000000011171/receipt",
+    "metrics": {
+      "title": "Payment receipt | ebd bn'b",
+      "h1": [
+        "Payment receipt"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/trips/000000000000000000011171",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "payments",
+    "requested": "/account/payments",
+    "resolved": "/account/payments",
+    "metrics": {
+      "title": "Payments & receipts | ebd bn'b",
+      "h1": [
+        "Payments & receipts"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "account",
+    "requested": "/account",
+    "resolved": "/account",
+    "metrics": {
+      "title": "Account | ebd bn'b",
+      "h1": [
+        "Account"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/account/personal-info",
+        "/account/login-security",
+        "/account/notifications",
+        "/account/payments",
+        "/account/privacy",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "personal-info",
+    "requested": "/account/personal-info",
+    "resolved": "/account/personal-info",
+    "metrics": {
+      "title": "Personal info | ebd bn'b",
+      "h1": [
+        "Personal info"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "login-security",
+    "requested": "/account/login-security",
+    "resolved": "/account/login-security",
+    "metrics": {
+      "title": "Login & security | ebd bn'b",
+      "h1": [
+        "Login & security"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 3,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "privacy",
+    "requested": "/account/privacy",
+    "resolved": "/account/privacy",
+    "metrics": {
+      "title": "Privacy | ebd bn'b",
+      "h1": [
+        "Privacy"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/account/personal-info",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "public-profile",
+    "requested": "/users/000000000000000000000002",
+    "resolved": "/users/000000000000000000000002",
+    "metrics": {
+      "title": "Salma Hassan | ebd bn'b",
+      "h1": [
+        "Salma Hassan"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wishlists",
+    "requested": "/wishlists",
+    "resolved": "/wishlists",
+    "metrics": {
+      "title": "Wishlists | ebd bn'b",
+      "h1": [
+        "Wishlists"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wishlist",
+    "requested": "/wishlists/000000000000000000013881",
+    "resolved": "/wishlists/000000000000000000013881",
+    "metrics": {
+      "title": "Wishlist | ebd bn'b",
+      "h1": [
+        "Wishlist"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/wishlists",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "review-form",
+    "requested": "/trips/000000000000000000011173/review",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "hosting-reviews",
+    "requested": "/hosting/reviews",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "hosting-reviews-pending",
+    "requested": "/hosting/reviews?tab=pending",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "hosting-reviews-written",
+    "requested": "/hosting/reviews?tab=written",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "hosting-review-form",
+    "requested": "/hosting/reviews/000000000000000000011173",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "notifications",
+    "requested": "/notifications",
+    "resolved": "/notifications",
+    "metrics": {
+      "title": "Notifications | ebd bn'b",
+      "h1": [
+        "Notifications"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account/notifications",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "inbox",
+    "requested": "/inbox",
+    "resolved": "/inbox",
+    "metrics": {
+      "title": "Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "inbox-conversation",
+    "requested": "/inbox/0000000000000000000128e1",
+    "resolved": "/inbox/0000000000000000000128e1",
+    "metrics": {
+      "title": "Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "hosting-inbox",
+    "requested": "/hosting/inbox",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "hosting-conversation",
+    "requested": "/hosting/inbox/0000000000000000000128e1",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "notification-preferences",
+    "requested": "/account/notifications",
+    "resolved": "/account/notifications",
+    "metrics": {
+      "title": "Notification preferences | ebd bn'b",
+      "h1": [
+        "Notification preferences"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/notifications",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "quick-replies",
+    "requested": "/hosting/quick-replies",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "scheduled-messages",
+    "requested": "/hosting/scheduled-messages",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "scheduled-history",
+    "requested": "/hosting/scheduled-messages?tab=history",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "login",
+    "requested": "/login",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2F",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "login/2fa",
+    "requested": "/login/2fa",
+    "resolved": "/login/2fa",
+    "metrics": {
+      "title": "Confirm it’s you | ebd bn'b",
+      "h1": [
+        "Confirm it’s you"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/login",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "signup",
+    "requested": "/signup",
+    "resolved": "/signup",
+    "metrics": {
+      "title": "Make yourself at home | ebd bn'b",
+      "h1": [
+        "Make yourself at home"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 20,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/login?redirect=%2F",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "forgot-password",
+    "requested": "/forgot-password",
+    "resolved": "/forgot-password",
+    "metrics": {
+      "title": "Forgot your password? | ebd bn'b",
+      "h1": [
+        "Forgot your password?"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "reset-password",
+    "requested": "/reset-password",
+    "resolved": "/reset-password",
+    "metrics": {
+      "title": "Choose a new password | ebd bn'b",
+      "h1": [
+        "Choose a new password"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "verify-email",
+    "requested": "/verify-email",
+    "resolved": "/verify-email",
+    "metrics": {
+      "title": "Confirm your email | ebd bn'b",
+      "h1": [
+        "Confirm your email"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/login",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "verify-required",
+    "requested": "/verify-required",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "access-denied",
+    "requested": "/access-denied",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "mail",
+    "requested": "/dev/mail",
+    "resolved": "/dev/mail",
+    "metrics": {
+      "title": "Development mailbox | ebd bn'b",
+      "h1": [
+        "Development mailbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "not-found",
+    "requested": "/not-a-built-route",
+    "resolved": "/not-a-built-route",
+    "metrics": {
+      "title": "This place is off the map. | ebd bn'b",
+      "h1": [
+        "This place is off the map."
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "credits",
+    "requested": "/photo-credits",
+    "resolved": "/photo-credits",
+    "metrics": {
+      "title": "Property photography credits | ebd bn'b",
+      "h1": [
+        "Property photography credits"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 166,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "https://www.flickr.com/photos/116856162@N02/14541679366",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485855",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067000921",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52045874401",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720028712",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720966065",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/79729522@N00/51795895380",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10256188@N08/46412960235",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067013963",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066993881",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52065951647",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485475",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066995251",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657388499",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657584280",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51656718951",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657581345",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51655907532",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52082725781",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/76705972@N00/51707689891",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/76705972@N00/51686820552",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/65969414@N08/52526751259",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717646602",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717774332",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21738514881",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21106490684",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703083566",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21541339918",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703106686",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905433440",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51903824912",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51904876318",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905431910",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905112754",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/16801915@N06/52517669465",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7831824@N04/49170808577",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7200755@N07/54498103937",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/91873384@N04/53940556966",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10404073@N05/53148021023",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487609088",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487732645",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/37779177@N03/54441819123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/51714019040",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042717538",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042663416",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51444041213",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/68166820@N08/49728460283",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299094678",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625169",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625069",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926020",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625209",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172837",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172817",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916506",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916636",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926175",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298173532",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172437",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045988124",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52046248920",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045734781",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52323092148",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52322778981",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52321973592",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248019763",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54247785791",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248021383",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625449",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916576",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298917146",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/14265068@N00/52060910062",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924111656",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924446084",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489110213",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489221123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "hosting",
+    "requested": "/hosting",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "host-earnings",
+    "requested": "/hosting/earnings",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "host-insights",
+    "requested": "/hosting/insights",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "host-payouts",
+    "requested": "/hosting/payouts",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "host-listings",
+    "requested": "/hosting/listings",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "new-listing",
+    "requested": "/hosting/listings/new",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-property",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-location",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-capacity",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-amenities",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-photos",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-basics",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-pricing",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-settings",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "wizard-review",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "host-calendar",
+    "requested": "/hosting/calendar",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "listing-calendar",
+    "requested": "/hosting/listings/0000000000000000000003e9/calendar",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "guidebook",
+    "requested": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "reservations",
+    "requested": "/hosting/reservations",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "request",
+    "requested": "/hosting/reservations?booking=000000000000000000011175",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin",
+    "requested": "/admin",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-analytics",
+    "requested": "/admin/analytics",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-bookings",
+    "requested": "/admin/bookings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-booking",
+    "requested": "/admin/bookings/000000000000000000011171",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-reports",
+    "requested": "/admin/reports",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-report",
+    "requested": "/admin/reports/0000000000000000000130b2",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-resolved-report",
+    "requested": "/admin/reports/0000000000000000000130b1",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-users",
+    "requested": "/admin/users",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-user",
+    "requested": "/admin/users/000000000000000000000001",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-listings",
+    "requested": "/admin/listings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-reviews",
+    "requested": "/admin/listing-reviews",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-audit",
+    "requested": "/admin/audit",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 375,
+    "name": "admin-settings",
+    "requested": "/admin/settings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "home",
+    "requested": "/",
+    "resolved": "/",
+    "metrics": {
+      "title": "A little closer to somewhere new. | ebd bn'b",
+      "h1": [
+        "A little closer tosomewhere new."
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 30,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "#stays",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "search",
+    "requested": "/s?q=Berlin",
+    "resolved": "/s",
+    "metrics": {
+      "title": "Places to make yourself at home | ebd bn'b",
+      "h1": [
+        "Places to make yourself at home"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 30,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "listing",
+    "requested": "/rooms/0000000000000000000003e9",
+    "resolved": "/rooms/0000000000000000000003e9",
+    "metrics": {
+      "title": "Stay unavailable | ebd bn'b",
+      "h1": [
+        "Stay unavailable"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "checkout",
+    "requested": "/book/0000000000000000000003e9?checkIn=2027-01-30&checkOut=2027-02-02&adults=2",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "trips",
+    "requested": "/trips",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "trips-past",
+    "requested": "/trips?tab=past",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "trips-cancelled",
+    "requested": "/trips?tab=cancelled",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "trip",
+    "requested": "/trips/000000000000000000011171",
+    "resolved": "/trips/000000000000000000011171",
+    "metrics": {
+      "title": "Trip details | ebd bn'b",
+      "h1": [
+        "Trip details"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/trips",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "receipt",
+    "requested": "/trips/000000000000000000011171/receipt",
+    "resolved": "/trips/000000000000000000011171/receipt",
+    "metrics": {
+      "title": "Payment receipt | ebd bn'b",
+      "h1": [
+        "Payment receipt"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/trips/000000000000000000011171",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171/receipt?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "payments",
+    "requested": "/account/payments",
+    "resolved": "/account/payments",
+    "metrics": {
+      "title": "Payments & receipts | ebd bn'b",
+      "h1": [
+        "Payments & receipts"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "account",
+    "requested": "/account",
+    "resolved": "/account",
+    "metrics": {
+      "title": "Account | ebd bn'b",
+      "h1": [
+        "Account"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/account/personal-info",
+        "/account/login-security",
+        "/account/notifications",
+        "/account/payments",
+        "/account/privacy",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "personal-info",
+    "requested": "/account/personal-info",
+    "resolved": "/account/personal-info",
+    "metrics": {
+      "title": "Personal info | ebd bn'b",
+      "h1": [
+        "Personal info"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/users/6ae6d5d2e1edd24fcbd5de0e",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "login-security",
+    "requested": "/account/login-security",
+    "resolved": "/account/login-security",
+    "metrics": {
+      "title": "Login & security | ebd bn'b",
+      "h1": [
+        "Login & security"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 3,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "privacy",
+    "requested": "/account/privacy",
+    "resolved": "/account/privacy",
+    "metrics": {
+      "title": "Privacy | ebd bn'b",
+      "h1": [
+        "Privacy"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/account/personal-info",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "public-profile",
+    "requested": "/users/000000000000000000000002",
+    "resolved": "/users/000000000000000000000002",
+    "metrics": {
+      "title": "Salma Hassan | ebd bn'b",
+      "h1": [
+        "Salma Hassan"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wishlists",
+    "requested": "/wishlists",
+    "resolved": "/wishlists",
+    "metrics": {
+      "title": "Wishlists | ebd bn'b",
+      "h1": [
+        "Wishlists"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wishlist",
+    "requested": "/wishlists/000000000000000000013881",
+    "resolved": "/wishlists/000000000000000000013881",
+    "metrics": {
+      "title": "Wishlist | ebd bn'b",
+      "h1": [
+        "Wishlist"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/wishlists",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "review-form",
+    "requested": "/trips/000000000000000000011173/review",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "hosting-reviews",
+    "requested": "/hosting/reviews",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "hosting-reviews-pending",
+    "requested": "/hosting/reviews?tab=pending",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "hosting-reviews-written",
+    "requested": "/hosting/reviews?tab=written",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "hosting-review-form",
+    "requested": "/hosting/reviews/000000000000000000011173",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "notifications",
+    "requested": "/notifications",
+    "resolved": "/notifications",
+    "metrics": {
+      "title": "Notifications | ebd bn'b",
+      "h1": [
+        "Notifications"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account/notifications",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "inbox",
+    "requested": "/inbox",
+    "resolved": "/inbox",
+    "metrics": {
+      "title": "Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "inbox-conversation",
+    "requested": "/inbox/0000000000000000000128e1",
+    "resolved": "/inbox/0000000000000000000128e1",
+    "metrics": {
+      "title": "Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "status": 404,
+        "reason": "Business record deliberately absent"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "hosting-inbox",
+    "requested": "/hosting/inbox",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "hosting-conversation",
+    "requested": "/hosting/inbox/0000000000000000000128e1",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "notification-preferences",
+    "requested": "/account/notifications",
+    "resolved": "/account/notifications",
+    "metrics": {
+      "title": "Notification preferences | ebd bn'b",
+      "h1": [
+        "Notification preferences"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/notifications",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "quick-replies",
+    "requested": "/hosting/quick-replies",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "scheduled-messages",
+    "requested": "/hosting/scheduled-messages",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "scheduled-history",
+    "requested": "/hosting/scheduled-messages?tab=history",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "login",
+    "requested": "/login",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2F",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "login/2fa",
+    "requested": "/login/2fa",
+    "resolved": "/login/2fa",
+    "metrics": {
+      "title": "Confirm it’s you | ebd bn'b",
+      "h1": [
+        "Confirm it’s you"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/login",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "signup",
+    "requested": "/signup",
+    "resolved": "/signup",
+    "metrics": {
+      "title": "Make yourself at home | ebd bn'b",
+      "h1": [
+        "Make yourself at home"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 20,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/login?redirect=%2F",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "forgot-password",
+    "requested": "/forgot-password",
+    "resolved": "/forgot-password",
+    "metrics": {
+      "title": "Forgot your password? | ebd bn'b",
+      "h1": [
+        "Forgot your password?"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "reset-password",
+    "requested": "/reset-password",
+    "resolved": "/reset-password",
+    "metrics": {
+      "title": "Choose a new password | ebd bn'b",
+      "h1": [
+        "Choose a new password"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "verify-email",
+    "requested": "/verify-email",
+    "resolved": "/verify-email",
+    "metrics": {
+      "title": "Confirm your email | ebd bn'b",
+      "h1": [
+        "Confirm your email"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/login",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "verify-required",
+    "requested": "/verify-required",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "access-denied",
+    "requested": "/access-denied",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "mail",
+    "requested": "/dev/mail",
+    "resolved": "/dev/mail",
+    "metrics": {
+      "title": "Development mailbox | ebd bn'b",
+      "h1": [
+        "Development mailbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "not-found",
+    "requested": "/not-a-built-route",
+    "resolved": "/not-a-built-route",
+    "metrics": {
+      "title": "This place is off the map. | ebd bn'b",
+      "h1": [
+        "This place is off the map."
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "credits",
+    "requested": "/photo-credits",
+    "resolved": "/photo-credits",
+    "metrics": {
+      "title": "Property photography credits | ebd bn'b",
+      "h1": [
+        "Property photography credits"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 166,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "https://www.flickr.com/photos/116856162@N02/14541679366",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485855",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067000921",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52045874401",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720028712",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720966065",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/79729522@N00/51795895380",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10256188@N08/46412960235",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067013963",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066993881",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52065951647",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485475",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066995251",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657388499",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657584280",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51656718951",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657581345",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51655907532",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52082725781",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/76705972@N00/51707689891",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/76705972@N00/51686820552",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/65969414@N08/52526751259",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717646602",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717774332",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21738514881",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21106490684",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703083566",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21541339918",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703106686",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905433440",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51903824912",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51904876318",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905431910",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905112754",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/16801915@N06/52517669465",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7831824@N04/49170808577",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7200755@N07/54498103937",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/91873384@N04/53940556966",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10404073@N05/53148021023",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487609088",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487732645",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/37779177@N03/54441819123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/51714019040",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042717538",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042663416",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51444041213",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/68166820@N08/49728460283",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299094678",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625169",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625069",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926020",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625209",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172837",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172817",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916506",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916636",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926175",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298173532",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172437",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045988124",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52046248920",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045734781",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52323092148",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52322778981",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52321973592",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248019763",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54247785791",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248021383",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625449",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916576",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298917146",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/14265068@N00/52060910062",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924111656",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924446084",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489110213",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489221123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "hosting",
+    "requested": "/hosting",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "host-earnings",
+    "requested": "/hosting/earnings",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "host-insights",
+    "requested": "/hosting/insights",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "host-payouts",
+    "requested": "/hosting/payouts",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "host-listings",
+    "requested": "/hosting/listings",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "new-listing",
+    "requested": "/hosting/listings/new",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-property",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-location",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-capacity",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-amenities",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-photos",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-basics",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-pricing",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-settings",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "wizard-review",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "host-calendar",
+    "requested": "/hosting/calendar",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "listing-calendar",
+    "requested": "/hosting/listings/0000000000000000000003e9/calendar",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "guidebook",
+    "requested": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "reservations",
+    "requested": "/hosting/reservations",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "request",
+    "requested": "/hosting/reservations?booking=000000000000000000011175",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin",
+    "requested": "/admin",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-analytics",
+    "requested": "/admin/analytics",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-bookings",
+    "requested": "/admin/bookings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-booking",
+    "requested": "/admin/bookings/000000000000000000011171",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-reports",
+    "requested": "/admin/reports",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-report",
+    "requested": "/admin/reports/0000000000000000000130b2",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-resolved-report",
+    "requested": "/admin/reports/0000000000000000000130b1",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-users",
+    "requested": "/admin/users",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-user",
+    "requested": "/admin/users/000000000000000000000001",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-listings",
+    "requested": "/admin/listings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-reviews",
+    "requested": "/admin/listing-reviews",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-audit",
+    "requested": "/admin/audit",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "unverified",
+    "width": 1280,
+    "name": "admin-settings",
+    "requested": "/admin/settings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  }
+]

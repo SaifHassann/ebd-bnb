@@ -27,6 +27,8 @@ import { originCheck } from './middleware/originCheck.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { uploadsDirectory } from './providers/storage/local.js';
+import { safeInputSchema } from '@ebd/shared';
+import { validate } from './middleware/validate.js';
 
 export function createApp({
   env,
@@ -102,6 +104,7 @@ export function createApp({
   );
   app.use('/api', originCheck(env.APP_URL));
   app.use(express.json({ limit: '64kb' }));
+  app.use('/api', validate(safeInputSchema, 'query'), validate(safeInputSchema));
   app.use('/api', (_req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();

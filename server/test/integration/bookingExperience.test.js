@@ -185,7 +185,7 @@ it('confirmed conversations retain contact details, messaging has a per-user lim
     '/notifications/read',
     { ids: [String(guestNotification._id)] },
     'host',
-  ).expect(200);
+  ).expect(404);
   expect((await Notification.findById(guestNotification._id)).readAt).toBeUndefined();
   await send('post', '/notifications/read', { ids: [own.data[0]._id] }, 'host').expect(200);
   await send('post', '/notifications/read', { all: true }, 'host').expect(200);

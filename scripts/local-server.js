@@ -5,7 +5,12 @@ import { once } from 'node:events';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-export async function startLocalServer({ production = false, port = 0, appUrl } = {}) {
+export async function startLocalServer({
+  production = false,
+  port = 0,
+  appUrl,
+  identityOnly = false,
+} = {}) {
   let memory;
   let child;
   let stopping;
@@ -44,26 +49,27 @@ export async function startLocalServer({ production = false, port = 0, appUrl } 
     };
     for (const key of ['JWT_ACCESS_SECRET', 'TWO_FACTOR_ENCRYPTION_KEY', 'LOCATION_PRIVACY_SECRET'])
       env[key] = randomBytes(32).toString('base64');
-    if (production) {
+    if (production || identityOnly) {
       memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
       env.MONGODB_URI = memory.getUri();
       // Seed only this launcher's disposable database; normal production never auto-seeds.
       const { default: mongoose } = await import('mongoose');
       const { seedDatabase } = await import('../server/src/services/seedService.js');
-      await mongoose.connect(env.MONGODB_URI);
+      await mongoose.connect(env.MONGODB_URI, { autoIndex: false, autoCreate: false });
       try {
-        await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET });
+        await seedDatabase({ privacySecret: env.LOCATION_PRIVACY_SECRET, identityOnly });
       } finally {
         await mongoose.disconnect();
       }
       // Local-only test configuration; delivery is tested with an injected SMTP transport.
-      Object.assign(env, {
-        SMTP_HOST: '127.0.0.1',
-        SMTP_PORT: '9',
-        SMTP_USER: 'local-test',
-        SMTP_PASS: 'local-test',
-        EMAIL_FROM: 'test@ebdbnb.test',
-      });
+      if (production)
+        Object.assign(env, {
+          SMTP_HOST: '127.0.0.1',
+          SMTP_PORT: '9',
+          SMTP_USER: 'local-test',
+          SMTP_PASS: 'local-test',
+          EMAIL_FROM: 'test@ebdbnb.test',
+        });
     }
     child = fork(fileURLToPath(new URL('../server/src/server.js', import.meta.url)), [], {
       cwd: root,

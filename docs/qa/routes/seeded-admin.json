@@ -1,0 +1,7170 @@
+[
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "home",
+    "requested": "/",
+    "resolved": "/",
+    "metrics": {
+      "title": "(1) A little closer to somewhere new. | ebd bn'b",
+      "h1": [
+        "A little closer tosomewhere new."
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 91,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "#stays",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ee",
+        "/rooms/0000000000000000000003ee",
+        "/rooms/0000000000000000000003f3",
+        "/rooms/0000000000000000000003f3",
+        "/rooms/0000000000000000000003f8",
+        "/rooms/0000000000000000000003f8",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003f0",
+        "/rooms/0000000000000000000003f0",
+        "/rooms/0000000000000000000003f5",
+        "/rooms/0000000000000000000003f5",
+        "/rooms/0000000000000000000003f6",
+        "/rooms/0000000000000000000003f6",
+        "/rooms/0000000000000000000003f1",
+        "/rooms/0000000000000000000003f1",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "search",
+    "requested": "/s?q=Berlin",
+    "resolved": "/s",
+    "metrics": {
+      "title": "(1) Places to make yourself at home | ebd bn'b",
+      "h1": [
+        "Places to make yourself at home"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 71,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/rooms/000000000000000000000416",
+        "/rooms/000000000000000000000416",
+        "/rooms/000000000000000000000418",
+        "/rooms/000000000000000000000418",
+        "/rooms/00000000000000000000041b",
+        "/rooms/00000000000000000000041b",
+        "/rooms/00000000000000000000041d",
+        "/rooms/00000000000000000000041d",
+        "/rooms/00000000000000000000041a",
+        "/rooms/00000000000000000000041a",
+        "/rooms/000000000000000000000419",
+        "/rooms/000000000000000000000419",
+        "/rooms/00000000000000000000041c",
+        "/rooms/00000000000000000000041c",
+        "/rooms/000000000000000000000417",
+        "/rooms/000000000000000000000417",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "listing",
+    "requested": "/rooms/0000000000000000000003e9",
+    "resolved": "/rooms/0000000000000000000003e9",
+    "metrics": {
+      "title": "(1) Nile View Apartment | ebd bn'b",
+      "h1": [
+        "Nile View Apartment"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 101,
+      "disabled": 6,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/users/000000000000000000000002",
+        "/users/000000000000000000000010",
+        "/users/000000000000000000000011",
+        "/users/000000000000000000000012",
+        "#",
+        "#",
+        "https://leafletjs.com",
+        "https://www.openstreetmap.org/copyright",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "checkout",
+    "requested": "/book/0000000000000000000003e9?checkIn=2027-01-30&checkOut=2027-02-02&adults=2",
+    "resolved": "/book/0000000000000000000003e9",
+    "metrics": {
+      "title": "(1) Review your trip | ebd bn'b",
+      "h1": [
+        "Review your trip"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/rooms/0000000000000000000003e9",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "trips",
+    "requested": "/trips",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "(1) Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "trips-past",
+    "requested": "/trips?tab=past",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "(1) Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "trips-cancelled",
+    "requested": "/trips?tab=cancelled",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "(1) Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "trip",
+    "requested": "/trips/000000000000000000011171",
+    "resolved": "/trips/000000000000000000011171",
+    "metrics": {
+      "title": "(1) Nile View Apartment | ebd bn'b",
+      "h1": [
+        "Nile View Apartment"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/trips",
+        "/users/000000000000000000000002",
+        "/trips/000000000000000000011171/receipt",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "receipt",
+    "requested": "/trips/000000000000000000011171/receipt",
+    "resolved": "/trips/000000000000000000011171/receipt",
+    "metrics": {
+      "title": "(1) EBD-DEMO01 | ebd bn'b",
+      "h1": [
+        "EBD-DEMO01"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/trips/000000000000000000011171",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "payments",
+    "requested": "/account/payments",
+    "resolved": "/account/payments",
+    "metrics": {
+      "title": "(1) Payments & receipts | ebd bn'b",
+      "h1": [
+        "Payments & receipts"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "account",
+    "requested": "/account",
+    "resolved": "/account",
+    "metrics": {
+      "title": "(1) Account | ebd bn'b",
+      "h1": [
+        "Account"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/users/000000000000000000000003",
+        "/account/personal-info",
+        "/account/login-security",
+        "/account/notifications",
+        "/account/payments",
+        "/account/privacy",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "personal-info",
+    "requested": "/account/personal-info",
+    "resolved": "/account/personal-info",
+    "metrics": {
+      "title": "(1) Personal info | ebd bn'b",
+      "h1": [
+        "Personal info"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/users/000000000000000000000003",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "login-security",
+    "requested": "/account/login-security",
+    "resolved": "/account/login-security",
+    "metrics": {
+      "title": "(1) Login & security | ebd bn'b",
+      "h1": [
+        "Login & security"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 24,
+      "disabled": 3,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "privacy",
+    "requested": "/account/privacy",
+    "resolved": "/account/privacy",
+    "metrics": {
+      "title": "(1) Privacy | ebd bn'b",
+      "h1": [
+        "Privacy"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/account/personal-info",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "public-profile",
+    "requested": "/users/000000000000000000000002",
+    "resolved": "/users/000000000000000000000002",
+    "metrics": {
+      "title": "(1) Salma Hassan | ebd bn'b",
+      "h1": [
+        "Salma Hassan"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 53,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/users/000000000000000000000010",
+        "/users/000000000000000000000011",
+        "/users/000000000000000000000012",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ee",
+        "/rooms/0000000000000000000003ee",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wishlists",
+    "requested": "/wishlists",
+    "resolved": "/wishlists",
+    "metrics": {
+      "title": "(1) Wishlists | ebd bn'b",
+      "h1": [
+        "Wishlists"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wishlist",
+    "requested": "/wishlists/000000000000000000013881",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "status": 403,
+        "reason": "Seed wishlist belongs to the guest"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+          "status": 403,
+          "reason": "Seed wishlist belongs to the guest"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "review-form",
+    "requested": "/trips/000000000000000000011173/review",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011173/reviews?",
+        "status": 403,
+        "reason": "Admin is not a review author"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011173/reviews?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011173/reviews?",
+          "status": 403,
+          "reason": "Admin is not a review author"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "hosting-reviews",
+    "requested": "/hosting/reviews",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "hosting-reviews-pending",
+    "requested": "/hosting/reviews?tab=pending",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "hosting-reviews-written",
+    "requested": "/hosting/reviews?tab=written",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "hosting-review-form",
+    "requested": "/hosting/reviews/000000000000000000011173",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "notifications",
+    "requested": "/notifications",
+    "resolved": "/notifications",
+    "metrics": {
+      "title": "(1) Notifications | ebd bn'b",
+      "h1": [
+        "Notifications"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account/notifications",
+        "/account/login-security",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "inbox",
+    "requested": "/inbox",
+    "resolved": "/inbox",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "inbox-conversation",
+    "requested": "/inbox/0000000000000000000128e1",
+    "resolved": "/inbox/0000000000000000000128e1",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "status": 403,
+        "reason": "Admin is not a conversation participant"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+          "status": 403,
+          "reason": "Admin is not a conversation participant"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "hosting-inbox",
+    "requested": "/hosting/inbox",
+    "resolved": "/hosting/inbox",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "hosting-conversation",
+    "requested": "/hosting/inbox/0000000000000000000128e1",
+    "resolved": "/hosting/inbox/0000000000000000000128e1",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 10,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "status": 403,
+        "reason": "Admin is not a conversation participant"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+          "status": 403,
+          "reason": "Admin is not a conversation participant"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "notification-preferences",
+    "requested": "/account/notifications",
+    "resolved": "/account/notifications",
+    "metrics": {
+      "title": "(1) Notification preferences | ebd bn'b",
+      "h1": [
+        "Notification preferences"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/account",
+        "/notifications",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "quick-replies",
+    "requested": "/hosting/quick-replies",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "scheduled-messages",
+    "requested": "/hosting/scheduled-messages",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "scheduled-history",
+    "requested": "/hosting/scheduled-messages?tab=history",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "login",
+    "requested": "/login",
+    "resolved": "/login",
+    "metrics": {
+      "title": "(1) Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2F",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "login/2fa",
+    "requested": "/login/2fa",
+    "resolved": "/login/2fa",
+    "metrics": {
+      "title": "(1) Confirm it’s you | ebd bn'b",
+      "h1": [
+        "Confirm it’s you"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/login",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "signup",
+    "requested": "/signup",
+    "resolved": "/signup",
+    "metrics": {
+      "title": "(1) Make yourself at home | ebd bn'b",
+      "h1": [
+        "Make yourself at home"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 20,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/login?redirect=%2F",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "forgot-password",
+    "requested": "/forgot-password",
+    "resolved": "/forgot-password",
+    "metrics": {
+      "title": "(1) Forgot your password? | ebd bn'b",
+      "h1": [
+        "Forgot your password?"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "reset-password",
+    "requested": "/reset-password",
+    "resolved": "/reset-password",
+    "metrics": {
+      "title": "(1) Choose a new password | ebd bn'b",
+      "h1": [
+        "Choose a new password"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "verify-email",
+    "requested": "/verify-email",
+    "resolved": "/verify-email",
+    "metrics": {
+      "title": "(1) Confirm your email | ebd bn'b",
+      "h1": [
+        "Confirm your email"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/login",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "verify-required",
+    "requested": "/verify-required",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "(1) Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "access-denied",
+    "requested": "/access-denied",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "mail",
+    "requested": "/dev/mail",
+    "resolved": "/dev/mail",
+    "metrics": {
+      "title": "(1) Development mailbox | ebd bn'b",
+      "h1": [
+        "Development mailbox"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "not-found",
+    "requested": "/not-a-built-route",
+    "resolved": "/not-a-built-route",
+    "metrics": {
+      "title": "(1) This place is off the map. | ebd bn'b",
+      "h1": [
+        "This place is off the map."
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "credits",
+    "requested": "/photo-credits",
+    "resolved": "/photo-credits",
+    "metrics": {
+      "title": "(1) Property photography credits | ebd bn'b",
+      "h1": [
+        "Property photography credits"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 166,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "https://www.flickr.com/photos/116856162@N02/14541679366",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485855",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067000921",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52045874401",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720028712",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720966065",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/79729522@N00/51795895380",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10256188@N08/46412960235",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067013963",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066993881",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52065951647",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485475",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066995251",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657388499",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657584280",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51656718951",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657581345",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51655907532",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52082725781",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/76705972@N00/51707689891",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/76705972@N00/51686820552",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/65969414@N08/52526751259",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717646602",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717774332",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21738514881",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21106490684",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703083566",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21541339918",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703106686",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905433440",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51903824912",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51904876318",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905431910",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905112754",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/16801915@N06/52517669465",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7831824@N04/49170808577",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7200755@N07/54498103937",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/91873384@N04/53940556966",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10404073@N05/53148021023",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487609088",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487732645",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/37779177@N03/54441819123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/51714019040",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042717538",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042663416",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51444041213",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/68166820@N08/49728460283",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299094678",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625169",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625069",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926020",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625209",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172837",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172817",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916506",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916636",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926175",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298173532",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172437",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045988124",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52046248920",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045734781",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52323092148",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52322778981",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52321973592",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248019763",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54247785791",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248021383",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625449",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916576",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298917146",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/14265068@N00/52060910062",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924111656",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924446084",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489110213",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489221123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "hosting",
+    "requested": "/hosting",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "host-earnings",
+    "requested": "/hosting/earnings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "host-insights",
+    "requested": "/hosting/insights",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "host-payouts",
+    "requested": "/hosting/payouts",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "host-listings",
+    "requested": "/hosting/listings",
+    "resolved": "/hosting/listings",
+    "metrics": {
+      "title": "(1) My listings | ebd bn'b",
+      "h1": [
+        "My listings"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 10,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings/new",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "new-listing",
+    "requested": "/hosting/listings/new",
+    "resolved": "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/property",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/photos",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/photos",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/basics",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/amenities",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/settings",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-property",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-location",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 42,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "#",
+        "#",
+        "https://leafletjs.com",
+        "https://www.openstreetmap.org/copyright",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-capacity",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 32,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-amenities",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 49,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-photos",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 59,
+      "disabled": 3,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-basics",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 30,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-pricing",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 35,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-settings",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 46,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "wizard-review",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "host-calendar",
+    "requested": "/hosting/calendar",
+    "resolved": "/hosting/calendar",
+    "metrics": {
+      "title": "(1) Host calendar | ebd bn'b",
+      "h1": [
+        "Host calendar"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/calendar",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "listing-calendar",
+    "requested": "/hosting/listings/0000000000000000000003e9/calendar",
+    "resolved": "/hosting/listings/0000000000000000000003e9/calendar",
+    "metrics": {
+      "title": "(1) Listing calendar | ebd bn'b",
+      "h1": [
+        "Listing calendar"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 47,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "guidebook",
+    "requested": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "resolved": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "metrics": {
+      "title": "(1) Guest guidebook | ebd bn'b",
+      "h1": [
+        "Guest guidebook"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "reservations",
+    "requested": "/hosting/reservations",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "request",
+    "requested": "/hosting/reservations?booking=000000000000000000011175",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin",
+    "requested": "/admin",
+    "resolved": "/admin",
+    "metrics": {
+      "title": "(1) Admin dashboard | ebd bn'b",
+      "h1": [
+        "Admin dashboard"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 18,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/analytics",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-analytics",
+    "requested": "/admin/analytics",
+    "resolved": "/admin/analytics",
+    "metrics": {
+      "title": "(1) Analytics | ebd bn'b",
+      "h1": [
+        "Analytics"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 22,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-bookings",
+    "requested": "/admin/bookings",
+    "resolved": "/admin/bookings",
+    "metrics": {
+      "title": "(1) Bookings | ebd bn'b",
+      "h1": [
+        "Bookings"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 80,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/bookings/000000000000000000011175",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011174",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011171",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e2",
+        "/admin/users/000000000000000000000011",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e1",
+        "/admin/users/000000000000000000000010",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e4",
+        "/admin/users/000000000000000000000013",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e5",
+        "/admin/users/000000000000000000000014",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e3",
+        "/admin/users/000000000000000000000012",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011173",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011558",
+        "/admin/users/000000000000000000000010",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011559",
+        "/admin/users/000000000000000000000011",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155a",
+        "/admin/users/000000000000000000000012",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155b",
+        "/admin/users/000000000000000000000013",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155c",
+        "/admin/users/000000000000000000000014",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011172",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155d",
+        "/admin/users/000000000000000000000015",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155e",
+        "/admin/users/000000000000000000000016",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155f",
+        "/admin/users/000000000000000000000017",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011560",
+        "/admin/users/000000000000000000000018",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011561",
+        "/admin/users/000000000000000000000019",
+        "/admin/users/000000000000000000000002",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-booking",
+    "requested": "/admin/bookings/000000000000000000011171",
+    "resolved": "/admin/bookings/000000000000000000011171",
+    "metrics": {
+      "title": "(1) EBD-DEMO01 | ebd bn'b",
+      "h1": [
+        "EBD-DEMO01"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 22,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/bookings",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/trips/000000000000000000011171/receipt",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-reports",
+    "requested": "/admin/reports",
+    "resolved": "/admin/reports",
+    "metrics": {
+      "title": "(1) Reports queue | ebd bn'b",
+      "h1": [
+        "Reports queue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 25,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/reports/0000000000000000000130b3",
+        "/admin/reports/0000000000000000000130b2",
+        "/admin/reports/0000000000000000000130b1",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a8",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a7",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-report",
+    "requested": "/admin/reports/0000000000000000000130b2",
+    "resolved": "/admin/reports/0000000000000000000130b2",
+    "metrics": {
+      "title": "(1) Report details | ebd bn'b",
+      "h1": [
+        "Report details"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/reports",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011558",
+        "/admin/users/000000000000000000000010",
+        "/admin/audit?targetType=report&targetId=0000000000000000000130b2",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-resolved-report",
+    "requested": "/admin/reports/0000000000000000000130b1",
+    "resolved": "/admin/reports/0000000000000000000130b1",
+    "metrics": {
+      "title": "(1) Report details | ebd bn'b",
+      "h1": [
+        "Report details"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 21,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/reports",
+        "/admin/users/000000000000000000000001",
+        "/rooms/0000000000000000000003ea",
+        "/admin/users/000000000000000000000002",
+        "/admin/audit?targetType=report&targetId=0000000000000000000130b1",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-users",
+    "requested": "/admin/users",
+    "resolved": "/admin/users",
+    "metrics": {
+      "title": "(1) Users | ebd bn'b",
+      "h1": [
+        "Users"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 41,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/users/6ae6d70aa2afdc484b3d7c81",
+        "/admin/users/00000000000000000000002e",
+        "/admin/users/00000000000000000000002d",
+        "/admin/users/00000000000000000000002c",
+        "/admin/users/00000000000000000000002b",
+        "/admin/users/00000000000000000000002a",
+        "/admin/users/000000000000000000000029",
+        "/admin/users/000000000000000000000028",
+        "/admin/users/000000000000000000000027",
+        "/admin/users/000000000000000000000026",
+        "/admin/users/000000000000000000000025",
+        "/admin/users/000000000000000000000024",
+        "/admin/users/000000000000000000000023",
+        "/admin/users/000000000000000000000022",
+        "/admin/users/000000000000000000000021",
+        "/admin/users/000000000000000000000020",
+        "/admin/users/00000000000000000000001f",
+        "/admin/users/00000000000000000000001e",
+        "/admin/users/00000000000000000000001d",
+        "/admin/users/00000000000000000000001c",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-user",
+    "requested": "/admin/users/000000000000000000000001",
+    "resolved": "/admin/users/000000000000000000000001",
+    "metrics": {
+      "title": "(1) Nour Adel | ebd bn'b",
+      "h1": [
+        "Nour Adel"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 63,
+      "disabled": 14,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/users",
+        "/hosting/listings/6ae6d772a2afdc484b3d7c88/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d757a2afdc484b3d7c87/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d743a2afdc484b3d7c86/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/trips/000000000000000000011175",
+        "/admin/bookings/000000000000000000011175",
+        "/trips/000000000000000000011174",
+        "/admin/bookings/000000000000000000011174",
+        "/trips/000000000000000000011171",
+        "/admin/bookings/000000000000000000011171",
+        "/trips/000000000000000000011173",
+        "/admin/bookings/000000000000000000011173",
+        "/trips/000000000000000000011172",
+        "/admin/bookings/000000000000000000011172",
+        "/admin/bookings/000000000000000000011174",
+        "/admin/bookings/000000000000000000011171",
+        "/admin/bookings/000000000000000000011173",
+        "/admin/bookings/000000000000000000011172",
+        "/admin/reports/0000000000000000000130b1",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a7",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a8",
+        "/admin/users/000000000000000000000003",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-listings",
+    "requested": "/admin/listings",
+    "resolved": "/admin/listings",
+    "metrics": {
+      "title": "(1) Listings | ebd bn'b",
+      "h1": [
+        "Listings"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 80,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/basics",
+        "/admin/users/000000000000000000000003",
+        "/hosting/listings/6ae6d7b0a2afdc484b3d7cef/edit/basics",
+        "/admin/users/000000000000000000000002",
+        "/hosting/listings/6ae6d794a2afdc484b3d7c8a/edit/basics",
+        "/admin/users/000000000000000000000002",
+        "/hosting/listings/6ae6d772a2afdc484b3d7c88/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d757a2afdc484b3d7c87/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d743a2afdc484b3d7c86/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/admin/users/000000000000000000000002",
+        "/hosting/listings/0000000000000000000003fa/edit/basics",
+        "/admin/users/00000000000000000000000f",
+        "/hosting/listings/0000000000000000000003fb/edit/basics",
+        "/admin/users/000000000000000000000004",
+        "/hosting/listings/0000000000000000000003fc/edit/basics",
+        "/admin/users/000000000000000000000005",
+        "/hosting/listings/0000000000000000000003fd/edit/basics",
+        "/admin/users/000000000000000000000006",
+        "/hosting/listings/0000000000000000000003fe/edit/basics",
+        "/admin/users/000000000000000000000007",
+        "/hosting/listings/0000000000000000000003ff/edit/basics",
+        "/admin/users/000000000000000000000008",
+        "/hosting/listings/000000000000000000000400/edit/basics",
+        "/admin/users/000000000000000000000009",
+        "/hosting/listings/000000000000000000000401/edit/basics",
+        "/admin/users/00000000000000000000000a",
+        "/hosting/listings/000000000000000000000402/edit/basics",
+        "/admin/users/00000000000000000000000b",
+        "/hosting/listings/000000000000000000000403/edit/basics",
+        "/admin/users/00000000000000000000000c",
+        "/hosting/listings/000000000000000000000404/edit/basics",
+        "/admin/users/00000000000000000000000d",
+        "/hosting/listings/000000000000000000000405/edit/basics",
+        "/admin/users/00000000000000000000000e",
+        "/hosting/listings/000000000000000000000406/edit/basics",
+        "/admin/users/00000000000000000000000f",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-reviews",
+    "requested": "/admin/listing-reviews",
+    "resolved": "/admin/listing-reviews",
+    "metrics": {
+      "title": "(1) Review queue | ebd bn'b",
+      "h1": [
+        "Review queue"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 20,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/hosting/listings/000000000000000000000415/edit/review",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-audit",
+    "requested": "/admin/audit",
+    "resolved": "/admin/audit",
+    "metrics": {
+      "title": "(1) Audit log | ebd bn'b",
+      "h1": [
+        "Audit log"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 25,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin/users/000000000000000000000003",
+        "/admin/users/000000000000000000000003",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "admin-settings",
+    "requested": "/admin/settings",
+    "resolved": "/admin/settings",
+    "metrics": {
+      "title": "(1) Settings | ebd bn'b",
+      "h1": [
+        "Settings"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/inbox",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "home",
+    "requested": "/",
+    "resolved": "/",
+    "metrics": {
+      "title": "(1) A little closer to somewhere new. | ebd bn'b",
+      "h1": [
+        "A little closer tosomewhere new."
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 91,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "#stays",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ee",
+        "/rooms/0000000000000000000003ee",
+        "/rooms/0000000000000000000003f3",
+        "/rooms/0000000000000000000003f3",
+        "/rooms/0000000000000000000003f8",
+        "/rooms/0000000000000000000003f8",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003f0",
+        "/rooms/0000000000000000000003f0",
+        "/rooms/0000000000000000000003f5",
+        "/rooms/0000000000000000000003f5",
+        "/rooms/0000000000000000000003f6",
+        "/rooms/0000000000000000000003f6",
+        "/rooms/0000000000000000000003f1",
+        "/rooms/0000000000000000000003f1",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "search",
+    "requested": "/s?q=Berlin",
+    "resolved": "/s",
+    "metrics": {
+      "title": "(1) Places to make yourself at home | ebd bn'b",
+      "h1": [
+        "Places to make yourself at home"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 82,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/rooms/000000000000000000000416",
+        "/rooms/000000000000000000000416",
+        "/rooms/000000000000000000000418",
+        "/rooms/000000000000000000000418",
+        "/rooms/00000000000000000000041b",
+        "/rooms/00000000000000000000041b",
+        "/rooms/00000000000000000000041d",
+        "/rooms/00000000000000000000041d",
+        "/rooms/00000000000000000000041a",
+        "/rooms/00000000000000000000041a",
+        "/rooms/000000000000000000000419",
+        "/rooms/000000000000000000000419",
+        "/rooms/00000000000000000000041c",
+        "/rooms/00000000000000000000041c",
+        "/rooms/000000000000000000000417",
+        "/rooms/000000000000000000000417",
+        "#",
+        "#",
+        "https://leafletjs.com",
+        "https://www.openstreetmap.org/copyright",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "listing",
+    "requested": "/rooms/0000000000000000000003e9",
+    "resolved": "/rooms/0000000000000000000003e9",
+    "metrics": {
+      "title": "(1) Nile View Apartment | ebd bn'b",
+      "h1": [
+        "Nile View Apartment"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 105,
+      "disabled": 6,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/users/000000000000000000000002",
+        "/users/000000000000000000000010",
+        "/users/000000000000000000000011",
+        "/users/000000000000000000000012",
+        "#",
+        "#",
+        "https://leafletjs.com",
+        "https://www.openstreetmap.org/copyright",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "checkout",
+    "requested": "/book/0000000000000000000003e9?checkIn=2027-01-30&checkOut=2027-02-02&adults=2",
+    "resolved": "/book/0000000000000000000003e9",
+    "metrics": {
+      "title": "(1) Review your trip | ebd bn'b",
+      "h1": [
+        "Review your trip"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/rooms/0000000000000000000003e9",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "trips",
+    "requested": "/trips",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "(1) Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "trips-past",
+    "requested": "/trips?tab=past",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "(1) Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "trips-cancelled",
+    "requested": "/trips?tab=cancelled",
+    "resolved": "/trips",
+    "metrics": {
+      "title": "(1) Your trips | ebd bn'b",
+      "h1": [
+        "Your trips"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "trip",
+    "requested": "/trips/000000000000000000011171",
+    "resolved": "/trips/000000000000000000011171",
+    "metrics": {
+      "title": "(1) Nile View Apartment | ebd bn'b",
+      "h1": [
+        "Nile View Apartment"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 22,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/trips",
+        "#",
+        "#",
+        "https://leafletjs.com",
+        "https://www.openstreetmap.org/copyright",
+        "/users/000000000000000000000002",
+        "/trips/000000000000000000011171/receipt",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "receipt",
+    "requested": "/trips/000000000000000000011171/receipt",
+    "resolved": "/trips/000000000000000000011171/receipt",
+    "metrics": {
+      "title": "(1) EBD-DEMO01 | ebd bn'b",
+      "h1": [
+        "EBD-DEMO01"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/trips/000000000000000000011171",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "payments",
+    "requested": "/account/payments",
+    "resolved": "/account/payments",
+    "metrics": {
+      "title": "(1) Payments & receipts | ebd bn'b",
+      "h1": [
+        "Payments & receipts"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "account",
+    "requested": "/account",
+    "resolved": "/account",
+    "metrics": {
+      "title": "(1) Account | ebd bn'b",
+      "h1": [
+        "Account"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/users/000000000000000000000003",
+        "/account/personal-info",
+        "/account/login-security",
+        "/account/notifications",
+        "/account/payments",
+        "/account/privacy",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "personal-info",
+    "requested": "/account/personal-info",
+    "resolved": "/account/personal-info",
+    "metrics": {
+      "title": "(1) Personal info | ebd bn'b",
+      "h1": [
+        "Personal info"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/users/000000000000000000000003",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "login-security",
+    "requested": "/account/login-security",
+    "resolved": "/account/login-security",
+    "metrics": {
+      "title": "(1) Login & security | ebd bn'b",
+      "h1": [
+        "Login & security"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 24,
+      "disabled": 3,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "privacy",
+    "requested": "/account/privacy",
+    "resolved": "/account/privacy",
+    "metrics": {
+      "title": "(1) Privacy | ebd bn'b",
+      "h1": [
+        "Privacy"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/account/personal-info",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "public-profile",
+    "requested": "/users/000000000000000000000002",
+    "resolved": "/users/000000000000000000000002",
+    "metrics": {
+      "title": "(1) Salma Hassan | ebd bn'b",
+      "h1": [
+        "Salma Hassan"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 53,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/users/000000000000000000000010",
+        "/users/000000000000000000000011",
+        "/users/000000000000000000000012",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003e9",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003ea",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003eb",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003ec",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ed",
+        "/rooms/0000000000000000000003ee",
+        "/rooms/0000000000000000000003ee",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wishlists",
+    "requested": "/wishlists",
+    "resolved": "/wishlists",
+    "metrics": {
+      "title": "(1) Wishlists | ebd bn'b",
+      "h1": [
+        "Wishlists"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wishlist",
+    "requested": "/wishlists/000000000000000000013881",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "status": 403,
+        "reason": "Seed wishlist belongs to the guest"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/wishlists/000000000000000000013881?page=1",
+          "status": 403,
+          "reason": "Seed wishlist belongs to the guest"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "review-form",
+    "requested": "/trips/000000000000000000011173/review",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011173/reviews?",
+        "status": 403,
+        "reason": "Admin is not a review author"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011173/reviews?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011173/reviews?",
+          "status": 403,
+          "reason": "Admin is not a review author"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "hosting-reviews",
+    "requested": "/hosting/reviews",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "hosting-reviews-pending",
+    "requested": "/hosting/reviews?tab=pending",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "hosting-reviews-written",
+    "requested": "/hosting/reviews?tab=written",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "hosting-review-form",
+    "requested": "/hosting/reviews/000000000000000000011173",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "notifications",
+    "requested": "/notifications",
+    "resolved": "/notifications",
+    "metrics": {
+      "title": "(1) Notifications | ebd bn'b",
+      "h1": [
+        "Notifications"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account/notifications",
+        "/account/login-security",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "inbox",
+    "requested": "/inbox",
+    "resolved": "/inbox",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "inbox-conversation",
+    "requested": "/inbox/0000000000000000000128e1",
+    "resolved": "/inbox/0000000000000000000128e1",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "status": 403,
+        "reason": "Admin is not a conversation participant"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+          "status": 403,
+          "reason": "Admin is not a conversation participant"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "hosting-inbox",
+    "requested": "/hosting/inbox",
+    "resolved": "/hosting/inbox",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "hosting-conversation",
+    "requested": "/hosting/inbox/0000000000000000000128e1",
+    "resolved": "/hosting/inbox/0000000000000000000128e1",
+    "metrics": {
+      "title": "(1) Inbox | ebd bn'b",
+      "h1": [
+        "Inbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 13,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "status": 403,
+        "reason": "Admin is not a conversation participant"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/conversations/0000000000000000000128e1?",
+          "status": 403,
+          "reason": "Admin is not a conversation participant"
+        }
+      }
+    ],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "notification-preferences",
+    "requested": "/account/notifications",
+    "resolved": "/account/notifications",
+    "metrics": {
+      "title": "(1) Notification preferences | ebd bn'b",
+      "h1": [
+        "Notification preferences"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/account",
+        "/notifications",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "quick-replies",
+    "requested": "/hosting/quick-replies",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "scheduled-messages",
+    "requested": "/hosting/scheduled-messages",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "scheduled-history",
+    "requested": "/hosting/scheduled-messages?tab=history",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "login",
+    "requested": "/login",
+    "resolved": "/login",
+    "metrics": {
+      "title": "(1) Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 19,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2F",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "login/2fa",
+    "requested": "/login/2fa",
+    "resolved": "/login/2fa",
+    "metrics": {
+      "title": "(1) Confirm it’s you | ebd bn'b",
+      "h1": [
+        "Confirm it’s you"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/login",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "signup",
+    "requested": "/signup",
+    "resolved": "/signup",
+    "metrics": {
+      "title": "(1) Make yourself at home | ebd bn'b",
+      "h1": [
+        "Make yourself at home"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 20,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/login?redirect=%2F",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "forgot-password",
+    "requested": "/forgot-password",
+    "resolved": "/forgot-password",
+    "metrics": {
+      "title": "(1) Forgot your password? | ebd bn'b",
+      "h1": [
+        "Forgot your password?"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "reset-password",
+    "requested": "/reset-password",
+    "resolved": "/reset-password",
+    "metrics": {
+      "title": "(1) Choose a new password | ebd bn'b",
+      "h1": [
+        "Choose a new password"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/forgot-password",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "verify-email",
+    "requested": "/verify-email",
+    "resolved": "/verify-email",
+    "metrics": {
+      "title": "(1) Confirm your email | ebd bn'b",
+      "h1": [
+        "Confirm your email"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/login",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "verify-required",
+    "requested": "/verify-required",
+    "resolved": "/verify-required",
+    "metrics": {
+      "title": "(1) Verify your email to continue | ebd bn'b",
+      "h1": [
+        "Verify your email to continue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "access-denied",
+    "requested": "/access-denied",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "mail",
+    "requested": "/dev/mail",
+    "resolved": "/dev/mail",
+    "metrics": {
+      "title": "(1) Development mailbox | ebd bn'b",
+      "h1": [
+        "Development mailbox"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 17,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "not-found",
+    "requested": "/not-a-built-route",
+    "resolved": "/not-a-built-route",
+    "metrics": {
+      "title": "(1) This place is off the map. | ebd bn'b",
+      "h1": [
+        "This place is off the map."
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "credits",
+    "requested": "/photo-credits",
+    "resolved": "/photo-credits",
+    "metrics": {
+      "title": "(1) Property photography credits | ebd bn'b",
+      "h1": [
+        "Property photography credits"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 166,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "https://www.flickr.com/photos/116856162@N02/14541679366",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485855",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067000921",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52045874401",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720028712",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/56377701@N07/52720966065",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/79729522@N00/51795895380",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10256188@N08/46412960235",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067013963",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066993881",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52065951647",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52067485475",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52066995251",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657388499",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657584280",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51656718951",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51657581345",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51655907532",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/52082725781",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/76705972@N00/51707689891",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/76705972@N00/51686820552",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/65969414@N08/52526751259",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717646602",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21717774332",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21738514881",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21106490684",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703083566",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21541339918",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/35313497@N05/21703106686",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905433440",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51903824912",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51904876318",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905431910",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/17868205@N00/51905112754",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/16801915@N06/52517669465",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7831824@N04/49170808577",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7200755@N07/54498103937",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/91873384@N04/53940556966",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/10404073@N05/53148021023",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487609088",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/89918055@N05/54487732645",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/37779177@N03/54441819123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/51714019040",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042717538",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/7633518@N08/52042663416",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/80223459@N05/51444041213",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://www.flickr.com/photos/68166820@N08/49728460283",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299094678",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625169",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625069",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926020",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625209",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172837",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172817",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916506",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916636",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299926175",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298173532",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298172437",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045988124",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52046248920",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52045734781",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52323092148",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52322778981",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/52321973592",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248019763",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54247785791",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/46191841@N00/54248021383",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51299625449",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298916576",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/23994900@N02/51298917146",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/14265068@N00/52060910062",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924111656",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/136264958@N03/51924446084",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489110213",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://www.flickr.com/photos/111614824@N07/53489221123",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "hosting",
+    "requested": "/hosting",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "host-earnings",
+    "requested": "/hosting/earnings",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "host-insights",
+    "requested": "/hosting/insights",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "host-payouts",
+    "requested": "/hosting/payouts",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "host-listings",
+    "requested": "/hosting/listings",
+    "resolved": "/hosting/listings",
+    "metrics": {
+      "title": "(1) My listings | ebd bn'b",
+      "h1": [
+        "My listings"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings/new",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/photos",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/photos",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/basics",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/amenities",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/settings",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/pricing",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/guidebook",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/property",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/review",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/calendar"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "new-listing",
+    "requested": "/hosting/listings/new",
+    "resolved": "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/property",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/photos",
+        "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/photos",
+        "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/basics",
+        "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/amenities",
+        "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/settings",
+        "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-property",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-location",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 42,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "#",
+        "#",
+        "https://leafletjs.com",
+        "https://www.openstreetmap.org/copyright",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-capacity",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 32,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-amenities",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 49,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-photos",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 59,
+      "disabled": 3,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-basics",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 30,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-pricing",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 35,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-settings",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 46,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "wizard-review",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "resolved": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "metrics": {
+      "title": "(1) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/photos",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/hosting/listings/0000000000000000000003e9/edit/amenities",
+        "/hosting/listings/0000000000000000000003e9/edit/settings",
+        "/hosting/listings/0000000000000000000003e9/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "host-calendar",
+    "requested": "/hosting/calendar",
+    "resolved": "/hosting/calendar",
+    "metrics": {
+      "title": "(1) Host calendar | ebd bn'b",
+      "h1": [
+        "Host calendar"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/calendar"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "listing-calendar",
+    "requested": "/hosting/listings/0000000000000000000003e9/calendar",
+    "resolved": "/hosting/listings/0000000000000000000003e9/calendar",
+    "metrics": {
+      "title": "(1) Listing calendar | ebd bn'b",
+      "h1": [
+        "Listing calendar"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 47,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "guidebook",
+    "requested": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "resolved": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "metrics": {
+      "title": "(1) Guest guidebook | ebd bn'b",
+      "h1": [
+        "Guest guidebook"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/calendar",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "reservations",
+    "requested": "/hosting/reservations",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "request",
+    "requested": "/hosting/reservations?booking=000000000000000000011175",
+    "resolved": "/access-denied",
+    "metrics": {
+      "title": "(1) Access restricted | ebd bn'b",
+      "h1": [
+        "Access restricted"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin",
+    "requested": "/admin",
+    "resolved": "/admin",
+    "metrics": {
+      "title": "(1) Admin dashboard | ebd bn'b",
+      "h1": [
+        "Admin dashboard"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 18,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/analytics"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-analytics",
+    "requested": "/admin/analytics",
+    "resolved": "/admin/analytics",
+    "metrics": {
+      "title": "(1) Analytics | ebd bn'b",
+      "h1": [
+        "Analytics"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 22,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-bookings",
+    "requested": "/admin/bookings",
+    "resolved": "/admin/bookings",
+    "metrics": {
+      "title": "(1) Bookings | ebd bn'b",
+      "h1": [
+        "Bookings"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 80,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/bookings/000000000000000000011175",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011174",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011171",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e2",
+        "/admin/users/000000000000000000000011",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e1",
+        "/admin/users/000000000000000000000010",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e4",
+        "/admin/users/000000000000000000000013",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e5",
+        "/admin/users/000000000000000000000014",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/0000000000000000000128e3",
+        "/admin/users/000000000000000000000012",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011173",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011558",
+        "/admin/users/000000000000000000000010",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011559",
+        "/admin/users/000000000000000000000011",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155a",
+        "/admin/users/000000000000000000000012",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155b",
+        "/admin/users/000000000000000000000013",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155c",
+        "/admin/users/000000000000000000000014",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011172",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155d",
+        "/admin/users/000000000000000000000015",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155e",
+        "/admin/users/000000000000000000000016",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/00000000000000000001155f",
+        "/admin/users/000000000000000000000017",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011560",
+        "/admin/users/000000000000000000000018",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011561",
+        "/admin/users/000000000000000000000019",
+        "/admin/users/000000000000000000000002"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-booking",
+    "requested": "/admin/bookings/000000000000000000011171",
+    "resolved": "/admin/bookings/000000000000000000011171",
+    "metrics": {
+      "title": "(1) EBD-DEMO01 | ebd bn'b",
+      "h1": [
+        "EBD-DEMO01"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 22,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/bookings",
+        "/admin/users/000000000000000000000001",
+        "/admin/users/000000000000000000000002",
+        "/trips/000000000000000000011171/receipt"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-reports",
+    "requested": "/admin/reports",
+    "resolved": "/admin/reports",
+    "metrics": {
+      "title": "(1) Reports queue | ebd bn'b",
+      "h1": [
+        "Reports queue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 25,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/reports/0000000000000000000130b3",
+        "/admin/reports/0000000000000000000130b2",
+        "/admin/reports/0000000000000000000130b1",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a8",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a7"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-report",
+    "requested": "/admin/reports/0000000000000000000130b2",
+    "resolved": "/admin/reports/0000000000000000000130b2",
+    "metrics": {
+      "title": "(1) Report details | ebd bn'b",
+      "h1": [
+        "Report details"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/reports",
+        "/admin/users/000000000000000000000002",
+        "/admin/bookings/000000000000000000011558",
+        "/admin/users/000000000000000000000010",
+        "/admin/audit?targetType=report&targetId=0000000000000000000130b2"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-resolved-report",
+    "requested": "/admin/reports/0000000000000000000130b1",
+    "resolved": "/admin/reports/0000000000000000000130b1",
+    "metrics": {
+      "title": "(1) Report details | ebd bn'b",
+      "h1": [
+        "Report details"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 21,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/reports",
+        "/admin/users/000000000000000000000001",
+        "/rooms/0000000000000000000003ea",
+        "/admin/users/000000000000000000000002",
+        "/admin/audit?targetType=report&targetId=0000000000000000000130b1"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-users",
+    "requested": "/admin/users",
+    "resolved": "/admin/users",
+    "metrics": {
+      "title": "(1) Users | ebd bn'b",
+      "h1": [
+        "Users"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 41,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/users/6ae6d70aa2afdc484b3d7c81",
+        "/admin/users/00000000000000000000002e",
+        "/admin/users/00000000000000000000002d",
+        "/admin/users/00000000000000000000002c",
+        "/admin/users/00000000000000000000002b",
+        "/admin/users/00000000000000000000002a",
+        "/admin/users/000000000000000000000029",
+        "/admin/users/000000000000000000000028",
+        "/admin/users/000000000000000000000027",
+        "/admin/users/000000000000000000000026",
+        "/admin/users/000000000000000000000025",
+        "/admin/users/000000000000000000000024",
+        "/admin/users/000000000000000000000023",
+        "/admin/users/000000000000000000000022",
+        "/admin/users/000000000000000000000021",
+        "/admin/users/000000000000000000000020",
+        "/admin/users/00000000000000000000001f",
+        "/admin/users/00000000000000000000001e",
+        "/admin/users/00000000000000000000001d",
+        "/admin/users/00000000000000000000001c"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-user",
+    "requested": "/admin/users/000000000000000000000001",
+    "resolved": "/admin/users/000000000000000000000001",
+    "metrics": {
+      "title": "(1) Nour Adel | ebd bn'b",
+      "h1": [
+        "Nour Adel"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 63,
+      "disabled": 14,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/users",
+        "/hosting/listings/6ae6d772a2afdc484b3d7c88/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d757a2afdc484b3d7c87/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d743a2afdc484b3d7c86/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/trips/000000000000000000011175",
+        "/admin/bookings/000000000000000000011175",
+        "/trips/000000000000000000011174",
+        "/admin/bookings/000000000000000000011174",
+        "/trips/000000000000000000011171",
+        "/admin/bookings/000000000000000000011171",
+        "/trips/000000000000000000011173",
+        "/admin/bookings/000000000000000000011173",
+        "/trips/000000000000000000011172",
+        "/admin/bookings/000000000000000000011172",
+        "/admin/bookings/000000000000000000011174",
+        "/admin/bookings/000000000000000000011171",
+        "/admin/bookings/000000000000000000011173",
+        "/admin/bookings/000000000000000000011172",
+        "/admin/reports/0000000000000000000130b1",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a7",
+        "/admin/reports/6ae6d6cca2afdc484b3d63a8",
+        "/admin/users/000000000000000000000003"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-listings",
+    "requested": "/admin/listings",
+    "resolved": "/admin/listings",
+    "metrics": {
+      "title": "(1) Listings | ebd bn'b",
+      "h1": [
+        "Listings"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 80,
+      "disabled": 1,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/hosting/listings/6ae6d7eba2afdc484b3d7cfe/edit/basics",
+        "/admin/users/000000000000000000000003",
+        "/hosting/listings/6ae6d7cea2afdc484b3d7cf1/edit/basics",
+        "/admin/users/000000000000000000000003",
+        "/hosting/listings/6ae6d7b0a2afdc484b3d7cef/edit/basics",
+        "/admin/users/000000000000000000000002",
+        "/hosting/listings/6ae6d794a2afdc484b3d7c8a/edit/basics",
+        "/admin/users/000000000000000000000002",
+        "/hosting/listings/6ae6d772a2afdc484b3d7c88/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d757a2afdc484b3d7c87/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/6ae6d743a2afdc484b3d7c86/edit/basics",
+        "/admin/users/000000000000000000000001",
+        "/hosting/listings/0000000000000000000003e9/edit/basics",
+        "/admin/users/000000000000000000000002",
+        "/hosting/listings/0000000000000000000003fa/edit/basics",
+        "/admin/users/00000000000000000000000f",
+        "/hosting/listings/0000000000000000000003fb/edit/basics",
+        "/admin/users/000000000000000000000004",
+        "/hosting/listings/0000000000000000000003fc/edit/basics",
+        "/admin/users/000000000000000000000005",
+        "/hosting/listings/0000000000000000000003fd/edit/basics",
+        "/admin/users/000000000000000000000006",
+        "/hosting/listings/0000000000000000000003fe/edit/basics",
+        "/admin/users/000000000000000000000007",
+        "/hosting/listings/0000000000000000000003ff/edit/basics",
+        "/admin/users/000000000000000000000008",
+        "/hosting/listings/000000000000000000000400/edit/basics",
+        "/admin/users/000000000000000000000009",
+        "/hosting/listings/000000000000000000000401/edit/basics",
+        "/admin/users/00000000000000000000000a",
+        "/hosting/listings/000000000000000000000402/edit/basics",
+        "/admin/users/00000000000000000000000b",
+        "/hosting/listings/000000000000000000000403/edit/basics",
+        "/admin/users/00000000000000000000000c",
+        "/hosting/listings/000000000000000000000404/edit/basics",
+        "/admin/users/00000000000000000000000d",
+        "/hosting/listings/000000000000000000000405/edit/basics",
+        "/admin/users/00000000000000000000000e"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-reviews",
+    "requested": "/admin/listing-reviews",
+    "resolved": "/admin/listing-reviews",
+    "metrics": {
+      "title": "(1) Review queue | ebd bn'b",
+      "h1": [
+        "Review queue"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 20,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/hosting/listings/000000000000000000000415/edit/review"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-audit",
+    "requested": "/admin/audit",
+    "resolved": "/admin/audit",
+    "metrics": {
+      "title": "(1) Audit log | ebd bn'b",
+      "h1": [
+        "Audit log"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 25,
+      "disabled": 2,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox",
+        "/admin/users/000000000000000000000003",
+        "/admin/users/000000000000000000000003"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "admin-settings",
+    "requested": "/admin/settings",
+    "resolved": "/admin/settings",
+    "metrics": {
+      "title": "(1) Settings | ebd bn'b",
+      "h1": [
+        "Settings"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 23,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/admin",
+        "/admin",
+        "/admin/users",
+        "/admin/listings",
+        "/admin/listing-reviews",
+        "/admin/bookings",
+        "/admin/reports",
+        "/admin/analytics",
+        "/admin/audit",
+        "/admin/settings",
+        "/inbox"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  }
+]

@@ -1,6 +1,6 @@
 # API reference
 
-Phases 0–5 expose platform/listing reads, authentication, hosting, the admin foundation and the reservation/payment experience below. Resource API paths begin with `/api`; later phase routes are described in SPEC.md but are **not mounted yet**. The mounted route metadata is in `server/src/routes/platformRoutes.js`, `listingRoutes.js`, `authRoutes.js`, `mailRoutes.js` and `adminRoutes.js`.
+Phases 0–10 expose the marketplace, hosting, messaging, reviews, administration and account-security resources below. Resource paths begin with `/api`. The exported route metadata in `server/src/routes/*Routes.js` drives authorization and security coverage.
 
 ## GET /api/health
 
@@ -38,6 +38,8 @@ Public runtime settings; no parameters. **200**, default development configurati
 Feature flags describe provider configuration, not the completion of future feature endpoints. Uploads reflect environment eligibility (development local storage or production Cloudinary); the upload UI/API is available in Phase 4. Only public Stripe/Google identifiers may be returned; secret keys, database URIs and SMTP credentials never appear.
 
 ## Validation and errors
+
+Every API query and parsed JSON body is checked for MongoDB operator keys, bracket/dotted operator keys and serialized JSON operators (including `{ "$gt": "" }` and `{ "$ne": null }`) before route-specific allowlists and authentication. They return **400 VALIDATION_ERROR**, including operators hidden in otherwise ignored client totals. Ordinary prose, monetary text and literal HTML remain strings. The signed Stripe raw-body webhook retains its separate signature validation.
 
 Unknown query parameters on these two endpoints return **400**:
 
@@ -231,7 +233,7 @@ The mounted metadata now also includes `bookingRoutes.js` and `bookingExperience
 | `PUT /api/listings/:id/guidebook`                      | Same; `wifiName, wifiPassword` ≤100, `houseManual, recommendations` ≤5000; all default empty                                                             | 200 updated guidebook; admin edits audited without private contents                                                                                                                                                                                         |
 | `GET /api/notifications`                               | Self; pagination                                                                                                                                         | 200 safe notification list                                                                                                                                                                                                                                  |
 | `GET /api/notifications/unread-count`                  | Self                                                                                                                                                     | 200 `{ count, messages, total }`                                                                                                                                                                                                                            |
-| `POST /api/notifications/read`                         | Self; `{ ids:[...] }` max50 or `{ all:true }`, mutually exclusive                                                                                        | 200 `{ updated }`; IDs from other users are never modified                                                                                                                                                                                                  |
+| `POST /api/notifications/read`                         | Self; `{ ids:[...] }` max50 or `{ all:true }`, mutually exclusive                                                                                        | 200 `{ updated }`; any absent/foreign ID → 404 `NOTIFICATION_NOT_FOUND`, with no partial update; duplicate owned IDs are idempotent                                                                                                                         |
 | `POST /api/reports`                                    | Verified; `targetType=listing\|user\|message\|review`, targetId, optional authorized bookingId, reason enum, details 10–2000 chars                       | 201 `{ _id,status,createdAt }`; inconsistent booking/target 400, unrelated booking or conversation 403. Authorized historical booking context permits soft-deleted listing targets. Published review targets are supported; report handling remains Phase 8 |
 | `GET /api/admin/users/:id/bookings`                    | Verified admin; `role=guest\|host`, pagination                                                                                                           | 200 all booking states for User 360; absent user404, nonadmin403                                                                                                                                                                                            |
 

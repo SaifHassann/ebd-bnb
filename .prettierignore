@@ -9,3 +9,10 @@ server/uploads
 AGENTS.md
 SPEC.md
 PLANS.md
+# Machine-generated QA evidence; audit scripts validate its structure and completeness.
+docs/qa/build-audit.*
+docs/qa/query-plans.*
+docs/qa/route-audit.md
+docs/qa/routes
+docs/qa/npm-audit-*.json
+docs/qa/stability.json

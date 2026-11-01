@@ -20,7 +20,7 @@
     "lint": "eslint . && npm run lint:ui",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "npm run build -w client",
+    "build": "npm run build -w client && node scripts/audit-build.js",
     "start": "node scripts/start.js",
     "prod:local": "node scripts/prod-local.js",
     "smoke": "node scripts/smoke.js",
@@ -28,7 +28,11 @@
     "seed": "node scripts/database-command.js seed",
     "photos:fetch": "node scripts/photos-fetch.js",
     "make-admin": "node scripts/database-command.js make-admin",
-    "lint:ui": "node scripts/lint-ui.js"
+    "lint:ui": "node scripts/lint-ui.js",
+    "test:stability": "node scripts/stability.js",
+    "test:security": "npm exec -w server -- vitest run test/unit/securityInput.test.js test/unit/securityContracts.test.js test/integration/securityRegression.test.js test/integration/productionSecurity.test.js",
+    "audit:routes": "node scripts/route-audit-report.js",
+    "audit:dependencies": "node scripts/audit-dependencies.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
@@ -41,5 +45,16 @@
     "globals": "17.13.0",
     "otplib": "13.5.0",
     "prettier": "3.9.10"
+  },
+  "overrides": {
+    "handlebars": "4.7.10",
+    "node-forge": "1.4.2",
+    "flatted": "3.4.4",
+    "follow-redirects": "1.16.2",
+    "lodash": "4.18.1",
+    "underscore": "1.13.8",
+    "jose": "4.15.9",
+    "qs": "6.16.1",
+    "uuid": "11.1.1"
   }
 }

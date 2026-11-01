@@ -3,7 +3,7 @@ on: [push, pull_request]
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,10 +17,13 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps chromium
       - run: npm run lint
-      - run: npm test
+      - run: npm run audit:dependencies
+      - run: npm run test:coverage
+      - run: npm run test -w client
       - run: npm run test:postman
       - run: npm run build
       - run: npm run test:e2e
+      - run: npm run audit:routes
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -28,3 +31,4 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            docs/qa/

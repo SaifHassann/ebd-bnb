@@ -31,7 +31,10 @@ for (const spec of specs) {
   const name = basename(spec, '.spec.js');
   const code = await run(
     ['test', spec, ...options, '--reporter=list,blob', `--output=test-results/${name}`],
-    { PLAYWRIGHT_BLOB_OUTPUT_FILE: resolve(reports, `${name}.zip`) },
+    {
+      PLAYWRIGHT_BLOB_OUTPUT_FILE: resolve(reports, `${name}.zip`),
+      EBD_TEST_DATASET: name === 'route-audit-empty' ? 'identity-only' : 'seeded',
+    },
   );
   failed ||= code !== 0;
 }

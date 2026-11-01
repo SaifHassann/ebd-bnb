@@ -209,23 +209,26 @@ export async function seedReviews({ currency = 'USD', fees = DEFAULT_FEES } = {}
   await Conversation.insertMany(conversations);
   await Message.insertMany(messages);
   await Review.insertMany(reviews);
-  for (const listing of listings) {
-    const earliest = await Booking.findOne({ listingId: listing._id })
-      .sort({ createdAt: 1 })
-      .select('createdAt')
-      .lean();
-    await Listing.updateOne(
-      { _id: listing._id },
-      {
-        $set: {
-          createdAt: new Date(earliest.createdAt.getTime() - 2 * 86400000),
-          publishedAt: new Date(earliest.createdAt.getTime() - 86400000),
+  // Each listing has independent history and ratings; avoid serial database round trips.
+  await Promise.all(
+    listings.map(async (listing) => {
+      const earliest = await Booking.findOne({ listingId: listing._id })
+        .sort({ createdAt: 1 })
+        .select('createdAt')
+        .lean();
+      await Listing.updateOne(
+        { _id: listing._id },
+        {
+          $set: {
+            createdAt: new Date(earliest.createdAt.getTime() - 2 * 86400000),
+            publishedAt: new Date(earliest.createdAt.getTime() - 86400000),
+          },
         },
-      },
-      { timestamps: false, overwriteImmutable: true },
-    );
-    await recomputeRatingSummary(listing._id);
-  }
+        { timestamps: false, overwriteImmutable: true },
+      );
+      await recomputeRatingSummary(listing._id);
+    }),
+  );
   await Wishlist.create({
     _id: fixtureId(80001),
     userId: fixtureId(1),

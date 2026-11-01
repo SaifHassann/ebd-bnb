@@ -14,7 +14,12 @@ export async function connectDatabase(env, logger) {
       memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
       uri = memory.getUri();
     }
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+    await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 10000,
+      // The disposable seed builds indexes explicitly after dropping the database.
+      // Automatic builds before that drop duplicate work and race the seed's builds.
+      ...(memory ? { autoIndex: false, autoCreate: false } : {}),
+    });
     if (memory) {
       const { seedDatabase, demoBanner } = await import('../services/seedService.js');
       await seedDatabase({

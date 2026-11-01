@@ -225,18 +225,36 @@ test('NTF-1/2 bell, mark-all, preferences, empty and retry states are usable on 
   await expect(page.getByRole('checkbox', { name: /^Messages/ })).not.toBeChecked();
   await expect(page.getByRole('heading', { name: 'Security updates' })).toBeVisible();
   await audit(page);
-  await page.route('**/api/conversations?*', (route) =>
-    route.fulfill({
+  // Reconnect refetches must see the outage until the user actually clicks retry.
+  await page.addInitScript(() => {
+    window.inboxRecoveryRequested = false;
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (event.target.closest('button')?.textContent.trim() === 'Try again')
+          window.inboxRecoveryRequested = true;
+      },
+      true,
+    );
+  });
+  const outage = async (route) => {
+    if (await page.evaluate(() => window.inboxRecoveryRequested)) return route.continue();
+    return route.fulfill({
       status: 500,
       contentType: 'application/json',
       body: JSON.stringify({ error: 'Inbox temporarily unavailable', code: 'TEST_FAILURE' }),
-    }),
-  );
+    });
+  };
+  await page.route('**/api/conversations?*', outage);
   await page.goto('/inbox');
   await expect(page.getByRole('alert')).toContainText('Inbox temporarily unavailable');
-  await page.unroute('**/api/conversations?*');
+  const recovered = page.waitForResponse(
+    (response) => response.url().includes('/api/conversations?') && response.status() === 200,
+  );
   await page.getByRole('button', { name: /Try again/ }).click();
+  await recovered;
   await expect(page.locator('.conversation-list')).toBeVisible();
+  await page.unroute('**/api/conversations?*', outage);
   await page.getByRole('button', { name: 'Hosting', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Nothing here yet' })).toBeVisible();
   await audit(page);
