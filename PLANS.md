@@ -871,6 +871,8 @@ Commit per item: `feat(p2): …`
 
 ## Progress log
 
+- 2026-11-24 — Read all seven pages of the newly supplied `Project requirements.pdf`, including rendered code fragments missing from text extraction, and all governing project documents. Audited the course checklist against local source, main-branch history and authenticated GitHub metadata. The course contract is not met: private/one-collaborator repository; missing course folder/launch/env conventions, README template/team/use-case ownership/schema sections, homepage selector, and incompatible registration/login/password-field contracts. Recorded OQ-69 and the complete course checklist below. Lint, formatting, build and documentation links pass; fresh `npm test` passes 908 server +37 client tests. Course-shaped HTTP probes independently reproduce 403 without Origin and 400 for the required registration JSON with a permitted Origin. Authenticated GitHub reads confirm successful existing CI on the exact main commit. Application code, SPEC, AGENTS, credentials and repository settings are unchanged; this audit does not declare a new implementation phase complete.
+
 - 2026-11-01 — Phase 11 complete after reconfirming all Phase 10 universal gates. Added dependency-free Brevo HTTP delivery/readiness (SMTP and local mailbox retained), guarded private-password production seeding with Cloudinary or bundled photos, exact Render Free Frankfurt build/Node/Mongo-install settings, disposable production smoke and a read-only production Postman collection. Final docs include all seven Mermaid diagrams, 30 source-linked examiner answers, 140 exact route contracts, 240 sanitized saved responses, README screenshots/quickstart/all 26 environment fields, and current provider/deployment checklists. Final sequential local gates pass: lint; 908 server +37 client tests; all 66 E2E including seven role checks, all 1,500 route cells and the 375-case mobile UI crawl; 370 Newman requests/497 assertions; build 211,942 gzip bytes; formatting; 207 relative links; route report. Exact production-local smoke passes 9/9 after the seed repair; automated production Postman passes 7 requests/12 assertions. [Ubuntu CI 41329668843](https://github.com/SaifHassann/ebd-bnb/actions/runs/41329668843) is green on the source-identical user-approved candidate, including clean production-mode installation and native sharp; coverage is 96.66% overall /97.05% services. Reviewed README captures are retained; final query/build/route evidence is refreshed. No active blocker. DEP-1 remains ◐ pending user deployment and live verification; Phase 12 is unstarted. Final phase commit remains local on main with subject `docs(phase-11): deployment config, architecture, walkthrough, API reference`.
 
 
@@ -1167,6 +1169,8 @@ User amendments to OQ-24/25/27/37/38/42/48 supersede earlier proposals. Each mec
 
 ## Open questions
 
+- OQ-69 — **Course PDF compatibility, identified 2026-11-24:** the newly supplied `Project requirements.pdf` identifies BINF 503 and prescribes `backend/` / `frontend/`, the numbered CMS README template, `JWT_SECRET`, `User.password`, registration `{name,email,password}` → `201` with a token, and login → `200` with a token. These conflict with the existing BINF 602 project documents, workspace layout and deliberate cookie-only / verification-first authentication contract. The user requested a compliance audit; no change to SPEC.md, AGENTS.md, authentication, repository visibility, team attribution or Git history is implied. Reconcile the course contract explicitly before implementation and update its tests/docs together. The PDF also contradicts itself on deadlines; obtain the authoritative schedule from the TA/CMS. Full evidence is in the course audit at the end of this file.
+
 - 2026-11-01 — OQ-52 refinement approved directly by this task: “working email provider” is Brevo HTTPS on Render or SMTP on a host permitting it; no production dev-mailbox fallback. Required boot readiness and live inbox verification are distinct. No SPEC edit made.
 
 - OQ-68 resolved by the explicit 2026-10-26 user request — **Shared shell presentation:** apply one brand/primary/utilities layout and common mobile tab-bar behavior to Traveling, Hosting and Admin, superseding the earlier admin-sidebar/no-mobile-tabs presentation in SPEC §6. This is an authorized UI-only exception; SPEC.md is unchanged, permissions and routes remain intact, and no Phase 6/7 features are introduced.
@@ -1184,6 +1188,8 @@ OQ-01–OQ-61 and the 2026-10-23 role upgrade are approved. Further recommendati
 Estimates assume one developer, existing components and automated tests; they are planning ranges, not delivery commitments. None of OQ-63–66 is included in Phase 2b or implemented.
 
 ## Blockers
+
+**Course submission audit, 2026-11-24:** the existing product-phase completion statements below do not establish compliance with the newly supplied course PDF. The course checker cannot use the prescribed absent `backend/` and `frontend/` entry points, and its authentication contract is incompatible with the existing app. Repository/team/README requirements are also outstanding. See OQ-69 and the course audit appendix; these findings have not been repaired or waived.
 
 Current Phase 11 state: **no active blocker**. The new seed timeout has a focused passing repair (13/13 affected tests); the complete 908-test server suite, all 66 E2E, Postman, build, production smoke, documentation checks and Ubuntu CI now pass. The Postman example exporter now handles CSV/calendar/plain-text and explicitly omits binary image bytes. Historical Phase 10 state: **no active blocker**. The approved upload fixture correction passes all 497 security tests; coverage passes at 96.66% overall /97.08% services. Three complete consecutive full-suite runs pass on the corrected source. The following entries preserve resolved failure and approval history; neither invalid stability attempt counts toward the three-pass streak.
 
@@ -1488,3 +1494,106 @@ The final root tests pass all 348 server tests and 33 client tests. The fresh co
 The cumulative browser run exposed one more seed assumption in the approval-on journey: after resubmission, the unscoped Approve locator matched both the new listing and the seeded pending-review property. It now targets the article with the exact corrected listing title and asserts that row is visible before approving. All existing publication, role-grant and public-visibility assertions remain. Both hosting journeys subsequently passed together (55.7 seconds). The cumulative run also passed all seven roles and 370 mobile route cases.
 
 All three new operations journeys pass, including J9, reporter notification, goodwill/full cancellation and reporting loading/error/empty states. The existing J7 review journey assumed only one eligible guest; the operational seed adds a completed checkout. An initial article scope was incorrect because pending review cards render as div.ui-card, so work paused under the two-attempt rule. The user explicitly approved the confirmed `.reviews-grid > .ui-card` correction. The final test selects the card headed Nour Adel, verifies Nile View Apartment and uses its Review guest action. Both review journeys pass (53.9 seconds), preserving every double-blind publication, response, report, loading/empty/retry and public-profile assertion. All 50 unique cumulative browser journeys are now verified.
+
+## Course requirements compliance audit — 2026-11-24
+
+**Verdict: not compliant with the supplied course checker or submission format.** The existing product is substantially broader than the course scope, but its own passing tests enforce a different contract. No application requirement was silently rewritten and no remediation was performed during this audit.
+
+Source: all seven pages of `Project requirements.pdf`, SHA-256 `bb34df4022ae72301b50124f4ca1d9686914674aba67c527fe870605d5184a62`. Rendered every page and inspected the rendered inline code, since several code fragments are absent from PDF text extraction. Also read AGENTS.md, SPEC.md including all approved resolutions, PLANS.md and UI_GUIDELINES.md. Audited application commit `f33c8ad72df7761a2300ea59e84ac39a1414543d`. Authenticated GitHub reads confirm that remote `main` has this same commit, the repository is private and its only accepted collaborator is `SaifHassann` (admin). Local `main` has 18 commits by that one author; all local refs have 19 commits by that author. Do not fabricate member attribution or rewrite history to satisfy this requirement.
+
+Statuses: **Met** = implementation/evidence supports the clause; **Gap** = a concrete mismatch now; **Unverified** = evidence or human action is missing; **Risk** = the grader's unstated comparison behavior matters; **Future** = a deadline/presentation obligation that cannot yet be certified. Prior phase browser evidence is explicitly historical; this audit is not a new full browser/coverage/stability run.
+
+### Course checklist: project, team and repository (PDF pp. 2–3, 7)
+
+| Requirement | Status | Evidence / action needed |
+|---|---|---|
+| React + Express on Node + MongoDB | Met | `client/package.json`, `server/package.json`, `server/src/config/database.js`; plain JavaScript workspaces. |
+| Team of 5 or 6 students | Unverified | No team roster, student IDs or tutorial groups are documented. A one-collaborator repository does not prove how many students are actually on the team. |
+| One public GitHub repository per team | Gap | `SaifHassann/ebd-bnb` is **private**, verified through authenticated `gh repo view`. Public visibility is explicitly required. |
+| Every member is an accepted collaborator | Gap | GitHub collaborator list contains only `SaifHassann`; no other accepted collaborator. |
+| One data-changing end-to-end use case per member, 5 or 6 total | Gap in submission plan | Many eligible workflows exist, but no selected course list or member mapping is provided. Read-only search/dashboard screens alone do not count. |
+| Registration/login included as first use case | Partial | Functional in the app, but absent as the required first numbered README use case and incompatible with the milestone API contract below. |
+| Each use case: React page → API → MongoDB change → visible result | Met for implemented workflows; approved scope unverified | Listings, wishlists, bookings/cancellations, reviews and messaging have UI/service/model implementations and journey tests. Without the submitted/approved course list, completeness against that list cannot be certified. |
+| Every member commits their own front- and back-end work from the README GitHub identity | Gap in current history | `git shortlog -sne main`: one author, 18 commits. No roster/account mapping. Future genuine contributions must remain attributable to their actual authors. |
+| Team registration form submitted once with project/repo and member details | Unverified | Form submission/receipt is not available in the repository or audit evidence. No form was submitted by this audit. |
+| Submit by pushing to `main` | Current branch verified; deadlines unverified/future | Remote `main` matches local application HEAD. This does not prove team registration, TA approval, or future deadline compliance. |
+| Each member can explain their code end to end and line by line, including AI-assisted code | Future / human verification | WALKTHROUGH has source-linked explanations and 30 examiner questions, but member understanding requires rehearsal and presentation. AI use is allowed by the PDF. |
+| Live demo of every approved use case, with screenshots or a recording as backup | Partial / future | Extensive screenshots exist in `docs/screenshots/`; select a complete set for the actual 5/6 approved use cases and rehearse each member's demonstration. |
+
+### Course checklist: structure and exact automatic checks (PDF pp. 3, 5–6)
+
+| Requirement | Status | Observed implementation / impact |
+|---|---|---|
+| Root `backend/`, `frontend/`, `README.md` | Gap | README exists, but directories are `server/` and `client/`. Both prescribed directories are absent. The PDF explicitly warns of a large deduction for missing them. |
+| Lab 5 back-end layout: `server.js`, `db.js`, `models/`, `controllers/`, `routes/`, `middleware/` | Partial / structural gap | MVC responsibilities exist under `server/src/`, with DB setup in `config/database.js`; the specified `backend/` layout and `db.js` do not exist. |
+| In `backend/`: `npm install`, then `npm start`, API on port 3000 | Gap | No `backend/package.json`; `server/package.json` has only `dev`, `test`, `test:coverage`, no `start`. Root `npm start` is a different production launcher. Port defaults to 3000 when using the actual supported development entry point. |
+| In `frontend/`: `npm install`, then `npm run dev` | Gap | No `frontend/`. Actual Vite script is in `client/` and the README assumes root workspace installation. |
+| Grader creates `backend/.env` from `backend/.env.example` | Gap | Only root `.env.example` is tracked; startup loads root `.env`, not `backend/.env`. |
+| `.env.example` contains variable names with no values | Gap in format, not a secret leak | Root example contains benign default values (`NODE_ENV`, `PORT`, `APP_URL`, fees, etc.). The course requires a value-free example inside `backend/`. |
+| Use grader-supplied `MONGODB_URI` to an empty MongoDB Atlas database | Partial / Atlas unverified | Explicit MongoDB URI is supported and does not auto-seed/drop persistent data. Current local `.env` has no MongoDB URI; no live Atlas connection was verified. Disposable replica-set tests are not Atlas evidence. |
+| Use grader-supplied `JWT_SECRET` | Gap | Config recognizes `JWT_ACCESS_SECRET`, not `JWT_SECRET`. A names-only executable probe confirms the supplied `JWT_SECRET` is ignored and development generates another key. |
+| Start with course environment values on a clean machine | Gap | Beyond absent prescribed entry points, root `npm start` forces production, requires a built client, and rejects course-only settings for missing `JWT_ACCESS_SECRET`, `TWO_FACTOR_ENCRYPTION_KEY`, `LOCATION_PRIVACY_SECRET`, email-provider fields and `APP_URL`. Development startup has fallbacks, but is a different command. |
+| `GET /api/health` → 200 with `{ "status": "ok" }` | Risk: exact shape differs | Healthy API includes `status: "ok"` plus `db`, `uptime`, `version`; unhealthy DB returns 503. An assertion of the status property passes; deep equality with the specified minimal body does not. Actual grader comparison is not supplied. |
+| Homepage element `id="project-name"` displays project name | Gap | No `project-name` identifier in client source/HTML. Wordmark displays the brand, but has no required ID. |
+| `POST /api/auth/register` accepts `{name,email,password}` | Gap | Real HTTP probe with allowed Origin returns 400 `VALIDATION_ERROR`: missing `firstName`, missing `lastName`, unrecognized `name`. |
+| Successful registration → 201 with `token` in response body | Gap | Existing controller returns 202 and `{message: "Check your inbox to finish signing up"}`; no session cookies or token. Existing AUTH-1 tests deliberately enforce this product contract. |
+| Login `{email,password}` → 200 with `token`; wrong password → 401 | Partial / response-contract gap | Credentials/schema and normal wrong-password 401 exist. Successful login returns `{user}` and HttpOnly session cookies, not a JSON `token`; 2FA accounts have a challenge step. |
+| Simple grader POST requests are accepted | Risk with reproduced failure | With no Origin/Referer, both course-shaped registration and login return 403 `BAD_ORIGIN` before credentials/input checks. PDF does not prescribe either header. A permitted Origin still leaves the registration-schema failure above. Preserve CSRF protection when designing a compatible contract. |
+| Mongoose model named `User`, bcrypt hash in field `password` | Partial / schema-contract gap | Model is correctly named `User`; bcryptjs cost-12 hashing is present. Stored field is `passwordHash`, while `password` is absent. No plaintext-storage issue was found. |
+| Every model has a Mongoose schema | Met | Models under `server/src/models/`, including User, Listing, Wishlist, Booking and supporting records. |
+| Full create/read/update/delete on at least two models | Met | Listing routes/services support CRUD; Wishlist routes/services support create, list/detail, rename and delete. Integration and browser tests cover both. |
+| React/Vite, several React Router pages, own components | Met | React data router, lazy page modules, reusable UI/layout components, Vite configuration. |
+| Final business data comes from own API, not hard-coded UI records | Met in reviewed application architecture | Components/pages use resource services and TanStack Query; business fixtures are server seed data. Static UI copy and canonical shared enums are not fabricated database records. |
+| JWT check on protected API routes; login redirects for protected pages | Met | Auth middleware, service ownership checks and client RequireAuth/RequireVerified/RequireRole guards. This does not satisfy the separate JSON-token contract. |
+| Never commit `.env`; never persist plaintext account passwords | Met in inspected history/source | No tracked `.env` or `.env` history found across available refs; gitignore excludes it. User passwords are bcrypt hashes; deliberately documented demo credentials are fixture inputs, not plaintext database storage. |
+| Readable, consistent laptop/phone UI | Supported by historical evidence | Shared layout primitives, responsive routes, screenshots and the prior 1,500-cell route/role/viewport audit; no new full visual audit claimed here. |
+| Every member has a commit by Milestone 1 and new commits in both folders by Milestone 2 | Outstanding / future | Only one author is present now, and the named folders do not exist. Do not rewrite old commits or attribute work to people who did not do it. |
+| Clean clone using only tracked files and the grader's settings | Gap / not certifiable | Existing CI checks the custom root-workspace procedure, not the PDF's prescribed folder/command/auth contract. Its success cannot be used as evidence that the course script passes. |
+
+### Course checklist: README and approval (PDF pp. 4–6)
+
+| Required content/process | Status | Evidence / action needed |
+|---|---|---|
+| Use the CMS `README-template.md`, preserving all numbered headings/order | Gap | Actual README is a product guide with unnumbered sections. CMS template file is not present in the repository, so exact template preservation cannot be checked. |
+| Title matches registered project name | Partial / registration unverified | README title is `ebd bn'b`; registered name is not evidenced. |
+| `1. Team`: names, student IDs, tutorial groups, GitHub usernames | Gap | Missing. |
+| `2. The idea`: one paragraph, audience and problem | Partial | Product description exists, but not under the required numbered section. |
+| `3.1 The full product`: complete vision including unbuilt features | Gap in required location | Detailed SPEC exists; README does not follow this required section. |
+| `3.2 Use cases`: 5/6 cases, registration/login first; action, visible result, persisted data | Gap | No course use-case table. Existing feature lists are not this submission artifact. |
+| `4. Who owns what`: one member per use case | Gap | Missing. |
+| `5. Data model`: every planned Mongoose schema as code, retaining/adapting User example | Gap | Actual schema files exist, but README does not include the required code section. Architecture/links are not a replacement for the prescribed README format. |
+| `6. Run it locally`: initially retain template; final version commands/env explanations | Gap in course format | README has substantial root-workspace setup and an environment table, but not section 6 or course-compatible backend/frontend instructions. |
+| Remove template brackets/instructions, trim sixth table row for a five-person team | Unverified | Template/team size unavailable; replacing the template with another format is already a separate gap. |
+| Idea/plan approved by TA; preserve approved scope; get written approval before changes | Unverified | Internal user-approved SPEC decisions are not evidence of TA approval. No approved course README or TA response supplied. |
+| Submission 2 sections 1–5 match approved plan | Future / unverified | Requires the approved course plan and completed team metadata. |
+| Correct course identification | Discrepancy | PDF repeatedly says **BINF 503**; README and AGENTS identify **BINF 602**. Confirm and align the course-facing documentation. |
+
+### Conflicting dates in the source PDF
+
+Do not silently choose a date or claim that the registration was missed. All PDF deadlines are labelled **23:59 Cairo time**; resolve the authoritative schedule with the TA/CMS.
+
+| Item | PDF conflict |
+|---|---|
+| Team registration | Cover: 8 November; pp. 2–3: 23 November. Page 3 calls 23 November 2026 Sunday, whereas page 2 calls it Monday. |
+| Submission 1 | Cover: 12 November; pp. 2 and 4: 30 November. |
+| Plan approval/revision | Page 2: reply 4 December, update 15 November; page 5 has a blank reply date and says update 6 November. |
+| Milestone 1 | Page 2 says 13 November; dedicated milestone on p. 5 says 13 December. |
+| Milestone 2 | Body consistently says 18 December. |
+| Final submission | Cover: 10 December; pp. 2 and 6: 21 December. |
+| Presentations | Cover: 12–17 December; pp. 2 and 7: 22 December. |
+
+### Verification for this audit
+
+- Lint and UI spacing: PASS (`/tmp/ebd-requirements-lint.log`).
+- Prettier: PASS (`/tmp/ebd-requirements-format.log`).
+- Documentation links: PASS, 207 links across 13 files before this PLANS-only audit update (`/tmp/ebd-requirements-docs.log`).
+- Production build: PASS; 211,942/250,000 initial gzipped JS bytes, 49 route modules, 111 files scanned without secret findings (`/tmp/ebd-requirements-build.log`).
+- Existing CI independently verified: authenticated GitHub read confirms [main run 41348484887](https://github.com/SaifHassann/ebd-bnb/actions/runs/41348484887) completed successfully on 2026-11-01 for the exact audited application commit `f33c8ad72df7761a2300ea59e84ac39a1414543d`. This is the repository's own workflow, not the course grading script.
+- Exact course input/field/env probes: registration schema rejects `{name,email,password}`; User has `passwordHash` and no `password`; provided `JWT_SECRET` is not used; course directories/example/package entry point absent; production course-only config fails with field names only. Private local environment values were never printed.
+- Real DB-independent HTTP probes: no-Origin registration → 403; permitted-Origin course registration body → 400; no-Origin login → 403. No data was written.
+- Root `npm test`: PASS, 908 server tests in 49 files and 37 client tests in 13 files (`/tmp/ebd-requirements-test-local.log`), exit 0. First sandbox attempt was stopped because MongoDB listeners were denied (`EPERM`), then restarted with authorized local listeners. The stopped infrastructure attempt is not a product regression or a passing test run.
+- No new full E2E, Newman, coverage, clean-clone/Atlas, live-provider or three-run stability claim. Existing Phase 11 evidence remains historical.
+
+### Additional unfinished internal specification items
+
+These are separate from the course PDF's core checklist. Phase 12 remains unstarted: ACC-4 data export/account deletion, AUTH-12 new-device email, REV-5 review reminders, WSH-3 sharing, MSG-5 typing, SRCH-8 histogram, UI-1 dark mode, PAY-7 reconciliation and HST-12 promotions. NTF-1 remains partial for the reminder producer. ROLE-1/2 are continuing phase gates; their partial marks are not proof of a currently missing role shell. Live deployment/provider delivery remains unverified. P2 scope is conditional under SPEC and should not be confused with mandatory course-checker failures.
