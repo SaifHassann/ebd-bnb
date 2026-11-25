@@ -1,3 +1,4 @@
+import { applyTheme, savedTheme } from './lib/theme.js';
 import React from 'react';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SocketProvider } from './context/SocketContext.jsx';
@@ -9,6 +10,7 @@ import { router } from './router.jsx';
 import '@fontsource-variable/plus-jakarta-sans';
 import './styles.css';
 
+applyTheme(savedTheme());
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: { staleTime: 60000, retry: 1, refetchOnWindowFocus: true, refetchOnReconnect: true },

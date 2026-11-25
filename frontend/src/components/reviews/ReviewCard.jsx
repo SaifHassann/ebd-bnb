@@ -12,7 +12,8 @@ import { Dialog } from '../ui/Dialog.jsx';
 import { Inline, Stack } from '../layout/Layout.jsx';
 import { ReportButton } from '../booking/ReportDialog.jsx';
 import { formatDate } from '../../lib/format.js';
-export function ReviewCard({ review }) {
+export function ReviewCard({ review, heading: Heading = 'h3' }) {
+  const ResponseHeading = Heading === 'h2' ? 'h3' : 'h4';
   const { user } = useAuth(),
     [respond, setRespond] = useState(false),
     action = useReviewAction();
@@ -36,13 +37,15 @@ export function ReviewCard({ review }) {
         <Inline>
           <Avatar user={review.author} />
           <div>
-            {review.author._id ? (
-              <Link className="text-link" to={`/users/${review.author._id}`}>
-                {name}
-              </Link>
-            ) : (
-              <strong>{name}</strong>
-            )}
+            <Heading className="review-author">
+              {review.author._id ? (
+                <Link className="text-link" to={`/users/${review.author._id}`}>
+                  {name}
+                </Link>
+              ) : (
+                name
+              )}
+            </Heading>
             <p className="muted">
               {formatDate(review.publishedAt || review.createdAt)} ·{' '}
               {review.direction === 'host_to_guest' ? 'From a host' : 'From a guest'}
@@ -60,7 +63,7 @@ export function ReviewCard({ review }) {
         )}
         {review.hostResponse && (
           <Stack className="host-response">
-            <h3>Host response</h3>
+            <ResponseHeading>Host response</ResponseHeading>
             <p className="review-comment">{review.hostResponse.text}</p>
             <p className="muted">{formatDate(review.hostResponse.at)}</p>
           </Stack>

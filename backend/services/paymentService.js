@@ -1,9 +1,14 @@
 import { processRefundEvent } from './refundEventService.js';
 import { Booking } from '../models/Booking.js';
 import { ReservedNight } from '../models/ReservedNight.js';
-import { ProcessedWebhookEvent } from '../models/ProcessedWebhookEvent.js';
+import { ProcessedWebhookEvent, SimulatedPaymentReceipt } from '../models/ProcessedWebhookEvent.js';
 import { requireParticipant, bookingDto } from './bookingReadService.js';
-import { checkInOpen, acquisitionListing, requestIdentity } from './bookingService.js';
+import {
+  checkInOpen,
+  acquisitionListing,
+  lockActiveGuest,
+  requestIdentity,
+} from './bookingService.js';
 import { reconcileBooking, reconcileBookings } from './bookingLifecycleService.js';
 import { bookingTransaction, persistBookingEvent } from './bookingEventService.js';
 import { transitionBooking } from './bookingTransitionService.js';
@@ -108,6 +113,7 @@ async function recoverLate(booking, session) {
   )
     return false;
   try {
+    await lockActiveGuest(booking.guestId, session);
     const listing = await acquisitionListing(booking.listingId, session);
     const inventory = (
       await inventoryFor([listing], booking.checkIn, booking.checkOut, session)
@@ -119,6 +125,7 @@ async function recoverLate(booking, session) {
     if (
       error instanceof AppError &&
       [
+        'GUEST_UNAVAILABLE',
         'LISTING_UNAVAILABLE',
         'HOST_UNAVAILABLE',
         'DATES_UNAVAILABLE',
@@ -160,12 +167,15 @@ export async function processPaymentEvent(event, context) {
     const events = [];
     if (!booking.payment.paidAt) {
       if (event.type === 'failed') {
-        await Booking.updateOne(
-          { _id: booking._id },
-          { $set: { 'payment.status': 'failed' } },
-          { session },
-        );
-        events.push(await persistBookingEvent(booking, session, { type: 'payment_failed' }));
+        // A retrieved Stripe intent and its delayed webhook describe the same failed state.
+        if (context.payments.name !== 'stripe' || booking.payment.status !== 'failed') {
+          await Booking.updateOne(
+            { _id: booking._id },
+            { $set: { 'payment.status': 'failed' } },
+            { session },
+          );
+          events.push(await persistBookingEvent(booking, session, { type: 'payment_failed' }));
+        }
       } else {
         const recovered = await recoverLate(booking, session);
         const held =
@@ -248,6 +258,21 @@ export async function confirmSimulated(paymentId, input, user, context) {
   if (booking.payment.provider !== 'simulated' || context.payments.name !== 'simulated')
     throw new AppError(409, 'PAYMENT_PROVIDER_MISMATCH', 'Use the configured payment provider');
   const event = await context.payments.confirm(booking, input);
+  await SimulatedPaymentReceipt.updateOne(
+    { eventId: event.eventId },
+    {
+      $setOnInsert: {
+        eventId: event.eventId,
+        bookingId: booking._id,
+        externalId: event.externalId,
+        amount: event.amount,
+        currency: event.currency,
+        type: event.type,
+        method: event.method,
+      },
+    },
+    { upsert: true },
+  );
   await processPaymentEvent(event, context);
   if (event.code)
     throw new AppError(

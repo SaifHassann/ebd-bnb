@@ -1,3 +1,4 @@
+import { Notification } from '../../models/BookingCommunication.js';
 import { beforeAll, afterAll, beforeEach, it, expect, vi } from 'vitest';
 import Stripe from 'stripe';
 import request from 'supertest';
@@ -239,4 +240,44 @@ it('signed refund updates settle a pending goodwill refund once and reject forge
   }).expect(200);
   expect((await Booking.findById(booking._id)).refunds[0].status).toBe('succeeded');
   expect(await ProcessedWebhookEvent.countDocuments({ eventId: 'evt_refund_update' })).toBe(1);
+});
+
+it('settles a missed Stripe payment by retrieving its provider state and tolerates a webhook arriving afterwards', async () => {
+  const { reconcilePayments } = await import('../../services/paymentReconciliationService.js');
+  const { booking, event } = await bookingAndPayment();
+  const intent = { ...event.data.object, status: 'succeeded', livemode: false };
+  sdk.paymentIntents.retrieve = vi
+    .fn()
+    .mockRejectedValueOnce(new Error('temporarily unavailable'))
+    .mockResolvedValue(intent);
+  expect((await reconcilePayments(app.locals)).failed).toBe(1);
+  expect((await Booking.findById(booking._id)).status).toBe('pending_payment');
+  await reconcilePayments(app.locals);
+  await webhook(event).expect(200);
+  const result = await Booking.findById(booking._id);
+  expect(result.status).toBe('confirmed');
+  expect(result.statusHistory.filter((h) => h.status === 'confirmed')).toHaveLength(1);
+});
+
+it('records a failed intent once when its delayed webhook follows provider reconciliation', async () => {
+  const { reconcilePayments } = await import('../../services/paymentReconciliationService.js');
+  const { booking, event } = await bookingAndPayment();
+  const intent = {
+    ...event.data.object,
+    status: 'requires_payment_method',
+    last_payment_error: { code: 'card_declined' },
+  };
+  sdk.paymentIntents.retrieve = vi.fn().mockResolvedValue(intent);
+  const filter = { type: 'payment_failed', userId: booking.guestId };
+  const before = await Notification.countDocuments(filter);
+  await reconcilePayments(app.locals);
+  await webhook({
+    ...event,
+    id: 'evt_delayed_failure',
+    type: 'payment_intent.payment_failed',
+    data: { object: intent },
+  }).expect(200);
+  await reconcilePayments(app.locals);
+  expect((await Booking.findById(booking._id)).payment.status).toBe('failed');
+  expect(await Notification.countDocuments(filter)).toBe(before + 1);
 });

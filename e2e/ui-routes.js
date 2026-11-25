@@ -29,6 +29,7 @@ export function auditRoutes(draftId = seedListing) {
     ['privacy', '/account/privacy'],
     ['public-profile', '/users/000000000000000000000002'],
     ['wishlists', '/wishlists'],
+    ['shared-wishlist', '/shared-wishlist'],
     ['wishlist', '/wishlists/000000000000000000013881'],
     ['review-form', '/trips/000000000000000000011173/review'],
     ['hosting-reviews', '/hosting/reviews'],
@@ -124,6 +125,18 @@ export async function auditIdentity(context, role, origin, { createDraft = true 
   });
   if (draft.status() !== 201) throw new Error(`Audit draft: ${draft.status()}`);
   return (await draft.json())._id;
+}
+
+export async function navigateAuditRoute(page, path) {
+  if (page.url() === 'about:blank') {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    return;
+  }
+  // Use the real data router and wait for its lazy modules and redirects.
+  await page.evaluate(async (destination) => {
+    const { router } = await import('/src/router.jsx');
+    await router.navigate(destination);
+  }, path);
 }
 
 export async function settleAuditPage(page) {

@@ -22,6 +22,7 @@ function Pin({ position, onChange }) {
     <Marker
       position={position}
       draggable
+      title="Property location pin"
       icon={icon}
       eventHandlers={{
         dragend: (event) => onChange(event.target.getLatLng()),

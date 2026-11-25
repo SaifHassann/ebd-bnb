@@ -26,21 +26,24 @@ export async function getSecurity(auth) {
     recentlyAuthenticated: now() - auth.authenticatedAt < 600000,
   };
 }
+export async function verifyAccountIdentity(user, input, google, env) {
+  const valid = google
+    ? Boolean(user.googleId) && user.googleId === google.sub
+    : Boolean(user.password) && (await bcrypt.compare(input.password, user.password));
+  if (!valid)
+    throw new AppError(401, 'INVALID_CREDENTIALS', 'Your identity could not be confirmed');
+  if (user.twoFactor?.enabled && !(await consumeFactor(user, input.code, env)))
+    throw new AppError(
+      401,
+      'INVALID_TWO_FACTOR_CODE',
+      'Enter a valid authenticator or backup code',
+    );
+}
 export async function reauthenticate(input, auth, context) {
   const google = input.credential ? await verifiedGoogle(input.credential, context) : null;
   await mongoose.connection.transaction(async (transaction) => {
     const user = await securityUser(auth.user._id, transaction);
-    const valid = google
-      ? Boolean(user.googleId) && user.googleId === google.sub
-      : Boolean(user.password) && (await bcrypt.compare(input.password, user.password));
-    if (!valid)
-      throw new AppError(401, 'INVALID_CREDENTIALS', 'Your identity could not be confirmed');
-    if (user.twoFactor?.enabled && !(await consumeFactor(user, input.code, context.env)))
-      throw new AppError(
-        401,
-        'INVALID_TWO_FACTOR_CODE',
-        'Enter a valid authenticator or backup code',
-      );
+    await verifyAccountIdentity(user, input, google, context.env);
     await touchSecurityUser(user, transaction);
     const result = await Session.updateOne(
       {

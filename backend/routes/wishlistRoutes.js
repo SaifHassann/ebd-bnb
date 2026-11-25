@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   paginationSchema,
+  sharedWishlistQuerySchema,
   wishlistSchema,
   wishlistListingParamsSchema,
   listingIdParamsSchema,
@@ -11,6 +12,27 @@ import { auth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import * as controller from '../controllers/wishlistController.js';
 export const wishlistRoutes = [
+  {
+    method: 'get',
+    path: '/shared-wishlists',
+    public: true,
+    query: sharedWishlistQuerySchema,
+    controller: controller.shared,
+  },
+  {
+    method: 'post',
+    path: '/wishlists/:id/share',
+    params: listingIdParamsSchema,
+    body: emptyBodySchema,
+    controller: controller.share,
+  },
+  {
+    method: 'delete',
+    path: '/wishlists/:id/share',
+    params: listingIdParamsSchema,
+    body: emptyBodySchema,
+    controller: controller.revokeShare,
+  },
   { method: 'get', path: '/wishlists', query: paginationSchema, controller: controller.list },
   { method: 'post', path: '/wishlists', body: wishlistSchema, controller: controller.create },
   {
@@ -54,7 +76,7 @@ export function createWishlistRouter() {
   for (const route of wishlistRoutes)
     router[route.method](
       route.path,
-      auth,
+      ...(!route.public ? [auth] : []),
       ...(route.params ? [validate(route.params, 'params')] : []),
       validate(route.query ?? emptyQuerySchema, 'query'),
       ...(route.body ? [validate(route.body)] : []),

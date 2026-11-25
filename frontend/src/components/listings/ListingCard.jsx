@@ -6,7 +6,7 @@ import { ListingPhoto } from './ListingPhoto.jsx';
 import { useConfig } from '../../context/ConfigContext.jsx';
 import { formatMoney, formatCount } from '../../lib/format.js';
 import { label, tripParams } from '../../lib/search.js';
-export function ListingCard({ listing, values = {}, onHover = () => {} }) {
+export function ListingCard({ listing, values = {}, onHover = () => {}, heading: Heading = 'h3' }) {
   const [photo, setPhoto] = useState(0);
   const { currency } = useConfig();
   return (
@@ -51,7 +51,7 @@ export function ListingCard({ listing, values = {}, onHover = () => {} }) {
       <div className="card-content">
         {listing.superhost && <span className="badge">★ Superhost</span>}
         <Link to={`/rooms/${listing._id}?${tripParams(values)}`}>
-          <h3>{listing.title}</h3>
+          <Heading>{listing.title}</Heading>
         </Link>
         <p>
           {label(listing.propertyType)} in {listing.neighbourhood || listing.address.city}

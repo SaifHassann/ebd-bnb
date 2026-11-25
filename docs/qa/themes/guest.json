@@ -1,0 +1,578 @@
+[
+  {
+    "name": "checkout",
+    "path": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "checkout",
+    "path": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "checkout",
+    "path": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "checkout",
+    "path": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trips",
+    "path": "/trips",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trips",
+    "path": "/trips",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trips",
+    "path": "/trips",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trips",
+    "path": "/trips",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trips-past",
+    "path": "/trips?tab=past",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trips-past",
+    "path": "/trips?tab=past",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trips-past",
+    "path": "/trips?tab=past",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trips-past",
+    "path": "/trips?tab=past",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trips-cancelled",
+    "path": "/trips?tab=cancelled",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trips-cancelled",
+    "path": "/trips?tab=cancelled",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trips-cancelled",
+    "path": "/trips?tab=cancelled",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trips-cancelled",
+    "path": "/trips?tab=cancelled",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trip",
+    "path": "/trips/000000000000000000011171",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trip",
+    "path": "/trips/000000000000000000011171",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "trip",
+    "path": "/trips/000000000000000000011171",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "trip",
+    "path": "/trips/000000000000000000011171",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "receipt",
+    "path": "/trips/000000000000000000011171/receipt",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "receipt",
+    "path": "/trips/000000000000000000011171/receipt",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "receipt",
+    "path": "/trips/000000000000000000011171/receipt",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "receipt",
+    "path": "/trips/000000000000000000011171/receipt",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "payments",
+    "path": "/account/payments",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "payments",
+    "path": "/account/payments",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "payments",
+    "path": "/account/payments",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "payments",
+    "path": "/account/payments",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "account",
+    "path": "/account",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "account",
+    "path": "/account",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "account",
+    "path": "/account",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "account",
+    "path": "/account",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "personal-info",
+    "path": "/account/personal-info",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "personal-info",
+    "path": "/account/personal-info",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "personal-info",
+    "path": "/account/personal-info",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "personal-info",
+    "path": "/account/personal-info",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "login-security",
+    "path": "/account/login-security",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "login-security",
+    "path": "/account/login-security",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "login-security",
+    "path": "/account/login-security",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "login-security",
+    "path": "/account/login-security",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "privacy",
+    "path": "/account/privacy",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "privacy",
+    "path": "/account/privacy",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "privacy",
+    "path": "/account/privacy",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "privacy",
+    "path": "/account/privacy",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wishlists",
+    "path": "/wishlists",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wishlists",
+    "path": "/wishlists",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wishlists",
+    "path": "/wishlists",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wishlists",
+    "path": "/wishlists",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wishlist",
+    "path": "/wishlists/000000000000000000013881",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wishlist",
+    "path": "/wishlists/000000000000000000013881",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wishlist",
+    "path": "/wishlists/000000000000000000013881",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wishlist",
+    "path": "/wishlists/000000000000000000013881",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "review-form",
+    "path": "/trips/000000000000000000011173/review",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "review-form",
+    "path": "/trips/000000000000000000011173/review",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "review-form",
+    "path": "/trips/000000000000000000011173/review",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "review-form",
+    "path": "/trips/000000000000000000011173/review",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "notifications",
+    "path": "/notifications",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "notifications",
+    "path": "/notifications",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "notifications",
+    "path": "/notifications",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "notifications",
+    "path": "/notifications",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "inbox",
+    "path": "/inbox",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "inbox",
+    "path": "/inbox",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "inbox",
+    "path": "/inbox",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "inbox",
+    "path": "/inbox",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "inbox-conversation",
+    "path": "/inbox/0000000000000000000128e1",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "inbox-conversation",
+    "path": "/inbox/0000000000000000000128e1",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "inbox-conversation",
+    "path": "/inbox/0000000000000000000128e1",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "inbox-conversation",
+    "path": "/inbox/0000000000000000000128e1",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "notification-preferences",
+    "path": "/account/notifications",
+    "role": "guest",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "notification-preferences",
+    "path": "/account/notifications",
+    "role": "guest",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "notification-preferences",
+    "path": "/account/notifications",
+    "role": "guest",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "notification-preferences",
+    "path": "/account/notifications",
+    "role": "guest",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  }
+]

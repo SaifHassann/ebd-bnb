@@ -1,10 +1,10 @@
 import { FormRow, Section } from '../layout/Layout.jsx';
 import { useState } from 'react';
-import { calculatePrice, addDays } from '@ebd/shared';
+import { calculatePrice, addDays, dateInTimezone } from '@ebd/shared';
 import { useConfig } from '../../context/ConfigContext.jsx';
 import { formatMoney } from '../../lib/format.js';
 import { Input } from '../ui/Input.jsx';
-export function PricingPreview({ price, pricing = {} }) {
+export function PricingPreview({ price, pricing = {}, timezone = 'UTC' }) {
   const { currency, fees } = useConfig();
   const [checkIn, setCheckIn] = useState(() => addDays(new Date().toISOString().slice(0, 10), 2));
   const [checkOut, setCheckOut] = useState(() => addDays(new Date().toISOString().slice(0, 10), 4));
@@ -15,6 +15,7 @@ export function PricingPreview({ price, pricing = {} }) {
     quote = calculatePrice({
       checkIn,
       checkOut,
+      asOfDate: dateInTimezone(new Date(), timezone),
       pricing: {
         ...pricing,
         pricePerNight: Math.round(Number(price) * 100),
@@ -50,6 +51,16 @@ export function PricingPreview({ price, pricing = {} }) {
             ['Nights', quote.nights],
             ['Accommodation', formatMoney(quote.accommodation, currency)],
             ['Length discount', formatMoney(quote.lengthDiscount, currency)],
+            ...(quote.promotion
+              ? [
+                  [
+                    quote.promotion.kind === 'early_bird'
+                      ? 'Early-bird discount'
+                      : 'Last-minute discount',
+                    formatMoney(quote.promotion.amount, currency),
+                  ],
+                ]
+              : []),
             ['Cleaning', formatMoney(quote.cleaningFee, currency)],
             ['Guest service fee', formatMoney(quote.guestServiceFee, currency)],
             ['Tax', formatMoney(quote.taxes, currency)],

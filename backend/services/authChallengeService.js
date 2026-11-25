@@ -1,4 +1,7 @@
 import mongoose from 'mongoose';
+import { User } from '../models/User.js';
+import { deviceDto } from '../utils/deviceDto.js';
+import { persistNotification, deliverNotification } from './notificationService.js';
 import jwt from 'jsonwebtoken';
 import { AuthToken } from '../models/AuthToken.js';
 import { opaqueToken, hashToken } from '../utils/authCrypto.js';
@@ -7,12 +10,52 @@ import { selfUser } from '../utils/userDto.js';
 import { AppError } from '../utils/AppError.js';
 import { createSession } from './sessionService.js';
 import { securityUser, touchSecurityUser, consumeFactor } from './securityHelpers.js';
+async function signedInDevice(user, meta, context, transaction) {
+  const device = deviceDto({ userAgent: meta.userAgent, ip: meta.ip });
+  const fingerprint = /^[a-f0-9-]{36}$/i.test(meta.deviceId ?? '')
+    ? 'browser:' + meta.deviceId
+    : ['agent', device.browser, device.operatingSystem, device.device].join('/');
+  const hash = hashToken(String(user._id) + '/' + fingerprint);
+  const previous = await User.findOneAndUpdate(
+    { _id: user._id, knownDevices: mongoose.trusted({ $ne: hash }) },
+    { $push: { knownDevices: { $each: [hash], $slice: -64 } } },
+    { session: transaction, returnDocument: 'before' },
+  )
+    .select('+knownDevices')
+    .lean();
+  const result = {
+    user: selfUser(user),
+    ...(await createSession(user._id, meta, context.env, transaction)),
+  };
+  if (user.emailVerifiedAt && previous?.knownDevices?.length) {
+    result.deviceNotice = await persistNotification(
+      {
+        userId: user._id,
+        type: 'security_alert',
+        title: 'New sign-in from a new device',
+        body:
+          device.browser +
+          ' on ' +
+          device.operatingSystem +
+          ' signed in at ' +
+          now().toISOString() +
+          '. Review your devices and sign out any you do not recognize.',
+        link: '/account/login-security',
+      },
+      transaction,
+    );
+  }
+  return result;
+}
+export async function deliverLogin(result, context) {
+  if (result.deviceNotice) {
+    await deliverNotification(result.deviceNotice, context);
+    delete result.deviceNotice;
+  }
+  return result;
+}
 export async function completeLogin(user, meta, context, transaction) {
-  if (!user.twoFactor?.enabled)
-    return {
-      user: selfUser(user),
-      ...(await createSession(user._id, meta, context.env, transaction)),
-    };
+  if (!user.twoFactor?.enabled) return signedInDevice(user, meta, context, transaction);
   const nonce = opaqueToken();
   await AuthToken.create(
     [
@@ -66,10 +109,7 @@ export async function finishChallenge(input, meta, context) {
     await record.save({ session: transaction });
     if (!valid) return { wrong: true, exhausted: record.attempts >= 5 };
     await touchSecurityUser(user, transaction);
-    return {
-      user: selfUser(user),
-      ...(await createSession(user._id, meta, context.env, transaction)),
-    };
+    return signedInDevice(user, meta, context, transaction);
   });
   if (result.invalid)
     throw new AppError(
@@ -85,5 +125,5 @@ export async function finishChallenge(input, meta, context) {
         ? 'Too many attempts. Start sign-in again.'
         : 'That authenticator or backup code is not valid',
     );
-  return result;
+  return deliverLogin(result, context);
 }

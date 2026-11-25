@@ -9,6 +9,20 @@ const priceSnapshot = new Schema(
     perNight: [{ _id: false, date: dateOnly, price: money }],
     accommodation: money,
     lengthDiscount: money,
+    promotion: {
+      type: new Schema(
+        {
+          kind: { type: String, enum: ['early_bird', 'last_minute'], required: true },
+          bps: { type: Number, min: 0, max: 10000, required: true },
+          thresholdDays: Number,
+          leadDays: Number,
+          asOfDate: dateOnly,
+          amount: money,
+        },
+        { _id: false },
+      ),
+      default: undefined,
+    },
     discounted: money,
     cleaningFee: money,
     guestServiceFee: money,
@@ -114,6 +128,7 @@ const schema = new Schema(
       },
     ],
     reviewWindowClosesAt: Date,
+    reviewRemindersSent: { type: [String], select: false, default: undefined },
   },
   modelOptions,
 );
@@ -122,6 +137,9 @@ schema.index({ guestId: 1, checkIn: 1 });
 schema.index({ hostId: 1, checkIn: 1 });
 schema.index({ listingId: 1, status: 1 });
 schema.index({ status: 1 });
+schema.index({ 'payment.provider': 1, 'payment.status': 1 });
+schema.index({ 'refunds.status': 1 });
+schema.index({ status: 1, reviewWindowClosesAt: 1 });
 schema.index(
   { guestId: 1, idempotencyKey: 1 },
   { unique: true, partialFilterExpression: { idempotencyKey: { $type: 'string' } } },

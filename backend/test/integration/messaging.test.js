@@ -281,3 +281,29 @@ it('preferences are self-only, reject security opt-out, and preserve notificatio
   expect(await Message.countDocuments({ conversationId })).toBe(before);
   vi.restoreAllMocks();
 });
+
+it('broadcasts ephemeral typing only to joined conversation participants and never stores a message', async () => {
+  const [guest, host, other] = await Promise.all(['guest', 'host', 'other'].map(connect));
+  try {
+    await guest.emitWithAck('conversation:join', conversationId);
+    await host.emitWithAck('conversation:join', conversationId);
+    const before = await Message.countDocuments({ conversationId });
+    expect(
+      await other.emitWithAck('conversation:typing', { conversationId, active: true }),
+    ).toEqual({ accepted: false });
+    const received = once(host, 'conversation:typing');
+    expect(
+      await guest.emitWithAck('conversation:typing', { conversationId, active: true }),
+    ).toEqual({ accepted: true });
+    const signal = await received;
+    expect(signal).toEqual({ conversationId, userId: fixtureId(1), active: true });
+    const stopped = once(host, 'conversation:typing');
+    await guest.emitWithAck('conversation:typing', { conversationId, active: false });
+    expect((await stopped).active).toBe(false);
+    expect(await Message.countDocuments({ conversationId })).toBe(before);
+  } finally {
+    guest.close();
+    host.close();
+    other.close();
+  }
+});

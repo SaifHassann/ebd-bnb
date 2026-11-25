@@ -9,6 +9,18 @@ import { now } from '../utils/clock.js';
 import { deliverNotification } from './notificationService.js';
 const trusted = mongoose.trusted;
 
+export function summarizeListingRatings(reviews) {
+  const average = (key) =>
+    reviews.length
+      ? reviews.reduce((sum, review) => sum + review.ratings[key], 0) / reviews.length
+      : 0;
+  return {
+    avg: average('overall'),
+    count: reviews.length,
+    categories: Object.fromEntries(REVIEW_CATEGORIES.map(([key]) => [key, average(key)])),
+  };
+}
+
 export async function recomputeRatingSummary(listingId, session = null) {
   const reviews = await Review.find({
     listingId,
@@ -19,15 +31,7 @@ export async function recomputeRatingSummary(listingId, session = null) {
     .select('ratings')
     .session(session)
     .lean();
-  const average = (key) =>
-    reviews.length
-      ? reviews.reduce((sum, review) => sum + review.ratings[key], 0) / reviews.length
-      : 0;
-  const summary = {
-    avg: average('overall'),
-    count: reviews.length,
-    categories: Object.fromEntries(REVIEW_CATEGORIES.map(([key]) => [key, average(key)])),
-  };
+  const summary = summarizeListingRatings(reviews);
   await Listing.updateOne({ _id: listingId }, { $set: { ratingSummary: summary } }, { session });
   return summary;
 }
@@ -105,5 +109,60 @@ export async function reconcileReviewWindows(filter = {}, context) {
       return booking ? publishBookingReviews(booking, session) : [];
     });
     await deliverReviewNotifications(notifications, context);
+  }
+}
+
+export async function sendReviewReminders(context) {
+  const instant = now();
+  const day = 86400000;
+  const eligible = {
+    status: 'completed',
+    reviewWindowClosesAt: trusted({ $gt: instant }),
+    'bookedTerms.scheduledCheckOutAt': trusted({ $lte: new Date(instant.getTime() - day) }),
+  };
+  const candidates = Booking.find(eligible)
+    .select('guestId hostId bookedTerms.scheduledCheckOutAt +reviewRemindersSent')
+    .lean()
+    .cursor();
+  for await (const booking of candidates) {
+    const milestone = instant - booking.bookedTerms.scheduledCheckOutAt >= 10 * day ? 10 : 1;
+    for (const role of ['guest', 'host']) {
+      const key = role + '-' + milestone;
+      if (booking.reviewRemindersSent?.includes(key)) continue;
+      const userId = booking[role + 'Id'];
+      const reminder = await mongoose.connection.transaction(async (session) => {
+        const claim = await Booking.updateOne(
+          { _id: booking._id, ...eligible, reviewRemindersSent: trusted({ $ne: key }) },
+          { $addToSet: { reviewRemindersSent: key } },
+          { session },
+        );
+        if (
+          !claim.modifiedCount ||
+          (await Review.exists({ bookingId: booking._id, authorId: userId }).session(session))
+        )
+          return;
+        if (!(await User.exists({ _id: userId, status: 'active' }).session(session))) return;
+        const [record] = await Notification.create(
+          [
+            {
+              userId,
+              type: 'review_reminder',
+              title: milestone === 1 ? 'How was your stay?' : 'Your review window closes soon',
+              body:
+                role === 'guest'
+                  ? 'Share your experience of this stay before the 14-day review window closes.'
+                  : 'Review your guest before the 14-day review window closes.',
+              link:
+                role === 'guest'
+                  ? '/trips/' + booking._id + '/review'
+                  : '/hosting/reviews/' + booking._id,
+            },
+          ],
+          { session },
+        );
+        return record.toObject();
+      });
+      if (reminder) await deliverReviewNotifications([reminder], context);
+    }
   }
 }

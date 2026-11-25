@@ -23,9 +23,9 @@ export function QueryView({ query, children, empty = 'No results found.' }) {
   if (query.data.data?.length === 0) return <EmptyState title="Nothing to show" message={empty} />;
   return children(query.data);
 }
-export function Pager({ result, onPage }) {
+export function Pager({ result, onPage, label = 'Results pagination' }) {
   return (
-    <nav className="admin-pager" aria-label="Results pagination">
+    <nav className="admin-pager" aria-label={label}>
       <span>
         {formatCount(result.total, 'result')} · Page {result.page} of{' '}
         {Math.max(1, Math.ceil(result.total / result.limit))}

@@ -20,3 +20,8 @@ export function writeWishlist({ id, listingId, method = 'POST', body }) {
     body: body ?? {},
   });
 }
+
+export const changeShare = ({ id, enable }) =>
+  apiClient('/wishlists/' + id + '/share', { method: enable ? 'POST' : 'DELETE', body: {} });
+export const readSharedList = (token, page, signal) =>
+  apiClient('/shared-wishlists?' + new URLSearchParams({ token, page }), { signal });

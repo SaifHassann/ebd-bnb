@@ -191,3 +191,49 @@ it('check-in cutoff and suspended-listing late success refund instead of resurre
     409,
   );
 });
+
+it('reconciles an interrupted simulated payment after restart and never duplicates its inventory, ledger or notification effects', async () => {
+  const { reconcilePayments } = await import('../../services/paymentReconciliationService.js');
+  const { SimulatedPaymentReceipt } = await import('../../models/ProcessedWebhookEvent.js');
+  const booking = await create('reconciliation-booking');
+  const payment = await initiate(booking._id);
+  const event = await app.locals.payments.confirm(await Booking.findById(booking._id).lean(), {
+    cardNumber: '4242424242424242',
+  });
+  await SimulatedPaymentReceipt.create(event);
+  expect(await ProcessedWebhookEvent.exists({ eventId: event.eventId })).toBeNull();
+  const restarted = createApp({ env, logger });
+  const interrupted = vi
+    .spyOn(ProcessedWebhookEvent, 'create')
+    .mockRejectedValueOnce(new Error('interrupted before marker'));
+  expect((await reconcilePayments(restarted.locals)).failed).toBe(1);
+  interrupted.mockRestore();
+  expect((await Booking.findById(booking._id)).status).toBe('pending_payment');
+  expect((await reconcilePayments(restarted.locals)).failed).toBe(0);
+  await reconcilePayments(restarted.locals);
+  const saved = await Booking.findById(booking._id).lean();
+  expect(saved.payment.externalId).toBe(payment.paymentId);
+  expect(saved.status).toBe('confirmed');
+  expect(saved.statusHistory.filter((e) => e.status === 'confirmed')).toHaveLength(1);
+  expect(await ProcessedWebhookEvent.countDocuments({ eventId: event.eventId })).toBe(1);
+  expect(
+    JSON.stringify(await SimulatedPaymentReceipt.findOne({ eventId: event.eventId }).lean()),
+  ).not.toContain('4242424242424242');
+});
+it('keeps the winning promotion in the immutable accepted snapshot after the host changes the rule', async () => {
+  await Listing.updateOne(
+    { _id: listing._id },
+    { $set: { 'pricing.lastMinuteDays': 9, 'pricing.lastMinuteDiscountBps': 2500 } },
+  );
+  const booked = await create('promotion-snapshot');
+  expect(booked.priceSnapshot.promotion).toMatchObject({
+    kind: 'last_minute',
+    leadDays: 9,
+    bps: 2500,
+  });
+  await Listing.updateOne({ _id: listing._id }, { $set: { 'pricing.lastMinuteDiscountBps': 0 } });
+  await Booking.updateOne({ _id: booked._id }, { $set: { 'priceSnapshot.promotion.amount': 0 } });
+  expect((await Booking.findById(booked._id).lean()).priceSnapshot.promotion).toEqual(
+    booked.priceSnapshot.promotion,
+  );
+});

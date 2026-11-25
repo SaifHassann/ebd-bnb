@@ -54,6 +54,10 @@ export const listingFields = {
     cleaningFee: cents,
     weeklyDiscountBps: bps,
     monthlyDiscountBps: bps,
+    earlyBirdDays: z.number().int().min(0).max(366),
+    earlyBirdDiscountBps: bps,
+    lastMinuteDays: z.number().int().min(0).max(366),
+    lastMinuteDiscountBps: bps,
   }),
   settings: partial({
     instantBook: z.boolean(),

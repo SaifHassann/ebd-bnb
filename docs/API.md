@@ -1,6 +1,6 @@
 # API reference
 
-The completed P0/P1 product exposes the marketplace, hosting, messaging, reviews, administration and account-security resources below. Resource paths begin with `/api`. The exported route metadata in `backend/routes/*Routes.js` drives authorization and security coverage.
+The application exposes 147 method/path contracts for the marketplace, hosting, messaging, reviews, administration, account privacy, wishlist sharing and payment reconciliation. Resource paths begin with `/api`. The exported route metadata in `backend/routes/*Routes.js` drives authorization and security coverage.
 
 ## GET /api/health
 
@@ -184,7 +184,7 @@ All four endpoints below are public for every identity. Active listed properties
 - `GET /api/listings`: retains `q`, `category`, `page=1`, `limit=20` (max 50). Adds paired `checkIn/checkOut`, `adults=1` (1–16), `children=0` (0–15), `infants=0` and `pets=0` (0–5), `minPrice/maxPrice` (integer cents), `roomType`, `propertyType`, minimum `bedrooms/beds/bathrooms`, comma-separated `amenities`, `instantBook=true|false`, `superhost=true|false`, `bbox=west,south,east,north`, and `sort=recommended|price_asc|price_desc|rating|newest`. Returns `{data,page,limit,total}`. With dates every row includes `quote`; unavailable/min-max-night/capacity/pet/advance/window mismatches are removed before pagination. Price filters/sorts use discounted accommodation divided by nights with dates, base nightly price without. Recommended uses rating × log1p(review count), then publication recency and ID. `bbox` queries the indexed, offset `publicLocation`, never exact coordinates.
 - `GET /api/listings/destinations?q=ber` → `200 {"data":["Berlin"]}`. Case-insensitive substring suggestions from distinct listed city, region and country values. No third-party request.
 - `GET /api/listings/:id/calendar?from=2026-12-01&to=2026-12-04` → `200 {"from":"2026-12-01","to":"2026-12-04","data":[{"date":"2026-12-01","available":true,"price":4500},...]}`. `[from,to)` contains 1–366 nights. Each price includes the nightly override or weekend price; stay discounts/fees belong to the quote. Live holds, bookings, blocks, listing-local advance notice and booking window make nights unavailable. Expired holds are ignored on read; history is retained.
-- `GET /api/listings/:id/quote?checkIn=2026-12-01&checkOut=2026-12-04&adults=2&children=0&infants=0&pets=0` → `200 {nights,perNight:[{date,price}],accommodation,lengthDiscount,discounted,cleaningFee,guestServiceFee,taxes,total,hostServiceFee,hostPayout}`. Integer cents; effective platform fees and the shared pricing engine are authoritative. Only adults + children count against overnight capacity. This read does not hold inventory.
+- `GET /api/listings/:id/quote?checkIn=2026-12-01&checkOut=2026-12-04&adults=2&children=0&infants=0&pets=0` → `200 {nights,perNight:[{date,price}],accommodation,lengthDiscount,promotion?,discounted,cleaningFee,guestServiceFee,taxes,total,hostServiceFee,hostPayout}`. Integer cents; effective platform fees and the shared pricing engine are authoritative. Only adults + children count against overnight capacity. This read does not hold inventory.
 
 Quote errors: `409 DATES_UNAVAILABLE`; `400 MIN_NIGHTS`, `MAX_NIGHTS`, `CAPACITY_EXCEEDED`, `PETS_NOT_ALLOWED`, `ADVANCE_NOTICE`, `OUTSIDE_BOOKING_WINDOW`. Invalid/partial/reversed/>366-night ranges, unknown filters and malformed bbox are `400 VALIDATION_ERROR`; malformed IDs are `400 INVALID_ID`, missing/nonpublic IDs `404 LISTING_NOT_FOUND`. Errors have the standard `{error,code}` body, with `details` only for schema validation.
 
@@ -3710,6 +3710,7 @@ GET /api/hosting/today
 - `instantBook`: validated value
 - `superhost`: validated value
 - `bbox`: validated value
+- `histogram`: optional true or false. When true, the response adds a priceHistogram array with integer-cent bounds and stay counts.
 - `sort`: "recommended" / "price_asc" / "price_desc" / "rating" / "newest", default "recommended"
 
 **Request:**
@@ -4993,7 +4994,7 @@ PATCH /api/listings/{{draftId}}
 Origin: https://<your-app-origin>
 Content-Type: application/json
 
-{"title": "Postman courtyard updated", "pricing": {"cleaningFee": 1000}}
+{"title": "Postman courtyard updated", "pricing": {"cleaningFee": 1000, "earlyBirdDays": 30, "earlyBirdDiscountBps": 1500, "lastMinuteDays": 3, "lastMinuteDiscountBps": 1000}}
 ```
 
 Validated body fields:
@@ -7996,3 +7997,59 @@ Origin: https://<your-app-origin>
 ```
 
 **Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+
+## Privacy, shared wishlists and payment reconciliation
+
+### GET /api/users/me/export
+
+- Access: Signed-in account, cookie or Bearer.
+- Parameters: None.
+- Request: Empty body.
+- Response: 200 JSON attachment with exportedAt, safe profile, owned listings, participant bookings and conversations, and authored reviews. Cache-Control is no-store.
+- Errors: 401 expired or revoked session.
+
+### DELETE /api/users/me
+
+- Access: Signed-in account. Confirm the current password, or use a verified linked Google credential for a Google-only account. Include an authenticator or backup code when 2FA is enabled.
+- Parameters: None.
+- Request: A JSON credential object with password or credential and optional code.
+- Response: 204. Sessions, sign-in factors and private lists are removed. Listings are unlisted. Authored reviews retain their text and display Former user. Incomplete reservation requests and holds are closed.
+- Errors: 400 invalid input, 401 incorrect credential or factor, 409 ACTIVE_BOOKINGS for an ongoing or upcoming confirmed stay on either side, 429 repeated attempts.
+
+### POST /api/wishlists/:id/share
+
+- Access: Wishlist owner.
+- Parameters: Wishlist ObjectId.
+- Request: Empty JSON object.
+- Response: 201 with path, a read-only application link. Generating a replacement invalidates the earlier link. Only the token hash is stored.
+- Errors: 400 malformed ID, 401 no session, 403 foreign wishlist, 404 missing wishlist.
+
+### DELETE /api/wishlists/:id/share
+
+- Access: Wishlist owner.
+- Parameters: Wishlist ObjectId.
+- Request: Empty JSON object.
+- Response: 204. Previously distributed links immediately stop working.
+- Errors: 400 malformed ID, 401 no session, 403 foreign wishlist, 404 missing wishlist.
+
+### GET /api/shared-wishlists
+
+- Access: Anyone holding the current opaque link.
+- Parameters: token (64 lowercase hexadecimal characters), page and limit.
+- Request: Empty body.
+- Response: 200 with name, data (publicly available listing cards), page, limit and total. The response excludes unavailable IDs and wishlist owner data.
+- Errors: 400 malformed token or pagination, 404 unknown or revoked link.
+
+### POST /api/admin/bookings/:id/payment-reconciliation
+
+- Access: Verified administrator with recent authentication.
+- Parameters: Booking ObjectId.
+- Request: JSON object containing a non-empty reason.
+- Response: 200 with message, provider outcomes checked and current payment status. The hourly job uses the same provider reconciliation. Simulated outcomes come from durable test-provider receipts. Stripe uses server-side retrieval of the payment intent and pending refunds. Ordinary reservation, ledger and refund views show the result.
+- Errors: 400 mismatched provider details or invalid reason, 401 no session, 403 permissions or recent authentication, 404 missing booking, 409 original payment provider unavailable.
+
+When a search includes histogram=true, GET /api/listings returns up to eight inclusive integer-cent bins in priceHistogram. Each contains min, max and count. The histogram includes stays matching the other filters before pagination and the selected price limits. With dates it uses the rounded average accommodation price after the winning discount.
+
+A listing's pricing object accepts earlyBirdDays, earlyBirdDiscountBps, lastMinuteDays and lastMinuteDiscountBps. Zero basis points disables that promotion. Quotes and immutable booking price snapshots include promotion with kind, bps, amount, thresholdDays, leadDays and asOfDate when it wins. Eligibility uses the check-in date and current calendar day in the listing timezone. For 28 or more nights the configured monthly rate takes precedence over weekly. Compare the applicable length discount with the eligible timing offers. Apply the largest percentage once to accommodation. A tied length discount wins, followed by early-bird.
+
+Socket.IO participants emit conversation:typing with conversationId and active after joining that conversation. Verified senders can broadcast only to their joined room. Receivers get the sender's userId, conversationId and active flag. The signal expires locally and writes no message. The optional X-Device-Id header on sign-in and registration distinguishes browser installations. Only a per-account digest is retained. New verified-account sign-ins produce a mandatory security notice and email after successful authentication, including 2FA when enabled. Review reminders use the review_reminder notification type and the recipient's review-email preference.

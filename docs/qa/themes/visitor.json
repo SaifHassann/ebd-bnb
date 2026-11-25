@@ -1,0 +1,482 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "home",
+    "path": "/",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "home",
+    "path": "/",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "home",
+    "path": "/",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "search",
+    "path": "/s?q=Berlin",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "search",
+    "path": "/s?q=Berlin",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "search",
+    "path": "/s?q=Berlin",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "search",
+    "path": "/s?q=Berlin",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "listing",
+    "path": "/rooms/0000000000000000000003e9",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "listing",
+    "path": "/rooms/0000000000000000000003e9",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "listing",
+    "path": "/rooms/0000000000000000000003e9",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "listing",
+    "path": "/rooms/0000000000000000000003e9",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "public-profile",
+    "path": "/users/000000000000000000000002",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "public-profile",
+    "path": "/users/000000000000000000000002",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "public-profile",
+    "path": "/users/000000000000000000000002",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "public-profile",
+    "path": "/users/000000000000000000000002",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "shared-wishlist",
+    "path": "/shared-wishlist",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "shared-wishlist",
+    "path": "/shared-wishlist",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "shared-wishlist",
+    "path": "/shared-wishlist",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "shared-wishlist",
+    "path": "/shared-wishlist",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "login",
+    "path": "/login",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "login",
+    "path": "/login",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "login",
+    "path": "/login",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "login",
+    "path": "/login",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "login/2fa",
+    "path": "/login/2fa",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "login/2fa",
+    "path": "/login/2fa",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "login/2fa",
+    "path": "/login/2fa",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "login/2fa",
+    "path": "/login/2fa",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "signup",
+    "path": "/signup",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "signup",
+    "path": "/signup",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "signup",
+    "path": "/signup",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "signup",
+    "path": "/signup",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "forgot-password",
+    "path": "/forgot-password",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "forgot-password",
+    "path": "/forgot-password",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "forgot-password",
+    "path": "/forgot-password",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "forgot-password",
+    "path": "/forgot-password",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "reset-password",
+    "path": "/reset-password",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "reset-password",
+    "path": "/reset-password",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "reset-password",
+    "path": "/reset-password",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "reset-password",
+    "path": "/reset-password",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "verify-email",
+    "path": "/verify-email",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "verify-email",
+    "path": "/verify-email",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "verify-email",
+    "path": "/verify-email",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "verify-email",
+    "path": "/verify-email",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "access-denied",
+    "path": "/access-denied",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "access-denied",
+    "path": "/access-denied",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "access-denied",
+    "path": "/access-denied",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "access-denied",
+    "path": "/access-denied",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "mail",
+    "path": "/dev/mail",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "mail",
+    "path": "/dev/mail",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "mail",
+    "path": "/dev/mail",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "mail",
+    "path": "/dev/mail",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "not-found",
+    "path": "/not-a-built-route",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "not-found",
+    "path": "/not-a-built-route",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "not-found",
+    "path": "/not-a-built-route",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "not-found",
+    "path": "/not-a-built-route",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "credits",
+    "path": "/photo-credits",
+    "role": "visitor",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "credits",
+    "path": "/photo-credits",
+    "role": "visitor",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "credits",
+    "path": "/photo-credits",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "credits",
+    "path": "/photo-credits",
+    "role": "visitor",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  }
+]

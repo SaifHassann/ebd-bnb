@@ -47,7 +47,10 @@ try {
           Object.entries(value).map(([name, entry]) => [name, redact(entry, name)]),
         );
       if (typeof value === 'string')
-        return value.replace(/([?&]token=)[^&\s]+/g, '$1<redacted>').slice(0, 600);
+        return value
+          .replace(/([?&]token=)[^&\s]+/g, '$1<redacted>')
+          .replace(/(\/shared-wishlist#)[a-f\d]{64}/gi, '$1<redacted>')
+          .slice(0, 600);
       return value;
     };
     const samples = new Map();
@@ -81,9 +84,11 @@ try {
           item.response = [{ ...samples.get(item.id), originalRequest: item.request }];
     }
     save(collection.item);
+    const { format, resolveConfig } = await import('prettier');
+    const file = new URL('../postman/ebd-bnb.postman_collection.json', import.meta.url);
     await writeFile(
-      new URL('../postman/ebd-bnb.postman_collection.json', import.meta.url),
-      JSON.stringify(collection, null, 2) + '\n',
+      file,
+      await format(JSON.stringify(collection), { ...(await resolveConfig(file)), parser: 'json' }),
     );
     console.log('Saved sanitized response examples from the passing disposable run.');
   }

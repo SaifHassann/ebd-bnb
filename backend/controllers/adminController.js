@@ -1,3 +1,4 @@
+import { reconcileAdminBooking } from '../services/paymentReconciliationService.js';
 import * as read from '../services/adminReadService.js';
 import * as userActions from '../services/adminUserService.js';
 import { changeListingStatus } from '../services/adminListingService.js';
@@ -88,4 +89,15 @@ export async function settings(req, res) {
 }
 export async function saveSettings(req, res) {
   res.status(200).json(await updateSettings(req.validated.body, req.auth.user, req.app.locals.env));
+}
+
+export async function reconcilePayment(req, res) {
+  res.json(
+    await reconcileAdminBooking(
+      req.validated.params.id,
+      req.validated.body.reason,
+      req.auth.user,
+      req.app.locals,
+    ),
+  );
 }

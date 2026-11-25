@@ -76,7 +76,7 @@ export function UserListings({ userId }) {
         {(result) => (
           <>
             <ListingTable rows={result.data} />
-            <Pager result={result} onPage={setPage} />
+            <Pager label="User listings pagination" result={result} onPage={setPage} />
           </>
         )}
       </QueryView>

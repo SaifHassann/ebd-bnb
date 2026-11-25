@@ -64,7 +64,7 @@ export async function startServer(source = process.env, emailOptions = {}) {
     await once(server, 'listening');
     closeDatabase = await connectDatabase(env, logger);
     // Bundled seed photos survive ephemeral deployments without reseeding a persistent database.
-    await prepareSeedPhotos();
+    if (env.MONGODB_URI) await prepareSeedPhotos();
     // L2.6: a real HTTP server gives Socket.IO an attachment point in Phase 5.
     server.off('request', starting);
     server.on('request', app);

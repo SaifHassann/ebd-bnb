@@ -1,0 +1,418 @@
+[
+  {
+    "name": "admin",
+    "path": "/admin",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin",
+    "path": "/admin",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin",
+    "path": "/admin",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin",
+    "path": "/admin",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-analytics",
+    "path": "/admin/analytics",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-analytics",
+    "path": "/admin/analytics",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-analytics",
+    "path": "/admin/analytics",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-analytics",
+    "path": "/admin/analytics",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-bookings",
+    "path": "/admin/bookings",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-bookings",
+    "path": "/admin/bookings",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-bookings",
+    "path": "/admin/bookings",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-bookings",
+    "path": "/admin/bookings",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-booking",
+    "path": "/admin/bookings/000000000000000000011171",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-booking",
+    "path": "/admin/bookings/000000000000000000011171",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-booking",
+    "path": "/admin/bookings/000000000000000000011171",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-booking",
+    "path": "/admin/bookings/000000000000000000011171",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-reports",
+    "path": "/admin/reports",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-reports",
+    "path": "/admin/reports",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-reports",
+    "path": "/admin/reports",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-reports",
+    "path": "/admin/reports",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-report",
+    "path": "/admin/reports/0000000000000000000130b2",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-report",
+    "path": "/admin/reports/0000000000000000000130b2",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-report",
+    "path": "/admin/reports/0000000000000000000130b2",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-report",
+    "path": "/admin/reports/0000000000000000000130b2",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-resolved-report",
+    "path": "/admin/reports/0000000000000000000130b1",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-resolved-report",
+    "path": "/admin/reports/0000000000000000000130b1",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-resolved-report",
+    "path": "/admin/reports/0000000000000000000130b1",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-resolved-report",
+    "path": "/admin/reports/0000000000000000000130b1",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-users",
+    "path": "/admin/users",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-users",
+    "path": "/admin/users",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-users",
+    "path": "/admin/users",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-users",
+    "path": "/admin/users",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-user",
+    "path": "/admin/users/000000000000000000000001",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-user",
+    "path": "/admin/users/000000000000000000000001",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-user",
+    "path": "/admin/users/000000000000000000000001",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-user",
+    "path": "/admin/users/000000000000000000000001",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-listings",
+    "path": "/admin/listings",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-listings",
+    "path": "/admin/listings",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-listings",
+    "path": "/admin/listings",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-listings",
+    "path": "/admin/listings",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-reviews",
+    "path": "/admin/listing-reviews",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-reviews",
+    "path": "/admin/listing-reviews",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-reviews",
+    "path": "/admin/listing-reviews",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-reviews",
+    "path": "/admin/listing-reviews",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-audit",
+    "path": "/admin/audit",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-audit",
+    "path": "/admin/audit",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-audit",
+    "path": "/admin/audit",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-audit",
+    "path": "/admin/audit",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-settings",
+    "path": "/admin/settings",
+    "role": "admin",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-settings",
+    "path": "/admin/settings",
+    "role": "admin",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "admin-settings",
+    "path": "/admin/settings",
+    "role": "admin",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "admin-settings",
+    "path": "/admin/settings",
+    "role": "admin",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  }
+]

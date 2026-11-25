@@ -1,3 +1,4 @@
+import { auditIdentity } from './ui-routes.js';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { addDays } from '@ebd/shared';
@@ -76,7 +77,11 @@ test('J3 verified guest completes nine steps, publishes, gains host mode, manage
     index++
   )
     await page.getByRole('button', { name: 'Next month', exact: true }).click();
-  await expect(page.getByRole('button', { name: `${start} block`, exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('button', {
+      name: new RegExp(`^${start} block ${Number(start.slice(-2))} block .+`),
+    }),
+  ).toBeVisible();
   await page.screenshot({ path: 'docs/screenshots/listing-calendar-desktop.png', fullPage: true });
   await page.getByRole('button', { name: 'Generate new iCal link', exact: true }).click();
   const old = await page.getByLabel('Secret iCal URL', { exact: true }).inputValue();
@@ -206,5 +211,47 @@ test('approval on: new guest sees rejection feedback, corrects and resubmits; ap
     expect((await guest.request.get(`/api/listings/${id}`)).status()).toBe(200);
   } finally {
     await context.close();
+  }
+});
+
+test('Save and continue accepts one click while the previous draft autosave is pending', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await auditIdentity(context, 'host', baseURL, { createDraft: false });
+  const draft = await context.request.post('/api/listings', {
+    headers: { Origin: baseURL },
+    data: { title: 'Autosave navigation check' },
+  });
+  expect(draft.status()).toBe(201);
+  const { _id: id } = await draft.json();
+  const started = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  let first = true;
+  await page.route(`**/api/listings/${id}`, async (route) => {
+    if (first && route.request().method() === 'PATCH') {
+      first = false;
+      started.resolve();
+      await release.promise;
+    }
+    await route.continue();
+  });
+  try {
+    await page.goto(`/hosting/listings/${id}/edit/property`);
+    await page.getByLabel('Property type', { exact: true }).selectOption('villa');
+    await page.getByLabel('Type of place', { exact: true }).selectOption('entire');
+    await started.promise;
+    const next = page.getByRole('button', { name: 'Save and continue', exact: true });
+    await expect(next).toBeEnabled();
+    await next.click();
+    release.resolve();
+    await expect(page).toHaveURL(`/hosting/listings/${id}/edit/location`);
+    await expect(page.getByLabel('Street address', { exact: true })).toBeVisible();
+    const stored = await context.request.get(`/api/hosting/listings/${id}`);
+    expect(stored.status()).toBe(200);
+    expect(await stored.json()).toMatchObject({ propertyType: 'villa', roomType: 'entire' });
+  } finally {
+    release.resolve();
   }
 });

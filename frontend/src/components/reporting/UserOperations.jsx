@@ -43,7 +43,7 @@ export function UserPayments({ id }) {
                   { key: 'status', label: 'Payment status', render: (r) => r.payment.status },
                 ]}
               />
-              <Pager result={data} onPage={setPage} />
+              <Pager label="User payments pagination" result={data} onPage={setPage} />
             </>
           )}
         </QueryView>
@@ -85,7 +85,15 @@ export function UserReports({ id, relation }) {
                   },
                 ]}
               />
-              <Pager result={data} onPage={setPage} />
+              <Pager
+                label={
+                  relation === 'filed'
+                    ? 'Reports filed by this user pagination'
+                    : 'Reports about this user pagination'
+                }
+                result={data}
+                onPage={setPage}
+              />
             </>
           )}
         </QueryView>

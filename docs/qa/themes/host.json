@@ -1,0 +1,930 @@
+[
+  {
+    "name": "hosting-reviews",
+    "path": "/hosting/reviews",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews",
+    "path": "/hosting/reviews",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews",
+    "path": "/hosting/reviews",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews",
+    "path": "/hosting/reviews",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-pending",
+    "path": "/hosting/reviews?tab=pending",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-pending",
+    "path": "/hosting/reviews?tab=pending",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-pending",
+    "path": "/hosting/reviews?tab=pending",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-pending",
+    "path": "/hosting/reviews?tab=pending",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-written",
+    "path": "/hosting/reviews?tab=written",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-written",
+    "path": "/hosting/reviews?tab=written",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-written",
+    "path": "/hosting/reviews?tab=written",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-reviews-written",
+    "path": "/hosting/reviews?tab=written",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-review-form",
+    "path": "/hosting/reviews/000000000000000000011173",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-review-form",
+    "path": "/hosting/reviews/000000000000000000011173",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-review-form",
+    "path": "/hosting/reviews/000000000000000000011173",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-review-form",
+    "path": "/hosting/reviews/000000000000000000011173",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-inbox",
+    "path": "/hosting/inbox",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-inbox",
+    "path": "/hosting/inbox",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-inbox",
+    "path": "/hosting/inbox",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-inbox",
+    "path": "/hosting/inbox",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-conversation",
+    "path": "/hosting/inbox/0000000000000000000128e1",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-conversation",
+    "path": "/hosting/inbox/0000000000000000000128e1",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting-conversation",
+    "path": "/hosting/inbox/0000000000000000000128e1",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting-conversation",
+    "path": "/hosting/inbox/0000000000000000000128e1",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "quick-replies",
+    "path": "/hosting/quick-replies",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "quick-replies",
+    "path": "/hosting/quick-replies",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "quick-replies",
+    "path": "/hosting/quick-replies",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "quick-replies",
+    "path": "/hosting/quick-replies",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "scheduled-messages",
+    "path": "/hosting/scheduled-messages",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "scheduled-messages",
+    "path": "/hosting/scheduled-messages",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "scheduled-messages",
+    "path": "/hosting/scheduled-messages",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "scheduled-messages",
+    "path": "/hosting/scheduled-messages",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "scheduled-history",
+    "path": "/hosting/scheduled-messages?tab=history",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "scheduled-history",
+    "path": "/hosting/scheduled-messages?tab=history",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "scheduled-history",
+    "path": "/hosting/scheduled-messages?tab=history",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "scheduled-history",
+    "path": "/hosting/scheduled-messages?tab=history",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting",
+    "path": "/hosting",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting",
+    "path": "/hosting",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "hosting",
+    "path": "/hosting",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "hosting",
+    "path": "/hosting",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-earnings",
+    "path": "/hosting/earnings",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-earnings",
+    "path": "/hosting/earnings",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-earnings",
+    "path": "/hosting/earnings",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-earnings",
+    "path": "/hosting/earnings",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-insights",
+    "path": "/hosting/insights",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-insights",
+    "path": "/hosting/insights",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-insights",
+    "path": "/hosting/insights",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-insights",
+    "path": "/hosting/insights",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-payouts",
+    "path": "/hosting/payouts",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-payouts",
+    "path": "/hosting/payouts",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-payouts",
+    "path": "/hosting/payouts",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-payouts",
+    "path": "/hosting/payouts",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-listings",
+    "path": "/hosting/listings",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-listings",
+    "path": "/hosting/listings",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-listings",
+    "path": "/hosting/listings",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-listings",
+    "path": "/hosting/listings",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "new-listing",
+    "path": "/hosting/listings/new",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "new-listing",
+    "path": "/hosting/listings/new",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "new-listing",
+    "path": "/hosting/listings/new",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "new-listing",
+    "path": "/hosting/listings/new",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-property",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-property",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-property",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-property",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/property",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-location",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-location",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-location",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-location",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-capacity",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-capacity",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-capacity",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-capacity",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-amenities",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-amenities",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-amenities",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-amenities",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-photos",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-photos",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-photos",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-photos",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-basics",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-basics",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-basics",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-basics",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-pricing",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-pricing",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-pricing",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-pricing",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-settings",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-settings",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-settings",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-settings",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/settings",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-review",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-review",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "wizard-review",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "wizard-review",
+    "path": "/hosting/listings/0000000000000000000003e9/edit/review",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-calendar",
+    "path": "/hosting/calendar",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-calendar",
+    "path": "/hosting/calendar",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "host-calendar",
+    "path": "/hosting/calendar",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "host-calendar",
+    "path": "/hosting/calendar",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "listing-calendar",
+    "path": "/hosting/listings/0000000000000000000003e9/calendar",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "listing-calendar",
+    "path": "/hosting/listings/0000000000000000000003e9/calendar",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "listing-calendar",
+    "path": "/hosting/listings/0000000000000000000003e9/calendar",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "listing-calendar",
+    "path": "/hosting/listings/0000000000000000000003e9/calendar",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "guidebook",
+    "path": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "guidebook",
+    "path": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "guidebook",
+    "path": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "guidebook",
+    "path": "/hosting/listings/0000000000000000000003e9/guidebook",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "reservations",
+    "path": "/hosting/reservations",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "reservations",
+    "path": "/hosting/reservations",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "reservations",
+    "path": "/hosting/reservations",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "reservations",
+    "path": "/hosting/reservations",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "request",
+    "path": "/hosting/reservations?booking=000000000000000000011175",
+    "role": "host",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "request",
+    "path": "/hosting/reservations?booking=000000000000000000011175",
+    "role": "host",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "request",
+    "path": "/hosting/reservations?booking=000000000000000000011175",
+    "role": "host",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "request",
+    "path": "/hosting/reservations?booking=000000000000000000011175",
+    "role": "host",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  }
+]

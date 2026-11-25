@@ -184,6 +184,7 @@ export function ListingBrowser({ results = false }) {
               <div className="listing-grid">
                 {listings.map((listing) => (
                   <ListingCard
+                    heading={results ? 'h2' : 'h3'}
                     key={listing._id}
                     listing={listing}
                     values={values}

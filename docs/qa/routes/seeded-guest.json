@@ -7,7 +7,7 @@
     "requested": "/",
     "resolved": "/",
     "metrics": {
-      "title": "(17) A little closer to somewhere new. | ebd bn'b",
+      "title": "(18) A little closer to somewhere new. | ebd bn'b",
       "h1": [
         "A little closer tosomewhere new."
       ],
@@ -17,7 +17,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 91,
+      "count": 92,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -72,7 +72,7 @@
     "requested": "/s?q=Berlin",
     "resolved": "/s",
     "metrics": {
-      "title": "(17) Places to make yourself at home | ebd bn'b",
+      "title": "(18) Places to make yourself at home | ebd bn'b",
       "h1": [
         "Places to make yourself at home"
       ],
@@ -82,7 +82,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 71,
+      "count": 72,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -128,7 +128,7 @@
     "requested": "/rooms/0000000000000000000003e9",
     "resolved": "/rooms/0000000000000000000003e9",
     "metrics": {
-      "title": "(17) Nile View Apartment | ebd bn'b",
+      "title": "(18) Nile View Apartment | ebd bn'b",
       "h1": [
         "Nile View Apartment"
       ],
@@ -138,7 +138,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 101,
+      "count": 102,
       "disabled": 29,
       "links": [
         "#main-content",
@@ -177,7 +177,7 @@
     "requested": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
     "resolved": "/book/0000000000000000000003e9",
     "metrics": {
-      "title": "(17) Review your trip | ebd bn'b",
+      "title": "(18) Review your trip | ebd bn'b",
       "h1": [
         "Review your trip"
       ],
@@ -187,7 +187,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -218,7 +218,7 @@
     "requested": "/trips",
     "resolved": "/trips",
     "metrics": {
-      "title": "(17) Your trips | ebd bn'b",
+      "title": "(18) Your trips | ebd bn'b",
       "h1": [
         "Your trips"
       ],
@@ -228,7 +228,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -261,7 +261,7 @@
     "requested": "/trips?tab=past",
     "resolved": "/trips",
     "metrics": {
-      "title": "(17) Your trips | ebd bn'b",
+      "title": "(18) Your trips | ebd bn'b",
       "h1": [
         "Your trips"
       ],
@@ -271,7 +271,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -304,7 +304,7 @@
     "requested": "/trips?tab=cancelled",
     "resolved": "/trips",
     "metrics": {
-      "title": "(17) Your trips | ebd bn'b",
+      "title": "(18) Your trips | ebd bn'b",
       "h1": [
         "Your trips"
       ],
@@ -314,7 +314,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 21,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -346,7 +346,7 @@
     "requested": "/trips/000000000000000000011171",
     "resolved": "/trips/000000000000000000011171",
     "metrics": {
-      "title": "(17) Nile View Apartment | ebd bn'b",
+      "title": "(18) Nile View Apartment | ebd bn'b",
       "h1": [
         "Nile View Apartment"
       ],
@@ -356,7 +356,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 26,
+      "count": 27,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -393,7 +393,7 @@
     "requested": "/trips/000000000000000000011171/receipt",
     "resolved": "/trips/000000000000000000011171/receipt",
     "metrics": {
-      "title": "(17) EBD-DEMO01 | ebd bn'b",
+      "title": "(18) EBD-DEMO01 | ebd bn'b",
       "h1": [
         "EBD-DEMO01"
       ],
@@ -403,7 +403,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -434,7 +434,7 @@
     "requested": "/account/payments",
     "resolved": "/account/payments",
     "metrics": {
-      "title": "(17) Payments & receipts | ebd bn'b",
+      "title": "(18) Payments & receipts | ebd bn'b",
       "h1": [
         "Payments & receipts"
       ],
@@ -444,7 +444,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -478,7 +478,7 @@
     "requested": "/account",
     "resolved": "/account",
     "metrics": {
-      "title": "(17) Account | ebd bn'b",
+      "title": "(18) Account | ebd bn'b",
       "h1": [
         "Account"
       ],
@@ -488,7 +488,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -524,7 +524,7 @@
     "requested": "/account/personal-info",
     "resolved": "/account/personal-info",
     "metrics": {
-      "title": "(17) Personal info | ebd bn'b",
+      "title": "(18) Personal info | ebd bn'b",
       "h1": [
         "Personal info"
       ],
@@ -534,7 +534,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -566,7 +566,7 @@
     "requested": "/account/login-security",
     "resolved": "/account/login-security",
     "metrics": {
-      "title": "(17) Login & security | ebd bn'b",
+      "title": "(18) Login & security | ebd bn'b",
       "h1": [
         "Login & security"
       ],
@@ -576,7 +576,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 24,
+      "count": 25,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -607,7 +607,7 @@
     "requested": "/account/privacy",
     "resolved": "/account/privacy",
     "metrics": {
-      "title": "(17) Privacy | ebd bn'b",
+      "title": "(18) Privacy | ebd bn'b",
       "h1": [
         "Privacy"
       ],
@@ -617,7 +617,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -649,7 +649,7 @@
     "requested": "/users/000000000000000000000002",
     "resolved": "/users/000000000000000000000002",
     "metrics": {
-      "title": "(17) Salma Hassan | ebd bn'b",
+      "title": "(18) Salma Hassan | ebd bn'b",
       "h1": [
         "Salma Hassan"
       ],
@@ -659,7 +659,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 53,
+      "count": 54,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -704,7 +704,7 @@
     "requested": "/wishlists",
     "resolved": "/wishlists",
     "metrics": {
-      "title": "(17) Wishlists | ebd bn'b",
+      "title": "(18) Wishlists | ebd bn'b",
       "h1": [
         "Wishlists"
       ],
@@ -714,7 +714,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -741,11 +741,52 @@
     "dataset": "seeded",
     "role": "guest",
     "width": 375,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "(18) Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 375,
     "name": "wishlist",
     "requested": "/wishlists/000000000000000000013881",
     "resolved": "/wishlists/000000000000000000013881",
     "metrics": {
-      "title": "(17) Next escapes | ebd bn'b",
+      "title": "(18) Next escapes | ebd bn'b",
       "h1": [
         "Next escapes"
       ],
@@ -755,7 +796,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 43,
+      "count": 45,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -796,7 +837,7 @@
     "requested": "/trips/000000000000000000011173/review",
     "resolved": "/trips/000000000000000000011173/review",
     "metrics": {
-      "title": "(17) Review your stay | ebd bn'b",
+      "title": "(18) Review your stay | ebd bn'b",
       "h1": [
         "Review your stay"
       ],
@@ -806,7 +847,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -837,7 +878,7 @@
     "requested": "/hosting/reviews",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(17) Access restricted | ebd bn'b",
+      "title": "(18) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -847,7 +888,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -878,7 +919,7 @@
     "requested": "/hosting/reviews?tab=pending",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(17) Access restricted | ebd bn'b",
+      "title": "(18) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -888,7 +929,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -919,7 +960,7 @@
     "requested": "/hosting/reviews?tab=written",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(17) Access restricted | ebd bn'b",
+      "title": "(18) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -929,7 +970,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -960,7 +1001,7 @@
     "requested": "/hosting/reviews/000000000000000000011173",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(17) Access restricted | ebd bn'b",
+      "title": "(18) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -970,7 +1011,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1001,7 +1042,7 @@
     "requested": "/notifications",
     "resolved": "/notifications",
     "metrics": {
-      "title": "(17) Notifications | ebd bn'b",
+      "title": "(18) Notifications | ebd bn'b",
       "h1": [
         "Notifications"
       ],
@@ -1011,21 +1052,22 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 35,
+      "count": 38,
       "disabled": 2,
       "links": [
         "#main-content",
         "/",
         "/inbox",
         "/account/notifications",
+        "/trips/000000000000000000011173/review",
         "/notifications",
         "/trips/000000000000000000011175",
         "/trips/000000000000000000011174",
         "/trips/000000000000000000011173",
         "/trips/000000000000000000011172",
         "/trips/000000000000000000011171",
-        "/inbox/6b06586cafb3dfde35eaf825",
-        "/inbox/6b06586cafb3dfde35eaf81f",
+        "/inbox/6b066bf7871460148fb55e81",
+        "/inbox/6b066bf6871460148fb55e7b",
         "/inbox/0000000000000000000128e1",
         "/photo-credits",
         "/",
@@ -1051,7 +1093,7 @@
     "requested": "/inbox",
     "resolved": "/inbox",
     "metrics": {
-      "title": "(17) Inbox | ebd bn'b",
+      "title": "(18) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -1061,15 +1103,15 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 2,
       "links": [
         "#main-content",
         "/",
         "/inbox",
-        "/inbox/6b06586cafb3dfde35eaf821",
-        "/inbox/6b06586cafb3dfde35eaf825",
-        "/inbox/6b06586cafb3dfde35eaf81f",
+        "/inbox/6b066bf7871460148fb55e7d",
+        "/inbox/6b066bf7871460148fb55e81",
+        "/inbox/6b066bf6871460148fb55e7b",
         "/inbox/0000000000000000000128e1",
         "/",
         "/photo-credits",
@@ -1096,7 +1138,7 @@
     "requested": "/inbox/0000000000000000000128e1",
     "resolved": "/inbox/0000000000000000000128e1",
     "metrics": {
-      "title": "(15) Inbox | ebd bn'b",
+      "title": "(16) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -1106,7 +1148,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1138,7 +1180,7 @@
     "requested": "/hosting/inbox",
     "resolved": "/hosting/inbox",
     "metrics": {
-      "title": "(15) Inbox | ebd bn'b",
+      "title": "(16) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -1148,15 +1190,15 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 2,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
-        "/hosting/inbox/6b06586cafb3dfde35eaf821",
-        "/hosting/inbox/6b06586cafb3dfde35eaf825",
-        "/hosting/inbox/6b06586cafb3dfde35eaf81f",
+        "/hosting/inbox/6b066bf7871460148fb55e7d",
+        "/hosting/inbox/6b066bf7871460148fb55e81",
+        "/hosting/inbox/6b066bf6871460148fb55e7b",
         "/hosting/inbox/0000000000000000000128e1",
         "/",
         "/hosting/listings",
@@ -1179,7 +1221,7 @@
     "requested": "/hosting/inbox/0000000000000000000128e1",
     "resolved": "/hosting/inbox/0000000000000000000128e1",
     "metrics": {
-      "title": "(15) Inbox | ebd bn'b",
+      "title": "(16) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -1189,7 +1231,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1217,7 +1259,7 @@
     "requested": "/account/notifications",
     "resolved": "/account/notifications",
     "metrics": {
-      "title": "(15) Notification preferences | ebd bn'b",
+      "title": "(16) Notification preferences | ebd bn'b",
       "h1": [
         "Notification preferences"
       ],
@@ -1227,7 +1269,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1259,7 +1301,7 @@
     "requested": "/hosting/quick-replies",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -1269,7 +1311,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1300,7 +1342,7 @@
     "requested": "/hosting/scheduled-messages",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -1310,7 +1352,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1341,7 +1383,7 @@
     "requested": "/hosting/scheduled-messages?tab=history",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -1351,7 +1393,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1382,7 +1424,7 @@
     "requested": "/login",
     "resolved": "/login",
     "metrics": {
-      "title": "(15) Welcome back | ebd bn'b",
+      "title": "(16) Welcome back | ebd bn'b",
       "h1": [
         "Welcome back"
       ],
@@ -1392,7 +1434,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1425,7 +1467,7 @@
     "requested": "/login/2fa",
     "resolved": "/login/2fa",
     "metrics": {
-      "title": "(15) Confirm it’s you | ebd bn'b",
+      "title": "(16) Confirm it’s you | ebd bn'b",
       "h1": [
         "Confirm it’s you"
       ],
@@ -1435,7 +1477,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1466,7 +1508,7 @@
     "requested": "/signup",
     "resolved": "/signup",
     "metrics": {
-      "title": "(15) Make yourself at home | ebd bn'b",
+      "title": "(16) Make yourself at home | ebd bn'b",
       "h1": [
         "Make yourself at home"
       ],
@@ -1476,7 +1518,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1508,7 +1550,7 @@
     "requested": "/forgot-password",
     "resolved": "/forgot-password",
     "metrics": {
-      "title": "(15) Forgot your password? | ebd bn'b",
+      "title": "(16) Forgot your password? | ebd bn'b",
       "h1": [
         "Forgot your password?"
       ],
@@ -1518,7 +1560,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1549,7 +1591,7 @@
     "requested": "/reset-password",
     "resolved": "/reset-password",
     "metrics": {
-      "title": "(15) Choose a new password | ebd bn'b",
+      "title": "(16) Choose a new password | ebd bn'b",
       "h1": [
         "Choose a new password"
       ],
@@ -1559,7 +1601,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1591,7 +1633,7 @@
     "requested": "/verify-email",
     "resolved": "/verify-email",
     "metrics": {
-      "title": "(15) Confirm your email | ebd bn'b",
+      "title": "(16) Confirm your email | ebd bn'b",
       "h1": [
         "Confirm your email"
       ],
@@ -1601,7 +1643,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1632,7 +1674,7 @@
     "requested": "/verify-required",
     "resolved": "/verify-required",
     "metrics": {
-      "title": "(15) Verify your email to continue | ebd bn'b",
+      "title": "(16) Verify your email to continue | ebd bn'b",
       "h1": [
         "Verify your email to continue"
       ],
@@ -1642,7 +1684,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1673,7 +1715,7 @@
     "requested": "/access-denied",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -1683,7 +1725,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1714,7 +1756,7 @@
     "requested": "/dev/mail",
     "resolved": "/dev/mail",
     "metrics": {
-      "title": "(15) Development mailbox | ebd bn'b",
+      "title": "(16) Development mailbox | ebd bn'b",
       "h1": [
         "Development mailbox"
       ],
@@ -1724,7 +1766,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -1754,7 +1796,7 @@
     "requested": "/not-a-built-route",
     "resolved": "/not-a-built-route",
     "metrics": {
-      "title": "(15) This place is off the map. | ebd bn'b",
+      "title": "(16) This place is off the map. | ebd bn'b",
       "h1": [
         "This place is off the map."
       ],
@@ -1764,7 +1806,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1795,7 +1837,7 @@
     "requested": "/photo-credits",
     "resolved": "/photo-credits",
     "metrics": {
-      "title": "(15) Property photography credits | ebd bn'b",
+      "title": "(16) Property photography credits | ebd bn'b",
       "h1": [
         "Property photography credits"
       ],
@@ -1805,7 +1847,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 166,
+      "count": 167,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1988,7 +2030,7 @@
     "requested": "/hosting",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -1998,7 +2040,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2029,7 +2071,7 @@
     "requested": "/hosting/earnings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2039,7 +2081,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2070,7 +2112,7 @@
     "requested": "/hosting/insights",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2080,7 +2122,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2111,7 +2153,7 @@
     "requested": "/hosting/payouts",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2121,7 +2163,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2152,7 +2194,7 @@
     "requested": "/hosting/listings",
     "resolved": "/hosting/listings",
     "metrics": {
-      "title": "(15) My listings | ebd bn'b",
+      "title": "(16) My listings | ebd bn'b",
       "h1": [
         "My listings"
       ],
@@ -2162,22 +2204,22 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 2,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings/new",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
-        "/hosting/listings/6b06591269b2a772060ddef7/guidebook",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/review",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/guidebook",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/review",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2196,9 +2238,9 @@
     "width": 375,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6b06593069b2a772060ddef8/edit/property",
+    "resolved": "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/property",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2208,19 +2250,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 28,
+      "count": 29,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/photos",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/photos",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/basics",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/amenities",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/settings",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/pricing",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/photos",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/photos",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/basics",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/amenities",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/settings",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2238,10 +2280,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-property",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2251,19 +2293,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 28,
+      "count": 29,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2281,10 +2323,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-location",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/location",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/location",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/location",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/location",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2294,7 +2336,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 41,
+      "count": 42,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2305,12 +2347,12 @@
         "#",
         "https://leafletjs.com",
         "https://www.openstreetmap.org/copyright",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2328,10 +2370,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-capacity",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/capacity",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/capacity",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/capacity",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/capacity",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2341,19 +2383,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 31,
+      "count": 32,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2371,10 +2413,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-amenities",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2384,19 +2426,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 48,
+      "count": 49,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2414,10 +2456,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-photos",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2427,19 +2469,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 28,
+      "count": 29,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2457,10 +2499,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-basics",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2470,19 +2512,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 29,
+      "count": 30,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2500,10 +2542,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-pricing",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2513,19 +2555,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 34,
+      "count": 39,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2543,10 +2585,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-settings",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2556,19 +2598,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 45,
+      "count": 46,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2586,10 +2628,10 @@
     "role": "guest",
     "width": 375,
     "name": "wizard-review",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/review",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/review",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/review",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/review",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -2599,26 +2641,26 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 35,
+      "count": 36,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/location",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/capacity",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/location",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/capacity",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
         "/hosting/listings",
         "/hosting/inbox"
       ],
@@ -2639,7 +2681,7 @@
     "requested": "/hosting/calendar",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2649,7 +2691,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2680,7 +2722,7 @@
     "requested": "/hosting/listings/0000000000000000000003e9/calendar",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2690,7 +2732,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2748,10 +2790,10 @@
     "role": "guest",
     "width": 375,
     "name": "guidebook",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/guidebook",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/guidebook",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/guidebook",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/guidebook",
     "metrics": {
-      "title": "(15) Guest guidebook | ebd bn'b",
+      "title": "(16) Guest guidebook | ebd bn'b",
       "h1": [
         "Guest guidebook"
       ],
@@ -2761,7 +2803,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2788,7 +2830,7 @@
     "requested": "/hosting/reservations",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2798,7 +2840,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2829,7 +2871,7 @@
     "requested": "/hosting/reservations?booking=000000000000000000011175",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2839,7 +2881,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2870,7 +2912,7 @@
     "requested": "/admin",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2880,7 +2922,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2911,7 +2953,7 @@
     "requested": "/admin/analytics",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2921,7 +2963,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2952,7 +2994,7 @@
     "requested": "/admin/bookings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -2962,7 +3004,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2993,7 +3035,7 @@
     "requested": "/admin/bookings/000000000000000000011171",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3003,7 +3045,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3034,7 +3076,7 @@
     "requested": "/admin/reports",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3044,7 +3086,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3075,7 +3117,7 @@
     "requested": "/admin/reports/0000000000000000000130b2",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3085,7 +3127,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3116,7 +3158,7 @@
     "requested": "/admin/reports/0000000000000000000130b1",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3126,7 +3168,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3157,7 +3199,7 @@
     "requested": "/admin/users",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3167,7 +3209,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3198,7 +3240,7 @@
     "requested": "/admin/users/000000000000000000000001",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3208,7 +3250,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3239,7 +3281,7 @@
     "requested": "/admin/listings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3249,7 +3291,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3280,7 +3322,7 @@
     "requested": "/admin/listing-reviews",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3290,7 +3332,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3321,7 +3363,7 @@
     "requested": "/admin/audit",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3331,7 +3373,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3362,7 +3404,7 @@
     "requested": "/admin/settings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -3372,7 +3414,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3403,7 +3445,7 @@
     "requested": "/",
     "resolved": "/",
     "metrics": {
-      "title": "(15) A little closer to somewhere new. | ebd bn'b",
+      "title": "(16) A little closer to somewhere new. | ebd bn'b",
       "h1": [
         "A little closer tosomewhere new."
       ],
@@ -3413,7 +3455,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 91,
+      "count": 92,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3468,7 +3510,7 @@
     "requested": "/s?q=Berlin",
     "resolved": "/s",
     "metrics": {
-      "title": "(15) Places to make yourself at home | ebd bn'b",
+      "title": "(16) Places to make yourself at home | ebd bn'b",
       "h1": [
         "Places to make yourself at home"
       ],
@@ -3478,7 +3520,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 82,
+      "count": 83,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3528,7 +3570,7 @@
     "requested": "/rooms/0000000000000000000003e9",
     "resolved": "/rooms/0000000000000000000003e9",
     "metrics": {
-      "title": "(15) Nile View Apartment | ebd bn'b",
+      "title": "(16) Nile View Apartment | ebd bn'b",
       "h1": [
         "Nile View Apartment"
       ],
@@ -3538,7 +3580,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 105,
+      "count": 106,
       "disabled": 29,
       "links": [
         "#main-content",
@@ -3577,7 +3619,7 @@
     "requested": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
     "resolved": "/book/0000000000000000000003e9",
     "metrics": {
-      "title": "(15) Review your trip | ebd bn'b",
+      "title": "(16) Review your trip | ebd bn'b",
       "h1": [
         "Review your trip"
       ],
@@ -3587,7 +3629,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3618,7 +3660,7 @@
     "requested": "/trips",
     "resolved": "/trips",
     "metrics": {
-      "title": "(15) Your trips | ebd bn'b",
+      "title": "(16) Your trips | ebd bn'b",
       "h1": [
         "Your trips"
       ],
@@ -3628,7 +3670,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3661,7 +3703,7 @@
     "requested": "/trips?tab=past",
     "resolved": "/trips",
     "metrics": {
-      "title": "(15) Your trips | ebd bn'b",
+      "title": "(16) Your trips | ebd bn'b",
       "h1": [
         "Your trips"
       ],
@@ -3671,7 +3713,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3704,7 +3746,7 @@
     "requested": "/trips?tab=cancelled",
     "resolved": "/trips",
     "metrics": {
-      "title": "(15) Your trips | ebd bn'b",
+      "title": "(16) Your trips | ebd bn'b",
       "h1": [
         "Your trips"
       ],
@@ -3714,7 +3756,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 21,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3746,7 +3788,7 @@
     "requested": "/trips/000000000000000000011171",
     "resolved": "/trips/000000000000000000011171",
     "metrics": {
-      "title": "(15) Nile View Apartment | ebd bn'b",
+      "title": "(16) Nile View Apartment | ebd bn'b",
       "h1": [
         "Nile View Apartment"
       ],
@@ -3756,7 +3798,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 26,
+      "count": 27,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3793,7 +3835,7 @@
     "requested": "/trips/000000000000000000011171/receipt",
     "resolved": "/trips/000000000000000000011171/receipt",
     "metrics": {
-      "title": "(15) EBD-DEMO01 | ebd bn'b",
+      "title": "(16) EBD-DEMO01 | ebd bn'b",
       "h1": [
         "EBD-DEMO01"
       ],
@@ -3803,7 +3845,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3834,7 +3876,7 @@
     "requested": "/account/payments",
     "resolved": "/account/payments",
     "metrics": {
-      "title": "(15) Payments & receipts | ebd bn'b",
+      "title": "(16) Payments & receipts | ebd bn'b",
       "h1": [
         "Payments & receipts"
       ],
@@ -3844,7 +3886,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3878,7 +3920,7 @@
     "requested": "/account",
     "resolved": "/account",
     "metrics": {
-      "title": "(15) Account | ebd bn'b",
+      "title": "(16) Account | ebd bn'b",
       "h1": [
         "Account"
       ],
@@ -3888,7 +3930,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3924,7 +3966,7 @@
     "requested": "/account/personal-info",
     "resolved": "/account/personal-info",
     "metrics": {
-      "title": "(15) Personal info | ebd bn'b",
+      "title": "(16) Personal info | ebd bn'b",
       "h1": [
         "Personal info"
       ],
@@ -3934,7 +3976,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -3966,7 +4008,7 @@
     "requested": "/account/login-security",
     "resolved": "/account/login-security",
     "metrics": {
-      "title": "(15) Login & security | ebd bn'b",
+      "title": "(16) Login & security | ebd bn'b",
       "h1": [
         "Login & security"
       ],
@@ -3976,7 +4018,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 24,
+      "count": 25,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -4007,7 +4049,7 @@
     "requested": "/account/privacy",
     "resolved": "/account/privacy",
     "metrics": {
-      "title": "(15) Privacy | ebd bn'b",
+      "title": "(16) Privacy | ebd bn'b",
       "h1": [
         "Privacy"
       ],
@@ -4017,7 +4059,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4049,7 +4091,7 @@
     "requested": "/users/000000000000000000000002",
     "resolved": "/users/000000000000000000000002",
     "metrics": {
-      "title": "(15) Salma Hassan | ebd bn'b",
+      "title": "(16) Salma Hassan | ebd bn'b",
       "h1": [
         "Salma Hassan"
       ],
@@ -4059,7 +4101,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 53,
+      "count": 54,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4104,7 +4146,7 @@
     "requested": "/wishlists",
     "resolved": "/wishlists",
     "metrics": {
-      "title": "(15) Wishlists | ebd bn'b",
+      "title": "(16) Wishlists | ebd bn'b",
       "h1": [
         "Wishlists"
       ],
@@ -4114,7 +4156,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4141,11 +4183,52 @@
     "dataset": "seeded",
     "role": "guest",
     "width": 1280,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "(16) Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 15,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 1280,
     "name": "wishlist",
     "requested": "/wishlists/000000000000000000013881",
     "resolved": "/wishlists/000000000000000000013881",
     "metrics": {
-      "title": "(15) Next escapes | ebd bn'b",
+      "title": "(16) Next escapes | ebd bn'b",
       "h1": [
         "Next escapes"
       ],
@@ -4155,7 +4238,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 43,
+      "count": 45,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4196,7 +4279,7 @@
     "requested": "/trips/000000000000000000011173/review",
     "resolved": "/trips/000000000000000000011173/review",
     "metrics": {
-      "title": "(15) Review your stay | ebd bn'b",
+      "title": "(16) Review your stay | ebd bn'b",
       "h1": [
         "Review your stay"
       ],
@@ -4206,7 +4289,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4237,7 +4320,7 @@
     "requested": "/hosting/reviews",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -4247,7 +4330,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4278,7 +4361,7 @@
     "requested": "/hosting/reviews?tab=pending",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -4288,7 +4371,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4319,7 +4402,7 @@
     "requested": "/hosting/reviews?tab=written",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -4329,7 +4412,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4360,7 +4443,7 @@
     "requested": "/hosting/reviews/000000000000000000011173",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -4370,7 +4453,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4401,7 +4484,7 @@
     "requested": "/notifications",
     "resolved": "/notifications",
     "metrics": {
-      "title": "(15) Notifications | ebd bn'b",
+      "title": "(16) Notifications | ebd bn'b",
       "h1": [
         "Notifications"
       ],
@@ -4411,7 +4494,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 34,
+      "count": 37,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4423,14 +4506,15 @@
         "/account",
         "/inbox",
         "/account/notifications",
+        "/trips/000000000000000000011173/review",
         "/notifications",
         "/trips/000000000000000000011175",
         "/trips/000000000000000000011174",
         "/trips/000000000000000000011173",
         "/trips/000000000000000000011172",
         "/trips/000000000000000000011171",
-        "/inbox/6b06586cafb3dfde35eaf825",
-        "/inbox/6b06586cafb3dfde35eaf81f",
+        "/inbox/6b066bf7871460148fb55e81",
+        "/inbox/6b066bf6871460148fb55e7b",
         "/inbox/0000000000000000000128e1",
         "/photo-credits"
       ],
@@ -4451,7 +4535,7 @@
     "requested": "/inbox",
     "resolved": "/inbox",
     "metrics": {
-      "title": "(15) Inbox | ebd bn'b",
+      "title": "(16) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -4461,7 +4545,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4472,9 +4556,9 @@
         "/inbox",
         "/account",
         "/inbox",
-        "/inbox/6b06586cafb3dfde35eaf821",
-        "/inbox/6b06586cafb3dfde35eaf825",
-        "/inbox/6b06586cafb3dfde35eaf81f",
+        "/inbox/6b066bf7871460148fb55e7d",
+        "/inbox/6b066bf7871460148fb55e81",
+        "/inbox/6b066bf6871460148fb55e7b",
         "/inbox/0000000000000000000128e1",
         "/",
         "/photo-credits"
@@ -4496,7 +4580,7 @@
     "requested": "/inbox/0000000000000000000128e1",
     "resolved": "/inbox/0000000000000000000128e1",
     "metrics": {
-      "title": "(15) Inbox | ebd bn'b",
+      "title": "(16) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -4506,7 +4590,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 26,
+      "count": 27,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4517,9 +4601,9 @@
         "/inbox",
         "/account",
         "/inbox",
-        "/inbox/6b06586cafb3dfde35eaf821",
-        "/inbox/6b06586cafb3dfde35eaf825",
-        "/inbox/6b06586cafb3dfde35eaf81f",
+        "/inbox/6b066bf7871460148fb55e7d",
+        "/inbox/6b066bf7871460148fb55e81",
+        "/inbox/6b066bf6871460148fb55e7b",
         "/inbox/0000000000000000000128e1",
         "/rooms/0000000000000000000003ec",
         "/photo-credits"
@@ -4541,7 +4625,7 @@
     "requested": "/hosting/inbox",
     "resolved": "/hosting/inbox",
     "metrics": {
-      "title": "(15) Inbox | ebd bn'b",
+      "title": "(16) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -4551,7 +4635,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4559,9 +4643,9 @@
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/inbox",
-        "/hosting/inbox/6b06586cafb3dfde35eaf821",
-        "/hosting/inbox/6b06586cafb3dfde35eaf825",
-        "/hosting/inbox/6b06586cafb3dfde35eaf81f",
+        "/hosting/inbox/6b066bf7871460148fb55e7d",
+        "/hosting/inbox/6b066bf7871460148fb55e81",
+        "/hosting/inbox/6b066bf6871460148fb55e7b",
         "/hosting/inbox/0000000000000000000128e1",
         "/"
       ],
@@ -4582,7 +4666,7 @@
     "requested": "/hosting/inbox/0000000000000000000128e1",
     "resolved": "/hosting/inbox/0000000000000000000128e1",
     "metrics": {
-      "title": "(15) Inbox | ebd bn'b",
+      "title": "(16) Inbox | ebd bn'b",
       "h1": [
         "Inbox"
       ],
@@ -4592,7 +4676,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4600,9 +4684,9 @@
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/inbox",
-        "/hosting/inbox/6b06586cafb3dfde35eaf821",
-        "/hosting/inbox/6b06586cafb3dfde35eaf825",
-        "/hosting/inbox/6b06586cafb3dfde35eaf81f",
+        "/hosting/inbox/6b066bf7871460148fb55e7d",
+        "/hosting/inbox/6b066bf7871460148fb55e81",
+        "/hosting/inbox/6b066bf6871460148fb55e7b",
         "/hosting/inbox/0000000000000000000128e1",
         "/rooms/0000000000000000000003ec"
       ],
@@ -4623,7 +4707,7 @@
     "requested": "/account/notifications",
     "resolved": "/account/notifications",
     "metrics": {
-      "title": "(15) Notification preferences | ebd bn'b",
+      "title": "(16) Notification preferences | ebd bn'b",
       "h1": [
         "Notification preferences"
       ],
@@ -4633,7 +4717,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4665,7 +4749,7 @@
     "requested": "/hosting/quick-replies",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -4675,7 +4759,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4706,7 +4790,7 @@
     "requested": "/hosting/scheduled-messages",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -4716,7 +4800,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4747,7 +4831,7 @@
     "requested": "/hosting/scheduled-messages?tab=history",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -4757,7 +4841,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4788,7 +4872,7 @@
     "requested": "/login",
     "resolved": "/login",
     "metrics": {
-      "title": "(15) Welcome back | ebd bn'b",
+      "title": "(16) Welcome back | ebd bn'b",
       "h1": [
         "Welcome back"
       ],
@@ -4798,7 +4882,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4831,7 +4915,7 @@
     "requested": "/login/2fa",
     "resolved": "/login/2fa",
     "metrics": {
-      "title": "(15) Confirm it’s you | ebd bn'b",
+      "title": "(16) Confirm it’s you | ebd bn'b",
       "h1": [
         "Confirm it’s you"
       ],
@@ -4841,7 +4925,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4872,7 +4956,7 @@
     "requested": "/signup",
     "resolved": "/signup",
     "metrics": {
-      "title": "(15) Make yourself at home | ebd bn'b",
+      "title": "(16) Make yourself at home | ebd bn'b",
       "h1": [
         "Make yourself at home"
       ],
@@ -4882,7 +4966,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4914,7 +4998,7 @@
     "requested": "/forgot-password",
     "resolved": "/forgot-password",
     "metrics": {
-      "title": "(15) Forgot your password? | ebd bn'b",
+      "title": "(16) Forgot your password? | ebd bn'b",
       "h1": [
         "Forgot your password?"
       ],
@@ -4924,7 +5008,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4955,7 +5039,7 @@
     "requested": "/reset-password",
     "resolved": "/reset-password",
     "metrics": {
-      "title": "(15) Choose a new password | ebd bn'b",
+      "title": "(16) Choose a new password | ebd bn'b",
       "h1": [
         "Choose a new password"
       ],
@@ -4965,7 +5049,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4997,7 +5081,7 @@
     "requested": "/verify-email",
     "resolved": "/verify-email",
     "metrics": {
-      "title": "(15) Confirm your email | ebd bn'b",
+      "title": "(16) Confirm your email | ebd bn'b",
       "h1": [
         "Confirm your email"
       ],
@@ -5007,7 +5091,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5038,7 +5122,7 @@
     "requested": "/verify-required",
     "resolved": "/verify-required",
     "metrics": {
-      "title": "(15) Verify your email to continue | ebd bn'b",
+      "title": "(16) Verify your email to continue | ebd bn'b",
       "h1": [
         "Verify your email to continue"
       ],
@@ -5048,7 +5132,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5079,7 +5163,7 @@
     "requested": "/access-denied",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -5089,7 +5173,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5120,7 +5204,7 @@
     "requested": "/dev/mail",
     "resolved": "/dev/mail",
     "metrics": {
-      "title": "(15) Development mailbox | ebd bn'b",
+      "title": "(16) Development mailbox | ebd bn'b",
       "h1": [
         "Development mailbox"
       ],
@@ -5130,7 +5214,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -5160,7 +5244,7 @@
     "requested": "/not-a-built-route",
     "resolved": "/not-a-built-route",
     "metrics": {
-      "title": "(15) This place is off the map. | ebd bn'b",
+      "title": "(16) This place is off the map. | ebd bn'b",
       "h1": [
         "This place is off the map."
       ],
@@ -5170,7 +5254,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5201,7 +5285,7 @@
     "requested": "/photo-credits",
     "resolved": "/photo-credits",
     "metrics": {
-      "title": "(15) Property photography credits | ebd bn'b",
+      "title": "(16) Property photography credits | ebd bn'b",
       "h1": [
         "Property photography credits"
       ],
@@ -5211,7 +5295,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 166,
+      "count": 167,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5394,7 +5478,7 @@
     "requested": "/hosting",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -5404,7 +5488,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5435,7 +5519,7 @@
     "requested": "/hosting/earnings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -5445,7 +5529,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5476,7 +5560,7 @@
     "requested": "/hosting/insights",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -5486,7 +5570,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5517,7 +5601,7 @@
     "requested": "/hosting/payouts",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -5527,7 +5611,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5558,7 +5642,7 @@
     "requested": "/hosting/listings",
     "resolved": "/hosting/listings",
     "metrics": {
-      "title": "(15) My listings | ebd bn'b",
+      "title": "(16) My listings | ebd bn'b",
       "h1": [
         "My listings"
       ],
@@ -5568,7 +5652,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 31,
+      "count": 32,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -5577,24 +5661,24 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings/new",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/photos",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/photos",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/basics",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/amenities",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/settings",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/pricing",
-        "/hosting/listings/6b06593069b2a772060ddef8/guidebook",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/property",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/review",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
-        "/hosting/listings/6b06591269b2a772060ddef7/guidebook",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/review"
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/photos",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/photos",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/basics",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/amenities",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/settings",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/pricing",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/guidebook",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/property",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/review",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/guidebook",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/review"
       ],
       "problems": []
     },
@@ -5611,271 +5695,9 @@
     "width": 1280,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6b06595769b2a772060ddef9/edit/property",
+    "resolved": "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/property",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
-      "h1": [
-        "Edit your listing"
-      ],
-      "containers": 1,
-      "width": 1280,
-      "scrollWidth": 1280,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 28,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/hosting/listings",
-        "/hosting/listings",
-        "/hosting/inbox",
-        "/hosting/inbox",
-        "/hosting/listings",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/photos",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/photos",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/basics",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/amenities",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/settings",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/pricing"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "guest",
-    "width": 1280,
-    "name": "wizard-property",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
-    "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
-      "h1": [
-        "Edit your listing"
-      ],
-      "containers": 1,
-      "width": 1280,
-      "scrollWidth": 1280,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 28,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/hosting/listings",
-        "/hosting/listings",
-        "/hosting/inbox",
-        "/hosting/inbox",
-        "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "guest",
-    "width": 1280,
-    "name": "wizard-location",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/location",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/location",
-    "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
-      "h1": [
-        "Edit your listing"
-      ],
-      "containers": 1,
-      "width": 1280,
-      "scrollWidth": 1280,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 41,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/hosting/listings",
-        "/hosting/listings",
-        "/hosting/inbox",
-        "/hosting/inbox",
-        "/hosting/listings",
-        "#",
-        "#",
-        "https://leafletjs.com",
-        "https://www.openstreetmap.org/copyright",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "guest",
-    "width": 1280,
-    "name": "wizard-capacity",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/capacity",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/capacity",
-    "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
-      "h1": [
-        "Edit your listing"
-      ],
-      "containers": 1,
-      "width": 1280,
-      "scrollWidth": 1280,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 31,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/hosting/listings",
-        "/hosting/listings",
-        "/hosting/inbox",
-        "/hosting/inbox",
-        "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "guest",
-    "width": 1280,
-    "name": "wizard-amenities",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-    "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
-      "h1": [
-        "Edit your listing"
-      ],
-      "containers": 1,
-      "width": 1280,
-      "scrollWidth": 1280,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 48,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/hosting/listings",
-        "/hosting/listings",
-        "/hosting/inbox",
-        "/hosting/inbox",
-        "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "guest",
-    "width": 1280,
-    "name": "wizard-photos",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-    "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
-      "h1": [
-        "Edit your listing"
-      ],
-      "containers": 1,
-      "width": 1280,
-      "scrollWidth": 1280,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 28,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/hosting/listings",
-        "/hosting/listings",
-        "/hosting/inbox",
-        "/hosting/inbox",
-        "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "guest",
-    "width": 1280,
-    "name": "wizard-basics",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-    "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -5894,12 +5716,274 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/photos",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/photos",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/basics",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/amenities",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/settings",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 1280,
+    "name": "wizard-property",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
+    "metrics": {
+      "title": "(16) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 1280,
+    "name": "wizard-location",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/location",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/location",
+    "metrics": {
+      "title": "(16) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 42,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "#",
+        "#",
+        "https://leafletjs.com",
+        "https://www.openstreetmap.org/copyright",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 1280,
+    "name": "wizard-capacity",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/capacity",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/capacity",
+    "metrics": {
+      "title": "(16) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 32,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 1280,
+    "name": "wizard-amenities",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+    "metrics": {
+      "title": "(16) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 49,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 1280,
+    "name": "wizard-photos",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+    "metrics": {
+      "title": "(16) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 29,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "guest",
+    "width": 1280,
+    "name": "wizard-basics",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+    "metrics": {
+      "title": "(16) Edit your listing | ebd bn'b",
+      "h1": [
+        "Edit your listing"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 30,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/hosting/listings",
+        "/hosting/listings",
+        "/hosting/inbox",
+        "/hosting/inbox",
+        "/hosting/listings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
       ],
       "problems": []
     },
@@ -5915,10 +5999,10 @@
     "role": "guest",
     "width": 1280,
     "name": "wizard-pricing",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -5928,7 +6012,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 34,
+      "count": 39,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5937,12 +6021,12 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
       ],
       "problems": []
     },
@@ -5958,10 +6042,10 @@
     "role": "guest",
     "width": 1280,
     "name": "wizard-settings",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -5971,7 +6055,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 45,
+      "count": 46,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5980,12 +6064,12 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
       ],
       "problems": []
     },
@@ -6001,10 +6085,10 @@
     "role": "guest",
     "width": 1280,
     "name": "wizard-review",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/edit/review",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/edit/review",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/review",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/review",
     "metrics": {
-      "title": "(15) Edit your listing | ebd bn'b",
+      "title": "(16) Edit your listing | ebd bn'b",
       "h1": [
         "Edit your listing"
       ],
@@ -6014,7 +6098,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 35,
+      "count": 36,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6023,19 +6107,19 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/property",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/location",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/capacity",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/photos",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/amenities",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/settings",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/pricing"
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/property",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/location",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/capacity",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/photos",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/amenities",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/settings",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/pricing"
       ],
       "problems": []
     },
@@ -6054,7 +6138,7 @@
     "requested": "/hosting/calendar",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6064,7 +6148,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6095,7 +6179,7 @@
     "requested": "/hosting/listings/0000000000000000000003e9/calendar",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6105,7 +6189,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6163,10 +6247,10 @@
     "role": "guest",
     "width": 1280,
     "name": "guidebook",
-    "requested": "/hosting/listings/6b06591269b2a772060ddef7/guidebook",
-    "resolved": "/hosting/listings/6b06591269b2a772060ddef7/guidebook",
+    "requested": "/hosting/listings/6b066ca4b635a12d7f3a3f87/guidebook",
+    "resolved": "/hosting/listings/6b066ca4b635a12d7f3a3f87/guidebook",
     "metrics": {
-      "title": "(15) Guest guidebook | ebd bn'b",
+      "title": "(16) Guest guidebook | ebd bn'b",
       "h1": [
         "Guest guidebook"
       ],
@@ -6176,7 +6260,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6203,7 +6287,7 @@
     "requested": "/hosting/reservations",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6213,7 +6297,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6244,7 +6328,7 @@
     "requested": "/hosting/reservations?booking=000000000000000000011175",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6254,7 +6338,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6285,7 +6369,7 @@
     "requested": "/admin",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6295,7 +6379,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6326,7 +6410,7 @@
     "requested": "/admin/analytics",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6336,7 +6420,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6367,7 +6451,7 @@
     "requested": "/admin/bookings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6377,7 +6461,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6408,7 +6492,7 @@
     "requested": "/admin/bookings/000000000000000000011171",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6418,7 +6502,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6449,7 +6533,7 @@
     "requested": "/admin/reports",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6459,7 +6543,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6490,7 +6574,7 @@
     "requested": "/admin/reports/0000000000000000000130b2",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6500,7 +6584,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6531,7 +6615,7 @@
     "requested": "/admin/reports/0000000000000000000130b1",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6541,7 +6625,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6572,7 +6656,7 @@
     "requested": "/admin/users",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6582,7 +6666,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6613,7 +6697,7 @@
     "requested": "/admin/users/000000000000000000000001",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6623,7 +6707,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6654,7 +6738,7 @@
     "requested": "/admin/listings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6664,7 +6748,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6695,7 +6779,7 @@
     "requested": "/admin/listing-reviews",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6705,7 +6789,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6736,7 +6820,7 @@
     "requested": "/admin/audit",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6746,7 +6830,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6777,7 +6861,7 @@
     "requested": "/admin/settings",
     "resolved": "/access-denied",
     "metrics": {
-      "title": "(15) Access restricted | ebd bn'b",
+      "title": "(16) Access restricted | ebd bn'b",
       "h1": [
         "Access restricted"
       ],
@@ -6787,7 +6871,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",

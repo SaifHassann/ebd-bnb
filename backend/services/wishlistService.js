@@ -1,3 +1,4 @@
+import { opaqueToken, hashToken } from '../utils/authCrypto.js';
 import mongoose from 'mongoose';
 import { reconcileReviewWindows } from './reviewLifecycleService.js';
 import { Wishlist } from '../models/Wishlist.js';
@@ -24,6 +25,7 @@ function summary(list, listings) {
   return {
     _id: list._id,
     name: list.name,
+    sharingEnabled: Boolean(list.sharingEnabled),
     listingIds: list.listingIds,
     count: list.listingIds.length,
     cover: first?.photos?.[0]
@@ -90,4 +92,31 @@ export async function changeWishlistListing(id, listingId, add, user, context) {
   ).lean();
   if (!list) throw new AppError(404, 'WISHLIST_NOT_FOUND', 'Wishlist not found');
   return summary(list, await visibleListings(list.listingIds));
+}
+
+export async function setWishlistSharing(id, user, enable) {
+  await ownWishlist(id, user);
+  const token = enable ? opaqueToken() : null;
+  const update = enable
+    ? { $set: { shareTokenHash: hashToken(token), sharingEnabled: true } }
+    : { $unset: { shareTokenHash: 1 }, $set: { sharingEnabled: false } };
+  const result = await Wishlist.updateOne({ _id: id, userId: user._id }, update);
+  if (!result.matchedCount) throw new AppError(404, 'WISHLIST_NOT_FOUND', 'Wishlist not found');
+  return token && { path: '/shared-wishlist#' + token };
+}
+export async function sharedWishlist({ token, page, limit }) {
+  const list = await Wishlist.findOne({ shareTokenHash: hashToken(token), sharingEnabled: true })
+    .select('name listingIds')
+    .lean();
+  if (!list)
+    throw new AppError(404, 'SHARE_NOT_FOUND', 'This wishlist link is no longer available');
+  const listings = new Map((await visibleListings(list.listingIds)).map((l) => [String(l._id), l]));
+  const visible = list.listingIds.map((id) => listings.get(String(id))).filter(Boolean);
+  return {
+    name: list.name,
+    page,
+    limit,
+    total: visible.length,
+    data: visible.slice((page - 1) * limit, page * limit).map(publicListing),
+  };
 }

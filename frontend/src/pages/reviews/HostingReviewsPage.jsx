@@ -73,7 +73,7 @@ export function HostingReviewsPage() {
                     </Stack>
                   </Card>
                 ) : (
-                  <ReviewCard key={row._id} review={row} />
+                  <ReviewCard heading="h2" key={row._id} review={row} />
                 ),
               )}
             </div>

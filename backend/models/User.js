@@ -10,6 +10,7 @@ const userSchema = new Schema(
     email: { type: String, required: true, lowercase: true, trim: true },
     emailVerifiedAt: Date,
     password: { type: String, select: false },
+    knownDevices: { type: [String], select: false, default: undefined },
     googleId: { type: String, select: false },
     avatar: { url: String, publicId: String },
     bio: { type: String, maxlength: 500, default: '' },

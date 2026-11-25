@@ -1,3 +1,4 @@
+import { AdminAction } from '../../components/admin/AdminTools.jsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { goodwillRefundSchema } from '@ebd/shared';
@@ -144,6 +145,12 @@ export function BookingPage() {
               <Card>
                 <Stack>
                   <h2>Payment and actions</h2>
+                  <AdminAction
+                    label="Reconcile payment"
+                    path={'/bookings/' + b._id + '/payment-reconciliation'}
+                    method="POST"
+                    explanation="Check the payment provider for a settled payment or refund. This never creates a new charge."
+                  />
                   <p>Payment: {b.payment.status ?? 'Not paid'}</p>
                   <p>Refunded or pending: {formatMoney(b.refunded, b.priceSnapshot.currency)}</p>
                   <p>Remaining paid: {formatMoney(b.remainingPaid, b.priceSnapshot.currency)}</p>

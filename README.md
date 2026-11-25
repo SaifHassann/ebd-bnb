@@ -67,6 +67,7 @@ const userSchema = new Schema(
     email: { type: String, required: true, lowercase: true, trim: true },
     emailVerifiedAt: Date,
     password: { type: String, select: false },
+    knownDevices: { type: [String], select: false, default: undefined },
     googleId: { type: String, select: false },
     avatar: { url: String, publicId: String },
     bio: { type: String, maxlength: 500, default: '' },
@@ -270,6 +271,20 @@ const priceSnapshot = new Schema(
     perNight: [{ _id: false, date: dateOnly, price: money }],
     accommodation: money,
     lengthDiscount: money,
+    promotion: {
+      type: new Schema(
+        {
+          kind: { type: String, enum: ['early_bird', 'last_minute'], required: true },
+          bps: { type: Number, min: 0, max: 10000, required: true },
+          thresholdDays: Number,
+          leadDays: Number,
+          asOfDate: dateOnly,
+          amount: money,
+        },
+        { _id: false },
+      ),
+      default: undefined,
+    },
     discounted: money,
     cleaningFee: money,
     guestServiceFee: money,
@@ -375,6 +390,7 @@ const schema = new Schema(
       },
     ],
     reviewWindowClosesAt: Date,
+    reviewRemindersSent: { type: [String], select: false, default: undefined },
   },
   modelOptions,
 );
@@ -383,6 +399,9 @@ schema.index({ guestId: 1, checkIn: 1 });
 schema.index({ hostId: 1, checkIn: 1 });
 schema.index({ listingId: 1, status: 1 });
 schema.index({ status: 1 });
+schema.index({ 'payment.provider': 1, 'payment.status': 1 });
+schema.index({ 'refunds.status': 1 });
+schema.index({ status: 1, reviewWindowClosesAt: 1 });
 schema.index(
   { guestId: 1, idempotencyKey: 1 },
   { unique: true, partialFilterExpression: { idempotencyKey: { $type: 'string' } } },
@@ -614,6 +633,10 @@ const listingSchema = new Schema(
       pricePerNight: cents,
       weekendPrice: cents,
       cleaningFee: { ...cents, default: 0 },
+      earlyBirdDays: { type: Number, min: 0, max: 366, default: 30 },
+      earlyBirdDiscountBps: { type: Number, min: 0, max: 10000, default: 0 },
+      lastMinuteDays: { type: Number, min: 0, max: 366, default: 3 },
+      lastMinuteDiscountBps: { type: Number, min: 0, max: 10000, default: 0 },
       weeklyDiscountBps: { type: Number, min: 0, max: 10000, default: 0 },
       monthlyDiscountBps: { type: Number, min: 0, max: 10000, default: 0 },
     },
@@ -754,7 +777,7 @@ export const PriceOverride = model('PriceOverride', schema);
 </details>
 
 <details>
-<summary>ProcessedWebhookEvent</summary>
+<summary>ProcessedWebhookEvent, SimulatedPaymentReceipt</summary>
 
 [ProcessedWebhookEvent.js](backend/models/ProcessedWebhookEvent.js)
 
@@ -769,6 +792,23 @@ const schema = new Schema(
   modelOptions,
 );
 export const ProcessedWebhookEvent = model('ProcessedWebhookEvent', schema);
+
+// The simulated provider records its decision before webhook-style effects are applied.
+// No submitted card data belongs in this receipt.
+const receipt = new Schema(
+  {
+    eventId: { type: String, required: true, unique: true },
+    bookingId: { type: Schema.Types.ObjectId, ref: 'Booking', required: true },
+    externalId: String,
+    type: { type: String, enum: ['succeeded', 'failed'], required: true },
+    amount: Number,
+    currency: String,
+    method: String,
+  },
+  modelOptions,
+);
+receipt.index({ bookingId: 1, type: -1 });
+export const SimulatedPaymentReceipt = model('SimulatedPaymentReceipt', receipt);
 ```
 
 </details>
@@ -932,11 +972,14 @@ const schema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     name: { type: String, required: true, trim: true, maxlength: 60 },
+    shareTokenHash: { type: String, select: false },
+    sharingEnabled: { type: Boolean, default: false },
     listingIds: [{ type: Schema.Types.ObjectId, ref: 'Listing' }],
   },
   modelOptions,
 );
 schema.index({ userId: 1 });
+schema.index({ shareTokenHash: 1 }, { unique: true, sparse: true });
 export const Wishlist = model('Wishlist', schema);
 ```
 

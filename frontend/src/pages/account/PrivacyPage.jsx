@@ -1,3 +1,4 @@
+import { PrivacyActions } from '../../components/security/PrivacyActions.jsx';
 import { Link } from 'react-router';
 import { PageContainer, PageHeader, Stack } from '../../components/layout/Layout.jsx';
 import { Card } from '../../components/ui/Card.jsx';
@@ -8,6 +9,7 @@ export function PrivacyPage() {
         ← Account
       </Link>
       <PageHeader title="Privacy" subtitle="Know what you share when you use ebd bn'b." />
+      <PrivacyActions />
       {[
         [
           'Your public profile',
@@ -15,7 +17,7 @@ export function PrivacyPage() {
         ],
         [
           'Saved stays',
-          'Your wishlists are private to your account. Other guests, hosts and administrators cannot open your wishlists.',
+          'Wishlists start private. Anyone you give a share link can view the available stays. Only you can edit the list or turn off the link.',
         ],
         [
           'Locations & arrival details',

@@ -35,6 +35,16 @@ import { auth, requireRole, requireVerified } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 export const adminRoutes = [
   {
+    method: 'post',
+    path: '/admin/bookings/:id/payment-reconciliation',
+    role: 'admin',
+    recent: true,
+    query: emptyQuerySchema,
+    body: reasonBodySchema,
+    params: listingIdParamsSchema,
+    controller: controller.reconcilePayment,
+  },
+  {
     method: 'delete',
     path: '/admin/users/:id/2fa',
     role: 'admin',

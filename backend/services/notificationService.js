@@ -31,7 +31,12 @@ export async function deliverNotification(notification, context = {}, { email = 
   emitNotification(notification, context);
   if (!email || !context.email) return;
   try {
-    const user = await User.findById(notification.userId).select('email notificationPrefs').lean();
+    const user = await User.findOne({
+      _id: notification.userId,
+      status: trusted({ $ne: 'deleted' }),
+    })
+      .select('email notificationPrefs')
+      .lean();
     const category = notification.type.startsWith('review_')
       ? 'reviews'
       : notification.type.startsWith('booking_') || notification.type === 'payment_failed'

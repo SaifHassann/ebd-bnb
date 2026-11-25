@@ -1,0 +1,34 @@
+[
+  {
+    "name": "verify-required",
+    "path": "/verify-required",
+    "role": "unverified",
+    "width": 375,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "verify-required",
+    "path": "/verify-required",
+    "role": "unverified",
+    "width": 375,
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "name": "verify-required",
+    "path": "/verify-required",
+    "role": "unverified",
+    "width": 1280,
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "name": "verify-required",
+    "path": "/verify-required",
+    "role": "unverified",
+    "width": 1280,
+    "theme": "dark",
+    "violations": []
+  }
+]

@@ -1,4 +1,4 @@
-import { formatCount } from '../../lib/format.js';
+import { formatCount, formatMoney } from '../../lib/format.js';
 import { Select } from '../ui/Select.jsx';
 import { FormRow, Inline } from '../layout/Layout.jsx';
 import { useState } from 'react';
@@ -26,6 +26,7 @@ export function Filters({ values, onApply, onClose }) {
   const [draft, setDraft] = useState(values);
   const count = useListings({
     ...draft,
+    histogram: true,
     page: 1,
     limit: 1,
   });
@@ -37,7 +38,36 @@ export function Filters({ values, onApply, onClose }) {
   const amenities = (draft.amenities ?? '').split(',').filter(Boolean);
   return (
     <Dialog title="Filters" open onClose={onClose}>
-      <p>With dates, the range applies after length discounts, before fees.</p>
+      <p>With dates, the range uses the average nightly price after discounts and before fees.</p>
+      {count.data?.priceHistogram && (
+        <figure className="price-distribution">
+          <figcaption>Nightly price distribution</figcaption>
+          {count.data.priceHistogram.length ? (
+            <ol>
+              {count.data.priceHistogram.map((bin) => {
+                const range =
+                  bin.min === bin.max
+                    ? formatMoney(bin.min, currency)
+                    : formatMoney(bin.min, currency) + ' – ' + formatMoney(bin.max, currency);
+                return (
+                  <li key={bin.min}>
+                    <span>{range}</span>
+                    <meter
+                      aria-label={range}
+                      min={0}
+                      max={Math.max(...count.data.priceHistogram.map((b) => b.count))}
+                      value={bin.count}
+                    />
+                    <span>{formatCount(bin.count, 'stay')}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p>No stays match the other filters.</p>
+          )}
+        </figure>
+      )}
       <FormRow className="form-grid">
         <Input
           label={`Minimum nightly price (${currency})`}

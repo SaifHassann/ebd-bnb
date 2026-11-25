@@ -17,7 +17,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 85,
+      "count": 86,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -121,7 +121,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 65,
+      "count": 66,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -172,7 +172,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 91,
+      "count": 92,
       "disabled": 29,
       "links": [
         "#main-content",
@@ -217,7 +217,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -255,7 +255,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -293,7 +293,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -359,7 +359,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -397,7 +397,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -435,7 +435,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -473,7 +473,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -511,7 +511,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -549,7 +549,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -587,7 +587,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -625,7 +625,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -663,7 +663,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 43,
+      "count": 44,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -713,7 +713,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -721,6 +721,42 @@
         "/",
         "/forgot-password",
         "/signup?redirect=%2Fwishlists",
+        "/photo-credits",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 375,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 9,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
         "/photo-credits",
         "/"
       ],
@@ -751,7 +787,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -789,7 +825,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -827,7 +863,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -865,7 +901,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -903,7 +939,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -941,7 +977,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -979,7 +1015,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1017,7 +1053,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1055,7 +1091,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1093,7 +1129,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1131,7 +1167,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1169,7 +1205,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1207,7 +1243,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1245,7 +1281,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1283,7 +1319,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1321,7 +1357,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1359,7 +1395,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1395,7 +1431,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1432,7 +1468,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 10,
+      "count": 11,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1468,7 +1504,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 11,
+      "count": 12,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1505,7 +1541,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1541,7 +1577,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1577,7 +1613,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1613,8 +1649,8 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
-      "disabled": 0,
+      "count": 13,
+      "disabled": 2,
       "links": [
         "#main-content",
         "/",
@@ -1648,7 +1684,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1684,7 +1720,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 160,
+      "count": 161,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1872,7 +1908,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1910,7 +1946,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1948,7 +1984,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1986,7 +2022,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2024,7 +2060,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2062,7 +2098,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2100,7 +2136,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2108,234 +2144,6 @@
         "/",
         "/forgot-password",
         "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fproperty",
-        "/photo-credits",
-        "/"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "visitor",
-    "width": 375,
-    "name": "wizard-location",
-    "requested": "/hosting/listings/0000000000000000000003e9/edit/location",
-    "resolved": "/login",
-    "metrics": {
-      "title": "Welcome back | ebd bn'b",
-      "h1": [
-        "Welcome back"
-      ],
-      "containers": 1,
-      "width": 375,
-      "scrollWidth": 375,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 13,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/",
-        "/",
-        "/forgot-password",
-        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Flocation",
-        "/photo-credits",
-        "/"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "visitor",
-    "width": 375,
-    "name": "wizard-capacity",
-    "requested": "/hosting/listings/0000000000000000000003e9/edit/capacity",
-    "resolved": "/login",
-    "metrics": {
-      "title": "Welcome back | ebd bn'b",
-      "h1": [
-        "Welcome back"
-      ],
-      "containers": 1,
-      "width": 375,
-      "scrollWidth": 375,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 13,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/",
-        "/",
-        "/forgot-password",
-        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fcapacity",
-        "/photo-credits",
-        "/"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "visitor",
-    "width": 375,
-    "name": "wizard-amenities",
-    "requested": "/hosting/listings/0000000000000000000003e9/edit/amenities",
-    "resolved": "/login",
-    "metrics": {
-      "title": "Welcome back | ebd bn'b",
-      "h1": [
-        "Welcome back"
-      ],
-      "containers": 1,
-      "width": 375,
-      "scrollWidth": 375,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 13,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/",
-        "/",
-        "/forgot-password",
-        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Famenities",
-        "/photo-credits",
-        "/"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "visitor",
-    "width": 375,
-    "name": "wizard-photos",
-    "requested": "/hosting/listings/0000000000000000000003e9/edit/photos",
-    "resolved": "/login",
-    "metrics": {
-      "title": "Welcome back | ebd bn'b",
-      "h1": [
-        "Welcome back"
-      ],
-      "containers": 1,
-      "width": 375,
-      "scrollWidth": 375,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 13,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/",
-        "/",
-        "/forgot-password",
-        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fphotos",
-        "/photo-credits",
-        "/"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "visitor",
-    "width": 375,
-    "name": "wizard-basics",
-    "requested": "/hosting/listings/0000000000000000000003e9/edit/basics",
-    "resolved": "/login",
-    "metrics": {
-      "title": "Welcome back | ebd bn'b",
-      "h1": [
-        "Welcome back"
-      ],
-      "containers": 1,
-      "width": 375,
-      "scrollWidth": 375,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 13,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/",
-        "/",
-        "/forgot-password",
-        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fbasics",
-        "/photo-credits",
-        "/"
-      ],
-      "problems": []
-    },
-    "expectedResponses": [],
-    "expectedConsole": [],
-    "unexpectedResponses": [],
-    "consoleErrors": [],
-    "pageErrors": [],
-    "failedRequests": []
-  },
-  {
-    "dataset": "seeded",
-    "role": "visitor",
-    "width": 375,
-    "name": "wizard-pricing",
-    "requested": "/hosting/listings/0000000000000000000003e9/edit/pricing",
-    "resolved": "/login",
-    "metrics": {
-      "title": "Welcome back | ebd bn'b",
-      "h1": [
-        "Welcome back"
-      ],
-      "containers": 1,
-      "width": 375,
-      "scrollWidth": 375,
-      "smallTargets": []
-    },
-    "controls": {
-      "count": 13,
-      "disabled": 0,
-      "links": [
-        "#main-content",
-        "/",
-        "/",
-        "/forgot-password",
-        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fpricing",
         "/photo-credits",
         "/"
       ],
@@ -2396,6 +2204,234 @@
     "dataset": "seeded",
     "role": "visitor",
     "width": 375,
+    "name": "wizard-location",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/location",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Flocation",
+        "/photo-credits",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 375,
+    "name": "wizard-capacity",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/capacity",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fcapacity",
+        "/photo-credits",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 375,
+    "name": "wizard-amenities",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/amenities",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Famenities",
+        "/photo-credits",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 375,
+    "name": "wizard-photos",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/photos",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fphotos",
+        "/photo-credits",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 375,
+    "name": "wizard-basics",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/basics",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fbasics",
+        "/photo-credits",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 375,
+    "name": "wizard-pricing",
+    "requested": "/hosting/listings/0000000000000000000003e9/edit/pricing",
+    "resolved": "/login",
+    "metrics": {
+      "title": "Welcome back | ebd bn'b",
+      "h1": [
+        "Welcome back"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 14,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/forgot-password",
+        "/signup?redirect=%2Fhosting%2Flistings%2F0000000000000000000003e9%2Fedit%2Fpricing",
+        "/photo-credits",
+        "/"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 375,
     "name": "wizard-settings",
     "requested": "/hosting/listings/0000000000000000000003e9/edit/settings",
     "resolved": "/login",
@@ -2410,7 +2446,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2448,7 +2484,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2486,7 +2522,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2524,7 +2560,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2562,7 +2598,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2600,7 +2636,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2638,7 +2674,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2676,7 +2712,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2714,7 +2750,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2752,7 +2788,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2790,7 +2826,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2828,7 +2864,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2866,7 +2902,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2904,7 +2940,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2942,7 +2978,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2980,7 +3016,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3018,7 +3054,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3056,7 +3092,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3094,7 +3130,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3132,7 +3168,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3170,7 +3206,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 85,
+      "count": 86,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3230,7 +3266,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 76,
+      "count": 77,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3285,7 +3321,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 95,
+      "count": 96,
       "disabled": 29,
       "links": [
         "#main-content",
@@ -3330,7 +3366,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3368,7 +3404,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3406,7 +3442,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3444,7 +3480,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3482,7 +3518,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3520,7 +3556,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3558,7 +3594,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3596,7 +3632,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3634,7 +3670,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3672,7 +3708,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3710,7 +3746,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3748,7 +3784,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 43,
+      "count": 44,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3798,7 +3834,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3807,6 +3843,42 @@
         "/",
         "/forgot-password",
         "/signup?redirect=%2Fwishlists",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "visitor",
+    "width": 1280,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 9,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/",
         "/photo-credits"
       ],
       "problems": []
@@ -3836,7 +3908,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3874,7 +3946,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3912,7 +3984,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3950,7 +4022,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3988,7 +4060,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4026,7 +4098,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4064,7 +4136,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4102,7 +4174,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4140,7 +4212,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4178,7 +4250,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4216,7 +4288,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4254,7 +4326,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4292,7 +4364,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4330,7 +4402,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4368,7 +4440,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4406,7 +4478,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4444,7 +4516,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4455,8 +4527,52 @@
       ],
       "problems": []
     },
-    "expectedResponses": [],
-    "expectedConsole": [],
+    "expectedResponses": [
+      {
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "status": 401,
+        "reason": "Visitor has no session"
+      },
+      {
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "status": 401,
+        "reason": "Visitor has no session"
+      },
+      {
+        "url": "http://127.0.0.1:5273/api/auth/refresh",
+        "status": 401,
+        "reason": "Visitor has no session"
+      }
+    ],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/auth/me",
+          "status": 401,
+          "reason": "Visitor has no session"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:5273/api/auth/me",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/auth/me",
+          "status": 401,
+          "reason": "Visitor has no session"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:5273/api/auth/refresh",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/auth/refresh",
+          "status": 401,
+          "reason": "Visitor has no session"
+        }
+      }
+    ],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -4480,7 +4596,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4517,7 +4633,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 10,
+      "count": 11,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4553,7 +4669,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 11,
+      "count": 12,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4590,7 +4706,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4626,7 +4742,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4662,7 +4778,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4698,8 +4814,8 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
-      "disabled": 0,
+      "count": 13,
+      "disabled": 2,
       "links": [
         "#main-content",
         "/",
@@ -4733,7 +4849,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 8,
+      "count": 9,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4769,7 +4885,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 160,
+      "count": 161,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4957,7 +5073,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4970,52 +5086,8 @@
       ],
       "problems": []
     },
-    "expectedResponses": [
-      {
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "status": 401,
-        "reason": "Visitor has no session"
-      },
-      {
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "status": 401,
-        "reason": "Visitor has no session"
-      },
-      {
-        "url": "http://127.0.0.1:5273/api/auth/refresh",
-        "status": 401,
-        "reason": "Visitor has no session"
-      }
-    ],
-    "expectedConsole": [
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/me",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/me",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/me",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-        "url": "http://127.0.0.1:5273/api/auth/refresh",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/auth/refresh",
-          "status": 401,
-          "reason": "Visitor has no session"
-        }
-      }
-    ],
+    "expectedResponses": [],
+    "expectedConsole": [],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -5039,7 +5111,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5077,7 +5149,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5115,7 +5187,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5153,7 +5225,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5191,7 +5263,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5229,7 +5301,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5267,7 +5339,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5305,7 +5377,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5343,7 +5415,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5381,7 +5453,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5419,7 +5491,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5457,7 +5529,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5495,7 +5567,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5533,7 +5605,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5571,7 +5643,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5609,7 +5681,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5647,7 +5719,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5685,7 +5757,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5723,7 +5795,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5761,7 +5833,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5799,7 +5871,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5837,7 +5909,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5875,7 +5947,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5913,7 +5985,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5951,7 +6023,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5989,7 +6061,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6027,7 +6099,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6065,7 +6137,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6103,7 +6175,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6141,7 +6213,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6179,7 +6251,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6217,7 +6289,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",

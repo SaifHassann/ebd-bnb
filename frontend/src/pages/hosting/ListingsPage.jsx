@@ -61,7 +61,7 @@ export function ListingsPage() {
       ) : (
         <>
           <div className="draft-grid">
-            {query.data.data.map((listing) => (
+            {query.data.data.map((listing, index) => (
               <Card className="draft-card" key={listing._id} as="article">
                 <ListingPhoto
                   src={listing.photos[0]?.url}
@@ -92,7 +92,15 @@ export function ListingsPage() {
                     <strong>Review feedback:</strong> {listing.reviewFeedback}
                   </p>
                 )}
-                <QualityChecklist listing={listing} />
+                <QualityChecklist
+                  listing={listing}
+                  label={
+                    'Listing quality for ' +
+                    (listing.title || 'untitled listing') +
+                    ', item ' +
+                    (index + 1)
+                  }
+                />
                 <Inline className="form-actions">
                   <Link className="text-link" to={`/hosting/listings/${listing._id}/guidebook`}>
                     Guest guidebook

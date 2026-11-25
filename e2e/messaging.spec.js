@@ -72,6 +72,11 @@ test('J6 contact host, real-time messages, persistent masking, seen receipts, cr
     await expect(
       page.locator('.reservation-messages li').filter({ hasText: 'Can we arrive after 4' }),
     ).toContainText('Seen');
+    await host.getByLabel('Your message', { exact: true }).fill('A draft never leaves this device');
+    await expect(page.getByText('The other participant is typing…')).toBeVisible();
+    await expect(page.getByText('A draft never leaves this device')).toHaveCount(0);
+    await host.getByLabel('Your message', { exact: true }).blur();
+    await expect(page.getByText('The other participant is typing…')).toHaveCount(0);
     await send(host, 'Yes, 4 pm works beautifully. I will be here to welcome you.');
     await expect(page.locator('.message-thread')).toContainText('Yes, 4 pm works beautifully.');
     const guestTab = await page.context().newPage();

@@ -73,6 +73,7 @@ export function quoteFor(listing, input, inventory, fees) {
   if (error) throw new AppError(error[0] === 'DATES_UNAVAILABLE' ? 409 : 400, ...error);
   return calculatePrice({
     ...input,
+    asOfDate: dateInTimezone(now(), listing.timezone || 'UTC'),
     pricing: listing.pricing,
     overrides: inventory.overrides,
     fees,

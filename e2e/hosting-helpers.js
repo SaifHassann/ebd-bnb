@@ -5,7 +5,11 @@ export async function login(page, email, password, destination) {
   await page.goto('/login');
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
+  const response = page.waitForResponse(
+    (res) => new URL(res.url()).pathname === '/api/auth/login' && res.request().method() === 'POST',
+  );
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  expect((await response).status()).toBe(200);
   const landing =
     destination === '/admin/users'
       ? '/admin'

@@ -24,6 +24,15 @@ export function checkInOpen(booking) {
 export function cappedDeadline(hours, checkInAt) {
   return new Date(Math.min(now().getTime() + hours * 3600000, checkInAt.getTime()));
 }
+export async function lockActiveGuest(id, session) {
+  const result = await User.updateOne(
+    { _id: id, status: 'active' },
+    { $inc: { __v: 1 } },
+    { session },
+  );
+  if (!result.matchedCount)
+    throw new AppError(409, 'GUEST_UNAVAILABLE', 'This guest account is unavailable');
+}
 export async function acquisitionListing(id, session) {
   // This write also contends with host edits, blocks, unlisting and deletion.
   const listing = await Listing.findOneAndUpdate(
@@ -94,6 +103,7 @@ export async function createBooking(input, key, user, context) {
     booking = await bookingTransaction(async (session) => {
       const existing = await Booking.findOne(identity).session(session).lean();
       if (existing) return { value: sameRequest(existing, hash) };
+      await lockActiveGuest(user._id, session);
       const listing = await acquisitionListing(input.listingId, session);
       if (String(listing.hostId) === String(user._id))
         throw new AppError(403, 'SELF_BOOKING', 'You cannot book your own listing');

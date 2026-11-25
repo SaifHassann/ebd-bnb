@@ -58,6 +58,7 @@ export const listingQuerySchema = paginationSchema
   .extend({
     q: z.string().trim().max(100).optional(),
     category: z.enum(CATEGORIES).optional(),
+    histogram: boolean,
     checkIn: dateOnlySchema.optional(),
     checkOut: dateOnlySchema.optional(),
     ...guestShape,

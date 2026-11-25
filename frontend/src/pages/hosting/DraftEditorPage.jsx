@@ -55,6 +55,10 @@ function defaults(listing) {
       pricePerNight: '',
       weekendPrice: '',
       cleaningFee: 0,
+      earlyBirdDays: 30,
+      earlyBirdDiscountBps: 0,
+      lastMinuteDays: 3,
+      lastMinuteDiscountBps: 0,
       weeklyDiscountBps: 0,
       monthlyDiscountBps: 0,
     },
@@ -99,6 +103,10 @@ function defaults(listing) {
             weekendPrice:
               listing.pricing.weekendPrice == null ? '' : listing.pricing.weekendPrice / 100,
             cleaningFee: (listing.pricing.cleaningFee ?? 0) / 100,
+            earlyBirdDays: listing.pricing.earlyBirdDays ?? 30,
+            earlyBirdDiscountBps: (listing.pricing.earlyBirdDiscountBps ?? 0) / 100,
+            lastMinuteDays: listing.pricing.lastMinuteDays ?? 3,
+            lastMinuteDiscountBps: (listing.pricing.lastMinuteDiscountBps ?? 0) / 100,
             weeklyDiscountBps: (listing.pricing.weeklyDiscountBps ?? 0) / 100,
             monthlyDiscountBps: (listing.pricing.monthlyDiscountBps ?? 0) / 100,
           },
@@ -141,7 +149,11 @@ function stepBody(values, step) {
         .filter(([key, v]) => key === 'weekendPrice' || (v !== '' && Number.isFinite(Number(v))))
         .map(([key, v]) => [
           key,
-          key === 'weekendPrice' && v === '' ? null : Math.round(Number(v) * 100),
+          key === 'weekendPrice' && v === ''
+            ? null
+            : key.endsWith('Days')
+              ? Number(v)
+              : Math.round(Number(v) * 100),
         ]),
     );
   return draftListingSchema.parse(body);
@@ -160,6 +172,7 @@ function Wizard({ listing, step }) {
   const values = watch();
   const [error, setError] = useState(''),
     [saving, setSaving] = useState(false),
+    [changingStep, setChangingStep] = useState(false),
     [saved, setSaved] = useState(''),
     [missing, setMissing] = useState([]);
   const listingId = listing?._id;
@@ -214,7 +227,7 @@ function Wizard({ listing, step }) {
       setError(e.message);
       throw e;
     } finally {
-      setSaving(false);
+      if (sequence.current === task) setSaving(false);
     }
   }
   useEffect(() => {
@@ -235,11 +248,15 @@ function Wizard({ listing, step }) {
     };
   }, [watch, listingId]);
   async function go(target, exit = false) {
+    if (changingStep) return;
+    setChangingStep(true);
     try {
       const result = await save();
-      navigate(exit ? '/hosting/listings' : `/hosting/listings/${result._id}/edit/${target}`);
+      await navigate(exit ? '/hosting/listings' : `/hosting/listings/${result._id}/edit/${target}`);
     } catch {
       /* Keep invalid input visible for correction. */
+    } finally {
+      setChangingStep(false);
     }
   }
   const field = (name, label, props = {}) => (
@@ -303,7 +320,11 @@ function Wizard({ listing, step }) {
     ...Object.fromEntries(
       Object.entries(values.pricing ?? {}).map(([key, value]) => [
         key,
-        value === '' && key === 'weekendPrice' ? undefined : Math.round(Number(value || 0) * 100),
+        value === '' && key === 'weekendPrice'
+          ? undefined
+          : key.endsWith('Days')
+            ? Number(value)
+            : Math.round(Number(value || 0) * 100),
       ]),
     ),
   };
@@ -328,7 +349,7 @@ function Wizard({ listing, step }) {
               key={key}
               variant="secondary"
               aria-current={key === actualStep ? 'step' : undefined}
-              disabled={saving || (!listing && index > 0)}
+              disabled={changingStep || (!listing && index > 0)}
               onClick={() => go(key)}
             >
               {index + 1}. {title}
@@ -540,7 +561,35 @@ function Wizard({ listing, step }) {
                 max: 100,
                 step: 0.01,
               })}
-              <PricingPreview price={values.pricing?.pricePerNight} pricing={previewPricing} />
+              <h2>Promotions</h2>
+              <p>The largest eligible discount applies. Enter 0% to turn a promotion off.</p>
+              {field('pricing.earlyBirdDays', 'Early-bird minimum days ahead', {
+                type: 'number',
+                min: 0,
+                max: 366,
+              })}
+              {field('pricing.earlyBirdDiscountBps', 'Early-bird discount (%)', {
+                type: 'number',
+                min: 0,
+                max: 100,
+                step: 0.01,
+              })}
+              {field('pricing.lastMinuteDays', 'Last-minute maximum days ahead', {
+                type: 'number',
+                min: 0,
+                max: 366,
+              })}
+              {field('pricing.lastMinuteDiscountBps', 'Last-minute discount (%)', {
+                type: 'number',
+                min: 0,
+                max: 100,
+                step: 0.01,
+              })}
+              <PricingPreview
+                timezone={values.timezone || 'UTC'}
+                price={values.pricing?.pricePerNight}
+                pricing={previewPricing}
+              />
             </>
           )}
           {actualStep === 'settings' && (
@@ -692,21 +741,21 @@ function Wizard({ listing, step }) {
               <Button
                 type="button"
                 variant="secondary"
-                disabled={saving}
+                disabled={changingStep}
                 onClick={() => go(WIZARD_STEPS[current - 1][0])}
               >
                 Back
               </Button>
             )}
             {current < 8 && (
-              <Button type="submit" disabled={saving}>
+              <Button type="submit" disabled={changingStep}>
                 Save and continue
               </Button>
             )}
             <Button
               type="button"
               variant="secondary"
-              disabled={saving}
+              disabled={changingStep}
               onClick={() => go(null, true)}
             >
               Save and exit

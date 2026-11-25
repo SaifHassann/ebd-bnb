@@ -1,10 +1,10 @@
 import { Section } from '../layout/Layout.jsx';
 import { Link } from 'react-router';
 import { listingQuality } from '@ebd/shared';
-export function QualityChecklist({ listing, onNavigate }) {
+export function QualityChecklist({ listing, onNavigate, label = 'Listing quality' }) {
   const quality = listingQuality(listing);
   return (
-    <Section className="quality-panel" aria-label="Listing quality" as="section">
+    <Section className="quality-panel" aria-label={label} as="section">
       <h2>
         Quality score <strong>{quality.score}/100</strong>
       </h2>

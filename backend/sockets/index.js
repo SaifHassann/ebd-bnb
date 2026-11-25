@@ -61,6 +61,25 @@ export function attachSockets(server, context) {
         });
       }
     });
+    let lastTypingAt = -Infinity;
+    socket.on('conversation:typing', (input, ack) => {
+      const id = input?.conversationId;
+      const room = 'conversation:' + id;
+      const permitted =
+        objectIdSchema.safeParse(id).success &&
+        typeof input?.active === 'boolean' &&
+        Boolean(socket.data.auth.user.emailVerifiedAt) &&
+        socket.rooms.has(room);
+      if (permitted && (!input.active || now().getTime() - lastTypingAt >= 750)) {
+        if (input.active) lastTypingAt = now().getTime();
+        socket.to(room).volatile.emit('conversation:typing', {
+          conversationId: id,
+          userId: String(user._id),
+          active: input.active,
+        });
+      }
+      if (typeof ack === 'function') ack({ accepted: permitted });
+    });
     socket.on('conversation:leave', (id) => {
       if (objectIdSchema.safeParse(id).success) socket.leave('conversation:' + id);
     });

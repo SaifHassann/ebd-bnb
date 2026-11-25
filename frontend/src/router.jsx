@@ -204,6 +204,12 @@ export const router = createBrowserRouter([
     Component: App,
     children: [
       {
+        path: 'shared-wishlist',
+        lazy: async () => ({
+          Component: (await import('./pages/wishlists/SharedWishlistPage.jsx')).SharedWishlistPage,
+        }),
+      },
+      {
         element: <RequireVerified />,
         children: [
           {

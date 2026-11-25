@@ -48,3 +48,6 @@ export const profileSchema = z.strictObject({
 export const profileUpdateSchema = profileSchema
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Choose a profile field to update');
+export const sharedWishlistQuerySchema = paginationSchema.extend({
+  token: z.string().regex(/^[a-f0-9]{64}$/),
+});

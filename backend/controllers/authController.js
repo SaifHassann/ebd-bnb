@@ -4,6 +4,7 @@ import { setSessionCookies, clearSessionCookies } from '../utils/authCookies.js'
 import { assertCookieOrigin } from '../middleware/originCheck.js';
 export const meta = (req) => ({
   ip: req.ip,
+  deviceId: req.get('x-device-id'),
   userAgent: (req.get('user-agent') ?? '').slice(0, 512),
 });
 export const signedIn = (req, res, result) => {

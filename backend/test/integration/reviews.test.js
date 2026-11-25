@@ -262,3 +262,58 @@ it('deadline publication via wishlist read persists exactly once despite email a
     app.locals.email = email;
   }
 });
+
+it('delivers one reminder per eligible author at 1 and 10 days, respects review preferences, and stops after submission or expiry', async () => {
+  const { sendReviewReminders } = await import('../../services/reviewLifecycleService.js');
+  const { DevEmail } = await import('../../models/DevEmail.js');
+  const booking = await Booking.findById(bid).lean(),
+    end = booking.bookedTerms.scheduledCheckOutAt.getTime();
+  await Booking.updateOne({ _id: bid }, { $unset: { reviewRemindersSent: 1 } });
+  const filter = { type: 'review_reminder', link: '/trips/' + bid + '/review' };
+  await Notification.deleteMany(filter);
+  await User.updateOne({ _id: booking.guestId }, { $set: { 'notificationPrefs.reviews': true } });
+  instant = new Date(end + 86400000 - 1);
+  await sendReviewReminders(app.locals);
+  expect(await Notification.countDocuments(filter)).toBe(0);
+  instant = new Date(end + 86400000);
+  await Promise.all([sendReviewReminders(app.locals), sendReviewReminders(app.locals)]);
+  expect(await Notification.countDocuments(filter)).toBe(1);
+  const guest = await User.findById(booking.guestId).lean();
+  expect(
+    await DevEmail.countDocuments({
+      to: guest.email,
+      subject: 'How was your stay?',
+      text: new RegExp(bid),
+    }),
+  ).toBe(1);
+  await User.updateOne({ _id: booking.guestId }, { $set: { 'notificationPrefs.reviews': false } });
+  await Review.create({
+    bookingId: bid,
+    listingId: booking.listingId,
+    authorId: booking.hostId,
+    subjectUserId: booking.guestId,
+    direction: 'host_to_guest',
+    ...hostReview,
+  });
+  instant = new Date(end + 10 * 86400000);
+  await sendReviewReminders(app.locals);
+  await sendReviewReminders(app.locals);
+  expect(await Notification.countDocuments(filter)).toBe(2);
+  expect(
+    await Notification.countDocuments({
+      link: '/hosting/reviews/' + bid,
+      type: 'review_reminder',
+      title: 'Your review window closes soon',
+    }),
+  ).toBe(0);
+  expect(
+    await DevEmail.countDocuments({
+      to: guest.email,
+      subject: 'Your review window closes soon',
+      text: new RegExp(bid),
+    }),
+  ).toBe(0);
+  instant = new Date(end + 14 * 86400000);
+  await sendReviewReminders(app.locals);
+  expect(await Notification.countDocuments(filter)).toBe(2);
+});

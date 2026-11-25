@@ -9,6 +9,26 @@ export class ApiError extends Error {
     this.preview = preview;
   }
 }
+const devicePaths = new Set([
+  '/auth/register',
+  '/auth/login',
+  '/auth/google',
+  '/auth/login/2fa',
+  '/auth/email-verification/confirmation',
+]);
+function deviceHeader(path) {
+  if (!devicePaths.has(path)) return {};
+  try {
+    let id = localStorage.getItem('ebd-device');
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem('ebd-device', id);
+    }
+    return { 'X-Device-Id': id };
+  } catch {
+    return {};
+  }
+}
 async function request(path, { method = 'GET', body, signal, headers = {}, responseType } = {}) {
   let response;
   try {
@@ -17,6 +37,7 @@ async function request(path, { method = 'GET', body, signal, headers = {}, respo
       credentials: 'same-origin',
       headers: {
         Accept: 'application/json',
+        ...deviceHeader(path),
         ...headers,
         ...(body === undefined || body instanceof FormData
           ? {}

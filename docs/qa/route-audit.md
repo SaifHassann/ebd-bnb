@@ -1,6 +1,6 @@
 # Route audit
 
-All 75 built route/view cases × visitor, unverified, guest, host and admin × seeded/identity-only databases × 375/1280 px. **1,500 / 1,500 passed.** Each cell checks settled heading/title/layout, 44 px targets, control wiring, console/runtime failures and network responses. Existing end-to-end journeys exercise destructive and stateful controls; this crawl additionally detects dead links and buttons without handlers or forms. Native map controls are covered by the search/calendar journeys. Disabled controls retain their intentional state.
+All 76 built route/view cases × visitor, unverified, guest, host and admin × seeded/identity-only databases × 375/1280 px. **1,520 / 1,520 passed.** Each cell checks settled heading/title/layout, 44 px targets, control wiring, console/runtime failures and network responses. Existing end-to-end journeys exercise destructive and stateful controls; this crawl additionally detects dead links and buttons without handlers or forms. Native map controls are covered by the search/calendar journeys. Disabled controls retain their intentional state.
 
 Expected visitor 401, foreign-record 403 and identity-only missing-record 404 responses are recorded by exact URL and status, separately from unexpected errors. Chromium resource diagnostics for those exact expected denials are classified with them; application console/runtime errors and unexpected network failures are zero. Raw per-route evidence is in `routes/*.json`. Identity-only setup retains users and authentication artifacts, with no listings/bookings/messages/reviews/reports; automatically created new-listing drafts are removed immediately after that route is audited.
 
@@ -22,6 +22,7 @@ Expected visitor 401, foreign-record 403 and identity-only missing-record 404 re
 | privacy (/account/privacy) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | public-profile (/users/000000000000000000000002) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | wishlists (/wishlists) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| shared-wishlist (/shared-wishlist) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | wishlist (/wishlists/000000000000000000013881) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | review-form (/trips/000000000000000000011173/review) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | hosting-reviews (/hosting/reviews) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

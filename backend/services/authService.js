@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { completeLogin } from './authChallengeService.js';
+import { completeLogin, deliverLogin } from './authChallengeService.js';
 import bcrypt from 'bcryptjs';
 import { passwordIssues } from '@ebd/shared';
 import { User } from '../models/User.js';
@@ -131,7 +131,7 @@ export async function login(input, meta, context) {
     );
   if (outcome.invalid)
     throw new AppError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect');
-  return outcome;
+  return deliverLogin(outcome, context);
 }
 export async function resendVerification(userId, context) {
   const result = await mongoose.connection.transaction(async (transaction) => {
@@ -175,7 +175,7 @@ async function consumeToken(token, type, transaction) {
   return record;
 }
 export async function verifyEmail(token, meta, context) {
-  return mongoose.connection.transaction(async (transaction) => {
+  const result = await mongoose.connection.transaction(async (transaction) => {
     const record = await consumeToken(token, 'verify_email', transaction);
     const user = await User.findById(record.userId).select('+twoFactor').session(transaction);
     assertActive(user);
@@ -183,6 +183,7 @@ export async function verifyEmail(token, meta, context) {
     await user.save({ session: transaction });
     return completeLogin(user, meta, context, transaction);
   });
+  return deliverLogin(result, context);
 }
 export async function createPasswordResetToken(user, transaction) {
   // Serialize issuance with account changes and other requests, including Google-only accounts.

@@ -39,7 +39,7 @@ function UserBookings({ id, role }) {
                 </li>
               ))}
             </ul>
-            <Pager result={result} onPage={setPage} />
+            <Pager label={'Bookings as ' + role + ' pagination'} result={result} onPage={setPage} />
           </>
         )}
       </QueryView>
@@ -103,7 +103,7 @@ function Sessions({ id }) {
                 </tbody>
               </table>
             </div>
-            <Pager result={result} onPage={setPage} />
+            <Pager label="Active sessions pagination" result={result} onPage={setPage} />
           </>
         )}
       </QueryView>
@@ -175,7 +175,7 @@ function Notes({ id }) {
                 </li>
               ))}
             </ul>
-            <Pager result={result} onPage={setPage} />
+            <Pager label="Internal notes pagination" result={result} onPage={setPage} />
           </>
         )}
       </QueryView>

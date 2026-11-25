@@ -9,6 +9,7 @@ import {
   auditRoutes,
   auditIdentity,
   settleAuditPage,
+  navigateAuditRoute,
   inspectAuditPage,
 } from './ui-routes.js';
 
@@ -110,14 +111,7 @@ export function routeAuditSuite(dataset) {
             pageErrors = [];
             badResponses = [];
             failedRequests = [];
-            if (page.url() === 'about:blank') await page.goto(baseURL + path);
-            else
-              await page.evaluate(async (destination) => {
-                // The data router's promise waits for lazy route modules and redirects.
-                // In-app navigation preserves auth instead of reloading/refreshing 150 times.
-                const { router } = await import('/src/router.jsx');
-                await router.navigate(destination);
-              }, path);
+            await navigateAuditRoute(page, path);
             await settleAuditPage(page);
             const metrics = await inspectAuditPage(page);
             const controls = await controlsOnPage(page);

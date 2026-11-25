@@ -1,3 +1,4 @@
+import { WishlistShare } from '../../components/wishlists/WishlistShare.jsx';
 import { lazy, Suspense, useState } from 'react';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
@@ -54,7 +55,7 @@ export function WishlistPage() {
         ← Your wishlists
       </Link>
       <PageHeader
-        eyebrow="YOUR PRIVATE COLLECTION"
+        eyebrow="YOUR COLLECTION"
         title={query.data?.wishlist.name || 'Wishlist'}
         actions={
           query.data && (
@@ -72,6 +73,7 @@ export function WishlistPage() {
       <QueryState query={query} redirectForbidden>
         {(result) => (
           <Stack space="section">
+            <WishlistShare key={id} list={result.wishlist} />
             {action.error && <p role="alert">{action.error.message}</p>}
             {result.unavailableCount > 0 && (
               <p className="notice">

@@ -1,3 +1,4 @@
+import { ThemeToggle } from './ThemeToggle.jsx';
 import { Fragment, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import {
@@ -134,6 +135,7 @@ export function Shell({ mode, footer }) {
         {mode === 'traveling' && <UnverifiedBanner />}
         <Outlet />
       </main>
+      <ThemeToggle />
       {footer}
       {navigation(true)}
       <Toast />

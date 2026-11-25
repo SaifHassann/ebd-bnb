@@ -17,7 +17,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 91,
+      "count": 92,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -82,7 +82,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 71,
+      "count": 72,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -138,7 +138,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 101,
+      "count": 102,
       "disabled": 29,
       "links": [
         "#main-content",
@@ -187,7 +187,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -228,7 +228,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -269,7 +269,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -310,7 +310,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -351,7 +351,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -398,7 +398,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -439,7 +439,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -479,7 +479,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -525,7 +525,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -567,7 +567,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 24,
+      "count": 25,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -608,7 +608,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -650,7 +650,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 53,
+      "count": 54,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -705,6 +705,47 @@
       "smallTargets": []
     },
     "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 375,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "(1) Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
       "count": 15,
       "disabled": 0,
       "links": [
@@ -746,7 +787,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -803,7 +844,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -860,7 +901,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -901,7 +942,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -942,7 +983,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -983,7 +1024,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1024,7 +1065,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -1066,7 +1107,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1107,7 +1148,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1163,7 +1204,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1201,7 +1242,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 10,
+      "count": 11,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1254,7 +1295,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1296,7 +1337,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1337,7 +1378,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1378,7 +1419,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1419,7 +1460,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1462,7 +1503,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1503,7 +1544,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1545,7 +1586,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1586,7 +1627,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1628,7 +1669,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1669,7 +1710,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1710,7 +1751,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1751,7 +1792,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -1791,7 +1832,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1832,7 +1873,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 166,
+      "count": 167,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2025,7 +2066,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2066,7 +2107,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2107,7 +2148,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2148,7 +2189,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2189,7 +2230,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 10,
+      "count": 11,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2215,7 +2256,7 @@
     "width": 375,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6b0659dd69b2a772060ddf62/edit/property",
+    "resolved": "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/property",
     "metrics": {
       "title": "(1) Edit your listing | ebd bn'b",
       "h1": [
@@ -2227,19 +2268,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 29,
+      "count": 30,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/photos",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/photos",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/basics",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/amenities",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/settings",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/pricing",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/photos",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/photos",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/basics",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/amenities",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/settings",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/pricing",
         "/hosting/listings",
         "/hosting/calendar",
         "/hosting/inbox"
@@ -2271,7 +2312,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 29,
+      "count": 30,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2315,7 +2356,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 42,
+      "count": 43,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2363,7 +2404,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 32,
+      "count": 33,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2407,7 +2448,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 49,
+      "count": 50,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2451,7 +2492,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 59,
+      "count": 60,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -2495,7 +2536,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 30,
+      "count": 31,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2539,7 +2580,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 35,
+      "count": 40,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2583,7 +2624,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 46,
+      "count": 47,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2627,7 +2668,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 29,
+      "count": 30,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -2671,14 +2712,14 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 2,
       "links": [
         "#main-content",
         "/hosting/listings",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/calendar",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/calendar",
         "/hosting/listings",
         "/hosting/calendar",
         "/hosting/inbox"
@@ -2710,7 +2751,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 47,
+      "count": 48,
       "disabled": 19,
       "links": [
         "#main-content",
@@ -2748,7 +2789,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2786,7 +2827,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2827,7 +2868,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2868,7 +2909,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2912,7 +2953,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2956,7 +2997,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 80,
+      "count": 81,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -3059,7 +3100,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3106,7 +3147,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 25,
+      "count": 26,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3115,8 +3156,8 @@
         "/admin/reports/0000000000000000000130b3",
         "/admin/reports/0000000000000000000130b2",
         "/admin/reports/0000000000000000000130b1",
-        "/admin/reports/6b06586c69b2a772060dc618",
-        "/admin/reports/6b06586c69b2a772060dc617",
+        "/admin/reports/6b066bf7b635a12d7f3a26a4",
+        "/admin/reports/6b066bf7b635a12d7f3a26a3",
         "/admin",
         "/admin/users",
         "/admin/listings",
@@ -3154,7 +3195,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3202,7 +3243,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3250,13 +3291,13 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 41,
+      "count": 42,
       "disabled": 1,
       "links": [
         "#main-content",
         "/admin",
         "/inbox",
-        "/admin/users/6b0658c169b2a772060ddef1",
+        "/admin/users/6b066c50b635a12d7f3a3f81",
         "/admin/users/00000000000000000000002e",
         "/admin/users/00000000000000000000002d",
         "/admin/users/00000000000000000000002c",
@@ -3313,18 +3354,18 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 63,
+      "count": 64,
       "disabled": 14,
       "links": [
         "#main-content",
         "/admin",
         "/inbox",
         "/admin/users",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/basics",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/basics",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
         "/admin/users/000000000000000000000001",
         "/trips/000000000000000000011175",
         "/admin/bookings/000000000000000000011175",
@@ -3341,8 +3382,8 @@
         "/admin/bookings/000000000000000000011173",
         "/admin/bookings/000000000000000000011172",
         "/admin/reports/0000000000000000000130b1",
-        "/admin/reports/6b06586c69b2a772060dc617",
-        "/admin/reports/6b06586c69b2a772060dc618",
+        "/admin/reports/6b066bf7b635a12d7f3a26a3",
+        "/admin/reports/6b066bf7b635a12d7f3a26a4",
         "/admin/users/000000000000000000000003",
         "/admin",
         "/admin/users",
@@ -3381,23 +3422,23 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 80,
+      "count": 81,
       "disabled": 1,
       "links": [
         "#main-content",
         "/admin",
         "/inbox",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/basics",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/basics",
         "/admin/users/000000000000000000000003",
-        "/hosting/listings/6b0659b169b2a772060ddf60/edit/basics",
+        "/hosting/listings/6b066d45b635a12d7f3a3ff0/edit/basics",
         "/admin/users/000000000000000000000002",
-        "/hosting/listings/6b06598869b2a772060ddefb/edit/basics",
+        "/hosting/listings/6b066d1cb635a12d7f3a3f8b/edit/basics",
         "/admin/users/000000000000000000000002",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/basics",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/basics",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
         "/admin/users/000000000000000000000001",
         "/hosting/listings/0000000000000000000003e9/edit/basics",
         "/admin/users/000000000000000000000002",
@@ -3464,7 +3505,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 21,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3508,7 +3549,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 25,
+      "count": 26,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -3553,7 +3594,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3596,7 +3637,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 91,
+      "count": 92,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3661,7 +3702,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 82,
+      "count": 83,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3721,7 +3762,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 105,
+      "count": 106,
       "disabled": 29,
       "links": [
         "#main-content",
@@ -3770,7 +3811,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3811,7 +3852,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3852,7 +3893,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3893,7 +3934,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3934,7 +3975,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3981,7 +4022,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4022,7 +4063,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4062,7 +4103,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4108,7 +4149,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -4150,7 +4191,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 24,
+      "count": 25,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -4191,7 +4232,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4233,7 +4274,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 53,
+      "count": 54,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4288,6 +4329,47 @@
       "smallTargets": []
     },
     "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "seeded",
+    "role": "admin",
+    "width": 1280,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "(1) Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
       "count": 15,
       "disabled": 0,
       "links": [
@@ -4329,7 +4411,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4386,7 +4468,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4443,7 +4525,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4484,7 +4566,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4525,7 +4607,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4566,7 +4648,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4607,7 +4689,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -4649,7 +4731,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4690,7 +4772,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4746,7 +4828,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4784,7 +4866,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4837,7 +4919,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4879,7 +4961,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4920,7 +5002,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4961,7 +5043,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5002,7 +5084,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5045,7 +5127,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5086,7 +5168,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5128,7 +5210,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5169,7 +5251,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5211,7 +5293,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5252,7 +5334,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5293,7 +5375,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5334,7 +5416,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 20,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -5374,7 +5456,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5415,7 +5497,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 166,
+      "count": 167,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5608,7 +5690,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5649,7 +5731,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5690,7 +5772,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5731,7 +5813,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5772,7 +5854,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -5782,16 +5864,16 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings/new",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/photos",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/photos",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/basics",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/amenities",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/settings",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/pricing",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/guidebook",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/property",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/review",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/calendar"
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/photos",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/photos",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/basics",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/amenities",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/settings",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/pricing",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/guidebook",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/property",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/review",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/calendar"
       ],
       "problems": []
     },
@@ -5808,7 +5890,7 @@
     "width": 1280,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6b065a0569b2a772060ddf6f/edit/property",
+    "resolved": "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/property",
     "metrics": {
       "title": "(1) Edit your listing | ebd bn'b",
       "h1": [
@@ -5820,7 +5902,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 29,
+      "count": 30,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5830,12 +5912,12 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b065a0569b2a772060ddf6f/edit/photos",
-        "/hosting/listings/6b065a0569b2a772060ddf6f/edit/photos",
-        "/hosting/listings/6b065a0569b2a772060ddf6f/edit/basics",
-        "/hosting/listings/6b065a0569b2a772060ddf6f/edit/amenities",
-        "/hosting/listings/6b065a0569b2a772060ddf6f/edit/settings",
-        "/hosting/listings/6b065a0569b2a772060ddf6f/edit/pricing"
+        "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/photos",
+        "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/photos",
+        "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/basics",
+        "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/amenities",
+        "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/settings",
+        "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/pricing"
       ],
       "problems": []
     },
@@ -5864,7 +5946,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 29,
+      "count": 30,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5908,7 +5990,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 42,
+      "count": 43,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5956,7 +6038,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 32,
+      "count": 33,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6000,7 +6082,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 49,
+      "count": 50,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6044,7 +6126,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 59,
+      "count": 60,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -6088,7 +6170,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 30,
+      "count": 31,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6132,7 +6214,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 35,
+      "count": 40,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6176,7 +6258,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 46,
+      "count": 47,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6220,7 +6302,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 29,
+      "count": 30,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -6264,7 +6346,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -6274,7 +6356,7 @@
         "/hosting/inbox",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/calendar"
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/calendar"
       ],
       "problems": []
     },
@@ -6303,7 +6385,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 47,
+      "count": 48,
       "disabled": 19,
       "links": [
         "#main-content",
@@ -6341,7 +6423,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6379,7 +6461,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6420,7 +6502,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6461,7 +6543,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6505,7 +6587,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6549,7 +6631,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 80,
+      "count": 81,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -6652,7 +6734,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6699,7 +6781,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 25,
+      "count": 26,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -6717,8 +6799,8 @@
         "/admin/reports/0000000000000000000130b3",
         "/admin/reports/0000000000000000000130b2",
         "/admin/reports/0000000000000000000130b1",
-        "/admin/reports/6b06586c69b2a772060dc618",
-        "/admin/reports/6b06586c69b2a772060dc617"
+        "/admin/reports/6b066bf7b635a12d7f3a26a4",
+        "/admin/reports/6b066bf7b635a12d7f3a26a3"
       ],
       "problems": []
     },
@@ -6747,7 +6829,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6795,7 +6877,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 21,
+      "count": 22,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6843,7 +6925,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 41,
+      "count": 42,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -6858,7 +6940,7 @@
         "/admin/audit",
         "/admin/settings",
         "/inbox",
-        "/admin/users/6b0658c169b2a772060ddef1",
+        "/admin/users/6b066c50b635a12d7f3a3f81",
         "/admin/users/00000000000000000000002e",
         "/admin/users/00000000000000000000002d",
         "/admin/users/00000000000000000000002c",
@@ -6906,7 +6988,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 63,
+      "count": 64,
       "disabled": 14,
       "links": [
         "#main-content",
@@ -6922,11 +7004,11 @@
         "/admin/settings",
         "/inbox",
         "/admin/users",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/basics",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/basics",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
         "/admin/users/000000000000000000000001",
         "/trips/000000000000000000011175",
         "/admin/bookings/000000000000000000011175",
@@ -6943,8 +7025,8 @@
         "/admin/bookings/000000000000000000011173",
         "/admin/bookings/000000000000000000011172",
         "/admin/reports/0000000000000000000130b1",
-        "/admin/reports/6b06586c69b2a772060dc617",
-        "/admin/reports/6b06586c69b2a772060dc618",
+        "/admin/reports/6b066bf7b635a12d7f3a26a3",
+        "/admin/reports/6b066bf7b635a12d7f3a26a4",
         "/admin/users/000000000000000000000003"
       ],
       "problems": []
@@ -6974,7 +7056,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 80,
+      "count": 81,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -6989,19 +7071,19 @@
         "/admin/audit",
         "/admin/settings",
         "/inbox",
-        "/hosting/listings/6b065a0569b2a772060ddf6f/edit/basics",
+        "/hosting/listings/6b066d9ab635a12d7f3a3fff/edit/basics",
         "/admin/users/000000000000000000000003",
-        "/hosting/listings/6b0659dd69b2a772060ddf62/edit/basics",
+        "/hosting/listings/6b066d72b635a12d7f3a3ff2/edit/basics",
         "/admin/users/000000000000000000000003",
-        "/hosting/listings/6b0659b169b2a772060ddf60/edit/basics",
+        "/hosting/listings/6b066d45b635a12d7f3a3ff0/edit/basics",
         "/admin/users/000000000000000000000002",
-        "/hosting/listings/6b06598869b2a772060ddefb/edit/basics",
+        "/hosting/listings/6b066d1cb635a12d7f3a3f8b/edit/basics",
         "/admin/users/000000000000000000000002",
-        "/hosting/listings/6b06595769b2a772060ddef9/edit/basics",
+        "/hosting/listings/6b066cecb635a12d7f3a3f89/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06593069b2a772060ddef8/edit/basics",
+        "/hosting/listings/6b066cc3b635a12d7f3a3f88/edit/basics",
         "/admin/users/000000000000000000000001",
-        "/hosting/listings/6b06591269b2a772060ddef7/edit/basics",
+        "/hosting/listings/6b066ca4b635a12d7f3a3f87/edit/basics",
         "/admin/users/000000000000000000000001",
         "/hosting/listings/0000000000000000000003e9/edit/basics",
         "/admin/users/000000000000000000000002",
@@ -7057,7 +7139,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 21,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -7101,7 +7183,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 25,
+      "count": 26,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -7146,7 +7228,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 0,
       "links": [
         "#main-content",

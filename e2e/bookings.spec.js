@@ -174,7 +174,11 @@ test('guidebook edits reach only confirmed guests, support submits, notification
     Number(bookedDate.slice(5, 7)) -
     Number(currentMonth.slice(5, 7));
   for (let i = 0; i < months; i++) await page.getByRole('button', { name: 'Next month' }).click();
-  await page.getByRole('button', { name: `${bookedDate} booking Nour`, exact: true }).click();
+  await page
+    .getByRole('button', {
+      name: new RegExp(`^${bookedDate} booking Nour ${Number(bookedDate.slice(-2))} Nour .+`),
+    })
+    .click();
   await expect(page).toHaveURL('/hosting/reservations?booking=000000000000000000011171');
   await expect(page.getByRole('heading', { name: 'Meet Nour Adel', exact: true })).toBeVisible();
   await page

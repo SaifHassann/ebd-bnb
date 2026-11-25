@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { messageSchema } from '@ebd/shared';
+import { useConversationTyping } from '../../hooks/useConversationTyping.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useUnread } from '../../context/UnreadContext.jsx';
 import { useMessagingRead, useMessagingAction } from '../../hooks/useMessaging.js';
@@ -31,16 +32,7 @@ export function MessageThread({ conversation }) {
     if (!before && followLatest.current && historyRef.current)
       historyRef.current.scrollTop = historyRef.current.scrollHeight;
   }, [latestId, before]);
-  useEffect(() => {
-    const socket = socketRef?.current;
-    const join = () => socket?.emit('conversation:join', conversation._id, () => {});
-    join();
-    socket?.on('connect', join);
-    return () => {
-      socket?.off('connect', join);
-      socket?.emit('conversation:leave', conversation._id);
-    };
-  }, [conversation._id, socketRef]);
+  const { peerTyping, signalTyping } = useConversationTyping(socketRef, conversation._id, user._id);
   useEffect(() => {
     if (!unread) return;
     const read = () => {
@@ -63,6 +55,7 @@ export function MessageThread({ conversation }) {
       return;
     }
     setValidation('');
+    signalTyping(false);
     followLatest.current = true;
     try {
       await action.mutateAsync({ path, body: parsed.data });
@@ -141,6 +134,9 @@ export function MessageThread({ conversation }) {
           </>
         )}
       </MessagingView>
+      <span role="status" aria-live="polite">
+        {peerTyping ? 'The other participant is typing…' : ''}
+      </span>
       {user.emailVerifiedAt ? (
         <form className="booking-form message-composer" onSubmit={submit}>
           <label htmlFor={fieldId}>Your message</label>
@@ -148,7 +144,11 @@ export function MessageThread({ conversation }) {
             id={fieldId}
             rows={3}
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              setText(e.target.value);
+              signalTyping(Boolean(e.target.value.trim()));
+            }}
+            onBlur={() => signalTyping(false)}
             maxLength={2000}
             required
             placeholder="Make yourself at home. Say hello…"

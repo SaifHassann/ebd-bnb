@@ -15,7 +15,7 @@ import { Conversation, Message } from '../models/BookingCommunication.js';
 import { Review } from '../models/Review.js';
 import { Wishlist } from '../models/Wishlist.js';
 import { bookedTermsFor } from './bookingService.js';
-import { recomputeRatingSummary } from './reviewLifecycleService.js';
+import { summarizeListingRatings } from './reviewLifecycleService.js';
 import { now } from '../utils/clock.js';
 const guestComments = [
   'The apartment was spotless and the arrival instructions were easy to follow. We enjoyed having cafés within walking distance.',
@@ -209,24 +209,34 @@ export async function seedReviews({ currency = 'USD', fees = DEFAULT_FEES } = {}
   await Conversation.insertMany(conversations);
   await Message.insertMany(messages);
   await Review.insertMany(reviews);
-  // Each listing has independent history and ratings; avoid serial database round trips.
-  await Promise.all(
-    listings.map(async (listing) => {
-      const earliest = await Booking.findOne({ listingId: listing._id })
-        .sort({ createdAt: 1 })
-        .select('createdAt')
-        .lean();
-      await Listing.updateOne(
-        { _id: listing._id },
-        {
-          $set: {
-            createdAt: new Date(earliest.createdAt.getTime() - 2 * 86400000),
-            publishedAt: new Date(earliest.createdAt.getTime() - 86400000),
+  // Group the actual inserted stays and published ratings once. Seeded and live review summaries use the same calculation.
+  const [bookingDates, reviewGroups] = await Promise.all([
+    Booking.aggregate([{ $group: { _id: '$listingId', earliest: { $min: '$createdAt' } } }]),
+    Review.aggregate([
+      { $match: { direction: 'guest_to_listing', publishedAt: { $lte: now() }, hiddenAt: null } },
+      { $group: { _id: '$listingId', reviews: { $push: { ratings: '$ratings' } } } },
+    ]),
+  ]);
+  const firstBooking = new Map(bookingDates.map((row) => [String(row._id), row.earliest]));
+  const feedback = new Map(reviewGroups.map((row) => [String(row._id), row.reviews]));
+  // Only this fixture loader backdates the listing's immutable creation time.
+  await Listing.collection.bulkWrite(
+    listings.map((listing) => {
+      const key = String(listing._id);
+      const first = firstBooking.get(key).getTime();
+      return {
+        updateOne: {
+          filter: { _id: listing._id },
+          update: {
+            $set: {
+              createdAt: new Date(first - 2 * 86400000),
+              publishedAt: new Date(first - 86400000),
+              updatedAt: now(),
+              ratingSummary: summarizeListingRatings(feedback.get(key) ?? []),
+            },
           },
         },
-        { timestamps: false, overwriteImmutable: true },
-      );
-      await recomputeRatingSummary(listing._id);
+      };
     }),
   );
   await Wishlist.create({

@@ -126,13 +126,16 @@ export function CalendarPage() {
                   key={night.date}
                   className={`host-night ${night.kind} ${night.date >= start && night.date < (end || addDays(start || night.date, 1)) ? 'selected' : ''}`}
                   disabled={night.readOnly && !night.bookingId}
-                  aria-label={`${night.date} ${night.kind}${night.guestName ? ` ${night.guestName}` : ''}`}
                   onClick={() =>
                     night.bookingId
                       ? navigate(reservationPath(rows[0], night.bookingId))
                       : select(night.date)
                   }
                 >
+                  <span className="sr-only">
+                    {night.date} {night.kind}
+                    {night.guestName ? ' ' + night.guestName : ''}
+                  </span>
                   <strong>{Number(night.date.slice(-2))}</strong>
                   <span>{night.guestName || night.kind}</span>
                   <small>

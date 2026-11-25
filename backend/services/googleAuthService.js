@@ -5,7 +5,7 @@ import { now } from '../utils/clock.js';
 import { AppError } from '../utils/AppError.js';
 import { selfUser } from '../utils/userDto.js';
 import { assertActive, revokeUserSessions, createSession } from './sessionService.js';
-import { completeLogin } from './authChallengeService.js';
+import { completeLogin, deliverLogin } from './authChallengeService.js';
 import {
   securityUser,
   touchSecurityUser,
@@ -103,7 +103,7 @@ export async function googleLogin(input, meta, context) {
     throw error;
   }
   if (result.takeover) context.io?.in(`user:${result.userId}`).disconnectSockets(true);
-  return result.login;
+  return deliverLogin(result.login, context);
 }
 export async function linkGoogle(input, auth, meta, context) {
   const claims = await verifiedGoogle(input.credential, context);

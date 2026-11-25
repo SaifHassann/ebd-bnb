@@ -1,14 +1,17 @@
 import { refreshSuperhosts } from '../services/superhostService.js';
+import { reconcilePayments } from '../services/paymentReconciliationService.js';
 import cron from 'node-cron';
 import mongoose from 'mongoose';
 import { reconcileBookings } from '../services/bookingLifecycleService.js';
 import { reconcileLedger } from '../services/ledgerService.js';
-import { reconcileReviewWindows } from '../services/reviewLifecycleService.js';
+import { reconcileReviewWindows, sendReviewReminders } from '../services/reviewLifecycleService.js';
 import { runScheduledMessages } from '../services/hostMessagingService.js';
 export async function runBookingJobs(context) {
   await reconcileBookings({}, context);
+  await reconcilePayments(context);
   await reconcileLedger();
   await reconcileReviewWindows({}, context);
+  await sendReviewReminders(context);
   await runScheduledMessages(context);
 }
 export function startBookingJobs(context) {
@@ -30,6 +33,13 @@ export function startBookingJobs(context) {
       context,
     ),
   );
+  // A sleeping free-tier service can miss the hour. Milestone claims also protect concurrent starts.
+  const catchUp = sendReviewReminders(context).catch(() =>
+    context.logger.error(
+      { code: 'REVIEW_CATCHUP_FAILED' },
+      'Review reminders will retry at the next hour',
+    ),
+  );
   const completion = schedule('0 * * * *', () => runBookingJobs(context));
   const messages = schedule('* * * * *', () => runScheduledMessages(context));
   const superhosts = schedule('0 0 * * *', () => refreshSuperhosts(context));
@@ -38,5 +48,6 @@ export function startBookingJobs(context) {
     expiry.destroy();
     completion.destroy();
     messages.destroy();
+    return catchUp;
   };
 }

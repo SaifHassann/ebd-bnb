@@ -44,3 +44,17 @@ export async function removeListing(req, res) {
   );
   res.status(204).end();
 }
+
+export async function shared(req, res) {
+  res.set('Cache-Control', 'no-store').json(await wishlists.sharedWishlist(req.validated.query));
+}
+export async function share(req, res) {
+  res
+    .set('Cache-Control', 'no-store')
+    .status(201)
+    .json(await wishlists.setWishlistSharing(req.validated.params.id, req.auth.user, true));
+}
+export async function revokeShare(req, res) {
+  await wishlists.setWishlistSharing(req.validated.params.id, req.auth.user, false);
+  res.status(204).end();
+}

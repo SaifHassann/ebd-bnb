@@ -651,7 +651,8 @@
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "transformBy": {
-        "payment.clientSecret": 0
+        "payment.clientSecret": 0,
+        "reviewRemindersSent": 0
       },
       "inputStage": {
         "stage": "SORT",
@@ -738,7 +739,8 @@
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "transformBy": {
-        "payment.clientSecret": 0
+        "payment.clientSecret": 0,
+        "reviewRemindersSent": 0
       },
       "inputStage": {
         "stage": "SORT",
@@ -1025,7 +1027,7 @@
     "name": "Inbox: message cursor",
     "collection": "messages",
     "filter": {
-      "conversationId": "6b064d3c6902a803ea339b62"
+      "conversationId": "6b066de0d1749179b1f518fc"
     },
     "sort": {
       "_id": -1
@@ -1077,7 +1079,7 @@
             "direction": "forward",
             "indexBounds": {
               "conversationId": [
-                "[ObjectId('6b064d3c6902a803ea339b62'), ObjectId('6b064d3c6902a803ea339b62')]"
+                "[ObjectId('6b066de0d1749179b1f518fc'), ObjectId('6b066de0d1749179b1f518fc')]"
               ],
               "createdAt": [
                 "[MaxKey, MinKey]"

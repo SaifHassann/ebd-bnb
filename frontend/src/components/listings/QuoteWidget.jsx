@@ -27,6 +27,16 @@ export function PriceBreakdown({ quote }) {
         </ul>
       </details>
       <dl>
+        {quote.promotion && (
+          <div>
+            <dt>
+              {quote.promotion.kind === 'early_bird'
+                ? 'Early-bird discount'
+                : 'Last-minute discount'}
+            </dt>
+            <dd>−{formatMoney(quote.promotion.amount, currency)}</dd>
+          </div>
+        )}
         {[
           ['lengthDiscount', 'Length-of-stay discount'],
           ['cleaningFee', 'Cleaning fee'],

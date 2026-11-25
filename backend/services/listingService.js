@@ -1,8 +1,10 @@
+import { now } from '../utils/clock.js';
+import { priceHistogram } from '../utils/priceHistogram.js';
 import { refreshSuperhosts } from './superhostService.js';
 import mongoose from 'mongoose';
 import { Listing } from '../models/Listing.js';
 import { User } from '../models/User.js';
-import { calculatePrice } from '@ebd/shared';
+import { calculatePrice, dateInTimezone } from '@ebd/shared';
 import { inventoryFor, stayError, quoteFor, calendarFor } from './availabilityService.js';
 import { effectiveSettings } from './settingsService.js';
 import { countListingView } from './listingViewService.js';
@@ -104,6 +106,7 @@ export async function listListings(input, env, context) {
   const fees = input.checkIn ? (await effectiveSettings(env)).fees : undefined;
   const badges = await User.find({ roles: 'host' }).select('_id hostStats.superhost').lean();
   const rows = [];
+  const distribution = [];
   for (const listing of candidates) {
     let quote;
     if (inventory) {
@@ -111,12 +114,14 @@ export async function listListings(input, env, context) {
       if (stayError(listing, input, nights)) continue;
       quote = calculatePrice({
         ...input,
+        asOfDate: dateInTimezone(now(), listing.timezone || 'UTC'),
         pricing: listing.pricing,
         overrides: nights.overrides,
         fees,
       });
     }
     const nightly = quote ? quote.discounted / quote.nights : listing.pricing.pricePerNight;
+    if (input.histogram) distribution.push(Math.round(nightly));
     if (
       (input.minPrice !== undefined && nightly < input.minPrice) ||
       (input.maxPrice !== undefined && nightly > input.maxPrice)
@@ -154,6 +159,7 @@ export async function listListings(input, env, context) {
     page,
     limit,
     total: rows.length,
+    ...(input.histogram ? { priceHistogram: priceHistogram(distribution) } : {}),
   };
 }
 export async function publicDocument(id, context) {

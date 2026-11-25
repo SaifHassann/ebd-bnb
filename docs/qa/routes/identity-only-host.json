@@ -17,7 +17,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 30,
+      "count": 31,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -58,7 +58,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 31,
+      "count": 32,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -98,7 +98,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -155,7 +155,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -212,7 +212,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -253,7 +253,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -294,7 +294,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -311,7 +311,26 @@
       "problems": []
     },
     "expectedResponses": [],
-    "expectedConsole": [],
+    "expectedConsole": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      },
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+        "denial": {
+          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
+          "status": 404,
+          "reason": "Business record deliberately absent"
+        }
+      }
+    ],
     "unexpectedResponses": [],
     "consoleErrors": [],
     "pageErrors": [],
@@ -335,7 +354,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -359,33 +378,6 @@
       }
     ],
     "expectedConsole": [
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      },
-      {
-        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-        "denial": {
-          "url": "http://127.0.0.1:5273/api/listings/0000000000000000000003e9",
-          "status": 404,
-          "reason": "Business record deliberately absent"
-        }
-      },
       {
         "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
         "url": "http://127.0.0.1:5273/api/bookings/000000000000000000011171?",
@@ -419,7 +411,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -476,7 +468,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -516,7 +508,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -562,7 +554,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -604,7 +596,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 24,
+      "count": 25,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -645,7 +637,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -687,7 +679,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -721,6 +713,47 @@
       "title": "Wishlists | ebd bn'b",
       "h1": [
         "Wishlists"
+      ],
+      "containers": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/inbox",
+        "/",
+        "/photo-credits",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "host",
+    "width": 375,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
       ],
       "containers": 1,
       "width": 375,
@@ -769,7 +802,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -826,7 +859,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -883,7 +916,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -926,7 +959,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -969,7 +1002,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1012,7 +1045,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1071,7 +1104,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1112,7 +1145,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1155,7 +1188,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1213,7 +1246,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 21,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1258,7 +1291,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1318,7 +1351,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1360,7 +1393,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1404,7 +1437,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1448,7 +1481,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1492,7 +1525,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1535,7 +1568,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1576,7 +1609,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1618,7 +1651,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1659,7 +1692,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1701,7 +1734,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1742,7 +1775,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1783,7 +1816,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1824,7 +1857,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -1864,7 +1897,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -1905,7 +1938,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 166,
+      "count": 167,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2098,7 +2131,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2145,7 +2178,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -2188,7 +2221,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -2232,7 +2265,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2275,7 +2308,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2306,7 +2339,7 @@
     "width": 375,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6b0657d22916678892339cfc/edit/property",
+    "resolved": "/hosting/listings/6b066b4ee3fae3e0c98b468e/edit/property",
     "metrics": {
       "title": "Edit your listing | ebd bn'b",
       "h1": [
@@ -2318,19 +2351,19 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 34,
+      "count": 35,
       "disabled": 0,
       "links": [
         "#main-content",
         "/hosting",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b0657d22916678892339cfc/edit/photos",
-        "/hosting/listings/6b0657d22916678892339cfc/edit/photos",
-        "/hosting/listings/6b0657d22916678892339cfc/edit/basics",
-        "/hosting/listings/6b0657d22916678892339cfc/edit/amenities",
-        "/hosting/listings/6b0657d22916678892339cfc/edit/settings",
-        "/hosting/listings/6b0657d22916678892339cfc/edit/pricing",
+        "/hosting/listings/6b066b4ee3fae3e0c98b468e/edit/photos",
+        "/hosting/listings/6b066b4ee3fae3e0c98b468e/edit/photos",
+        "/hosting/listings/6b066b4ee3fae3e0c98b468e/edit/basics",
+        "/hosting/listings/6b066b4ee3fae3e0c98b468e/edit/amenities",
+        "/hosting/listings/6b066b4ee3fae3e0c98b468e/edit/settings",
+        "/hosting/listings/6b066b4ee3fae3e0c98b468e/edit/pricing",
         "/hosting",
         "/hosting/listings",
         "/hosting/reservations",
@@ -2367,7 +2400,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2440,7 +2473,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2483,7 +2516,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2526,7 +2559,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2569,7 +2602,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2612,7 +2645,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2655,7 +2688,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2698,7 +2731,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2741,7 +2774,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2784,7 +2817,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2827,7 +2860,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2900,7 +2933,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -2959,7 +2992,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3001,7 +3034,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3060,7 +3093,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3101,7 +3134,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3142,7 +3175,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3183,7 +3216,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3224,7 +3257,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3265,7 +3298,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3306,7 +3339,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3347,7 +3380,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3388,7 +3421,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3429,7 +3462,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3470,7 +3503,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3511,7 +3544,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3552,7 +3585,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3593,7 +3626,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 30,
+      "count": 31,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3634,7 +3667,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 30,
+      "count": 31,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3674,7 +3707,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3731,7 +3764,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3788,7 +3821,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3829,7 +3862,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3870,7 +3903,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3911,7 +3944,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3968,7 +4001,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4025,7 +4058,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 13,
+      "count": 14,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4065,7 +4098,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4111,7 +4144,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
+      "count": 24,
       "disabled": 1,
       "links": [
         "#main-content",
@@ -4153,7 +4186,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 24,
+      "count": 25,
       "disabled": 3,
       "links": [
         "#main-content",
@@ -4194,7 +4227,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4236,7 +4269,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4270,6 +4303,47 @@
       "title": "Wishlists | ebd bn'b",
       "h1": [
         "Wishlists"
+      ],
+      "containers": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "smallTargets": []
+    },
+    "controls": {
+      "count": 16,
+      "disabled": 0,
+      "links": [
+        "#main-content",
+        "/",
+        "/",
+        "/wishlists",
+        "/trips",
+        "/inbox",
+        "/account",
+        "/inbox",
+        "/",
+        "/photo-credits"
+      ],
+      "problems": []
+    },
+    "expectedResponses": [],
+    "expectedConsole": [],
+    "unexpectedResponses": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "dataset": "identity-only",
+    "role": "host",
+    "width": 1280,
+    "name": "shared-wishlist",
+    "requested": "/shared-wishlist",
+    "resolved": "/shared-wishlist",
+    "metrics": {
+      "title": "Shared wishlist | ebd bn'b",
+      "h1": [
+        "Shared wishlist"
       ],
       "containers": 1,
       "width": 1280,
@@ -4318,7 +4392,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4375,7 +4449,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4432,7 +4506,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4475,7 +4549,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4518,7 +4592,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4561,7 +4635,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4620,7 +4694,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4661,7 +4735,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4704,7 +4778,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4762,7 +4836,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 21,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4807,7 +4881,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 21,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4867,7 +4941,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4909,7 +4983,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4953,7 +5027,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -4997,7 +5071,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5041,7 +5115,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5084,7 +5158,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5125,7 +5199,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5167,7 +5241,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5208,7 +5282,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5250,7 +5324,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5291,7 +5365,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5332,7 +5406,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5373,7 +5447,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -5413,7 +5487,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5454,7 +5528,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 166,
+      "count": 167,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5647,7 +5721,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5694,7 +5768,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -5737,7 +5811,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 22,
+      "count": 23,
       "disabled": 2,
       "links": [
         "#main-content",
@@ -5781,7 +5855,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5824,7 +5898,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 15,
+      "count": 16,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5855,7 +5929,7 @@
     "width": 1280,
     "name": "new-listing",
     "requested": "/hosting/listings/new",
-    "resolved": "/hosting/listings/6b0657f82916678892339cfd/edit/property",
+    "resolved": "/hosting/listings/6b066b7be3fae3e0c98b468f/edit/property",
     "metrics": {
       "title": "Edit your listing | ebd bn'b",
       "h1": [
@@ -5867,7 +5941,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 34,
+      "count": 35,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5882,12 +5956,12 @@
         "/hosting/insights",
         "/hosting/inbox",
         "/hosting/listings",
-        "/hosting/listings/6b0657f82916678892339cfd/edit/photos",
-        "/hosting/listings/6b0657f82916678892339cfd/edit/photos",
-        "/hosting/listings/6b0657f82916678892339cfd/edit/basics",
-        "/hosting/listings/6b0657f82916678892339cfd/edit/amenities",
-        "/hosting/listings/6b0657f82916678892339cfd/edit/settings",
-        "/hosting/listings/6b0657f82916678892339cfd/edit/pricing"
+        "/hosting/listings/6b066b7be3fae3e0c98b468f/edit/photos",
+        "/hosting/listings/6b066b7be3fae3e0c98b468f/edit/photos",
+        "/hosting/listings/6b066b7be3fae3e0c98b468f/edit/basics",
+        "/hosting/listings/6b066b7be3fae3e0c98b468f/edit/amenities",
+        "/hosting/listings/6b066b7be3fae3e0c98b468f/edit/settings",
+        "/hosting/listings/6b066b7be3fae3e0c98b468f/edit/pricing"
       ],
       "problems": []
     },
@@ -5916,7 +5990,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -5989,7 +6063,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6032,7 +6106,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6075,7 +6149,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6118,7 +6192,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6161,7 +6235,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6204,7 +6278,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6247,7 +6321,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6290,7 +6364,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6333,7 +6407,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 17,
+      "count": 18,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6376,7 +6450,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 18,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6449,7 +6523,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6508,7 +6582,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 19,
+      "count": 20,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6550,7 +6624,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 16,
+      "count": 17,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6609,7 +6683,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6650,7 +6724,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6691,7 +6765,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6732,7 +6806,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6773,7 +6847,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6814,7 +6888,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6855,7 +6929,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6896,7 +6970,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6937,7 +7011,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -6978,7 +7052,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -7019,7 +7093,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -7060,7 +7134,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -7101,7 +7175,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 14,
+      "count": 15,
       "disabled": 0,
       "links": [
         "#main-content",

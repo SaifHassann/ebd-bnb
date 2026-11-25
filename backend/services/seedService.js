@@ -15,7 +15,7 @@ import { Booking } from '../models/Booking.js';
 import { LedgerEntry } from '../models/LedgerEntry.js';
 import { Review } from '../models/Review.js';
 import { Report } from '../models/Report.js';
-import { ProcessedWebhookEvent } from '../models/ProcessedWebhookEvent.js';
+import { ProcessedWebhookEvent, SimulatedPaymentReceipt } from '../models/ProcessedWebhookEvent.js';
 import { Conversation, Message, Notification } from '../models/BookingCommunication.js';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
@@ -78,7 +78,9 @@ export async function seedDatabase({
   for (let index = 0; index < 3; index++) fixtures.users[index].password = hashes[index];
   // Cloud uploads can take time; check again immediately before destructive work.
   await assertSeedUsers(fixtures, force);
-  await mongoose.connection.dropDatabase();
+  // A freshly created replica set has nothing to reset. Dropping it would also wait on replication.
+  const existing = await mongoose.connection.db.listCollections({}, { nameOnly: true }).toArray();
+  if (existing.length) await mongoose.connection.dropDatabase();
   const models = [
     ListingView,
     ListingStatsDaily,
@@ -95,6 +97,7 @@ export async function seedDatabase({
     Wishlist,
     Report,
     ProcessedWebhookEvent,
+    SimulatedPaymentReceipt,
     AuditLog,
     AdminNote,
     PlatformSettings,
@@ -104,8 +107,15 @@ export async function seedDatabase({
     QuickReply,
     ScheduledMessage,
   ];
-  // Independent collections can build their indexes together before any fixtures are inserted.
-  await Promise.all(models.map((Model) => Model.createIndexes()));
+  // Submit the complete schema index list in one command per collection. Every unique and TTL
+  // constraint is ready before the first seed write, with one replication barrier per collection.
+  await Promise.all(
+    models.map(async (Model) => {
+      const indexes = Model.schema.indexes().map(([key, options]) => ({ key, ...options }));
+      if (indexes.length) await Model.collection.createIndexes(indexes);
+      else await Model.createCollection();
+    }),
+  );
   for (const user of fixtures.users)
     if (user.roles.includes('host')) user.preferredMode = 'hosting';
   await User.insertMany(fixtures.users);

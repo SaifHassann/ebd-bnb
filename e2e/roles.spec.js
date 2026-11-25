@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { navigateAuditRoute } from './ui-routes.js';
 let browserErrors;
 test.beforeEach(({ page }) => {
   browserErrors = [];
@@ -7,8 +8,9 @@ test.beforeEach(({ page }) => {
 test.afterEach(() => expect(browserErrors).toEqual([]));
 const origin = 'http://127.0.0.1:5273';
 const password = 'Role!Compass602';
-const verifiedEmail = 'roles-verified@example.test';
-const pendingEmail = 'roles-pending@example.test';
+const runId = crypto.randomUUID();
+const verifiedEmail = `roles-verified-${runId}@example.test`;
+const pendingEmail = `roles-pending-${runId}@example.test`;
 let foreignListing, verifiedId;
 const adminPages = [
   '/admin',
@@ -152,7 +154,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
     await expect(dialog.getByRole('link')).toHaveText(links);
     await page.keyboard.press('Escape');
     for (const route of adminPages) {
-      await page.goto(route);
+      await navigateAuditRoute(page, route);
       if (identity === 'admin')
         await expect(page.getByRole('navigation', { name: 'Admin navigation' })).toBeVisible();
       else
@@ -172,7 +174,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
     const adminApi = await page.request.get('/api/admin/users');
     expect(adminApi.status()).toBe(identity === 'admin' ? 200 : identity === 'visitor' ? 401 : 403);
     for (const route of [...hostingPages, `/hosting/listings/${foreignListing}/edit/basics`]) {
-      await page.goto(route);
+      await navigateAuditRoute(page, route);
       if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
       else if (identity === 'unverified') await expect(page).toHaveURL('/verify-required');
       else if (identity === 'verified' && route.includes('/edit/'))
@@ -245,7 +247,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       '/account/notifications',
       '/inbox',
     ]) {
-      await page.goto(route);
+      await navigateAuditRoute(page, route);
       if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
       else await expect(page).toHaveURL(route);
     }
@@ -258,7 +260,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       '/hosting/reviews',
       `/hosting/listings/${foreignListing}/guidebook`,
     ]) {
-      await page.goto(route);
+      await navigateAuditRoute(page, route);
       const allowed = identity === 'host' || (identity === 'admin' && route.includes('guidebook'));
       if (allowed)
         await expect(
@@ -293,7 +295,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       '/trips/000000000000000000011171',
       '/trips/000000000000000000011171/receipt',
     ]) {
-      await page.goto(route);
+      await navigateAuditRoute(page, route);
       if (['host', 'admin'].includes(identity)) await expect(page.locator('main h1')).toBeVisible();
       else
         await expect(page).toHaveURL(
@@ -305,7 +307,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       '/trips/000000000000000000011173/review',
       '/hosting/reviews/000000000000000000011173',
     ]) {
-      await page.goto(route);
+      await navigateAuditRoute(page, route);
       if (identity === 'visitor') await expect(page).toHaveURL(/\/login\?redirect=/);
       else if (identity === 'unverified' && route.includes('review'))
         await expect(page).toHaveURL('/verify-required');
@@ -325,7 +327,7 @@ for (const identity of ['visitor', 'unverified', 'verified', 'host', 'admin']) {
       identity === 'host' ? 200 : identity === 'visitor' ? 401 : 403,
     );
     for (const route of ['/hosting/quick-replies', '/hosting/scheduled-messages']) {
-      await page.goto(route);
+      await navigateAuditRoute(page, route);
       if (identity === 'host') await expect(page).toHaveURL(route);
       else
         await expect(page).toHaveURL(
