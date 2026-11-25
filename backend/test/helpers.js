@@ -15,3 +15,17 @@ export const productionSource = {
 export function testEnv(overrides = {}) {
   return parseEnv({ NODE_ENV: 'test', LOG_LEVEL: 'silent', ...overrides }, { warn: () => {} });
 }
+
+export function socketReady(socket) {
+  return new Promise((resolve, reject) => {
+    const failed = (error) => {
+      socket.close();
+      reject(error);
+    };
+    socket.once('connect_error', failed);
+    socket.once('connect', () => {
+      socket.off('connect_error', failed);
+      resolve(socket);
+    });
+  });
+}

@@ -38,7 +38,7 @@ export function AvatarMenu({ profileOpen, closeProfile }) {
           setOpen(false);
           closeProfile?.();
         }}
-        title={user ? `Hello, ${user.firstName}` : 'Welcome to ebd bn’b'}
+        title={user ? `Hello, ${user.firstName}` : "Welcome to ebd bn'b"}
       >
         <div className="account-menu">
           {loading ? (

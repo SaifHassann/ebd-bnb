@@ -3979,7 +3979,7 @@ GET /api/listings/{{hostingId}}/calendar.ics?{{calendarQuery}}
 ```text
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//ebd bnb//Availability//EN
+PRODID:-//ebd bn'b//Availability//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT

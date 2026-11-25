@@ -1,5 +1,7 @@
 import { defineConfig } from 'vitest/config';
 export default defineConfig({
+  // Backend tests build their own isolated settings. Operator .env belongs to server startup.
+  envDir: false,
   test: {
     environment: 'node',
     include: ['test/**/*.test.js'],

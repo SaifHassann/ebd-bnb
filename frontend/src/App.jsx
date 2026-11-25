@@ -35,7 +35,7 @@ export function App() {
                   Our story
                 </Button>
                 <Button variant="ghost" className="mobile-story" onClick={() => setAboutOpen(true)}>
-                  About ebd bn’b <span aria-hidden="true">↗</span>
+                  About ebd bn&apos;b <span aria-hidden="true">↗</span>
                 </Button>
               </Inline>
             </div>
@@ -48,8 +48,8 @@ export function App() {
           yourself.
         </p>
         <p>
-          ebd bn’b is a short-stay marketplace built around that feeling: thoughtful spaces, local
-          connections, and room to slow down.
+          ebd bn&apos;b is a short-stay marketplace built around that feeling: thoughtful spaces,
+          local connections, and room to slow down.
         </p>
         <p className="muted">Prices are shown in {currency}. One currency, clearly displayed.</p>
         <Button onClick={() => setAboutOpen(false)}>Back to exploring</Button>

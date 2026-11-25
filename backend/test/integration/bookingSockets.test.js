@@ -8,7 +8,7 @@ import { connectDatabase } from '../../db.js';
 import { createLogger } from '../../config/logger.js';
 import { createSession } from '../../services/sessionService.js';
 import { deliverBookingEvent } from '../../services/bookingEventService.js';
-import { testEnv } from '../helpers.js';
+import { socketReady, testEnv } from '../helpers.js';
 import { fixtureId } from '../../seed/fixtures.js';
 const env = testEnv(),
   logger = createLogger(env),
@@ -41,7 +41,7 @@ it('accepts an explicit Bearer handshake without a browser origin and disconnect
     extraHeaders: { Authorization: authorization },
   });
   try {
-    await once(socket, 'connect');
+    await socketReady(socket);
     const disconnected = once(socket, 'disconnect');
     await request(app).post('/api/auth/logout').set('Authorization', authorization).expect(204);
     await disconnected;
@@ -68,7 +68,7 @@ it('booking updates reach only participants, contain no private terms, and logou
   );
   const sockets = cookies.map((c) => connect(c));
   try {
-    await Promise.all(sockets.map((s) => once(s, 'connect')));
+    await Promise.all(sockets.map(socketReady));
     const foreign = [];
     sockets[2].on('booking:updated', (e) => foreign.push(e));
     const events = sockets.slice(0, 2).map((s) => once(s, 'booking:updated'));
@@ -113,7 +113,7 @@ it('admin forced device revocation disconnects the selected family immediately',
   const adminCookie = `ebd_at=${(await createSession(adminId, {}, env)).accessToken}`;
   const socket = connect(userCookie);
   try {
-    await once(socket, 'connect');
+    await socketReady(socket);
     const disconnected = once(socket, 'disconnect');
     await request(app)
       .delete(`/api/admin/users/${userId}/sessions`)

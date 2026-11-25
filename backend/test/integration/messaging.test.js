@@ -13,7 +13,7 @@ import { User } from '../../models/User.js';
 import { DevEmail } from '../../models/DevEmail.js';
 import { fixtureId } from '../../seed/fixtures.js';
 import { setClock, resetClock } from '../../utils/clock.js';
-import { testEnv } from '../helpers.js';
+import { socketReady, testEnv } from '../helpers.js';
 const env = testEnv(),
   logger = createLogger(env),
   app = createApp({ env, logger });
@@ -33,14 +33,13 @@ function send(method, path, body = {}, who = 'guest', target = app) {
     .send(body);
 }
 const once = (socket, event) => new Promise((resolve) => socket.once(event, resolve));
-async function connect(who) {
+function connect(who) {
   const socket = socketClient(url, {
     transports: ['websocket'],
     reconnection: false,
     extraHeaders: { Origin: env.APP_URL, Cookie: cookies[who] ?? '' },
   });
-  await once(socket, 'connect');
-  return socket;
+  return socketReady(socket);
 }
 beforeAll(async () => {
   setClock(() => instant);
