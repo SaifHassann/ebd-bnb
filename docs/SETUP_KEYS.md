@@ -2,17 +2,17 @@
 
 The application selects payment, storage, email and geocoding adapters from server configuration. The browser reads public provider availability through `/api/config`; restarting the server applies configuration without rebuilding the client. Google identity and authenticator setup share the same runtime configuration. Follow [DEPLOYMENT.md](DEPLOYMENT.md) for the complete Render/Atlas production checklist.
 
-Development requires no keys or `.env`. Copy `.env.example` when changing settings; it is safe to commit the example but `.env` is ignored.
+For the course, copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` and `JWT_SECRET`. Running with both unset starts a disposable development demo. Optional providers have local fallbacks.
 
 | Setting                                                            | Default / rule                                                                                                      |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| NODE_ENV                                                           | development; `npm start` explicitly selects production                                                              |
+| NODE_ENV                                                           | development; `npm run start:prod` explicitly selects production                                                     |
 | PORT                                                               | 3000                                                                                                                |
 | APP_URL                                                            | http://localhost:5173 in development; explicit public origin required in production                                 |
 | MONGODB_URI                                                        | disposable replica set when absent in dev/test; required in production                                              |
-| JWT_ACCESS_SECRET                                                  | at least 32 bytes; ephemeral in dev/test, stable in production                                                      |
-| TWO_FACTOR_ENCRYPTION_KEY                                          | 32-byte base64 value; same development/production rule                                                              |
-| LOCATION_PRIVACY_SECRET                                            | independent 32-byte base64 value; stable in production                                                              |
+| JWT_SECRET                                                         | supplied course signing secret, at least 32 bytes in strict production                                              |
+| TWO_FACTOR_ENCRYPTION_KEY                                          | 32-byte base64 value, derived from the course JWT secret when omitted in development                                |
+| LOCATION_PRIVACY_SECRET                                            | independent 32-byte base64 value in production, derived for course development                                      |
 | CURRENCY                                                           | uppercase three-letter currency code; USD                                                                           |
 | SERVICE_FEE_GUEST_BPS / SERVICE_FEE_HOST_BPS / TAX_BPS             | 1200 / 300 / 0; integers 0–10000                                                                                    |
 | LOG_LEVEL                                                          | info; pino level or silent                                                                                          |
@@ -35,7 +35,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 Never paste generated secrets into tracked documents. Generate fresh production values; never copy development secrets. Brevo/SMTP/mailbox, Cloudinary/geocoding, Stripe and Google/TOTP setup are documented below.
 
-`TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET` must each decode to exactly 32 bytes, represented as 44 base64 characters ending in `=`. A 64-character hexadecimal key is a different encoding: convert its existing bytes from hex to base64 locally, then replace only that variable in your private `.env`. Do not paste the value into chat or tracked files. `JWT_ACCESS_SECRET` instead accepts a string of at least 32 bytes. Keep all three independent and stable. Missing development secrets are generated ephemerally; **2FA secrets encrypted with a generated key will not decrypt after a restart**. Production requires all three stable keys.
+`TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET` must each decode to exactly 32 bytes, represented as 44 base64 characters ending in `=`. A 64-character hexadecimal key is a different encoding: convert its existing bytes from hex to base64 locally, then replace only that variable in your private `.env`. Do not paste the value into chat or tracked files. `JWT_SECRET` instead accepts a string of at least 32 bytes. Keep all three independent and stable. Missing development secrets are generated ephemerally; **2FA secrets encrypted with a generated key will not decrypt after a restart**. Production requires all three stable keys.
 
 Omitting optional provider variables is valid in development: no MongoDB URI uses the disposable seeded replica set, no Stripe trio uses TEST MODE payments, no Cloudinary uses local uploads, no Brevo or SMTP uses the local mailbox, and no geocoder identity uses manual pin placement. `SMTP_PORT` defaults to 587 and `GEOCODER_URL` defaults to `https://nominatim.openstreetmap.org/search`. `PIXABAY_API_KEY` is recognized only by the separate curation script, not `config/env.js`.
 
@@ -48,7 +48,7 @@ node --input-type=module <<'JS'
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parse } from 'dotenv';
-const value = parse(readFileSync('.env')).LOCATION_PRIVACY_SECRET;
+const value = parse(readFileSync('backend/.env')).LOCATION_PRIVACY_SECRET;
 if (!/^[a-f0-9]{64}$/i.test(value ?? '')) {
   throw new Error('LOCATION_PRIVACY_SECRET is not a 64-character hexadecimal value');
 }
@@ -64,7 +64,7 @@ Paste over only the value after `LOCATION_PRIVACY_SECRET=` in your editor and sa
 1. Select your project in Google Cloud Console → **Google Auth Platform**. In **Branding**, set the app name to **ebd bn'b**, choose a support email and developer contact, and save. Supply your actual homepage/privacy links and authorized domains for a published deployment.
 2. In **Audience**, choose the appropriate audience. For an external app in Testing, add demonstration accounts under **Test users** where Google requires them. Basic `openid`, email and profile sign-in has an exception to the usual test-user/expiry restrictions; this app requests no other Google API scopes. Publishing changes audience availability and may require branding/domain verification; it is separate from adding an authorized origin. See [Google audience rules](https://support.google.com/cloud/answer/15549945).
 3. In **Clients**, create or open a **Web application** OAuth client. Add **both** `http://localhost` and `http://localhost:5173` under **Authorized JavaScript origins**. Origins have no path. Add your exact HTTPS production origin separately when deploying; `127.0.0.1` is a different origin.
-4. Put the web client ID in `GOOGLE_CLIENT_ID` in the private root `.env`. No Google client secret is used. Keep `APP_URL` aligned with the browser origin and restart `npm run dev`.
+4. Put the web client ID in `GOOGLE_CLIENT_ID` in the private `backend/.env`. No Google client secret is used. Keep `APP_URL` aligned with the browser origin and restart `npm run dev`.
 5. Open the app at `http://localhost:5173`, choose the Google button and sign in as an allowed test user. Test linking/unlinking from Account → Login & security. Google-only accounts set a first password through the password-reset email flow before unlinking Google.
 
 The JavaScript callback sends the Google ID token to the server for signature, audience and verified-email checks. Automated tests inject a mock verifier and intercept Google browser resources; they never call Google, even when the developer's `.env` has a client ID. Actual Google account sign-in remains a manual check. Without `GOOGLE_CLIENT_ID`, the button is hidden.
@@ -97,7 +97,7 @@ With neither provider, `npm run dev` exposes **Account → Development mailbox**
 
 ## Property photo curation
 
-Bundled masters and their exact attribution live in `server/seed/assets/photos/` and root `CREDITS.md`. Normal development seeding uses these local assets without calling acquisition providers; configured production seeding uploads derivatives to Cloudinary. Startup also regenerates missing bundled derivatives after an ephemeral-disk restart; it does not reseed a configured persistent database. Acquisition is a separate maintainer workflow. See PLANS for the review evidence and current verification status.
+Bundled masters and their exact attribution live in `backend/seed/assets/photos/` and root `CREDITS.md`. Normal development seeding uses these local assets without calling acquisition providers; configured production seeding uploads derivatives to Cloudinary. Startup also regenerates missing bundled derivatives after an ephemeral-disk restart; it does not reseed a configured persistent database. Acquisition is a separate maintainer workflow. See PLANS for the review evidence and current verification status.
 
 Run `npm run photos:fetch` only when refreshing the curated image collection. The script loads the ignored local `.env`; `PIXABAY_API_KEY` selects Pixabay, otherwise it calls Openverse anonymously. It caches search metadata and candidate WebPs in ignored `.cache/photos/` and resumes those cached searches. `npm run photos:fetch -- --query "Nubian guesthouse"` limits discovery to one search. Errors stop acquisition without automatic retries; honor provider Retry-After limits before resuming. Keys and authenticated request URLs are never written to metadata or logs.
 
@@ -105,7 +105,7 @@ The [Openverse API](https://api.openverse.org/v1/) query uses `license=cc0,pdm,b
 
 Review **every downloaded candidate**, opening full-size images whenever people, watermarks or quality are uncertain. Check the original source's license, then create a local review JSON with `accepted` and `rejected` arrays. Every candidate ID must appear exactly once. An accepted entry has `id`, a descriptive `caption`, matching property `types` (for example `apartment`, `villa`, `guesthouse`, `eco_lodge`), `cover: true` for cover candidates, `licenseCheckedAtSource: true` and `visualReview: "property; no identifiable people; no watermark; good quality"`. A rejected entry has `id` and a concrete `reason`. Never set those review fields without actually checking the image/source.
 
-`npm run photos:fetch -- --accept /absolute/path/to/review.json` accepts 75–90 reviewed photographs, copies one ≤1600 px quality-75 WebP master per photo into `server/seed/assets/photos/`, writes `manifest.json`, and generates root `CREDITS.md` with provider, author, source URL, exact license and conversion changes. `server/seed/photos.js` generates responsive derivatives through the shared `providers/storage/images.js` sharp module, caches them in ignored `server/uploads/`, and assigns 6–10 matching photographs per listing with a reviewed cover. An image smaller than 1600 px retains its actual width instead of being enlarged. The same module owns decoding, orientation, quality and metadata stripping for host uploads. Keep only reviewed masters in Git and record their actual byte total in PLANS before the required seed commit.
+`npm run photos:fetch -- --accept /absolute/path/to/review.json` accepts 75–90 reviewed photographs, copies one ≤1600 px quality-75 WebP master per photo into `backend/seed/assets/photos/`, writes `manifest.json`, and generates root `CREDITS.md` with provider, author, source URL, exact license and conversion changes. `backend/seed/photos.js` generates responsive derivatives through the shared `providers/storage/images.js` sharp module, caches them in ignored `backend/uploads/`, and assigns 6–10 matching photographs per listing with a reviewed cover. An image smaller than 1600 px retains its actual width instead of being enlarged. The same module owns decoding, orientation, quality and metadata stripping for host uploads. Keep only reviewed masters in Git and record their actual byte total in PLANS before the required seed commit.
 
 Phase 4 photo uploads use `CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME` in production. Keep it in server environment secrets only. With no key, development/test use the same processed WebP variants on local disk; production clearly disables new uploads. Use a contact-bearing `GEOCODER_USER_AGENT` to enable the explicit Find on map action. `GEOCODER_URL` defaults to the configured Nominatim search endpoint and can be replaced without rebuilding. Follow the [provider policy](https://operations.osmfoundation.org/policies/nominatim/): explicit queries only, no autocomplete, caching, attribution, and at most one request per second. Without configuration, coordinates and the draggable pin work directly.
 
@@ -122,7 +122,7 @@ The complete test-key trio selects Stripe; partial/live keys fail validation. Th
 
 ## Authenticator and lost-device demonstration
 
-Keep `TWO_FACTOR_ENCRYPTION_KEY` stable in the root `.env` when using a persistent development database. The development auto-generated fallback prints a loud warning that stored 2FA secrets **won’t decrypt after a restart**. Do not rotate this key casually: existing secrets need the original key. If it is lost, users can still consume unused backup codes; an authenticated administrator can perform the audited recovery below. Back up application configuration securely outside the repository.
+Keep `TWO_FACTOR_ENCRYPTION_KEY` stable in the private `backend/.env` when using a persistent development database. The development auto-generated fallback prints a loud warning that stored 2FA secrets **won’t decrypt after a restart**. Do not rotate this key casually: existing secrets need the original key. If it is lost, users can still consume unused backup codes; an authenticated administrator can perform the audited recovery below. Back up application configuration securely outside the repository.
 
 On Login & security, choose **Set up authenticator**, scan the QR code or enter the manual setup key, then confirm a current six-digit code within ten minutes. Save the ten one-time codes using **Copy backup codes** or **Download codes (.txt)**. They are shown once; regeneration invalidates every previous code. Password or Google login then requires the authenticator/backup challenge. Only verified accounts can enable 2FA. Password accounts disable with their password; Google-only accounts disable with an authenticator code.
 

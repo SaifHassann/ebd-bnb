@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { config } from 'dotenv';
 import sharp from 'sharp';
-import { processPhoto } from '../server/src/providers/storage/images.js';
+import { processPhoto } from '../backend/providers/storage/images.js';
 
 export const photoQueries = [
   'apartment interior',
@@ -21,7 +21,7 @@ export const photoQueries = [
   'courtyard house',
 ];
 const cache = resolve('.cache/photos');
-const assets = resolve('server/seed/assets/photos');
+const assets = resolve('backend/seed/assets/photos');
 const licenses = new Set(['cc0', 'pdm', 'by']);
 const safeId = /^[a-z0-9-]+$/;
 
@@ -114,7 +114,7 @@ async function loadJson(path, fallback) {
 }
 
 async function discover(query) {
-  config({ quiet: true });
+  config({ path: new URL('../backend/.env', import.meta.url), quiet: true });
   const provider = process.env.PIXABAY_API_KEY ? 'Pixabay' : 'Openverse';
   await mkdir(cache, { recursive: true });
   const candidates = await loadJson(resolve(cache, 'candidates.json'), []);

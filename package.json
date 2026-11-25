@@ -7,20 +7,20 @@
   },
   "name": "ebd-bnb",
   "workspaces": [
-    "server",
-    "client",
+    "backend",
+    "frontend",
     "shared"
   ],
   "scripts": {
-    "dev": "concurrently --kill-others --names api,web \"npm run dev -w server\" \"npm run dev -w client\"",
-    "test": "npm run test -w server && npm run test -w client",
-    "test:coverage": "npm run test:coverage -w server",
+    "dev": "concurrently --kill-others --names api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "test:coverage": "npm run test:coverage -w backend",
     "test:e2e": "node scripts/e2e.js",
     "test:postman": "node scripts/postman.js",
     "lint": "eslint . && npm run lint:ui",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "npm run build -w client && node scripts/audit-build.js",
+    "build": "npm run build -w frontend && node scripts/audit-build.js",
     "start": "node scripts/start.js",
     "prod:local": "node scripts/prod-local.js",
     "smoke": "node scripts/smoke.js",
@@ -30,11 +30,14 @@
     "make-admin": "node scripts/database-command.js make-admin",
     "lint:ui": "node scripts/lint-ui.js",
     "test:stability": "node scripts/stability.js",
-    "test:security": "npm exec -w server -- vitest run test/unit/securityInput.test.js test/unit/securityContracts.test.js test/integration/securityRegression.test.js test/integration/productionSecurity.test.js",
+    "test:security": "npm exec -w backend -- vitest run test/unit/securityInput.test.js test/unit/securityContracts.test.js test/integration/securityRegression.test.js test/integration/productionSecurity.test.js",
     "audit:routes": "node scripts/route-audit-report.js",
     "audit:dependencies": "node scripts/audit-dependencies.js",
     "check:docs": "node scripts/check-docs.js",
-    "verify:production": "node scripts/verify-production.js"
+    "verify:production": "node scripts/verify-production.js",
+    "start:prod": "npm run start:prod -w backend",
+    "check:course": "node scripts/check-course.js",
+    "db:check": "node scripts/db-check.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

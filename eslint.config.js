@@ -35,7 +35,7 @@ export default [
     },
   },
   {
-    files: ['client/**/*.{js,jsx}'],
+    files: ['frontend/**/*.{js,jsx}'],
     languageOptions: { globals: globals.browser, parserOptions: { ecmaFeatures: { jsx: true } } },
     plugins: { react, 'react-hooks': hooks },
     settings: { react: { version: 'detect' } },

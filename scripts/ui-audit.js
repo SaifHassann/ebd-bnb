@@ -22,7 +22,7 @@ const origin = 'http://127.0.0.1:5373';
 const server = await startLocalServer({ port: 3200, appUrl: origin });
 const vite = spawn(
   process.execPath,
-  ['node_modules/vite/bin/vite.js', 'client', '--host', '127.0.0.1', '--port', '5373'],
+  ['node_modules/vite/bin/vite.js', 'frontend', '--host', '127.0.0.1', '--port', '5373'],
   { env: { ...process.env, API_PROXY_TARGET: server.url }, stdio: 'inherit' },
 );
 let browser;

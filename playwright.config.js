@@ -21,7 +21,7 @@ export default defineConfig({
       timeout: 120000,
     },
     {
-      command: 'npm run dev -w client -- --port 5273',
+      command: 'npm run dev -w frontend -- --host 127.0.0.1 --port 5273',
       env: { API_PROXY_TARGET: 'http://127.0.0.1:3100' },
       url: 'http://127.0.0.1:5273',
       reuseExistingServer: false,

@@ -1,11 +1,11 @@
 package-lock.json
 node_modules
-client/dist
+frontend/dist
 coverage
 playwright-report
 test-results
 .cache
-server/uploads
+backend/uploads
 AGENTS.md
 SPEC.md
 PLANS.md

@@ -59,7 +59,7 @@ On the laptop, run this **three separate times**, saving each clipboard result i
 node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64'))" | pbcopy
 ```
 
-Assign the three independent values to `JWT_ACCESS_SECRET`, `TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET`. Each output is 32 random bytes in canonical base64 (44 characters ending in `=`). The encryption and location keys require this exact encoding. Keep them stable across redeploys; losing the encryption key prevents existing authenticators from decrypting. On another operating system, use its clipboard utility or a password manager's secure random generator.
+Assign the three independent values to `JWT_SECRET`, `TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET`. Each output is 32 random bytes in canonical base64 (44 characters ending in `=`). The encryption and location keys require this exact encoding. Keep them stable across redeploys; losing the encryption key prevents existing authenticators from decrypting. On another operating system, use its clipboard utility or a password manager's secure random generator.
 
 Create **`SEED_ADMIN_PASSWORD`** in your password manager: at least 10 characters, at most 72 UTF-8 bytes, not a common password and not containing `admin`. Use a long unique value. Paste it only into the private laptop production environment file; never print it. This value is needed for seeding, not normal Render startup.
 
@@ -69,7 +69,7 @@ Create **`SEED_ADMIN_PASSWORD`** in your password manager: at least 10 character
 2. Choose **New → Web Service → Build and deploy from a Git repository**, select the repository, and choose branch **main** (or the explicitly approved deployment branch).
 3. Enter your service name. Choose **Region: Frankfurt**, **Language/runtime: Node**, **Instance Type: Free**. Leave **Root Directory** empty so workspaces install from the repository root.
 4. Set **Build Command** exactly to `npm ci --include=dev && npm run build`. Render sets `NODE_ENV=production`; `--include=dev` ensures Vite, Tailwind and the workspace build tools are installed.
-5. Set **Start Command** to `npm start`. Under **Advanced**, set **Health Check Path** to `/api/health` and **Auto-Deploy** to **After CI Checks Pass** if available.
+5. Set **Start Command** to `npm run start:prod -w backend`. Under **Advanced**, set **Health Check Path** to `/api/diagnostics` and **Auto-Deploy** to **After CI Checks Pass** if available.
 6. Add the required values from the table below before deploying. Use the service's actual HTTPS origin for `APP_URL`, with no path or trailing slash. If Render finalizes a different hostname, update `APP_URL` to match and redeploy before testing authentication.
 7. Leave **NODE_VERSION unset**, remove any manually supplied `.node-version`, and let the committed **`.nvmrc`** select Node 24. The engine floor is `>=24.15.0`; CI reads that same file. Watch the build log for the resolved Node version.
 8. Click **Create Web Service**. Watch logs for successful installation/build, email verification, database connection and **ebd bn'b API ready**. The dashboard should report a successful `/api/health` check.
@@ -86,7 +86,7 @@ Alternatively use **New → Blueprint**, select this repository and [render.yaml
 | `PORT`                                | Use Render's supplied value; do not hardcode a browser port. Local default is 3000.                                                   |
 | `APP_URL`                             | Actual Render HTTPS origin, e.g. `https://<your-service>.onrender.com`; no path. Same value in laptop seed file.                      |
 | `MONGODB_URI`                         | Atlas Drivers connection string with private database credentials and explicit `/ebd_bnb`. Same database on Render and laptop.        |
-| `JWT_ACCESS_SECRET`                   | First newly generated production secret from step 5.                                                                                  |
+| `JWT_SECRET`                          | First newly generated production secret from step 5.                                                                                  |
 | `TWO_FACTOR_ENCRYPTION_KEY`           | Second independently generated production secret from step 5.                                                                         |
 | `LOCATION_PRIVACY_SECRET`             | Third independently generated production secret from step 5. Use the same value during seed and Render startup.                       |
 | `BREVO_API_KEY`                       | New Brevo API key from step 3. Selected before SMTP.                                                                                  |
@@ -138,7 +138,7 @@ For local setup use `stripe listen --forward-to localhost:3000/api/payments/webh
 ## 9. Seed Atlas from the laptop
 
 1. Use the same committed code and Node 24 as Render. Run `MONGOMS_DISABLE_POSTINSTALL=1 npm ci --include=dev` locally; seed requires the development-only Faker package.
-2. Create a private **`.env.production.local`** in the repository root using your editor. It is gitignored. Copy the **production values from your password manager**, not the development `.env`: `NODE_ENV`, `APP_URL`, `MONGODB_URI`, the three independent application secrets, `BREVO_API_KEY`, `EMAIL_FROM`, `CLOUDINARY_URL` (if enabled), `CURRENCY`/fee defaults and `SEED_ADMIN_PASSWORD`. Use dotenv syntax and quote values containing spaces or `#`. The production seed does not load the development `.env`. Do not paste values into chat, screenshots or shell history.
+2. Create a private **`.env.production.local`** in the repository root using your editor. It is gitignored. Copy the **production values from your password manager**, not the development `backend/.env`: `NODE_ENV`, `APP_URL`, `MONGODB_URI`, the three independent application secrets, `BREVO_API_KEY`, `EMAIL_FROM`, `CLOUDINARY_URL` (if enabled), `CURRENCY`/fee defaults and `SEED_ADMIN_PASSWORD`. Use dotenv syntax and quote values containing spaces or `#`. The production seed does not load the development `backend/.env`. Do not paste values into chat, screenshots or shell history.
 3. Check that `MONGODB_URI` names only the course database **ebd_bnb**. Seed before opening the service to other users. For a deliberate later reseed, stop user traffic first; it is a destructive database reset, not a migration.
 4. Run the root `npm run seed` command with Node's private environment-file loading. The child process inherits the loaded values without printing or shell-evaluating them. Do not put `--env-file` in `NODE_OPTIONS`; Node does not allow it there:
 

@@ -8,8 +8,8 @@ services:
     plan: free
     branch: main
     buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
-    healthCheckPath: /api/health
+    startCommand: npm run start:prod -w backend
+    healthCheckPath: /api/diagnostics
     autoDeployTrigger: checksPass
     envVars:
       - key: NODE_ENV
@@ -20,7 +20,7 @@ services:
         sync: false
       - key: MONGODB_URI
         sync: false
-      - key: JWT_ACCESS_SECRET
+      - key: JWT_SECRET
         sync: false
       - key: TWO_FACTOR_ENCRYPTION_KEY
         sync: false

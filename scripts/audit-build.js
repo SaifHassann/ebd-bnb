@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { parseEnv } from 'node:util';
 import assert from 'node:assert/strict';
 
-const dist = new URL('../client/dist/', import.meta.url);
+const dist = new URL('../frontend/dist/', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', dist), 'utf8'));
 const sizes = new Map();
 for (const row of Object.values(manifest))
@@ -34,13 +34,13 @@ assert(
 
 let source = {};
 try {
-  source = parseEnv(await readFile(new URL('../.env', import.meta.url), 'utf8'));
+  source = parseEnv(await readFile(new URL('../backend/.env', import.meta.url), 'utf8'));
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }
 const privateNames = [
   'MONGODB_URI',
-  'JWT_ACCESS_SECRET',
+  'JWT_SECRET',
   'TWO_FACTOR_ENCRYPTION_KEY',
   'LOCATION_PRIVACY_SECRET',
   'STRIPE_SECRET_KEY',

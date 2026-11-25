@@ -34,10 +34,10 @@ test.beforeAll(async ({ request }) => {
       (
         await request.post('/api/auth/register', {
           headers: { Origin: origin },
-          data: { email, password, firstName, lastName: 'Role audit' },
+          data: { email, password, name: firstName + ' Role audit' },
         })
       ).status(),
-    ).toBe(202);
+    ).toBe(201);
   }
   const mail = (await (await request.get('/api/dev/mail')).json()).data.find(
     (mail) => mail.to === verifiedEmail && mail.subject === 'Verify your email',

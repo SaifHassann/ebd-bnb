@@ -11,10 +11,19 @@ async function fingerprint() {
   const hash = createHash('sha256');
   const paths = [];
   for (const folder of [
-    'server/src',
-    'server/test',
-    'server/seed',
-    'client/src',
+    'backend/config',
+    'backend/controllers',
+    'backend/jobs',
+    'backend/middleware',
+    'backend/models',
+    'backend/providers',
+    'backend/routes',
+    'backend/services',
+    'backend/sockets',
+    'backend/utils',
+    'backend/test',
+    'backend/seed',
+    'frontend/src',
     'shared/src',
     'e2e',
     'scripts',
@@ -26,11 +35,14 @@ async function fingerprint() {
   paths.push(
     'package.json',
     'package-lock.json',
-    'server/package.json',
-    'client/package.json',
+    'backend/app.js',
+    'backend/db.js',
+    'backend/server.js',
+    'backend/package.json',
+    'frontend/package.json',
     'shared/package.json',
-    'server/vitest.config.js',
-    'client/vite.config.js',
+    'backend/vitest.config.js',
+    'frontend/vite.config.js',
     'playwright.config.js',
   );
   for (const path of paths.sort()) hash.update(path + '\0').update(await readFile(path));

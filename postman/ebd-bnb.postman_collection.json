@@ -20,8 +20,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "pm.test('database is up', () => pm.expect(pm.response.json().db).to.eql('up'));",
-                  "pm.test('health fields', () => pm.expect(pm.response.json()).to.have.all.keys('status','db','uptime','version'));"
+                  "pm.test('exact course health body', () => pm.expect(pm.response.json()).to.deep.equal({status:'ok'}));"
                 ]
               }
             }
@@ -33,6 +32,44 @@
               "originalRequest": {
                 "method": "GET",
                 "url": "{{baseUrl}}/api/health"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Database diagnostics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/diagnostics"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('database is ready', () => pm.expect(pm.response.json().db).to.eql('up'));",
+                  "pm.test('readiness fields', () => pm.expect(pm.response.json()).to.have.all.keys('status','db','uptime','version'));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Successful disposable-fixture response (arrays abbreviated; secrets omitted)",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/diagnostics"
               },
               "status": "OK",
               "code": 200,
@@ -769,10 +806,6 @@
             "url": "{{baseUrl}}/api/auth/register",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -800,17 +833,13 @@
             "url": "{{baseUrl}}/api/auth/register",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"firstName\": \"Postman\", \"lastName\": \"Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
+              "raw": "{\"name\": \"Postman Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
             }
           },
           "event": [
@@ -819,9 +848,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 202', () => pm.response.to.have.status(202));",
-                  "pm.collectionVariables.set('registrationBody', pm.response.text());",
-                  "pm.test('no session cookies', () => pm.expect(pm.response.headers.has('Set-Cookie')).to.eql(false));"
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const result = pm.response.json();",
+                  "pm.test('safe user and access JWT', () => { pm.expect(result.user.name).to.equal('Postman Guest'); pm.expect(result.user).not.to.have.property('password'); pm.expect(result.token.split('.')).to.have.length(3); });",
+                  "pm.environment.set('accessToken', result.token);",
+                  "pm.test('no session cookies on registration', () => pm.expect(pm.response.headers.has('Set-Cookie')).to.eql(false));"
                 ]
               }
             }
@@ -835,28 +866,109 @@
                 "url": "{{baseUrl}}/api/auth/register",
                 "header": [
                   {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
-                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\"firstName\": \"Postman\", \"lastName\": \"Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
+                  "raw": "{\"name\": \"Postman Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
                 }
               },
-              "status": "Accepted",
-              "code": 202,
+              "status": "Created",
+              "code": 201,
               "header": [
                 {
                   "key": "Content-Type",
                   "value": "application/json; charset=utf-8"
                 }
               ],
-              "body": "{\n  \"message\": \"Check your inbox to finish signing up\"\n}"
+              "body": "{\n  \"token\": \"<access JWT omitted>\",\n  \"user\": {\n    \"name\": \"Postman Guest\",\n    \"email\": \"postman-phase2@example.test\",\n    \"roles\": [\n      \"guest\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Freshly registered Bearer user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('freshly registered guest', () => pm.expect(pm.response.json().user.email).to.equal('postman-phase2@example.test'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Log out with Bearer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoked Bearer session",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('family revoked',()=>pm.expect(pm.response.json().code).to.equal('SESSION_REVOKED'));",
+                  "pm.environment.unset('accessToken');"
+                ]
+              }
             }
           ]
         },
@@ -867,17 +979,13 @@
             "url": "{{baseUrl}}/api/auth/register",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"firstName\": \"Postman\", \"lastName\": \"Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
+              "raw": "{\"name\": \"Postman Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
             }
           },
           "event": [
@@ -887,7 +995,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 202', () => pm.response.to.have.status(202));",
-                  "pm.test('same response', () => pm.expect(pm.response.text()).to.eql(pm.collectionVariables.get('registrationBody')));",
+                  "pm.test('existing owner receives generic notice only', () => pm.expect(pm.response.json()).to.deep.equal({message:'Check your inbox to finish signing up'}));",
                   "pm.test('still no cookies', () => pm.expect(pm.response.headers.has('Set-Cookie')).to.eql(false));"
                 ]
               }
@@ -902,17 +1010,13 @@
                 "url": "{{baseUrl}}/api/auth/register",
                 "header": [
                   {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
-                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\"firstName\": \"Postman\", \"lastName\": \"Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
+                  "raw": "{\"name\": \"Postman Guest\", \"email\": \"postman-phase2@example.test\", \"password\": \"Compass!River602\"}"
                 }
               },
               "status": "Accepted",
@@ -986,10 +1090,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -1017,10 +1117,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -1037,7 +1133,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "pm.test('two HttpOnly cookies', () => pm.expect(pm.response.headers.all().filter(h => h.key.toLowerCase() === 'set-cookie' && h.value.includes('HttpOnly'))).to.have.length(2));"
+                  "pm.test('two HttpOnly cookies', () => pm.expect(pm.response.headers.all().filter(h => h.key.toLowerCase() === 'set-cookie' && h.value.includes('HttpOnly'))).to.have.length(2));",
+                  "pm.test('JWT in login body', () => pm.expect(pm.response.json().token.split('.')).to.have.length(3));"
                 ]
               }
             }
@@ -1050,10 +1147,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -2156,10 +2249,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -2186,10 +2275,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -2310,10 +2395,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -2340,10 +2421,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -2373,10 +2450,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -2403,10 +2476,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -2651,10 +2720,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -2681,10 +2746,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -3259,10 +3320,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
-              {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -3942,10 +3999,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -3972,10 +4025,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -5269,10 +5318,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -5299,10 +5344,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -5885,10 +5926,6 @@
             },
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -5915,10 +5952,6 @@
                   "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
                 },
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -7147,10 +7180,6 @@
             },
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7177,10 +7206,6 @@
                   "raw": "{\"email\": \"host@ebdbnb.test\", \"password\": \"Cedar!Home602\"}"
                 },
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -7717,10 +7742,6 @@
             },
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7747,10 +7768,6 @@
                   "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
                 },
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -8011,10 +8028,6 @@
             },
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -8041,10 +8054,6 @@
                   "raw": "{\"email\": \"host@ebdbnb.test\", \"password\": \"Cedar!Home602\"}"
                 },
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -8175,10 +8184,6 @@
             },
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -8205,10 +8210,6 @@
                   "raw": "{\"email\": \"guest@ebdbnb.test\", \"password\": \"Nile!Stay602\"}"
                 },
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -8457,10 +8458,6 @@
             },
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -8487,10 +8484,6 @@
                   "raw": "{\"email\": \"admin@ebdbnb.test\", \"password\": \"Atlas!Desk602\"}"
                 },
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -8916,10 +8909,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -8946,10 +8935,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -9734,10 +9719,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -9764,10 +9745,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -9862,10 +9839,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -9892,10 +9865,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -10314,10 +10283,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -10344,10 +10309,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -10705,10 +10666,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -10735,10 +10692,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -11401,10 +11354,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -11431,10 +11380,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -11545,10 +11490,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -11575,10 +11516,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -12427,10 +12364,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -12457,10 +12390,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -13060,10 +12989,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -13090,10 +13015,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -14420,10 +14341,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -14455,10 +14372,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -15563,10 +15476,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -15593,10 +15502,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -15868,10 +15773,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -15898,10 +15799,6 @@
                 "method": "POST",
                 "url": "{{baseUrl}}/api/auth/login",
                 "header": [
-                  {
-                    "key": "Origin",
-                    "value": "{{appUrl}}"
-                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
@@ -16415,10 +16312,6 @@
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
               {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -16588,10 +16481,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/auth/login",
             "header": [
-              {
-                "key": "Origin",
-                "value": "{{appUrl}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"

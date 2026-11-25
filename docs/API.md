@@ -1,10 +1,14 @@
 # API reference
 
-The completed P0/P1 product exposes the marketplace, hosting, messaging, reviews, administration and account-security resources below. Resource paths begin with `/api`. The exported route metadata in `server/src/routes/*Routes.js` drives authorization and security coverage.
+The completed P0/P1 product exposes the marketplace, hosting, messaging, reviews, administration and account-security resources below. Resource paths begin with `/api`. The exported route metadata in `backend/routes/*Routes.js` drives authorization and security coverage.
 
 ## GET /api/health
 
-Public readiness probe; no parameters. Healthy: **200**:
+The public liveness check takes no parameters. Its exact 200 response is `{"status":"ok"}`.
+
+## GET /api/diagnostics
+
+The readiness check also reports the database connection, process uptime and package version. A connected database returns 200.
 
 ```json
 { "status": "ok", "db": "up", "uptime": 42, "version": "0.1.0" }
@@ -54,7 +58,7 @@ Unknown query parameters on these two endpoints return **400**:
 
 Exact zod wording can vary; clients use the stable code and paths. Unknown API paths return **404** `{ "error": "Resource not found", "code": "NOT_FOUND" }`. API misses never receive SPA HTML, including in production.
 
-Mutations require the configured `APP_URL` origin, or a matching Referer when Origin is absent; bad/missing origins return **403 BAD_ORIGIN** before route handling. Auth and listing-write endpoints apply the same origin check. The signed Stripe webhook is mounted ahead of this middleware and JSON parsing.
+A write authenticated by the access or refresh cookie requires the configured `APP_URL` origin or a matching Referer. A missing or mismatched origin returns **403 BAD_ORIGIN**. Explicit Bearer and public credential requests work without either header. Stripe verifies the webhook signature against the raw body.
 
 Malformed JSON returns **400 INVALID_JSON**, JSON over 64 KiB returns **400 BODY_TOO_LARGE**. Unexpected failures return **500 INTERNAL_ERROR**, with no stack or private provider message. `details` is validation-only; throttling uses `retryAfter` plus `Retry-After`, and changed cancellation previews use a dedicated `preview` field.
 
@@ -100,19 +104,19 @@ The Listings Postman folder checks seeded pagination, filtering, detail, private
 
 ## Authentication and cookies (Phase 2)
 
-All mutation requests require `Origin: <APP_URL>` (or matching Referer). Bodies are strict shared schemas; no query parameters are accepted. The cookie jar is the credential: neither JWT nor refresh token appears in JSON. Successful login/verification/refresh returns `{ "user": { "_id": "…", "firstName": "Mina", "lastName": "Guest", "email": "mina@example.test", "emailVerifiedAt": "…", "roles": ["guest"], "status": "active" } }` plus other allowlisted profile/preferences fields.
+Send `Authorization: Bearer <token>` on protected routes or use the browser cookie jar. Both use the same JWT signature, expiry, active-session and account checks. Cookie-authenticated writes also verify Origin or Referer. Credential entry endpoints accept JSON directly. Successful registration and login return `{token,user}`. The user is an allowlisted profile and the refresh credential stays in an HttpOnly cookie.
 
-| Method and path                                | Auth           | Body / result                                                                                      | Status and errors                                                                         |
-| ---------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| POST /api/auth/register                        | Public         | `{firstName,lastName,email,password}` → `{message:"Check your inbox to finish signing up"}`        | 202, identical for new/existing email and no Set-Cookie; 400 validation; 429 IP limit     |
-| POST /api/auth/login                           | Public         | `{email,password}` → safe user and cookies                                                         | 200; 401 INVALID_CREDENTIALS; 403 ACCOUNT_SUSPENDED; 429 ACCOUNT_LOCKED or RATE_LIMITED   |
-| POST /api/auth/refresh                         | Refresh cookie | Empty body → safe user and rotated cookies                                                         | 200; 401 INVALID_REFRESH / REFRESH_REUSE; 403 suspended; 429 IP limit                     |
-| POST /api/auth/logout                          | Access cookie  | Empty body; revokes current family and clears both cookies                                         | 204; 401                                                                                  |
-| GET /api/auth/me                               | Access cookie  | Safe current user, one indexed session-family lookup                                               | 200; 401 UNAUTHENTICATED / TOKEN_EXPIRED / SESSION_REVOKED; 403 suspended                 |
-| POST /api/auth/email-verification              | Access cookie  | Empty body → `{message,retryAfter:60}`                                                             | 200; 401; 409 EMAIL_ALREADY_VERIFIED; 429 VERIFICATION_COOLDOWN / VERIFICATION_RATE_LIMIT |
-| POST /api/auth/email-verification/confirmation | Public         | `{token}` → verified user and session cookies                                                      | 200; 400 INVALID_TOKEN / validation; 403 suspended; 429 IP limit                          |
-| POST /api/auth/password-reset                  | Public         | `{email}` → `{message:"If an account exists, check your inbox for a password reset link"}`         | 200 regardless of existence; 400 validation; 429 IP limit                                 |
-| POST /api/auth/password-reset/confirmation     | Public         | `{token,password}` → `{message:"Password reset. Sign in with your new password."}`; clears cookies | 200; 400 INVALID_TOKEN / validation; 403 suspended; 429 IP limit                          |
+| Method and path                                | Auth                    | Body / result                                                                                      | Status and errors                                                                                                   |
+| ---------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| POST /api/auth/register                        | Public                  | `{name,email,password}` → `{token,user}`                                                           | 201 created. Existing email receives a generic 202 notice with no token. 400 for invalid input, 429 for rate limit. |
+| POST /api/auth/login                           | Public                  | `{email,password}` → access JWT, safe user and cookies                                             | 200; 401 INVALID_CREDENTIALS; 403 ACCOUNT_SUSPENDED; 429 ACCOUNT_LOCKED or RATE_LIMITED                             |
+| POST /api/auth/refresh                         | Refresh cookie          | Empty body → access JWT, safe user and rotated cookies                                             | 200; 401 INVALID_REFRESH / REFRESH_REUSE; 403 suspended; 429 IP limit                                               |
+| POST /api/auth/logout                          | Bearer or access cookie | Empty body; revokes current family and clears both cookies                                         | 204; 401                                                                                                            |
+| GET /api/auth/me                               | Bearer or access cookie | Safe current user, one indexed session-family lookup                                               | 200; 401 UNAUTHENTICATED / TOKEN_EXPIRED / SESSION_REVOKED; 403 suspended                                           |
+| POST /api/auth/email-verification              | Bearer or access cookie | Empty body → `{message,retryAfter:60}`                                                             | 200; 401; 409 EMAIL_ALREADY_VERIFIED; 429 VERIFICATION_COOLDOWN / VERIFICATION_RATE_LIMIT                           |
+| POST /api/auth/email-verification/confirmation | Public                  | `{token}` → verified user and session cookies                                                      | 200; 400 INVALID_TOKEN / validation; 403 suspended; 429 IP limit                                                    |
+| POST /api/auth/password-reset                  | Public                  | `{email}` → `{message:"If an account exists, check your inbox for a password reset link"}`         | 200 regardless of existence; 400 validation; 429 IP limit                                                           |
+| POST /api/auth/password-reset/confirmation     | Public                  | `{token,password}` → `{message:"Password reset. Sign in with your new password."}`; clears cookies | 200; 400 INVALID_TOKEN / validation; 403 suspended; 429 IP limit                                                    |
 
 The 15-minute HS256 JWT is `ebd_at` (HttpOnly, SameSite=Lax, Path=/). The opaque 32-byte refresh token is `ebd_rt` (HttpOnly, SameSite=Lax, Path=/api/auth, sliding 30 days). Both are Secure in production. Registration deliberately sets neither cookie. Tokens are hashed with SHA-256 in MongoDB; raw token links appear only in delivered email, including the explicitly local development mailbox.
 
@@ -146,7 +150,7 @@ Development/test only; production returns 404 and never falls back to this stora
 
 `PATCH /api/users/me/mode` accepts `{ "mode": "traveling" | "hosting" }` and returns `{user}` including `preferredMode` and its explicit choice timestamp `modeChosenAt`. Authentication is required (401); hosting also requires verified email (403). It never grants a role. The saved mode is per user; an explicit safe return URL takes precedence at login. Admins without an explicit saved choice land on `/admin/users`; their saved traveling/hosting choice otherwise wins.
 
-Every `/api/admin/*` request, including an unknown sub-route, requires an active authenticated admin (401 logged out/revoked; 403 wrong role) and verified email. All mutations require the normal Origin check. IDs and all body/query fields are strictly validated: malformed IDs → 400 INVALID_ID, missing resources → 404, conflicting states → 409. There is no arbitrary role-assignment API: direct or approved publication grants host, while only the CLI grants admin. Admins cannot suspend/reactivate themselves or another admin (403 ADMIN_PROTECTED); deleted accounts cannot change status (409 INVALID_USER_STATE).
+Every `/api/admin/*` request, including an unknown sub-route, requires an active authenticated admin (401 logged out/revoked; 403 wrong role) and verified email. Cookie-authenticated mutations require the normal Origin check. IDs and all body/query fields are strictly validated: malformed IDs → 400 INVALID_ID, missing resources → 404, conflicting states → 409. There is no arbitrary role-assignment API: direct or approved publication grants host, while only the CLI grants admin. Admins cannot suspend/reactivate themselves or another admin (403 ADMIN_PROTECTED); deleted accounts cannot change status (409 INVALID_USER_STATE).
 
 | Method and path                                 | Input / result                                                                                          | Success |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------- |
@@ -211,7 +215,7 @@ Owner listings include photo IDs, `quality:{score,checklist}`, `missingSteps` an
 
 ## Phase 5 — reservations, payments and trip experience
 
-The mounted metadata now also includes `bookingRoutes.js` and `bookingExperienceRoutes.js`. All routes below require a current cookie session unless noted. Every input uses shared zod schemas; ObjectId errors are 400 `INVALID_ID`, missing resources 404, unrelated participants 403. Lists use `{ data, page, limit, total }` (default 20/max 50), except cursor-based messages. Monetary fields are integer minor units.
+The mounted metadata now also includes `bookingRoutes.js` and `bookingExperienceRoutes.js`. All routes below accept an active Bearer or cookie session unless noted. Every input uses shared zod schemas; ObjectId errors are 400 `INVALID_ID`, missing resources 404, unrelated participants 403. Lists use `{ data, page, limit, total }` (default 20/max 50), except cursor-based messages. Monetary fields are integer minor units.
 
 | Method and path                                        | Authorization / input                                                                                                                                    | Success and notable errors                                                                                                                                                                                                                                  |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -312,7 +316,7 @@ Scheduling uses listing-local check-in time N calendar days before arrival, conv
 
 ## Phase 8 — host operations and admin reporting
 
-All routes below use the existing cookie session, strict shared zod validation and standard error/pagination envelopes. Host routes require a verified **host**; admin alone does not grant host reporting. Admin routes require admin. Lists default to 20, maximum 50. Malformed IDs return 400, absent resources 404; stale actions return 409. No payment provider identifiers, secrets or bank details are returned. Moderation reads the stored message body; contact details masked at send time are never reconstructed.
+All routes below accept Bearer or cookie sessions, strict shared zod validation and standard error/pagination envelopes. Host routes require a verified **host**; admin alone does not grant host reporting. Admin routes require admin. Lists default to 20, maximum 50. Malformed IDs return 400, absent resources 404; stale actions return 409. No payment provider identifiers, secrets or bank details are returned. Moderation reads the stored message body; contact details masked at send time are never reconstructed.
 
 | Method and path                                 | Input                                                                                 | Result                                                                                                                                                                          |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -358,8 +362,8 @@ All protected operations require an active session. Strict shared schemas reject
 
 | Method and path under `/api`      | Input / permission                                                                                                       | Success                                                                                                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /auth/google`               | `{ credential }`, Google ID token; 10/min/IP                                                                             | `200 { user }` and session cookies, or a 2FA challenge                                                                                                          |
-| `POST /auth/login/2fa`            | `{ challengeToken, code }`; 6-digit TOTP or 16 hexadecimal backup characters (optional hyphens); 10/min/IP               | `200 { user }` and session cookies                                                                                                                              |
+| `POST /auth/google`               | `{ credential }`, Google ID token; 10/min/IP                                                                             | `200 { token, user }` and session cookies, or a 2FA challenge                                                                                                   |
+| `POST /auth/login/2fa`            | `{ challengeToken, code }`; 6-digit TOTP or 16 hexadecimal backup characters (optional hyphens); 10/min/IP               | `200 { token, user }` and session cookies                                                                                                                       |
 | `GET /auth/security`              | Signed in, self                                                                                                          | `200 { hasPassword, googleLinked, twoFactorEnabled, backupCodesRemaining, recentlyAuthenticated }`                                                              |
 | `POST /auth/reauthentication`     | Exactly one of `{ password }` or `{ credential }`; also `code` when 2FA is enabled; 5/min/user                           | `200 { message }`; current session family gets a new authentication timestamp                                                                                   |
 | `PATCH /auth/password`            | Recent authentication; `{ currentPassword, password }`; shared password rules, 5/min/user                                | `200 { message }`; other session families and outstanding auth tokens revoked, security email sent                                                              |
@@ -382,9 +386,9 @@ Notable errors: `400 VALIDATION_ERROR` / `INVALID_ID`; `401 INVALID_GOOGLE_TOKEN
 
 ## Endpoint contracts
 
-The following canonical list is checked against [the actual mounting registry](../server/src/routes/registry.js) by [apiDocumentation.test.js](../server/test/unit/apiDocumentation.test.js). All 140 implemented method/path pairs are included, including development-only mail and the separately mounted raw webhook. P2 routes in SPEC are not mounted.
+The following canonical list is checked against [the actual mounting registry](../backend/routes/registry.js) by [apiDocumentation.test.js](../backend/test/unit/apiDocumentation.test.js). All 140 implemented method/path pairs are included, including development-only mail and the separately mounted raw webhook. P2 routes in SPEC are not mounted.
 
-Every contract states access, parameters, an example request/response and errors. Postman `{{variables}}` identify values obtained from earlier requests; run the local collection in order or replace them with your own resource IDs, future dates and one-use tokens. Response examples come from disposable fixtures, have arrays abbreviated to one item and omit one-use credentials/email content; timestamps/IDs are examples. Session-setting endpoints also set HttpOnly cookies, which are deliberately excluded from saved examples. Full shapes and domain-specific behavior are explained above. Empty bodies are written `{}`; DELETE 204 has no response body. JSON writes use `Content-Type: application/json`.
+Every contract states access, parameters, an example request/response and errors. Postman `{{variables}}` identify values obtained from earlier requests; run the local collection in order or replace them with your own resource IDs, future dates and one-use tokens. Response examples come from disposable fixtures, have arrays abbreviated to one item and omit one-use credentials/email content; timestamps/IDs are examples. Login and refresh also set HttpOnly cookies. Examples omit reusable credentials. Full shapes and domain-specific behavior are explained above. Empty bodies are written `{}`; DELETE 204 has no response body. JSON writes use `Content-Type: application/json`.
 
 Field constraints below come from the shared validated schemas. Custom refinements (date order, password strength, exclusive authentication choices, publication completeness and financial/state rules) additionally apply; no client-computed price, owner, role or aggregate is trusted. Unknown query fields fail validation; documented protected listing fields are discarded by their allowlist. Pagination defaults to page 1 / limit 20 with maximum 50. All errors use the common envelope described above.
 
@@ -410,7 +414,7 @@ Validated body fields:
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 403 (covered by Postman: Guest cannot reset 2FA as admin); 400 (covered by Postman: Reset requires a reason); 409 (covered by Postman: Repeated recovery conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 403 (covered by Postman: Guest cannot reset 2FA as admin); 400 (covered by Postman: Reset requires a reason); 409 (covered by Postman: Repeated recovery conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/admin/users/:id/sessions
 
@@ -434,7 +438,7 @@ Validated body fields:
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/admin/users/:id/sessions/:sessionId
 
@@ -458,7 +462,7 @@ Validated body fields:
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Missing device is refused). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Missing device is refused). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/auth/2fa
 
@@ -483,7 +487,7 @@ Validated body fields:
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/auth/google-link
 
@@ -503,7 +507,7 @@ Content-Type: application/json
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/auth/sessions
 
@@ -523,7 +527,7 @@ Content-Type: application/json
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/auth/sessions/:id
 
@@ -543,7 +547,7 @@ Content-Type: application/json
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Malformed session id); 404 (covered by Postman: Missing session). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Malformed session id); 404 (covered by Postman: Missing session). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/hosting/quick-replies/:id
 
@@ -563,7 +567,7 @@ Content-Type: application/json
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Missing quick reply). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Missing quick reply). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/hosting/scheduled-messages/:id
 
@@ -583,7 +587,7 @@ Content-Type: application/json
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Repeated cancellation conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Repeated cancellation conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/listings/:id
 
@@ -600,7 +604,7 @@ Origin: https://<your-app-origin>
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Delete missing draft). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Delete missing draft). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/listings/:id/photos/:photoId
 
@@ -622,7 +626,7 @@ Content-Type: application/json
 
 Removes the listing reference; only independently owned upload assets are deleted. Published listings must retain at least five photos (400 LISTING_INCOMPLETE); absent photo is 404 PHOTO_NOT_FOUND.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject invalid photo deletion id). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject invalid photo deletion id). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/listings/:id/publication
 
@@ -642,7 +646,7 @@ Content-Type: application/json
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/wishlists/:id
 
@@ -659,7 +663,7 @@ Origin: https://<your-app-origin>
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### DELETE /api/wishlists/:id/listings/:listingId
 
@@ -676,7 +680,7 @@ Origin: https://<your-app-origin>
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### GET /api/admin/analytics
 
@@ -2757,6 +2761,18 @@ Illustrative provider result, maximum five candidates. An unset GEOCODER_USER_AG
 
 ### GET /api/health
 
+**Access:** Public.
+
+**Parameters:** No path or query parameters.
+
+**Request:** `GET /api/health`.
+
+**Response:** 200 with exactly `{"status":"ok"}`.
+
+**Errors:** 400 VALIDATION_ERROR for unknown query fields.
+
+### GET /api/diagnostics
+
 **Access:** Public; no session required.
 
 **Parameters:** No path parameters. No query parameters.
@@ -2764,7 +2780,7 @@ Illustrative provider result, maximum five candidates. An unset GEOCODER_USER_AG
 **Request:**
 
 ```http
-GET /api/health
+GET /api/diagnostics
 ```
 
 **Response:** 200.
@@ -2778,7 +2794,7 @@ GET /api/health
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 503 while the database is disconnected. 400 VALIDATION_ERROR (invalid/unknown input). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### GET /api/hosting/calendar
 
@@ -4709,7 +4725,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/admin/reports/:id
 
@@ -4764,7 +4780,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Already handled report). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Already handled report). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/admin/settings
 
@@ -4811,7 +4827,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Settings validation). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Settings validation). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/admin/users/:id
 
@@ -4864,7 +4880,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 (covered by Postman: Cannot suspend admin). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 (covered by Postman: Cannot suspend admin). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/auth/password
 
@@ -4895,7 +4911,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/hosting/payouts
 
@@ -4928,7 +4944,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject bank data). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject bank data). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/hosting/quick-replies/:id
 
@@ -4962,7 +4978,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/listings/:id
 
@@ -5090,7 +5106,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject conflicting prices); 403 (covered by Postman: Another owner write); 400 (covered by Postman: Invalid write id); 404 (covered by Postman: Missing write id). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject conflicting prices); 403 (covered by Postman: Another owner write); 400 (covered by Postman: Invalid write id); 404 (covered by Postman: Missing write id). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/listings/:id/photos
 
@@ -5209,7 +5225,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/users/me
 
@@ -5268,7 +5284,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject profile role injection). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject profile role injection). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/users/me/mode
 
@@ -5331,7 +5347,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/users/me/notification-preferences
 
@@ -5365,7 +5381,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Security preference cannot be disabled). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Security preference cannot be disabled). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PATCH /api/wishlists/:id
 
@@ -5403,7 +5419,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/admin/bookings/:id/cancellation
 
@@ -5526,7 +5542,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/admin/bookings/:id/refunds
 
@@ -5563,7 +5579,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Retry cannot refund twice). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Retry cannot refund twice). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/admin/listing-reviews/:id/decision
 
@@ -5683,7 +5699,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/admin/reports/:id/moderation
 
@@ -5736,7 +5752,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/admin/users/:id/notes
 
@@ -5769,7 +5785,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/admin/users/:id/password-reset
 
@@ -5799,7 +5815,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/2fa
 
@@ -5829,7 +5845,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/2fa/backup-codes
 
@@ -5855,7 +5871,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/2fa/setup
 
@@ -5884,7 +5900,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/email-verification
 
@@ -5910,7 +5926,7 @@ Content-Type: application/json
 
 Authenticated unverified account only. Already verified is 409 EMAIL_ALREADY_VERIFIED; a resend within one minute is 429 VERIFICATION_COOLDOWN, more than three/hour is 429 VERIFICATION_RATE_LIMIT.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 (covered by Postman: Verification cooldown); 409 (covered by Postman: Already verified). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 (covered by Postman: Verification cooldown); 409 (covered by Postman: Already verified). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/email-verification/confirmation
 
@@ -5922,7 +5938,6 @@ Authenticated unverified account only. Already verified is 409 EMAIL_ALREADY_VER
 
 ```http
 POST /api/auth/email-verification/confirmation
-Origin: https://<your-app-origin>
 Content-Type: application/json
 
 {"token": "{{verifyToken}}"}
@@ -5936,6 +5951,7 @@ Validated body fields:
 
 ```json
 {
+  "token": "<access JWT omitted>",
   "user": {
     "_id": "6ae770ab531f3918185f9bd4",
     "firstName": "Postman",
@@ -5964,7 +5980,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 429 for rate limiting or account lockout; 400 (covered by Postman: Verification single use). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 429 for rate limiting or account lockout; 400 (covered by Postman: Verification single use). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/google
 
@@ -5976,7 +5992,6 @@ Validated body fields:
 
 ```http
 POST /api/auth/google
-Origin: https://<your-app-origin>
 Content-Type: application/json
 
 {"credential":"<Google Identity Services ID token>"}
@@ -5990,6 +6005,7 @@ Validated body fields:
 
 ```json
 {
+  "token": "<access JWT omitted>",
   "user": {
     "_id": "507f1f77bcf86cd799439011",
     "firstName": "Nour",
@@ -6003,7 +6019,7 @@ Validated body fields:
 
 Illustrative safe-user excerpt. Sets session cookies, or returns the same twoFactorRequired/challengeToken branch as password login; Google tokens are verified against GOOGLE_CLIENT_ID.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 429 for rate limiting or account lockout; 409 GOOGLE_DISABLED (covered by Postman: Google disabled without client id); 400 (covered by Postman: Invalid Google input). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 429 for rate limiting or account lockout; 409 GOOGLE_DISABLED (covered by Postman: Google disabled without client id); 400 (covered by Postman: Invalid Google input). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/google-link
 
@@ -6043,7 +6059,7 @@ Validated body fields:
 
 Illustrative safe-user excerpt. Requires recent authentication, matching verified email and a provider subject not attached to another account; conflicts use 409. Existing password/factors remain intact.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout; 409 (covered by Postman: Google linking disabled without provider). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 RECENT_AUTH_REQUIRED; 429 for rate limiting or account lockout; 409 (covered by Postman: Google linking disabled without provider). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/login
 
@@ -6055,7 +6071,6 @@ Illustrative safe-user excerpt. Requires recent authentication, matching verifie
 
 ```http
 POST /api/auth/login
-Origin: https://<your-app-origin>
 Content-Type: application/json
 
 {"email": "postman-phase2@example.test", "password": "Compass!River602"}
@@ -6070,6 +6085,7 @@ Validated body fields:
 
 ```json
 {
+  "token": "<access JWT omitted>",
   "user": {
     "_id": "6ae770ab531f3918185f9bd4",
     "firstName": "Postman",
@@ -6097,7 +6113,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 429 for rate limiting or account lockout; 401 (covered by Postman: Wrong credentials); 403 (covered by Postman: Suspended login refused); 400 (covered by Postman: Reject $gt login body); 400 (covered by Postman: Reject $ne login body). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 429 for rate limiting or account lockout; 401 (covered by Postman: Wrong credentials); 403 (covered by Postman: Suspended login refused); 400 (covered by Postman: Reject $gt login body); 400 (covered by Postman: Reject $ne login body). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/login/2fa
 
@@ -6109,7 +6125,6 @@ Validated body fields:
 
 ```http
 POST /api/auth/login/2fa
-Origin: https://<your-app-origin>
 Content-Type: application/json
 
 {"challengeToken": "{{p9Challenge}}", "code": "{{p9Totp}}"}
@@ -6124,6 +6139,7 @@ Validated body fields:
 
 ```json
 {
+  "token": "<access JWT omitted>",
   "user": {
     "_id": "00000000000000000000002e",
     "firstName": "Lina",
@@ -6152,7 +6168,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 429 for rate limiting or account lockout; 400 (covered by Postman: Invalid challenge input); 401 (covered by Postman: Wrong backup code); 401 (covered by Postman: Challenge replay rejected). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 429 for rate limiting or account lockout; 400 (covered by Postman: Invalid challenge input); 401 (covered by Postman: Wrong backup code); 401 (covered by Postman: Challenge replay rejected). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/logout
 
@@ -6172,7 +6188,7 @@ Content-Type: application/json
 
 **Response:** 204 — no body.
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/password-reset
 
@@ -6202,7 +6218,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/password-reset/confirmation
 
@@ -6233,7 +6249,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 429 for rate limiting or account lockout; 400 (covered by Postman: Reset single use). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 429 for rate limiting or account lockout; 400 (covered by Postman: Reset single use). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/reauthentication
 
@@ -6265,7 +6281,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/refresh
 
@@ -6287,6 +6303,7 @@ Content-Type: application/json
 
 ```json
 {
+  "token": "<access JWT omitted>",
   "user": {
     "_id": "6ae770ab531f3918185f9bd4",
     "firstName": "Postman",
@@ -6315,40 +6332,26 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout; 401 (covered by Postman: Revoked refresh cannot return). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout; 401 (covered by Postman: Revoked refresh cannot return). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/auth/register
 
-**Access:** Public; no session required.
+**Access:** Public. The request requires JSON credentials.
 
-**Parameters:** No path parameters. No query parameters.
+**Parameters:** No path or query parameters.
 
 **Request:**
 
 ```http
 POST /api/auth/register
-Origin: https://<your-app-origin>
 Content-Type: application/json
 
-{"firstName": "Postman", "lastName": "Guest", "email": "postman-phase2@example.test", "password": "Compass!River602"}
+{"name":"Mina Guest","email":"mina@example.test","password":"Compass!River602"}
 ```
 
-Validated body fields:
+**Response:** 201 with a signed access JWT and a safe user containing `_id`, `name`, `email`, roles and account preferences. The new session can immediately call `GET /api/auth/me` using the Bearer header. The account holder also receives an email verification link. Registration sets no cookies.
 
-- `firstName`: string (required), minLength 1, maxLength 100
-- `lastName`: string (required), minLength 1, maxLength 100
-- `email`: string (required), maxLength 254, email
-- `password`: string (required)
-
-**Response:** 202.
-
-```json
-{
-  "message": "Check your inbox to finish signing up"
-}
-```
-
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 429 for rate limiting or account lockout; 400 (covered by Postman: Invalid registration). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** Existing email receives 202 with `{"message":"Check your inbox to finish signing up"}` and triggers an owner notice. Invalid input returns 400 VALIDATION_ERROR. The IP limit returns 429.
 
 ### POST /api/bookings
 
@@ -6456,7 +6459,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Conflicting idempotency reuse). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Conflicting idempotency reuse). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/bookings/:id/cancellation
 
@@ -6573,7 +6576,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Cancellation is guarded). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Cancellation is guarded). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/bookings/:id/decision
 
@@ -6680,7 +6683,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Accept cannot be repeated). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Accept cannot be repeated). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/bookings/:id/payment
 
@@ -6715,7 +6718,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/bookings/:id/reviews
 
@@ -6763,7 +6766,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 (covered by Postman: Review before completion forbidden); 400 (covered by Postman: Reject incomplete guest ratings); 409 (covered by Postman: Duplicate guest review); 403 (covered by Postman: Admin cannot impersonate reviewer). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 (covered by Postman: Review before completion forbidden); 400 (covered by Postman: Reject incomplete guest ratings); 409 (covered by Postman: Duplicate guest review); 403 (covered by Postman: Admin cannot impersonate reviewer). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/bookings/:id/withdrawal
 
@@ -6857,7 +6860,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/conversations
 
@@ -6896,7 +6899,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/conversations/:id/messages
 
@@ -6931,7 +6934,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 429 for rate limiting or account lockout. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/conversations/:id/read
 
@@ -6958,7 +6961,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/hosting/quick-replies
 
@@ -6992,7 +6995,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject unsupported placeholder). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject unsupported placeholder). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/hosting/quick-replies/:id/preview
 
@@ -7023,7 +7026,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/hosting/scheduled-messages
 
@@ -7065,7 +7068,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Duplicate occurrence conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 409 (covered by Postman: Duplicate occurrence conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/hosting/scheduled-messages/preview
 
@@ -7104,7 +7107,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/listings
 
@@ -7232,7 +7235,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 401 (covered by Postman: Unauthenticated listing write); 403 EMAIL_NOT_VERIFIED (covered by Postman: Unverified listing write). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 401 (covered by Postman: Unauthenticated listing write); 403 EMAIL_NOT_VERIFIED (covered by Postman: Unverified listing write). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/listings/:id/calendar-token
 
@@ -7258,7 +7261,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/listings/:id/photos
 
@@ -7377,7 +7380,7 @@ photo: <JPEG/PNG/WebP bytes>
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/listings/:id/publication
 
@@ -7527,7 +7530,7 @@ Content-Type: application/json
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Publication reports all missing steps). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Publication reports all missing steps). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/notifications/read
 
@@ -7558,7 +7561,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Reject another user notification ID); 404 NOTIFICATION_NOT_FOUND (covered by Postman: Reject mixed notification ownership atomically). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Reject another user notification ID); 404 NOTIFICATION_NOT_FOUND (covered by Postman: Reject mixed notification ownership atomically). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/payments/simulated/:paymentId/confirmation
 
@@ -7668,7 +7671,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject an undocumented card); 402 (covered by Postman: Documented decline); 402 (covered by Postman: Documented insufficient funds). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject an undocumented card); 402 (covered by Postman: Documented decline); 402 (covered by Postman: Documented insufficient funds). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/payments/webhook
 
@@ -7730,7 +7733,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 401 (covered by Postman: Support requires authentication). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 401 (covered by Postman: Support requires authentication). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/reviews/:id/response
 
@@ -7787,7 +7790,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Unpublished response rejected); 409 (covered by Postman: Second host response conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 404 (covered by Postman: Unpublished response rejected); 409 (covered by Postman: Second host response conflicts). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### POST /api/wishlists
 
@@ -7822,7 +7825,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject empty wishlist name). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Reject empty wishlist name). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PUT /api/listings/:id/calendar
 
@@ -7867,7 +7870,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PUT /api/listings/:id/guidebook
 
@@ -7907,7 +7910,7 @@ Validated body fields:
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 (covered by Postman: Guest cannot edit guidebook). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 403 (covered by Postman: Guest cannot edit guidebook). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PUT /api/users/me/avatar
 
@@ -7961,7 +7964,7 @@ photo: <JPEG/PNG/WebP bytes>
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Invalid avatar missing photo). Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership; 400 (covered by Postman: Invalid avatar missing photo). Unexpected failures use 500 INTERNAL_ERROR without private details.
 
 ### PUT /api/wishlists/:id/listings/:listingId
 
@@ -7992,4 +7995,4 @@ Origin: https://<your-app-origin>
 }
 ```
 
-**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.
+**Errors:** 400 VALIDATION_ERROR (invalid/unknown input); 400 INVALID_ID; 404 for an absent or inaccessible resource; 403 BAD_ORIGIN on cookie-authenticated writes; 401 for missing/expired/revoked session; 403 for insufficient role/verification/ownership. Unexpected failures use 500 INTERNAL_ERROR without private details.

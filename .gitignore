@@ -2,11 +2,11 @@ node_modules/
 .env
 .env.*
 !.env.example
-client/dist/
+frontend/dist/
 coverage/
 playwright-report/
 test-results/
-server/uploads/
+backend/uploads/
 .cache/
 *.log
 .DS_Store

@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import sharp from 'sharp';
-import { emailTemplate, emailTypes } from '../server/src/providers/email/template.js';
+import { emailTemplate, emailTypes } from '../backend/providers/email/template.js';
 const directory = fileURLToPath(new URL('../docs/screenshots/emails/', import.meta.url));
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch();

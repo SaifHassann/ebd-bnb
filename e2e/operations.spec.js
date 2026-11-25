@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { login, origin } from './hosting-helpers.js';
-import { formatMoney } from '../client/src/lib/format.js';
+import { formatMoney } from '../frontend/src/lib/format.js';
 test.use({ reducedMotion: 'reduce' });
 const trip = '000000000000000000011171';
 const nav = (page, mode, name) =>

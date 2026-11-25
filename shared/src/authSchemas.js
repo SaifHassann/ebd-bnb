@@ -19,8 +19,15 @@ export const passwordSchema = z.string().superRefine((password, ctx) => {
 });
 export const registerSchema = z
   .strictObject({
-    firstName: z.string().trim().min(1).max(100),
-    lastName: z.string().trim().min(1).max(100),
+    name: z
+      .string()
+      .trim()
+      .min(1)
+      .max(201)
+      .refine((value) => {
+        const [first, ...rest] = value.split(/\s+/u);
+        return first.length <= 100 && rest.join(' ').length <= 100;
+      }, 'Use at most 100 characters per given or family name'),
     email: emailSchema.max(254),
     password: passwordSchema,
   })

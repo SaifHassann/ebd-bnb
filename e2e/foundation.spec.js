@@ -13,8 +13,10 @@ test('home shell, proxy health, native dialog keyboard behavior and 404 navigati
   page.on('pageerror', (error) => errors.push(error.message));
   const health = await request.get('/api/health');
   expect(health.status()).toBe(200);
-  expect((await health.json()).db).toBe('up');
+  expect(await health.json()).toEqual({ status: 'ok' });
+  expect((await (await request.get('/api/diagnostics')).json()).db).toBe('up');
   await page.goto('/');
+  await expect(page.locator('#project-name')).toHaveText("ebd bn'b");
   await expect(page.getByRole('link', { name: "ebd bn'b home" })).toBeVisible();
   await expect(page.getByRole('heading', { name: /A little closer/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No stays to show' })).toBeVisible();

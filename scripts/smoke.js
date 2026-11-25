@@ -2,13 +2,15 @@ export async function smoke(url) {
   const base = new URL(url);
   if (!['http:', 'https:'].includes(base.protocol)) throw new Error('Use an HTTP(S) base URL');
   let photo;
-  for (const path of ['/api/health', '/api/config', '/api/listings']) {
+  for (const path of ['/api/health', '/api/diagnostics', '/api/config', '/api/listings']) {
     const response = await fetch(new URL(path, base), {
       signal: AbortSignal.timeout(path.endsWith('health') ? 90000 : 15000),
     });
     if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
     const data = await response.json();
-    if (path.endsWith('health') && data.db !== 'up') throw new Error('Database is not ready');
+    if (path.endsWith('health') && (data.status !== 'ok' || Object.keys(data).length !== 1))
+      throw new Error('Unexpected health body');
+    if (path.endsWith('diagnostics') && data.db !== 'up') throw new Error('Database is not ready');
     if (path.endsWith('config') && (!data.currency || !data.features))
       throw new Error('Config is incomplete');
     if (path.endsWith('config') && !data.features.brevo && !data.features.smtp)

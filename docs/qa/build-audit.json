@@ -1,8 +1,8 @@
 {
-  "initialGzipBytes": 211942,
+  "initialGzipBytes": 212035,
   "budgetBytes": 250000,
   "initial": [
-    "assets/index-Bj9mDk8W.js",
+    "assets/index-B90RAuNX.js",
     "assets/jsx-runtime-Wy9s6hX0.js",
     "assets/apiClient-D8foyQwR.js",
     "assets/useMutation-DOuGMAQ4.js",
@@ -12,30 +12,30 @@
     "assets/useBookings-D9NDcRCn.js",
     "assets/Layout-Jqp7bgi_.js",
     "assets/react-dom-g7hNCJoM.js",
-    "assets/src-9RUavG4n.js",
+    "assets/src-ECAEtL17.js",
     "assets/ErrorState-Dda0Z2aQ.js",
     "assets/createLucideIcon-iAjGl61D.js",
     "assets/EmptyState-CMlSjh94.js",
-    "assets/Wordmark-DbSurUg6.js",
+    "assets/Wordmark-ByqbzmiU.js",
     "assets/format--t-qkBgH.js",
     "assets/Card-BJ_vXfww.js",
     "assets/Badge-elGo7pz6.js",
-    "assets/HomePage-wSYN5vaU.js",
-    "assets/ListingBrowser-D8SuP2ta.js",
+    "assets/HomePage-S1WIlTTK.js",
+    "assets/ListingBrowser-kW2Ht9VE.js",
     "assets/Input-B3w_Rj0P.js",
     "assets/Select-DK9d-jH6.js",
-    "assets/SearchPill-jHC2QFRG.js",
-    "assets/ListingCard-DtSPA4ay.js",
+    "assets/SearchPill-BroaU0yf.js",
+    "assets/ListingCard-Csa90sLu.js",
     "assets/ListingPhoto-BAkNacrO.js",
-    "assets/SaveButton-BdHPEvET.js",
-    "assets/WishlistForm-DqKrT02L.js",
+    "assets/SaveButton-B9Day_QP.js",
+    "assets/WishlistForm-BKvSCsuH.js",
     "assets/index.esm-DaAHc3Pl.js",
     "assets/zod-jFt0Iyy1.js",
     "assets/QueryState-CXS_jBDp.js"
   ],
   "scannedFiles": 111,
   "configuredPrivateNames": [
-    "JWT_ACCESS_SECRET",
+    "JWT_SECRET",
     "TWO_FACTOR_ENCRYPTION_KEY",
     "LOCATION_PRIVACY_SECRET",
     "PIXABAY_API_KEY"
@@ -44,297 +44,297 @@
   "routes": [
     {
       "source": "src/pages/account/AccountPage.jsx",
-      "chunk": "assets/AccountPage-C-mjh-5w.js",
+      "chunk": "assets/AccountPage-Cc0eAqZW.js",
       "chunkGzipBytes": 1086,
-      "coldGzipBytes": 190247
+      "coldGzipBytes": 190343
     },
     {
       "source": "src/pages/account/PersonalInfoPage.jsx",
-      "chunk": "assets/PersonalInfoPage-CagnXEO7.js",
-      "chunkGzipBytes": 1661,
-      "coldGzipBytes": 202940
+      "chunk": "assets/PersonalInfoPage-B3KQ1IS0.js",
+      "chunkGzipBytes": 1662,
+      "coldGzipBytes": 203037
     },
     {
       "source": "src/pages/account/PrivacyPage.jsx",
       "chunk": "assets/PrivacyPage-kQzv4SCP.js",
       "chunkGzipBytes": 1071,
-      "coldGzipBytes": 189779
+      "coldGzipBytes": 189875
     },
     {
       "source": "src/pages/account/SecurityPage.jsx",
-      "chunk": "assets/SecurityPage-BOOS9gfg.js",
-      "chunkGzipBytes": 4038,
-      "coldGzipBytes": 196806
+      "chunk": "assets/SecurityPage-Ddi6mXmk.js",
+      "chunkGzipBytes": 4039,
+      "coldGzipBytes": 196906
     },
     {
       "source": "src/pages/admin/AdminListingsPage.jsx",
-      "chunk": "assets/AdminListingsPage-XbQjepmG.js",
-      "chunkGzipBytes": 615,
-      "coldGzipBytes": 194305
+      "chunk": "assets/AdminListingsPage-CcEMkWFZ.js",
+      "chunkGzipBytes": 616,
+      "coldGzipBytes": 194408
     },
     {
       "source": "src/pages/admin/AnalyticsPage.jsx",
-      "chunk": "assets/AnalyticsPage-CbYkMKuZ.js",
-      "chunkGzipBytes": 1609,
-      "coldGzipBytes": 302556
+      "chunk": "assets/AnalyticsPage-1XXuX7gJ.js",
+      "chunkGzipBytes": 1611,
+      "coldGzipBytes": 302655
     },
     {
       "source": "src/pages/admin/AuditPage.jsx",
-      "chunk": "assets/AuditPage-BO9mP4S_.js",
-      "chunkGzipBytes": 996,
-      "coldGzipBytes": 193764
+      "chunk": "assets/AuditPage-DMbxK6xi.js",
+      "chunkGzipBytes": 998,
+      "coldGzipBytes": 193865
     },
     {
       "source": "src/pages/admin/BookingPage.jsx",
-      "chunk": "assets/BookingPage-DhQVjLKT.js",
-      "chunkGzipBytes": 1902,
-      "coldGzipBytes": 306446
+      "chunk": "assets/BookingPage-CEbiXvrL.js",
+      "chunkGzipBytes": 1901,
+      "coldGzipBytes": 306540
     },
     {
       "source": "src/pages/admin/BookingsPage.jsx",
-      "chunk": "assets/BookingsPage-DY_OJhIi.js",
-      "chunkGzipBytes": 848,
-      "coldGzipBytes": 305182
+      "chunk": "assets/BookingsPage-BEojemIx.js",
+      "chunkGzipBytes": 852,
+      "coldGzipBytes": 305285
     },
     {
       "source": "src/pages/admin/ReportPage.jsx",
-      "chunk": "assets/ReportPage-kYrDvqy_.js",
-      "chunkGzipBytes": 1475,
-      "coldGzipBytes": 305809
+      "chunk": "assets/ReportPage-NbFjh0HG.js",
+      "chunkGzipBytes": 1478,
+      "coldGzipBytes": 305911
     },
     {
       "source": "src/pages/admin/ReportsPage.jsx",
-      "chunk": "assets/ReportsPage-hkjmEsuf.js",
-      "chunkGzipBytes": 770,
-      "coldGzipBytes": 305104
+      "chunk": "assets/ReportsPage-BrYeWA6H.js",
+      "chunkGzipBytes": 774,
+      "coldGzipBytes": 305207
     },
     {
       "source": "src/pages/admin/ReviewQueuePage.jsx",
-      "chunk": "assets/ReviewQueuePage-w05s-Yab.js",
+      "chunk": "assets/ReviewQueuePage-C-wa4Wkx.js",
       "chunkGzipBytes": 1491,
-      "coldGzipBytes": 194671
+      "coldGzipBytes": 194770
     },
     {
       "source": "src/pages/admin/SettingsPage.jsx",
-      "chunk": "assets/SettingsPage-B7Pzv01E.js",
-      "chunkGzipBytes": 1155,
-      "coldGzipBytes": 206542
+      "chunk": "assets/SettingsPage-jYJG_OJc.js",
+      "chunkGzipBytes": 1158,
+      "coldGzipBytes": 206644
     },
     {
       "source": "src/pages/admin/UserPage.jsx",
-      "chunk": "assets/UserPage-BfjKnRpE.js",
-      "chunkGzipBytes": 2874,
-      "coldGzipBytes": 308130
+      "chunk": "assets/UserPage-DYarjb9p.js",
+      "chunkGzipBytes": 2876,
+      "coldGzipBytes": 308234
     },
     {
       "source": "src/pages/admin/UsersPage.jsx",
-      "chunk": "assets/UsersPage-BIm-Lxfs.js",
-      "chunkGzipBytes": 920,
-      "coldGzipBytes": 193688
+      "chunk": "assets/UsersPage-x1HLFBAH.js",
+      "chunkGzipBytes": 923,
+      "coldGzipBytes": 193790
     },
     {
       "source": "src/pages/auth/AuthPage.jsx",
-      "chunk": "assets/AuthPage-uecgfUEg.js",
-      "chunkGzipBytes": 2287,
-      "coldGzipBytes": 205015
+      "chunk": "assets/AuthPage-DTwhJbD2.js",
+      "chunkGzipBytes": 2266,
+      "coldGzipBytes": 205090
     },
     {
       "source": "src/pages/auth/TwoFactorPage.jsx",
-      "chunk": "assets/TwoFactorPage-D6JQ_TbG.js",
+      "chunk": "assets/TwoFactorPage-BMDhEJd7.js",
       "chunkGzipBytes": 1090,
-      "coldGzipBytes": 190275
+      "coldGzipBytes": 190371
     },
     {
       "source": "src/pages/auth/VerifyEmailPage.jsx",
-      "chunk": "assets/VerifyEmailPage-DBXCqtVe.js",
+      "chunk": "assets/VerifyEmailPage-czp3ko2M.js",
       "chunkGzipBytes": 1134,
-      "coldGzipBytes": 189842
+      "coldGzipBytes": 189938
     },
     {
       "source": "src/pages/booking/CheckoutPage.jsx",
-      "chunk": "assets/CheckoutPage-BPbYo5c_.js",
-      "chunkGzipBytes": 7856,
-      "coldGzipBytes": 211935
+      "chunk": "assets/CheckoutPage-DfvyYnNk.js",
+      "chunkGzipBytes": 7852,
+      "coldGzipBytes": 212025
     },
     {
       "source": "src/pages/booking/NotificationsPage.jsx",
-      "chunk": "assets/NotificationsPage-Cx52qY2y.js",
-      "chunkGzipBytes": 638,
-      "coldGzipBytes": 193406
+      "chunk": "assets/NotificationsPage-bnD6FHjj.js",
+      "chunkGzipBytes": 639,
+      "coldGzipBytes": 193506
     },
     {
       "source": "src/pages/booking/PaymentsPage.jsx",
-      "chunk": "assets/PaymentsPage-KqkxdR2S.js",
-      "chunkGzipBytes": 747,
-      "coldGzipBytes": 193515
+      "chunk": "assets/PaymentsPage-BtSph4kf.js",
+      "chunkGzipBytes": 748,
+      "coldGzipBytes": 193615
     },
     {
       "source": "src/pages/booking/ReceiptPage.jsx",
-      "chunk": "assets/ReceiptPage-bXJBoXnu.js",
-      "chunkGzipBytes": 966,
-      "coldGzipBytes": 192426
+      "chunk": "assets/ReceiptPage-dqsAFvlo.js",
+      "chunkGzipBytes": 965,
+      "coldGzipBytes": 192519
     },
     {
       "source": "src/pages/booking/TripPage.jsx",
-      "chunk": "assets/TripPage-BMCbsPDW.js",
+      "chunk": "assets/TripPage-h3_JCthF.js",
       "chunkGzipBytes": 2464,
-      "coldGzipBytes": 203028
+      "coldGzipBytes": 203128
     },
     {
       "source": "src/pages/booking/TripsPage.jsx",
-      "chunk": "assets/TripsPage-CcrOV5L5.js",
+      "chunk": "assets/TripsPage-CeF3DZZn.js",
       "chunkGzipBytes": 683,
-      "coldGzipBytes": 193451
+      "coldGzipBytes": 193550
     },
     {
       "source": "src/pages/credits/CreditsPage.jsx",
       "chunk": "assets/CreditsPage-48uvCgem.js",
       "chunkGzipBytes": 5238,
-      "coldGzipBytes": 193946
+      "coldGzipBytes": 194042
     },
     {
       "source": "src/pages/dev/MailPage.jsx",
       "chunk": "assets/MailPage-BD9gAuJl.js",
       "chunkGzipBytes": 1243,
-      "coldGzipBytes": 189951
+      "coldGzipBytes": 190047
     },
     {
       "source": "src/pages/error/AccessPage.jsx",
-      "chunk": "assets/AccessPage-vGIg25uY.js",
+      "chunk": "assets/AccessPage-D_jqVWaT.js",
       "chunkGzipBytes": 501,
-      "coldGzipBytes": 189209
+      "coldGzipBytes": 189305
     },
     {
       "source": "src/pages/error/NotFoundPage.jsx",
       "chunk": "assets/NotFoundPage-Bw0RHkrl.js",
       "chunkGzipBytes": 675,
-      "coldGzipBytes": 189383
+      "coldGzipBytes": 189479
     },
     {
       "source": "src/pages/home/HomePage.jsx",
-      "chunk": "assets/HomePage-wSYN5vaU.js",
-      "chunkGzipBytes": 911,
-      "coldGzipBytes": 211942
+      "chunk": "assets/HomePage-S1WIlTTK.js",
+      "chunkGzipBytes": 912,
+      "coldGzipBytes": 212035
     },
     {
       "source": "src/pages/hosting/CalendarPage.jsx",
-      "chunk": "assets/CalendarPage-BcMBWtt9.js",
-      "chunkGzipBytes": 2436,
-      "coldGzipBytes": 193008
+      "chunk": "assets/CalendarPage-CpCQuElk.js",
+      "chunkGzipBytes": 2435,
+      "coldGzipBytes": 193103
     },
     {
       "source": "src/pages/hosting/DraftEditorPage.jsx",
-      "chunk": "assets/DraftEditorPage-B1Up6mRs.js",
-      "chunkGzipBytes": 7402,
-      "coldGzipBytes": 210638
+      "chunk": "assets/DraftEditorPage-BM0aGKFP.js",
+      "chunkGzipBytes": 7401,
+      "coldGzipBytes": 210732
     },
     {
       "source": "src/pages/hosting/EarningsPage.jsx",
-      "chunk": "assets/EarningsPage-Bf4qlaj2.js",
-      "chunkGzipBytes": 1503,
-      "coldGzipBytes": 306111
+      "chunk": "assets/EarningsPage-B_sNFbdj.js",
+      "chunkGzipBytes": 1505,
+      "coldGzipBytes": 306212
     },
     {
       "source": "src/pages/hosting/GuidebookPage.jsx",
-      "chunk": "assets/GuidebookPage-B0Q81IHE.js",
+      "chunk": "assets/GuidebookPage-xqjOmPR2.js",
       "chunkGzipBytes": 1076,
-      "coldGzipBytes": 202723
+      "coldGzipBytes": 202819
     },
     {
       "source": "src/pages/hosting/InsightsPage.jsx",
-      "chunk": "assets/InsightsPage-D4X3FRkm.js",
-      "chunkGzipBytes": 1417,
-      "coldGzipBytes": 306025
+      "chunk": "assets/InsightsPage-BZhPb245.js",
+      "chunkGzipBytes": 1419,
+      "coldGzipBytes": 306126
     },
     {
       "source": "src/pages/hosting/ListingsPage.jsx",
-      "chunk": "assets/ListingsPage-Bw2u9fAh.js",
+      "chunk": "assets/ListingsPage-DPLUrGhB.js",
       "chunkGzipBytes": 1835,
-      "coldGzipBytes": 192495
+      "coldGzipBytes": 192590
     },
     {
       "source": "src/pages/hosting/PayoutsPage.jsx",
-      "chunk": "assets/PayoutsPage-BW96YvV0.js",
-      "chunkGzipBytes": 927,
-      "coldGzipBytes": 301659
+      "chunk": "assets/PayoutsPage-DEffqc5w.js",
+      "chunkGzipBytes": 928,
+      "coldGzipBytes": 301756
     },
     {
       "source": "src/pages/hosting/ReservationsPage.jsx",
-      "chunk": "assets/ReservationsPage-C1l05vhP.js",
+      "chunk": "assets/ReservationsPage-DCqOI9LO.js",
       "chunkGzipBytes": 2332,
-      "coldGzipBytes": 202896
+      "coldGzipBytes": 202996
     },
     {
       "source": "src/pages/hosting/TodayPage.jsx",
-      "chunk": "assets/TodayPage-C_0HOcwE.js",
-      "chunkGzipBytes": 1362,
-      "coldGzipBytes": 301910
+      "chunk": "assets/TodayPage-DNA0vckz.js",
+      "chunkGzipBytes": 1361,
+      "coldGzipBytes": 302005
     },
     {
       "source": "src/pages/listings/ListingPage.jsx",
-      "chunk": "assets/ListingPage-BAvVzWMy.js",
-      "chunkGzipBytes": 6593,
-      "coldGzipBytes": 222366
+      "chunk": "assets/ListingPage--GgWm9Th.js",
+      "chunkGzipBytes": 6590,
+      "coldGzipBytes": 222460
     },
     {
       "source": "src/pages/messaging/InboxPage.jsx",
-      "chunk": "assets/InboxPage-hd8J2ZNT.js",
-      "chunkGzipBytes": 2993,
-      "coldGzipBytes": 201240
+      "chunk": "assets/InboxPage-CYmD-vgL.js",
+      "chunkGzipBytes": 2992,
+      "coldGzipBytes": 201342
     },
     {
       "source": "src/pages/messaging/NotificationPreferencesPage.jsx",
-      "chunk": "assets/NotificationPreferencesPage-DCzG2C64.js",
-      "chunkGzipBytes": 1165,
-      "coldGzipBytes": 190624
+      "chunk": "assets/NotificationPreferencesPage-B8VWpVM_.js",
+      "chunkGzipBytes": 1162,
+      "coldGzipBytes": 190717
     },
     {
       "source": "src/pages/messaging/QuickRepliesPage.jsx",
-      "chunk": "assets/QuickRepliesPage-DjElUJ2B.js",
-      "chunkGzipBytes": 1575,
-      "coldGzipBytes": 195094
+      "chunk": "assets/QuickRepliesPage-CmoTXQ74.js",
+      "chunkGzipBytes": 1574,
+      "coldGzipBytes": 195192
     },
     {
       "source": "src/pages/messaging/ScheduledMessagesPage.jsx",
-      "chunk": "assets/ScheduledMessagesPage-B5cD_lEe.js",
-      "chunkGzipBytes": 1364,
-      "coldGzipBytes": 194883
+      "chunk": "assets/ScheduledMessagesPage-CRDu94mU.js",
+      "chunkGzipBytes": 1366,
+      "coldGzipBytes": 194984
     },
     {
       "source": "src/pages/profiles/ProfilePage.jsx",
-      "chunk": "assets/ProfilePage-Cgtx3p5D.js",
-      "chunkGzipBytes": 1094,
-      "coldGzipBytes": 215502
+      "chunk": "assets/ProfilePage-3NgErczX.js",
+      "chunkGzipBytes": 1095,
+      "coldGzipBytes": 215602
     },
     {
       "source": "src/pages/reviews/HostingReviewsPage.jsx",
-      "chunk": "assets/HostingReviewsPage-Cjj48-36.js",
-      "chunkGzipBytes": 1018,
-      "coldGzipBytes": 209942
+      "chunk": "assets/HostingReviewsPage-DzeqRFBD.js",
+      "chunkGzipBytes": 1020,
+      "coldGzipBytes": 210044
     },
     {
       "source": "src/pages/reviews/ReviewFormPage.jsx",
-      "chunk": "assets/ReviewFormPage-B8Gz17bj.js",
-      "chunkGzipBytes": 1724,
-      "coldGzipBytes": 206772
+      "chunk": "assets/ReviewFormPage-CCJkttw0.js",
+      "chunkGzipBytes": 1723,
+      "coldGzipBytes": 206868
     },
     {
       "source": "src/pages/search/SearchPage.jsx",
-      "chunk": "assets/SearchPage-Dgrq858B.js",
-      "chunkGzipBytes": 291,
-      "coldGzipBytes": 211322
+      "chunk": "assets/SearchPage-C0a8OnrF.js",
+      "chunkGzipBytes": 292,
+      "coldGzipBytes": 211415
     },
     {
       "source": "src/pages/wishlists/WishlistPage.jsx",
-      "chunk": "assets/WishlistPage-B_Gswr4K.js",
-      "chunkGzipBytes": 1887,
-      "coldGzipBytes": 211812
+      "chunk": "assets/WishlistPage-CxaW-gUH.js",
+      "chunkGzipBytes": 1888,
+      "coldGzipBytes": 211911
     },
     {
       "source": "src/pages/wishlists/WishlistsPage.jsx",
-      "chunk": "assets/WishlistsPage-BgC57B6y.js",
-      "chunkGzipBytes": 833,
-      "coldGzipBytes": 204529
+      "chunk": "assets/WishlistsPage-9bcS5Mt1.js",
+      "chunkGzipBytes": 832,
+      "coldGzipBytes": 204624
     }
   ]
 }

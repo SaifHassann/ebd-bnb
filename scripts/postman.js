@@ -36,7 +36,7 @@ try {
   if (process.argv.includes('--save-examples')) {
     const redact = (value, key = '') => {
       if (
-        /^(?:secret|clientSecret|accessToken|refreshToken|challengeToken|token|passwordHash|secretEnc|qrCode|otpauthUri|backupCodes|html|text)$/i.test(
+        /^(?:secret|clientSecret|accessToken|refreshToken|challengeToken|token|password|passwordHash|secretEnc|qrCode|otpauthUri|backupCodes|html|text)$/i.test(
           key,
         )
       )

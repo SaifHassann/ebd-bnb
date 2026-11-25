@@ -33,8 +33,7 @@ test('J1 signup → dev mailbox → verify → signed in with verified badge', a
   await page.goto('/');
   await accountMenu(page);
   await page.getByRole('link', { name: 'Sign up', exact: true }).click();
-  await page.getByLabel('First name').fill('Lina');
-  await page.getByLabel('Last name').fill('Traveler');
+  await page.getByLabel('Full name').fill('Lina Traveler');
   await page.getByLabel('Email', { exact: true }).fill('j1-traveler@example.test');
   await page.getByLabel('Password', { exact: true }).fill(password);
   await expect(page.getByLabel('Password strength: Good')).toBeVisible();
@@ -96,9 +95,9 @@ test('verified guest draft CRUD works through navigation, including empty, error
   const email = 'draft-e2e@example.test';
   const registered = await page.request.post('/api/auth/register', {
     headers: { Origin: 'http://127.0.0.1:5273' },
-    data: { firstName: 'Draft', lastName: 'Guest', email, password },
+    data: { name: 'Draft Guest', email, password },
   });
-  expect(registered.status()).toBe(202);
+  expect(registered.status()).toBe(201);
   const mailbox = await (await page.request.get('/api/dev/mail')).json();
   const token = mailbox.data
     .find((mail) => mail.to === email && mail.subject === 'Verify your email')
@@ -169,7 +168,7 @@ test('unverified login has banner, resend countdown, verification guard and logo
 }) => {
   await request.post('/api/auth/register', {
     headers: { Origin: 'http://127.0.0.1:5273' },
-    data: { firstName: 'Pending', lastName: 'Guest', email: 'pending-e2e@example.test', password },
+    data: { name: 'Pending Guest', email: 'pending-e2e@example.test', password },
   });
   await login(page, 'pending-e2e@example.test', password);
   await expect(page.getByRole('complementary', { name: 'Email verification' })).toBeVisible();

@@ -11,7 +11,7 @@ async function files(directory) {
   return groups.flat();
 }
 let count = 0;
-for (const file of (await files('client/src')).filter(
+for (const file of (await files('frontend/src')).filter(
   (file) => /\.(css|jsx|js)$/.test(file) && !file.includes('.test.'),
 )) {
   for (const issue of uiSpacingViolations(await readFile(file, 'utf8'))) {

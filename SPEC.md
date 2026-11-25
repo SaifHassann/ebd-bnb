@@ -1,6 +1,6 @@
 # SPEC.md — ebd bn'b product specification
 
-> Source of truth for **behaviour**. The user-approved resolutions in §14 supersede conflicting original clauses and conventions; §15 provides added acceptance IDs. IDs (e.g. `BKG-4`) are referenced by tests, `PLANS.md` and the verification matrix. Priorities: **P0** = core, must ship and must be rock solid · **P1** = full-replica feature, ships · **P2** = polish, ships if all P0/P1 gates are green.
+> Course behavior follows Project requirements.pdf. This specification governs product behavior within that contract. The user-approved resolutions in §14 supersede conflicting original clauses and conventions; §15 provides added acceptance IDs. IDs (e.g. `BKG-4`) are referenced by tests, `PLANS.md` and the verification matrix. Priorities: **P0** = core, must ship and must be rock solid · **P1** = full-replica feature, ships · **P2** = polish, ships if all P0/P1 gates are green.
 
 ## 0. Assumptions (the student may change these; everything else follows from them)
 
@@ -38,15 +38,15 @@ A two-sided marketplace. **Guests** discover, book and pay for stays. **Hosts** 
 
 ### 2.1 Authentication (AUTH)
 
-**Session model.** Access token = JWT (HS256, 15 min) in httpOnly cookie `ebd_at` (`SameSite=Lax`, `Secure` in production, `path=/`). Refresh token = opaque 256-bit random value in httpOnly cookie `ebd_rt` (`path=/api/auth`, 30 days, sliding). Only its SHA-256 hash is stored, in `sessions`. Every refresh rotates the token. Presenting an already-rotated refresh token is **reuse**: revoke the whole token family and send a security email. The client `apiClient` handles `401 TOKEN_EXPIRED` by calling `/api/auth/refresh` once (single-flight, shared by concurrent requests) and retrying.
+**Session model.** Access token = JWT signed with `JWT_SECRET` (HS256, 15 min). Registration and login return it in JSON. Protected routes accept an explicit Authorization Bearer header or the same JWT in httpOnly cookie `ebd_at` (`SameSite=Lax`, `Secure` in production, `path=/`). Refresh token = opaque 256-bit random value in httpOnly cookie `ebd_rt` (`path=/api/auth`, 30 days, sliding). Only its SHA-256 hash is stored, in `sessions`. Every refresh rotates the token. Presenting an already-rotated refresh token is **reuse**: revoke the whole token family and send a security email. The client `apiClient` handles `401 TOKEN_EXPIRED` by calling `/api/auth/refresh` once (single-flight, shared by concurrent requests) and retrying.
 
-**CSRF.** SameSite=Lax cookies + an `originCheck` middleware. State-changing requests whose `Origin`/`Referer` is not `APP_URL` get `403 BAD_ORIGIN`. The Stripe webhook is exempt.
+**CSRF.** State-changing operations authenticated through a browser cookie verify Origin or Referer against `APP_URL`. Bearer requests and public credential submissions supply their own credentials. The refresh endpoint checks the origin whenever it consumes its cookie. Stripe verifies the webhook signature.
 
 | ID | P | Acceptance criteria |
 |---|---|---|
-| AUTH-1 | P0 | Register with first name, last name, email and password. Passwords use bcryptjs cost 12, ≥10 chars, must not contain the email local-part and must not be on the bundled common-passwords list (top 1,000, in `shared`). The client shows a live strength meter. Registration **never** sets session cookies: the response is always `202` "Check your inbox to finish signing up". If the email is already registered, the existing owner gets a "someone tried to sign up with your email" email instead (no account enumeration through either the body or the cookies). |
-| AUTH-2 | P0 | Login sets both cookies. Wrong credentials → `401 INVALID_CREDENTIALS` with "Email or password is incorrect". 5 consecutive failures lock the account for 15 min (`429 ACCOUNT_LOCKED` with `retryAfter` seconds; the UI shows a countdown). IP rate limit: 10 login attempts/min. |
-| AUTH-3 | P0 | `GET /api/auth/me` returns the safe user (never `passwordHash`, token data or 2FA secrets; enforced with a `toJSON` transform). Logout revokes the current session and clears the cookies. |
+| AUTH-1 | P0 | Register with `{name,email,password}`. Store a bcrypt cost-12 hash in the private `User.password` field. Enforce 10 characters, the 72-byte bcrypt boundary, email-local-part exclusion and the bundled common-password list. Show the live strength meter. New registration returns 201 with the access token and safe user, with no cookies. A duplicate returns 202 with the generic inbox message and sends the owner a notice. Invalid input returns 400. See PDF p. 6 and the PLANS decision on duplicate status. |
+| AUTH-2 | P0 | Successful login returns the access token and safe user, and sets both cookies. Wrong credentials → `401 INVALID_CREDENTIALS` with "Email or password is incorrect". 5 consecutive failures lock the account for 15 min (`429 ACCOUNT_LOCKED` with `retryAfter` seconds; the UI shows a countdown). IP rate limit: 10 login attempts/min. |
+| AUTH-3 | P0 | `GET /api/auth/me` returns the safe user (never `password`, token data or 2FA secrets; enforced with a `toJSON` transform). Logout revokes the current session and clears the cookies. |
 | AUTH-4 | P0 | Refresh rotation and reuse detection as described above, covered by integration tests. |
 | AUTH-5 | P0 | **Email verification.** Signup sends a link `${APP_URL}/verify-email?token=…` (32-byte token, hashed, 24 h, single-use). Confirming it verifies the email **and signs the user in** (sets cookies). Users may also log in with their password before verifying, and then see the unverified banner. Resend: 3/hour, 60 s cooldown shown in the UI. Verified users get a badge. |
 | AUTH-6 | P0 | **Password reset.** The request always answers 200 with the same message (5 requests/hour/IP). The link's token lives 30 min and is single-use. A successful reset revokes **all** sessions and sends a confirmation email. |
@@ -201,7 +201,7 @@ A two-sided marketplace. **Guests** discover, book and pay for stays. **Hosts** 
 
 | ID | P | Acceptance criteria |
 |---|---|---|
-| PLT-1 | P0 | `GET /api/health` → `{ status, db, uptime, version }`. `GET /api/config` → `{ currency, fees, features: { stripe, cloudinary, smtp, google, uploads, geocoding }, stripePublishableKey, googleClientId }`. |
+| PLT-1 | P0 | `GET /api/health` → exactly `{"status":"ok"}`. `GET /api/diagnostics` → `{status,db,uptime,version}`. `GET /api/config` → `{ currency, fees, features: { stripe, cloudinary, smtp, google, uploads, geocoding }, stripePublishableKey, googleClientId }`. |
 | PLT-2 | P0 | **Dev mailbox:** when SMTP is not configured, emails are stored in `devEmails` and shown at `/dev/mail` (list + rendered HTML + clickable links). Available only when `NODE_ENV !== 'production'`; otherwise `404`. |
 | PLT-3 | P0 | **Jobs** (node-cron): every minute expire holds and requests; hourly complete stays, publish reviews whose window closed, release ledger entries; daily recompute Superhost and clean up expired tokens. **Every job is idempotent, and every expiry is also derived on read** (e.g. a `pending_payment` booking past `holdExpiresAt` is treated and returned as expired). Correctness must not depend on jobs running, because free hosting sleeps. |
 | PLT-4 | P0 | `npm run dev` with no `MONGODB_URI` → in-memory replica set + automatic seed + a console banner with the demo accounts. |
@@ -275,7 +275,7 @@ When a booking is confirmed, create a `pending` earning (`hostPayout`). It becom
 
 | Collection | Key fields | Indexes |
 |---|---|---|
-| `users` | `firstName, lastName, email` (lowercase), `emailVerifiedAt, passwordHash?` (null for Google-only), `googleId?, avatar{url,publicId}, bio, languages[], homeCity, roles[]` (`guest` default, `host`, `admin`), `status` (`active`/`suspended`/`deleted`), `failedLogins, lockUntil, twoFactor{enabled, secretEnc, backupCodeHashes[]}, notificationPrefs{booking,messages,reviews}, hostStats{superhost, responseRate, cancellationCount, lastComputedAt}` | `email` unique, `googleId` unique sparse |
+| `users` | `firstName, lastName, email` (lowercase), `emailVerifiedAt, password?` (null for Google-only), `googleId?, avatar{url,publicId}, bio, languages[], homeCity, roles[]` (`guest` default, `host`, `admin`), `status` (`active`/`suspended`/`deleted`), `failedLogins, lockUntil, twoFactor{enabled, secretEnc, backupCodeHashes[]}, notificationPrefs{booking,messages,reviews}, hostStats{superhost, responseRate, cancellationCount, lastComputedAt}` | `email` unique, `googleId` unique sparse |
 | `sessions` | `userId, tokenHash, familyId, userAgent, ip, lastUsedAt, expiresAt, revokedAt?, replacedByHash?` | `tokenHash` unique, `userId`, TTL on `expiresAt` |
 | `authTokens` | `userId, type` (`verify_email`/`reset_password`), `tokenHash, expiresAt, usedAt?` | `tokenHash` unique, TTL on `expiresAt` |
 | `listings` | `hostId, status, title, description, propertyType, roomType, categories[], capacity{guests,bedrooms,beds,bathrooms}, amenities[], address{line1,city,region,country,postalCode}, location` (GeoJSON Point, private), `publicLocation` (Point), `timezone, photos[{url,publicId,widths,caption,order}], pricing{pricePerNight,weekendPrice,cleaningFee,weeklyDiscountBps,monthlyDiscountBps}, settings{instantBook,minNights,maxNights,advanceNoticeDays,bookingWindowMonths,checkInFrom,checkInTo,checkOut,cancellationPolicy}, houseRules{pets,smoking,events,quietHours,additional}, checkInInstructions` (private), `ratingSummary{avg,count,categories}, publishedAt, suspendedReason?` | `hostId`, `status`, `publicLocation` 2dsphere, text(`title, address.city, address.region, address.country`), `pricing.pricePerNight`, `ratingSummary.avg` |
@@ -337,7 +337,7 @@ When a booking is confirmed, create a `pending` earning (`hostPayout`). It becom
 
 **Planned role APIs** Phase 4: listing review queue/decision and owner calendar-feed token management plus token-only `.ics` reads. Phase 5: private guidebook and scoped request-review conversation. Phase 7: owned quick-reply/scheduled-message resources. Phase 8: earnings/analytics CSV, simulated payout preferences, goodwill refund and reversible report moderation. Exact contracts join API.md and the role registry when built.
 
-**Platform** `GET /health` · `GET /config` · `GET /dev/mail` (non-production only)
+**Platform** `GET /health` · `GET /diagnostics` · `GET /config` · `GET /dev/mail` (non-production only)
 
 **Socket.IO events** (server → client unless noted): `message:new`, `conversation:read`, `typing` (both ways, P2), `notification:new`, `booking:updated`, `unread:counts`. Rooms: `user:<id>`, `conversation:<id>` (join only after a participant check).
 
@@ -374,13 +374,13 @@ Each provider sits behind an adapter with a fallback and reports itself in `/api
 |---|---|---|
 | Database | `MONGODB_URI` (Atlas in production) | In-memory replica set + auto-seed (dev/test only) |
 | Payments | Stripe test mode (`STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`) | Simulated provider (PAY-2) |
-| Storage | Cloudinary (`CLOUDINARY_URL`) | Local disk `server/uploads/` served at `/uploads` (dev). **In production without Cloudinary, uploads are disabled with a clear UI message.** |
+| Storage | Cloudinary (`CLOUDINARY_URL`) | Local disk `backend/uploads/` served at `/uploads` (dev). **In production without Cloudinary, uploads are disabled with a clear UI message.** |
 | Email | SMTP via nodemailer (`SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM`) | Dev mailbox (PLT-2) |
 | Google sign-in | `GOOGLE_CLIENT_ID` | Button hidden |
 | Geocoding | Nominatim (`GEOCODER_USER_AGENT` with a contact email) | Manual pin placement only |
 | Map tiles | OpenStreetMap tiles with attribution | — |
 
-Other env: `NODE_ENV, PORT=3000, APP_URL` (public origin used in emails and the origin check), `JWT_ACCESS_SECRET, TWO_FACTOR_ENCRYPTION_KEY, LOCATION_PRIVACY_SECRET` (32-byte base64), `CURRENCY, SERVICE_FEE_GUEST_BPS, SERVICE_FEE_HOST_BPS, TAX_BPS, LOG_LEVEL`. `config/env.js` validates everything with zod. In production a missing required value stops the boot with a readable error.
+Other env: `NODE_ENV, PORT=3000, APP_URL` (public origin used in emails and the origin check), `JWT_SECRET` (course signing secret, minimum 32 bytes for production), `TWO_FACTOR_ENCRYPTION_KEY, LOCATION_PRIVACY_SECRET` (independent 32-byte base64 keys in production), `CURRENCY, SERVICE_FEE_GUEST_BPS, SERVICE_FEE_HOST_BPS, TAX_BPS, LOG_LEVEL`. `config/env.js` validates everything with zod. In production a missing required value stops the boot with a readable error.
 
 ---
 
@@ -462,13 +462,13 @@ Other env: `NODE_ENV, PORT=3000, APP_URL` (public origin used in emails and the 
   - **J10** enable 2FA → log out → login requires a TOTP code (generated in the test with otplib)
   - **J11** axe accessibility checks on home, search, listing detail, checkout and the hosting wizard
 - **Postman:** the collection includes status-code tests and runs green with newman against a booted test server.
-- **Coverage:** `server/src/services` ≥ 90% lines; server overall ≥ 80%.
+- **Coverage:** `backend/services` ≥ 90% lines; server overall ≥ 80%.
 - **CI** (GitHub Actions): install → lint → unit/integration → Postman → build → E2E (Playwright browsers cached).
 
 ## 11. Deployment
 
-- **One Render Web Service** (`render.yaml`): build `npm ci && npm run build`, start `npm start`, health check `/api/health`.
-- Express serves `client/dist` with an SPA fallback, so the API, Socket.IO, cookies and the Stripe webhook share one origin. No CORS, no third-party-cookie problems.
+- **One Render Web Service** (`render.yaml`): build `npm ci && npm run build`, start `npm run start:prod -w backend`, health check `/api/diagnostics`.
+- Express serves `frontend/dist` with an SPA fallback, so the API, Socket.IO, cookies and the Stripe webhook share one origin. No CORS, no third-party-cookie problems.
 - **MongoDB Atlas M0.**
 - `docs/DEPLOYMENT.md` walks through: Atlas cluster + network access + connection string → Render service + env vars → Stripe webhook endpoint → Google OAuth authorised origins → Cloudinary → SMTP → seeding production demo data (`npm run seed` against Atlas) → `npm run smoke -- --url https://<app>.onrender.com`.
 - It notes that the free Render tier sleeps after inactivity (open the URL about a minute before a demo) and why expiry is derived on read.
@@ -485,7 +485,7 @@ Other env: `NODE_ENV, PORT=3000, APP_URL` (public origin used in emails and the 
   - sequence diagram of login + refresh rotation
   - sequence diagram of the Stripe webhook
 - **`docs/WALKTHROUGH.md`**, written for the student so they can explain and defend the code. For each layer and feature: where it lives (paths), how a request flows through it, why it is designed that way, and **which course concept it applies**:
-  - L1.1 CRUD/stack · L1.5 client/server & DOM · L1.7 npm · L1.8 MERN
+  - L1.1 CRUD/stack · L1.5 frontend/server & DOM · L1.7 npm · L1.8 MERN
   - L2.1 SPA/JSON · L2.2 MVC · L2.3 components/services/router · L2.4 REST & methods · L2.5 router/controller · L2.6 http module (Socket.IO's `http.createServer(app)`) · L2.7 local vs global installs · L2.8 package.json/lock
   - L3.2 app.js · L3.3 callbacks/async · L3.4 HTTP anatomy (headers, cookies) · L3.5 dev deps & scripts · L3.6 routing & params · L3.7 Postman & status codes · L3.8 body parsing (and why the webhook needs the raw body)
   - Labs 1–4
@@ -545,7 +545,7 @@ These are normative, user-approved changes, not open questions. They supersede c
 - **OQ-38:** Coordinate refresh using navigator.locks; fall back to per-tab single-flight where unavailable. Keep strict server reuse detection; check whether another tab already refreshed before rotating again.
 - **OQ-39:** Use allowlist DTOs/projections even for lean reads, with toJSON defense in depth. Separate public/self profiles and test API/socket outputs for secrets and private location.
 - **OQ-40:** Verified guests may onboard and manage their own drafts before first publish grants host. Operational dashboards require host; ownership remains a separate service check.
-- **OQ-41:** Reject missing/mismatched Origin/Referer on cookie-authenticated mutations and auth entrypoints. Tests/CLI send APP_URL as Origin. Signed Stripe webhook is exempt; validate socket origins too.
+- **OQ-41, updated under PDF pp. 3, 6:** Check Origin/Referer on writes using ambient session cookies, including refresh. Public credential-entry requests and explicit Bearer authentication work without an Origin header. Browser socket cookie handshakes validate the origin. Signed webhooks verify the raw body.
 - **OQ-42:** Google takeover of an unverified account revokes all sessions/tokens, removes its password and clears all 2FA setup. Google-only users set a first password via normal password-reset email. One recent-auth middleware protects 2FA changes, backup regeneration, Google link/unlink and deletion: signed in within 10 minutes, otherwise password/Google reauthentication. Refresh does not reset this time; established 2FA is enforced.
 - **OQ-43:** Only verified users enable TOTP; pending secrets require confirmation. Challenges are single-use/rate-limited; backup codes are atomically consumed. Apply the common recent-auth rule to sensitive security changes.
 - **OQ-44:** Derive the deterministic 150–400 m public offset from listing ID plus stable LOCATION_PRIVACY_SECRET. Exact location is for host/admin/currently confirmed guests only, not completed/cancelled guests.

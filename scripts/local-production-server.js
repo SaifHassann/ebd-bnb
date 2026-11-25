@@ -1,4 +1,4 @@
-import { runServer } from '../server/src/server.js';
+import { runServer } from '../backend/server.js';
 
 // Only the disposable launcher uses this entry point. The real production
 // entry point has no endpoint override and always contacts Brevo over HTTPS.

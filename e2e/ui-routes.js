@@ -98,7 +98,7 @@ export function auditRoutes(draftId = seedListing) {
 export async function auditIdentity(context, role, origin, { createDraft = true } = {}) {
   const headers = { Origin: origin };
   const credentials = {
-    unverified: ['ui-pending@example.test', 'Pending!Stay602'],
+    unverified: ['ui-' + crypto.randomUUID() + '@example.test', 'Pending!Stay602'],
     guest: ['guest@ebdbnb.test', 'Nile!Stay602'],
     host: ['host@ebdbnb.test', 'Cedar!Home602'],
     admin: ['admin@ebdbnb.test', 'Atlas!Desk602'],
@@ -108,9 +108,9 @@ export async function auditIdentity(context, role, origin, { createDraft = true 
   if (role === 'unverified') {
     const response = await context.request.post(`${origin}/api/auth/register`, {
       headers,
-      data: { email, password, firstName: 'Pending', lastName: 'Guest' },
+      data: { email, password, name: 'Pending Guest' },
     });
-    if (response.status() !== 202) throw new Error(`Audit registration: ${response.status()}`);
+    if (response.status() !== 201) throw new Error(`Audit registration: ${response.status()}`);
   }
   const response = await context.request.post(`${origin}/api/auth/login`, {
     headers,

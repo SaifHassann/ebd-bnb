@@ -121,10 +121,10 @@ test('approval on: new guest sees rejection feedback, corrects and resubmits; ap
       (
         await context.request.post(`${origin}/api/auth/register`, {
           headers: { Origin: origin },
-          data: { firstName: 'Maya', lastName: 'Guest', email, password },
+          data: { name: 'Maya Guest', email, password },
         })
       ).status(),
-    ).toBe(202);
+    ).toBe(201);
     const mail = (await (await context.request.get(`${origin}/api/dev/mail`)).json()).data.find(
       (m) => m.to === email && m.subject === 'Verify your email',
     );

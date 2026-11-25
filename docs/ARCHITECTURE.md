@@ -1,13 +1,14 @@
 # Architecture — ebd bn'b
 
-The implementation is a plain-JavaScript MERN application with three npm workspaces. [SPEC](../SPEC.md) owns behavior; [AGENTS](../AGENTS.md) owns conventions; [PLANS](../PLANS.md) records decisions and verification. The diagrams below describe the implemented P0/P1 product, including the approved model additions. P2 features remain outside this release.
+The BINF 503 implementation is a plain-JavaScript MERN application. The course starts backend and frontend independently and both import the shared workspace. [SPEC](../SPEC.md) owns behavior; [AGENTS](../AGENTS.md) owns conventions; [PLANS](../PLANS.md) records decisions and verification. The diagrams below describe the implemented P0/P1 product, including the approved model additions. P2 features remain outside this release.
 
 ## System context
 
 ```mermaid
 flowchart LR
   Browser[React browser] -->|HTTPS / assets / JSON| App[Express 5 on Node 24]
-  Browser <-->|Socket.IO cookie authentication| Socket[Socket.IO on same HTTP server]
+  Browser <-->|Socket.IO session cookie and origin check| Socket[Socket.IO on same HTTP server]
+  APIClient[Course API client] -->|JSON access JWT in Bearer header| App
   App --> DB[(MongoDB Atlas replica set)]
   Socket --> DB
   Jobs[Scheduled lifecycle jobs] --> DB
@@ -22,7 +23,7 @@ flowchart LR
   Shared -.-> Browser
 ```
 
-Render runs **one** Frankfurt Free web service serving assets, API and sockets on the same origin. Atlas M0 is in Frankfurt. [server.js](../server/src/server.js) validates environment, verifies the production email credentials and sender, then binds the configured HTTP port. During database and image initialization the server returns 503 with a retry interval. It enables Express, sockets and jobs when initialization succeeds, and releases the port if initialization fails. Shutdown stops jobs, closes sockets/HTTP and disconnects MongoDB. Read-time lifecycle reconciliation compensates for a sleeping free instance; the jobs improve timeliness rather than confer correctness. [Deployment](DEPLOYMENT.md) separates local proof from the still-pending live verification.
+Render runs **one** Frankfurt Free web service serving assets, API and sockets on the same origin. Atlas M0 is in Frankfurt. [server.js](../backend/server.js) validates environment, verifies the production email credentials and sender, then binds the configured HTTP port. During database and image initialization the server returns 503 with a retry interval. It enables Express, sockets and jobs when initialization succeeds, and releases the port if initialization fails. Shutdown stops jobs, closes sockets/HTTP and disconnects MongoDB. Read-time lifecycle reconciliation compensates for a sleeping free instance; the jobs improve timeliness rather than confer correctness. [Deployment](DEPLOYMENT.md) separates local proof from the still-pending live verification.
 
 In development Vite proxies `/api` and `/socket.io` to Express. No MongoDB URI creates a disposable replica set and deterministic seed. Adapters select simulated payments, local image storage, a database-backed development mailbox and manual map placement when keys are absent. Production requires persistent MongoDB and a verified Brevo or SMTP connection; the development mailbox is not mounted. Brevo has precedence because Render Free blocks SMTP ports.
 
@@ -46,9 +47,9 @@ flowchart TD
   Service -.->|AppError or rejected promise| Error
 ```
 
-[app.js](../server/src/app.js) builds without listening. [routes/registry.js](../server/src/routes/registry.js) is the actual mounting list and the API documentation test's source. Routes select middleware, controllers read validated input and choose response status, services own **all** model access. Express 5 forwards async rejections. Validation writes `req.validated`, never Express 5's read-only `req.query`.
+[app.js](../backend/app.js) builds without listening. [routes/registry.js](../backend/routes/registry.js) is the actual mounting list and the API documentation test's source. Routes select middleware, controllers read validated input and choose response status, services own **all** model access. Express 5 forwards async rejections. Validation writes `req.validated`, never Express 5's read-only `req.query`.
 
-The client [router](../client/src/router.jsx) lazy-loads screens inside Traveling, Hosting and Admin shells. Guards improve navigation; services independently enforce permissions. [apiClient](../client/src/services/apiClient.js) owns cookies, errors and single-flight refresh. Hooks own remote state and invalidation. Shared positive DTOs keep secrets/private addresses out of public responses. Runtime `/api/config` contains public provider flags/identifiers, effective fees and the announcement; private values never enter the Vite build.
+The client [router](../frontend/src/router.jsx) lazy-loads screens inside Traveling, Hosting and Admin shells. Guards improve navigation; services independently enforce permissions. [apiClient](../frontend/src/services/apiClient.js) owns cookies, errors and single-flight refresh. Hooks own remote state and invalidation. Shared positive DTOs keep secrets/private addresses out of public responses. Runtime `/api/config` contains public provider flags/identifiers, effective fees and the announcement; private values never enter the Vite build.
 
 ## Entity relationships
 
@@ -132,9 +133,9 @@ erDiagram
   }
 ```
 
-The model files are under [server/src/models](../server/src/models). This is a logical ER diagram: Mongo references are not SQL foreign keys. Services validate relations; unique indexes enforce races. `PROCESSED_WEBHOOK_EVENT` records provider/event identity rather than a physical booking foreign key; the diagram shows its transactional effect. Reports/audits use polymorphic target type/ID. Development emails reference an address, not a required user. Settings is an independent singleton.
+The model files are under [backend/models](../backend/models). This is a logical ER diagram: Mongo references are not SQL foreign keys. Services validate relations; unique indexes enforce races. `PROCESSED_WEBHOOK_EVENT` records provider/event identity rather than a physical booking foreign key; the diagram shows its transactional effect. Reports/audits use polymorphic target type/ID. Development emails reference an address, not a required user. Settings is an independent singleton.
 
-Key constraints: unique listing/date inventory, guest/idempotency key booking creation, booking/direction review, listing/guest conversation and scheduled occurrence key. TTL cleanup is used for expiring session/token/view/notification records; **ReservedNight has no TTL index**, because past nights are reporting history and hold expiry requires business transitions. A booking embeds immutable price/policy/display/address/timezone snapshots. Money is integer cents, percentages basis points; dates are `[checkIn, checkOut)` UTC/string calculations, and clock-dependent services use the injectable [clock](../server/src/utils/clock.js).
+Key constraints: unique listing/date inventory, guest/idempotency key booking creation, booking/direction review, listing/guest conversation and scheduled occurrence key. TTL cleanup is used for expiring session/token/view/notification records; **ReservedNight has no TTL index**, because past nights are reporting history and hold expiry requires business transitions. A booking embeds immutable price/policy/display/address/timezone snapshots. Money is integer cents, percentages basis points; dates are `[checkIn, checkOut)` UTC/string calculations, and clock-dependent services use the injectable [clock](../backend/utils/clock.js).
 
 ## Booking state machine
 
@@ -162,7 +163,7 @@ stateDiagram-v2
   cancelled_by_admin --> [*]
 ```
 
-[bookingStateMachine](../server/src/services/bookingStateMachine.js) rejects every unlisted transition. A request does not reserve inventory. [reservationService](../server/src/services/reservationService.js) serializes competing acquisitions with a listing write and unique-night rows inside a transaction. A verified late payment can revive an expired booking only after reacquisition; otherwise a stable-key refund preserves its terminal status. Cancellation recomputes/version-checks the preview and retains historical nights. Refund ledger adjustments and actual provider outcomes remain explicit.
+[bookingStateMachine](../backend/services/bookingStateMachine.js) rejects every unlisted transition. A request does not reserve inventory. [reservationService](../backend/services/reservationService.js) serializes competing acquisitions with a listing write and unique-night rows inside a transaction. A verified late payment can revive an expired booking only after reacquisition; otherwise a stable-key refund preserves its terminal status. Cancellation recomputes/version-checks the preview and retains historical nights. Refund ledger adjustments and actual provider outcomes remain explicit.
 
 ## Creating a booking: every middleware and layer
 
@@ -196,7 +197,9 @@ sequenceDiagram
   Note over R,M: Validation/auth/conflict throws; error middleware returns a safe JSON error
 ```
 
-No client price or role is trusted. An idempotency key with a changed payload returns 409; an inventory conflict returns 409 without partially reserving nights. External delivery failures do not undo committed state. Details live in [bookingService](../server/src/services/bookingService.js), [reservationService](../server/src/services/reservationService.js) and [bookingEventService](../server/src/services/bookingEventService.js).
+No client price or role is trusted. An idempotency key with a changed payload returns 409; an inventory conflict returns 409 without partially reserving nights. External delivery failures do not undo committed state. Details live in [bookingService](../backend/services/bookingService.js), [reservationService](../backend/services/reservationService.js) and [bookingEventService](../backend/services/bookingEventService.js).
+
+The course client and the browser authenticate against the same revocable session family. The cookie path additionally verifies the origin of writes. PDF pp. 5–6 define the minimal liveness endpoint. The Render readiness probe uses the separate database diagnostics endpoint.
 
 ## Login and refresh rotation
 
@@ -206,7 +209,7 @@ sequenceDiagram
   participant A as Auth route / controller
   participant S as Auth and session services
   participant D as MongoDB replica set
-  B->>A: POST /auth/login, Origin and credentials
+  B->>A: POST /auth/login with JSON credentials
   A->>A: Rate limit / strict input validation
   A->>S: Validate account, lockout and bcrypt password
   alt Second factor enabled
@@ -215,8 +218,8 @@ sequenceDiagram
     A->>S: Validate and consume one-use challenge / backup code
   end
   S->>D: Transaction: create session family / hash opaque refresh token
-  A-->>B: HttpOnly access JWT and refresh cookies / safe user
-  B->>A: Protected read with expired access JWT
+  A-->>B: JSON access JWT and safe user / HttpOnly session cookies
+  B->>A: Protected read with expired cookie or Bearer JWT
   A-->>B: 401 TOKEN_EXPIRED
   B->>B: Single-flight refresh / cross-tab Web Lock and session probe
   B->>A: POST /auth/refresh with opaque cookie
@@ -228,7 +231,7 @@ sequenceDiagram
   end
 ```
 
-[authService](../server/src/services/authService.js), [sessionService](../server/src/services/sessionService.js) and [authChallengeService](../server/src/services/authChallengeService.js) separate password verification, durable sessions and pending challenges. Refresh preserves the original full-authentication timestamp. Sensitive account actions require recent authentication; AES-GCM binds encrypted TOTP secrets to their owner. Public users/device DTOs exclude hashes, ciphertext and full IPs.
+[authService](../backend/services/authService.js), [sessionService](../backend/services/sessionService.js) and [authChallengeService](../backend/services/authChallengeService.js) separate password verification, durable sessions and pending challenges. Refresh preserves the original full-authentication timestamp. Sensitive account actions require recent authentication; AES-GCM binds encrypted TOTP secrets to their owner. Public users/device DTOs exclude hashes, ciphertext and full IPs.
 
 ## Stripe webhook
 
@@ -262,12 +265,12 @@ sequenceDiagram
   B->>A: Refetch booking; polling/focus recovery if socket missed
 ```
 
-[Stripe adapter](../server/src/providers/payments/stripe.js) accepts payment success/failure and refund updated/failed events. [paymentService](../server/src/services/paymentService.js) and [refundEventService](../server/src/services/refundEventService.js) validate normalized events and serialize effects. Provider calls cannot be rolled back by MongoDB; stable provider keys make retries safe. A failed transaction does not mark an event processed.
+[Stripe adapter](../backend/providers/payments/stripe.js) accepts payment success/failure and refund updated/failed events. [paymentService](../backend/services/paymentService.js) and [refundEventService](../backend/services/refundEventService.js) validate normalized events and serialize effects. Provider calls cannot be rolled back by MongoDB; stable provider keys make retries safe. A failed transaction does not mark an event processed.
 
 ## Feature consistency and operational boundaries
 
-- **Publishing and photos:** [listingWriteService](../server/src/services/listingWriteService.js), [publicationService](../server/src/services/publicationService.js) and [photoService](../server/src/services/photoService.js) validate ownership, shared completeness and moderation state. One sharp pipeline strips metadata and writes responsive WebP variants. The production seed uploads those same variants to Cloudinary, or records bundled `/uploads/` URLs regenerated on every boot.
-- **Reviews and saved places:** [reviewLifecycleService](../server/src/services/reviewLifecycleService.js) serializes publication at dual submission/deadline, recomputes visible aggregates and persists notifications atomically. [wishlistService](../server/src/services/wishlistService.js) enforces owner-only membership with no admin bypass; hidden listings expose no private details.
-- **Messaging:** [messagingService](../server/src/services/messagingService.js) persists masked/authorized content, counts and notifications in one transaction. [hostMessagingService](../server/src/services/hostMessagingService.js) snapshots scheduled text and revalidates the relationship before sending. Socket user rooms carry small invalidation references; reconnect/focus refetch recovers missed messages. No outbox or event bus is introduced.
-- **Admin and reports:** [adminUserService](../server/src/services/adminUserService.js), [adminListingService](../server/src/services/adminListingService.js), [adminBookingService](../server/src/services/adminBookingService.js) and [reportModerationService](../server/src/services/reportModerationService.js) commit mutation plus append-only audit. Reversal checks prevent overwriting later independent decisions. Financial/reporting reads derive from immutable snapshots, signed ledger entries and retained night history.
-- **Deployment:** [env.js](../server/src/config/env.js) rejects incomplete production configuration; [Brevo](../server/src/providers/email/brevo.js) checks credentials, transactional activation and the chosen active sender before listening. This is readiness, not a promise of inbox delivery; the live checklist tests delivery. [seedService](../server/src/services/seedService.js) checks exact seed identities before destructive reset and requires a private production admin password. Linux CI exercises actual sharp processing and the same production startup with an owned loopback HTTP email fixture.
+- **Publishing and photos:** [listingWriteService](../backend/services/listingWriteService.js), [publicationService](../backend/services/publicationService.js) and [photoService](../backend/services/photoService.js) validate ownership, shared completeness and moderation state. One sharp pipeline strips metadata and writes responsive WebP variants. The production seed uploads those same variants to Cloudinary, or records bundled `/uploads/` URLs regenerated on every boot.
+- **Reviews and saved places:** [reviewLifecycleService](../backend/services/reviewLifecycleService.js) serializes publication at dual submission/deadline, recomputes visible aggregates and persists notifications atomically. [wishlistService](../backend/services/wishlistService.js) enforces owner-only membership with no admin bypass; hidden listings expose no private details.
+- **Messaging:** [messagingService](../backend/services/messagingService.js) persists masked/authorized content, counts and notifications in one transaction. [hostMessagingService](../backend/services/hostMessagingService.js) snapshots scheduled text and revalidates the relationship before sending. Socket user rooms carry small invalidation references; reconnect/focus refetch recovers missed messages. No outbox or event bus is introduced.
+- **Admin and reports:** [adminUserService](../backend/services/adminUserService.js), [adminListingService](../backend/services/adminListingService.js), [adminBookingService](../backend/services/adminBookingService.js) and [reportModerationService](../backend/services/reportModerationService.js) commit mutation plus append-only audit. Reversal checks prevent overwriting later independent decisions. Financial/reporting reads derive from immutable snapshots, signed ledger entries and retained night history.
+- **Deployment:** [env.js](../backend/config/env.js) rejects incomplete production configuration; [Brevo](../backend/providers/email/brevo.js) checks credentials, transactional activation and the chosen active sender before listening. This is readiness, not a promise of inbox delivery; the live checklist tests delivery. [seedService](../backend/services/seedService.js) checks exact seed identities before destructive reset and requires a private production admin password. Linux CI exercises actual sharp processing and the same production startup with an owned loopback HTTP email fixture.

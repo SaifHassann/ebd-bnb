@@ -26,7 +26,8 @@ jobs:
       - run: npm run check:docs
       - run: npm run audit:dependencies
       - run: npm run test:coverage
-      - run: npm run test -w client
+      - run: npm run test -w frontend
+      - run: npm run check:course
       - run: npm run test:postman
       - run: npm run build
         env:

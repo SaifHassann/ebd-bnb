@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { startEmailTestServer } from './email-test-server.js';
-import { demoAccounts } from '../server/seed/fixtures.js';
+import { demoAccounts } from '../backend/seed/fixtures.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export async function startLocalServer({
@@ -53,14 +53,14 @@ export async function startLocalServer({
       GOOGLE_CLIENT_ID: '',
       GEOCODER_USER_AGENT: '',
     };
-    for (const key of ['JWT_ACCESS_SECRET', 'TWO_FACTOR_ENCRYPTION_KEY', 'LOCATION_PRIVACY_SECRET'])
+    for (const key of ['JWT_SECRET', 'TWO_FACTOR_ENCRYPTION_KEY', 'LOCATION_PRIVACY_SECRET'])
       env[key] = randomBytes(32).toString('base64');
     if (production || identityOnly) {
       memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
       env.MONGODB_URI = memory.getUri();
       // Seed only this launcher's disposable database; normal production never auto-seeds.
       const { default: mongoose } = await import('mongoose');
-      const { seedDatabase } = await import('../server/src/services/seedService.js');
+      const { seedDatabase } = await import('../backend/services/seedService.js');
       await mongoose.connect(env.MONGODB_URI, { autoIndex: false, autoCreate: false });
       try {
         await seedDatabase({
@@ -85,7 +85,7 @@ export async function startLocalServer({
     child = fork(
       fileURLToPath(
         new URL(
-          production ? './local-production-server.js' : '../server/src/server.js',
+          production ? './local-production-server.js' : '../backend/server.js',
           import.meta.url,
         ),
       ),

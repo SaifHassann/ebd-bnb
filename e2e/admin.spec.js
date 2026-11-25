@@ -44,10 +44,10 @@ test('admin User 360: notes, reset email, force sign-out, suspension/reactivatio
       (
         await guest.request.post('/api/auth/register', {
           headers: { Origin: origin },
-          data: { firstName: 'Support', lastName: 'Target', email, password },
+          data: { name: 'Support Target', email, password },
         })
       ).status(),
-    ).toBe(202);
+    ).toBe(201);
     const mail = (await (await guest.request.get('/api/dev/mail')).json()).data.find(
       (m) => m.to === email,
     );

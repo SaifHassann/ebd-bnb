@@ -1,14 +1,14 @@
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'node:url';
-import { parseEnv, EnvironmentError } from '../server/src/config/env.js';
-import { createLogger } from '../server/src/config/logger.js';
-import { connectDatabase } from '../server/src/config/database.js';
-import { promoteAdmin } from '../server/src/services/adminService.js';
-import { AppError } from '../server/src/utils/AppError.js';
+import { parseEnv, EnvironmentError } from '../backend/config/env.js';
+import { createLogger } from '../backend/config/logger.js';
+import { connectDatabase } from '../backend/db.js';
+import { promoteAdmin } from '../backend/services/adminService.js';
+import { AppError } from '../backend/utils/AppError.js';
 
 // Production commands use explicit operator configuration, never inherited dev .env keys.
 if (process.env.NODE_ENV !== 'production')
-  dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)), quiet: true });
+  dotenv.config({ path: fileURLToPath(new URL('../backend/.env', import.meta.url)), quiet: true });
 let close;
 try {
   const [command, ...args] = process.argv.slice(2);
@@ -25,7 +25,7 @@ try {
   const env = parseEnv(process.env);
   close = await connectDatabase(env, createLogger(env));
   if (command === 'seed') {
-    const { seedDatabase } = await import('../server/src/services/seedService.js');
+    const { seedDatabase } = await import('../backend/services/seedService.js');
     console.warn(
       'Seed targets the database selected by MONGODB_URI; non-seed users are protected unless --force is supplied.',
     );

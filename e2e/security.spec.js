@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { generate } from 'otplib';
-import { secureDemoAccount } from '../server/seed/fixtures.js';
+import { secureDemoAccount } from '../backend/seed/fixtures.js';
 import { inspectAuditPage, settleAuditPage } from './ui-routes.js';
 import { mockGoogleButton } from './fixtures/google.js';
 const password = 'Nile!Stay602';

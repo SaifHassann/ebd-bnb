@@ -192,7 +192,7 @@ test('security regression: dev-mailbox sandbox blocks execution and parent acces
 });
 
 test('security regression: source audit forbids unreviewed HTML sinks and fixes the mailbox sandbox policy', async () => {
-  const root = new URL('../client/src/', import.meta.url);
+  const root = new URL('../frontend/src/', import.meta.url);
   const files = await readdir(root, { recursive: true, withFileTypes: true });
   const sinks = [];
   for (const file of files.filter((file) => file.isFile() && /\.(jsx|js)$/.test(file.name))) {
