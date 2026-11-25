@@ -1025,7 +1025,7 @@
     "name": "Inbox: message cursor",
     "collection": "messages",
     "filter": {
-      "conversationId": "6b0648c98f8554774ad4ea86"
+      "conversationId": "6b064d3c6902a803ea339b62"
     },
     "sort": {
       "_id": -1
@@ -1077,7 +1077,7 @@
             "direction": "forward",
             "indexBounds": {
               "conversationId": [
-                "[ObjectId('6b0648c98f8554774ad4ea86'), ObjectId('6b0648c98f8554774ad4ea86')]"
+                "[ObjectId('6b064d3c6902a803ea339b62'), ObjectId('6b064d3c6902a803ea339b62')]"
               ],
               "createdAt": [
                 "[MaxKey, MinKey]"

@@ -139,7 +139,7 @@
     },
     "controls": {
       "count": 97,
-      "disabled": 6,
+      "disabled": 29,
       "links": [
         "#main-content",
         "/",
@@ -175,7 +175,7 @@
     "role": "unverified",
     "width": 375,
     "name": "checkout",
-    "requested": "/book/0000000000000000000003e9?checkIn=2027-01-30&checkOut=2027-02-02&adults=2",
+    "requested": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
     "resolved": "/verify-required",
     "metrics": {
       "title": "Verify your email to continue | ebd bn'b",
@@ -512,7 +512,7 @@
         "#main-content",
         "/",
         "/inbox",
-        "/users/6ae7792f89ddc7578f7783e7",
+        "/users/6b0658c169b2a772060ddef1",
         "/account/personal-info",
         "/account/login-security",
         "/account/notifications",
@@ -559,7 +559,7 @@
         "/",
         "/inbox",
         "/account",
-        "/users/6ae7792f89ddc7578f7783e7",
+        "/users/6b0658c169b2a772060ddef1",
         "/photo-credits",
         "/",
         "/wishlists",
@@ -594,8 +594,8 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
-      "disabled": 3,
+      "count": 24,
+      "disabled": 2,
       "links": [
         "#main-content",
         "/",
@@ -1504,7 +1504,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
@@ -3505,7 +3505,7 @@
     },
     "controls": {
       "count": 101,
-      "disabled": 6,
+      "disabled": 29,
       "links": [
         "#main-content",
         "/",
@@ -3541,7 +3541,7 @@
     "role": "unverified",
     "width": 1280,
     "name": "checkout",
-    "requested": "/book/0000000000000000000003e9?checkIn=2027-01-30&checkOut=2027-02-02&adults=2",
+    "requested": "/book/0000000000000000000003e9?checkIn=2027-02-23&checkOut=2027-02-26&adults=2",
     "resolved": "/verify-required",
     "metrics": {
       "title": "Verify your email to continue | ebd bn'b",
@@ -3883,7 +3883,7 @@
         "/inbox",
         "/account",
         "/inbox",
-        "/users/6ae7792f89ddc7578f7783e7",
+        "/users/6b0658c169b2a772060ddef1",
         "/account/personal-info",
         "/account/login-security",
         "/account/notifications",
@@ -3930,7 +3930,7 @@
         "/account",
         "/inbox",
         "/account",
-        "/users/6ae7792f89ddc7578f7783e7",
+        "/users/6b0658c169b2a772060ddef1",
         "/photo-credits"
       ],
       "problems": []
@@ -3960,8 +3960,8 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 23,
-      "disabled": 3,
+      "count": 24,
+      "disabled": 2,
       "links": [
         "#main-content",
         "/",
@@ -4870,7 +4870,7 @@
       "smallTargets": []
     },
     "controls": {
-      "count": 20,
+      "count": 19,
       "disabled": 0,
       "links": [
         "#main-content",
