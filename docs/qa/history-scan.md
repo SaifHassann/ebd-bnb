@@ -26,3 +26,5 @@ A redacted Gitleaks scan from `pre-final` through `e30c68b` reported one signatu
 ## Release candidate review
 
 The handoff scan through the Phase 12 checkpoint covered all 26 commit objects and 4,077 blobs, including unreachable Git objects. Only the two example environment paths appeared in commit trees. None of the configured private values matched. All three redacted Gitleaks hits point to the published disposable TOTP fixture in the seed or its Postman examples. The production key rotation list is empty. Anyone who reused a demo credential on a real account should replace that password and authenticator and revoke the old sessions.
+
+The release-candidate scan through `5aa2887` covered 27 commits and 4,179 blobs. The only additional Gitleaks match was `shareTokenHash` in the wishlist index execution plan, a 64-character SHA-256 digest of a disposable share token. The digest cannot authorize a share request. The 1,433 newly reachable blobs and commit messages also had zero matches against configured private environment values. No additional credential needs rotation.
