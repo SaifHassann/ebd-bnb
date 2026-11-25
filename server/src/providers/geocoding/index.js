@@ -3,7 +3,7 @@ import { performance } from 'node:perf_hooks';
 import { AppError } from '../../utils/AppError.js';
 // One queue across requests in this single-process deployment, including failures.
 let queue = Promise.resolve();
-let lastStarted = -Infinity;
+let nextRequestAt = 0;
 const cache = new Map();
 export function createGeocoder(env, fetcher = fetch) {
   return async (query) => {
@@ -16,10 +16,12 @@ export function createGeocoder(env, fetcher = fetch) {
     const key = `${env.GEOCODER_URL}|${query.trim().toLowerCase()}`;
     const run = async () => {
       if (cache.has(key)) return cache.get(key);
-      await delay(Math.max(0, Math.ceil(1001 - (performance.now() - lastStarted))));
-      lastStarted = performance.now();
       const url = new URL(env.GEOCODER_URL || 'https://nominatim.openstreetmap.org/search');
       url.search = new URLSearchParams({ q: query, format: 'jsonv2', limit: '5' });
+      // Timers can wake early. Check the monotonic deadline again before sending.
+      while (performance.now() < nextRequestAt) {
+        await delay(Math.ceil(nextRequestAt - performance.now()));
+      }
       try {
         const response = await fetcher(url, {
           headers: { 'User-Agent': env.GEOCODER_USER_AGENT, Accept: 'application/json' },
@@ -48,6 +50,8 @@ export function createGeocoder(env, fetcher = fetch) {
           'GEOCODING_UNAVAILABLE',
           'Map lookup is unavailable. Place the pin manually or try again.',
         );
+      } finally {
+        nextRequestAt = performance.now() + 1000;
       }
     };
     const result = queue.then(run, run);

@@ -1,5 +1,11 @@
 # Supply-chain review
 
+## Final-run dependency review, 24 November 2026
+
+The [failed Ubuntu job](https://github.com/SaifHassann/ebd-bnb/actions/runs/45333264632) stopped at the dependency audit on Mongoose 9.11.2. The registry reported four advisories for Mongoose and four for the existing development-only node-forge override. The lockfile now resolves Mongoose 9.13.0 and node-forge 1.4.4. The production audit reports zero findings. The full audit reports five high and one moderate affected packages, all attributable to the previously reviewed Newman Faker and CSV parser dependencies. The existing audit policy and its assertions still apply. [Mongoose advisory](https://github.com/advisories/GHSA-gg4r-jv3p-qx3c) · [Current full audit](npm-audit-after.json) · [Current production audit](npm-audit-production.json)
+
+## Phase 10 historical review
+
 Initial full audit: **26 affected packages: 1 critical, 12 high, 13 moderate**. The machine-readable snapshot is `npm-audit-before.json`. These counts include dependent packages, not 26 independent vulnerabilities. Phase 10 reviews the entire development tree as requested, as well as the production-only audit.
 
 The selected patch versions below are existing transitive packages, not new direct dependencies. OQ-57 permits reviewing and updating the transitive tree. Overrides are intentionally narrow; `npm audit fix --force` suggests incompatible historical direct-dependency downgrades and is not used. Locked installation and full Newman, lint, unit/integration and browser verification pass; the complete suite passes three consecutive times on the same source and lockfile.

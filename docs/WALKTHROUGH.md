@@ -24,7 +24,7 @@ For a disposable database, automatic index creation is disabled before the seed 
 
 ## L3.2 app.js and L2.2 MVC boundaries
 
-`server/src/app.js` assembles middleware/routes without opening a port, letting Supertest exercise real Express request handling. Startup is separate, so tests do not accidentally start a production server or load real secrets.
+`server/src/app.js` assembles middleware/routes without opening a port, letting Supertest exercise real Express request handling. Startup verifies the production email provider and reserves the HTTP port before seeding. Requests receive 503 during initialization. Express and sockets start serving once the database and bundled photos are ready. An occupied port fails immediately.
 
 For `GET /api/config`, the request crosses request logging, Helmet, cookies, origin rules, JSON handling and the platform router. `validate()` checks the empty query schema, `platformController.config` calls one service, and `platformService.getPublicConfig` constructs an allowlisted response validated by shared zod.
 
@@ -223,7 +223,7 @@ Shared `hosting.js` computes both the publication checklist and quality recommen
 
 Calendar range mutations operate on date-only `[start,end)` nights in a transaction and reject past or booked/live-held dates. Availability reads, quotes and search consume the same reserved-night/override collections. The calendar shows booked first names only to the owner/admin. Reservation links belong to Phase 5. Deletion retains historical reserved nights. iCal uses stable listing/date UIDs and exclusive all-day ends; only a SHA-256 token hash is stored and query strings are omitted from logs. No guest name, address or instructions enter the feed.
 
-Geocoding runs only after Find on map: one server queue, normalized query cache and contact User-Agent. Manual coordinates and a draggable/clickable pin work with no provider configuration. The configurable endpoint and restrictions follow the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/): no autocomplete, at most one request per second, attribution and caching.
+Geocoding runs only after Find on map: one server queue, normalized query cache and contact User-Agent. Uncached calls wait at least one second after the previous attempt finishes. A monotonic deadline keeps that spacing even when a timer wakes early. Manual coordinates and a draggable/clickable pin work with no provider configuration. The configurable endpoint and restrictions follow the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/): no autocomplete, at most one request per second, attribution and caching.
 
 ## Phase 5 — from a reservation to a receipt
 
@@ -308,6 +308,8 @@ For lost-device recovery, open Admin → Users → User 360. Review safe Google/
 Verification lives in `server/test/integration/security.test.js`, `server/test/unit/security.test.js`, the environment tests, Google button client tests, `e2e/security.spec.js` (J10, copy/download, recovery, devices, password and prompt), the cumulative authorization table and the Phase 9 Postman folder. The UI crawl includes `/login/2fa` and `/account/login-security` for all five identities. Google browser rendering uses a local SDK mock; a real Google consent/sign-in remains the manual check described in SETUP_KEYS.
 
 ## Phase 10 — executable security and quality evidence
+
+A pinned lockfile can fail a later audit when a new advisory is published. The 24 November run still installed the same packages as its parent commit, but npm flagged Mongoose 9.11.2. The dependency update and history scan have separate evidence. [Dependency review](qa/supply-chain.md) · [Credential review](qa/history-scan.md)
 
 The security suite is executable, not a manual checklist. `securityCases.js` discovers the same exported route registries used to mount the API. Operator tests cover every declared query field and raw JSON operator objects before route authentication and allowlist preprocessing. Write-contract tests start from valid request bodies, then attack roles, ownership, status, ratings, ledger amounts and booking totals; HTTP tests confirm middleware enforces those contracts. Table-driven foreign-record attempts cover read/change/delete paths and actual state-transition resources. They also compare persisted records before and after denial, check owner access and reject mixed notification batches atomically.
 

@@ -16,6 +16,7 @@ export default defineConfig({
     {
       command: 'node scripts/test-server.js',
       url: 'http://127.0.0.1:3100/api/health',
+      gracefulShutdown: { signal: 'SIGTERM', timeout: 15000 },
       reuseExistingServer: false,
       timeout: 120000,
     },

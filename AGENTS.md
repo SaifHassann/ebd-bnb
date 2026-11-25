@@ -26,7 +26,7 @@ Three files govern the work. Read all of them before doing anything:
 /                    package.json (workspaces + root scripts), AGENTS.md, SPEC.md, PLANS.md, README.md, render.yaml, .env.example
 server/src/
   app.js             builds the Express app (no listen) – imported by tests
-  server.js          startup: env → DB → http.createServer(app) → Socket.IO → jobs → listen
+  server.js          startup: validate env/providers → bind HTTP port → DB/photos → attach Express, Socket.IO and jobs → ready
   config/            env.js (zod-validated env), constants
   middleware/        auth, requireRole, validate, originCheck, rateLimits, upload, errorHandler, notFound
   routes/            one router per resource, mounted under /api

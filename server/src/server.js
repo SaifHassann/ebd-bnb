@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import dotenv from 'dotenv';
@@ -43,16 +44,21 @@ export async function startServer(source = process.env, emailOptions = {}) {
         );
       }
     }
+    // Reserve the actual port before seeding. Probes can retry while dependencies start.
+    const starting = (_req, res) => {
+      res.writeHead(503, { 'Retry-After': '1', Connection: 'close' });
+      res.end();
+    };
+    server = createServer(starting);
+    server.listen(env.PORT);
+    await once(server, 'listening');
     closeDatabase = await connectDatabase(env, logger);
     // Bundled seed photos survive ephemeral deployments without reseeding a persistent database.
     await prepareSeedPhotos();
     // L2.6: a real HTTP server gives Socket.IO an attachment point in Phase 5.
-    server = createServer(app);
+    server.off('request', starting);
+    server.on('request', app);
     io = attachSockets(server, app.locals);
-    await new Promise((resolve, reject) => {
-      server.once('error', reject);
-      server.listen(env.PORT, resolve);
-    });
     stopJobs = startBookingJobs(app.locals);
     logger.info({ port: server.address().port, mode: env.NODE_ENV }, "ebd bn'b API ready");
     return { server, close };

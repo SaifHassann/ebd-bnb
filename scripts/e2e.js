@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
-import { mkdir, readdir } from 'node:fs/promises';
-import { resolve, basename } from 'node:path';
+import { mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { resolve, basename, join } from 'node:path';
 
 // Independent spec files must not share rate-limit windows or mutated demo accounts.
 // Each Playwright invocation boots and tears down its own webServer replica set.
@@ -23,20 +24,29 @@ function run(parameters, env = {}) {
       env: { ...process.env, ...env },
     });
     child.once('error', reject);
-    child.once('exit', (code) => resolveCode(code ?? 1));
+    child.once('close', (code) => resolveCode(code ?? 1));
   });
 }
 let failed = false;
 for (const spec of specs) {
   const name = basename(spec, '.spec.js');
-  const code = await run(
-    ['test', spec, ...options, '--reporter=list,blob', `--output=test-results/${name}`],
-    {
-      PLAYWRIGHT_BLOB_OUTPUT_FILE: resolve(reports, `${name}.zip`),
-      EBD_TEST_DATASET: name === 'route-audit-empty' ? 'identity-only' : 'seeded',
-    },
-  );
-  failed ||= code !== 0;
+  const temporary = await mkdtemp(join(tmpdir(), 'ebd-e2e-'));
+  try {
+    const code = await run(
+      ['test', spec, ...options, '--reporter=list,blob', `--output=test-results/${name}`],
+      {
+        TMPDIR: temporary,
+        TMP: temporary,
+        TEMP: temporary,
+        PLAYWRIGHT_BLOB_OUTPUT_FILE: resolve(reports, `${name}.zip`),
+        EBD_TEST_DATASET: name === 'route-audit-empty' ? 'identity-only' : 'seeded',
+      },
+    );
+    failed ||= code !== 0;
+  } finally {
+    // MongoDB and Chromium can leave files behind when a web server fails during startup.
+    await rm(temporary, { recursive: true, force: true, maxRetries: 3 });
+  }
 }
 const merged = await run(['merge-reports', '--reporter=html', reports], {
   PLAYWRIGHT_HTML_OPEN: 'never',

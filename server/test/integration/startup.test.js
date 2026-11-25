@@ -6,9 +6,10 @@ import { readFile, rm, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import mongoose from 'mongoose';
 import { startServer } from '../../src/server.js';
+import * as database from '../../src/config/database.js';
 import { testEnv, productionSource } from '../helpers.js';
 import { uploadsDirectory } from '../../src/providers/storage/local.js';
 
@@ -36,6 +37,33 @@ it('cleans up its database if the requested HTTP port is already occupied', asyn
   } finally {
     await new Promise((resolve) => occupied.close(resolve));
   }
+});
+
+it('withholds the API during database startup and releases the port if startup fails', async () => {
+  const probe = createServer();
+  await new Promise((resolve) => probe.listen(0, resolve));
+  const port = probe.address().port;
+  await new Promise((resolve) => probe.close(resolve));
+  const connecting = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  const connect = vi.spyOn(database, 'connectDatabase').mockImplementationOnce(async () => {
+    connecting.resolve();
+    await release.promise;
+    throw new Error('Database unavailable');
+  });
+  const startup = startServer({ ...testEnv(), PORT: port });
+  try {
+    await Promise.race([connecting.promise, startup]);
+    const response = await fetch(`http://127.0.0.1:${port}/api/config`);
+    expect(response.status).toBe(503);
+    expect(response.headers.get('Retry-After')).toBe('1');
+  } finally {
+    release.resolve();
+    connect.mockRestore();
+    await expect(startup).rejects.toThrow('Database unavailable');
+  }
+  await new Promise((resolve, reject) => probe.once('error', reject).listen(port, resolve));
+  await new Promise((resolve) => probe.close(resolve));
 });
 
 it('masks malformed database credentials in startup failure output', async () => {
