@@ -1,5 +1,5 @@
 {
-  "environment": "production-local, isolated disposable database; real security APIs; Google SDK/button and public config locally mocked, no Google requests; captured codes are disposable test credentials",
+  "environment": "production-local, isolated disposable database; real security APIs; Google SDK/button and public config locally mocked, no Google requests; QR, setup secret and one-use backup codes are masked in the saved images",
   "captures": [
     {
       "name": "login-google",
@@ -38,7 +38,7 @@
       "file": "two-factor-setup-375.png",
       "scope": "Two-factor authentication",
       "measurements": {
-        "title": "(17) Login & security | ebd bn'b",
+        "title": "(18) Login & security | ebd bn'b",
         "h1": ["Login & security"],
         "containers": 1,
         "width": 375,
@@ -53,7 +53,7 @@
       "file": "two-factor-setup-1280.png",
       "scope": "Two-factor authentication",
       "measurements": {
-        "title": "(17) Login & security | ebd bn'b",
+        "title": "(18) Login & security | ebd bn'b",
         "h1": ["Login & security"],
         "containers": 1,
         "width": 1280,
@@ -68,7 +68,7 @@
       "file": "backup-codes-375.png",
       "scope": "Two-factor authentication",
       "measurements": {
-        "title": "(18) Login & security | ebd bn'b",
+        "title": "(19) Login & security | ebd bn'b",
         "h1": ["Login & security"],
         "containers": 1,
         "width": 375,
@@ -83,7 +83,7 @@
       "file": "backup-codes-1280.png",
       "scope": "Two-factor authentication",
       "measurements": {
-        "title": "(18) Login & security | ebd bn'b",
+        "title": "(19) Login & security | ebd bn'b",
         "h1": ["Login & security"],
         "containers": 1,
         "width": 1280,
@@ -128,7 +128,7 @@
       "file": "sessions-375.png",
       "scope": "Active sessions & devices",
       "measurements": {
-        "title": "(18) Login & security | ebd bn'b",
+        "title": "(20) Login & security | ebd bn'b",
         "h1": ["Login & security"],
         "containers": 1,
         "width": 375,
@@ -143,7 +143,7 @@
       "file": "sessions-1280.png",
       "scope": "Active sessions & devices",
       "measurements": {
-        "title": "(18) Login & security | ebd bn'b",
+        "title": "(20) Login & security | ebd bn'b",
         "h1": ["Login & security"],
         "containers": 1,
         "width": 1280,

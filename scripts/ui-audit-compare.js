@@ -1,9 +1,12 @@
+import { auditRoles, auditRoutes, auditWidths } from '../e2e/ui-routes.js';
 import { mkdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 const root = 'docs/screenshots/ui-audit';
 const after = JSON.parse(await readFile(`${root}/after/manifest.json`, 'utf8'));
 if (
-  after.length !== 675 ||
+  after.length !== auditRoutes().length * auditRoles.length * auditWidths.length ||
+  new Set(after.map((item) => [item.name, item.role, item.width].join('|'))).size !==
+    after.length ||
   after.some(
     (item) =>
       item.containers !== 1 ||

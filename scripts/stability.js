@@ -40,6 +40,11 @@ async function fingerprint() {
     'backend/server.js',
     'backend/package.json',
     'frontend/package.json',
+    'frontend/index.html',
+    '.github/workflows/ci.yml',
+    '.nvmrc',
+    'backend/.env.example',
+    'render.yaml',
     'shared/package.json',
     'backend/vitest.config.js',
     'frontend/vite.config.js',
@@ -63,7 +68,7 @@ await save();
 for (let run = 1; run <= 3; run++) {
   const record = { run, startedAt: new Date().toISOString(), commands: [], passed: false };
   report.runs.push(record);
-  for (const script of ['test', 'test:postman', 'test:e2e']) {
+  for (const script of ['test', 'test:postman', 'test:e2e', 'check:course']) {
     assert.equal(
       await fingerprint(),
       source,
@@ -106,5 +111,5 @@ for (let run = 1; run <= 3; run++) {
   console.log(`Stability run ${run}/3 PASS`);
 }
 console.log(
-  'Three consecutive complete unit/integration/client, Newman and E2E runs PASS on identical source.',
+  'Three consecutive complete unit/integration/client, Newman, E2E and fresh-clone course runs PASS on identical source.',
 );

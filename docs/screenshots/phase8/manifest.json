@@ -6,10 +6,10 @@
       "role": "host",
       "path": "/hosting",
       "width": 375,
-      "captureHeight": 6630,
+      "captureHeight": 6513,
       "file": "host-today-375.png",
       "measurements": {
-        "title": "(26) Today | ebd bn'b",
+        "title": "(27) Today | ebd bn'b",
         "h1": ["Today"],
         "containers": 1,
         "width": 375,
@@ -25,7 +25,7 @@
       "captureHeight": 960,
       "file": "host-today-1280.png",
       "measurements": {
-        "title": "(26) Today | ebd bn'b",
+        "title": "(27) Today | ebd bn'b",
         "h1": ["Today"],
         "containers": 1,
         "width": 1280,
@@ -38,10 +38,10 @@
       "role": "host",
       "path": "/hosting/earnings",
       "width": 375,
-      "captureHeight": 4204,
+      "captureHeight": 4284,
       "file": "earnings-375.png",
       "measurements": {
-        "title": "(26) Earnings | ebd bn'b",
+        "title": "(27) Earnings | ebd bn'b",
         "h1": ["Earnings"],
         "containers": 1,
         "width": 375,
@@ -57,7 +57,7 @@
       "captureHeight": 960,
       "file": "earnings-1280.png",
       "measurements": {
-        "title": "(26) Earnings | ebd bn'b",
+        "title": "(27) Earnings | ebd bn'b",
         "h1": ["Earnings"],
         "containers": 1,
         "width": 1280,
@@ -70,10 +70,10 @@
       "role": "host",
       "path": "/hosting/insights",
       "width": 375,
-      "captureHeight": 6102,
+      "captureHeight": 6182,
       "file": "insights-375.png",
       "measurements": {
-        "title": "(26) Insights | ebd bn'b",
+        "title": "(27) Insights | ebd bn'b",
         "h1": ["Insights"],
         "containers": 1,
         "width": 375,
@@ -89,7 +89,7 @@
       "captureHeight": 960,
       "file": "insights-1280.png",
       "measurements": {
-        "title": "(26) Insights | ebd bn'b",
+        "title": "(27) Insights | ebd bn'b",
         "h1": ["Insights"],
         "containers": 1,
         "width": 1280,
@@ -102,7 +102,7 @@
       "role": "admin",
       "path": "/admin",
       "width": 375,
-      "captureHeight": 3612,
+      "captureHeight": 3692,
       "file": "admin-dashboard-375.png",
       "measurements": {
         "title": "(1) Admin dashboard | ebd bn'b",
@@ -134,7 +134,7 @@
       "role": "admin",
       "path": "/admin/analytics",
       "width": 375,
-      "captureHeight": 3945,
+      "captureHeight": 4025,
       "file": "analytics-375.png",
       "measurements": {
         "title": "(1) Analytics | ebd bn'b",
@@ -166,7 +166,7 @@
       "role": "admin",
       "path": "/admin/users/000000000000000000000001",
       "width": 375,
-      "captureHeight": 5392,
+      "captureHeight": 5612,
       "file": "user-360-375.png",
       "measurements": {
         "title": "(1) Nour Adel | ebd bn'b",
@@ -198,7 +198,7 @@
       "role": "admin",
       "path": "/admin/reports",
       "width": 375,
-      "captureHeight": 1646,
+      "captureHeight": 1726,
       "file": "reports-queue-375.png",
       "measurements": {
         "title": "(1) Reports queue | ebd bn'b",

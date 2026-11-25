@@ -18,3 +18,11 @@ The checkpoint added the course PDF and 109 lines to PLANS. Its tree retained ev
 ## Course refactor
 
 On 25 November, Gitleaks found zero additional credentials in the four commits from `pre-final` through `c4e7883`. The all-object scan covered 24 commits and 2,606 blobs. The only environment files ever tracked were the two example paths before and after the rename. Four additional literal groups were an environment unit-test input, an API documentation placeholder, a legacy password field name and a listing integration fixture. No configured private value from either local environment file matched a Git object, including when parsed by the application's own dotenv module. The rotation findings above still apply.
+
+## Phase 12 checkpoint
+
+A redacted Gitleaks scan from `pre-final` through `e30c68b` reported one signature in the Postman collection. An in-memory comparison confirmed it was the documented development-only TOTP fixture already present in the restore checkpoint. The persistent production seed excludes that identity. The finding adds no provider credential to the rotation list.
+
+## Release candidate review
+
+The handoff scan through the Phase 12 checkpoint covered all 26 commit objects and 4,077 blobs, including unreachable Git objects. Only the two example environment paths appeared in commit trees. None of the configured private values matched. All three redacted Gitleaks hits point to the published disposable TOTP fixture in the seed or its Postman examples. The production key rotation list is empty. Anyone who reused a demo credential on a real account should replace that password and authenticator and revoke the old sessions.

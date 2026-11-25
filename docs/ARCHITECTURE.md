@@ -1,6 +1,6 @@
 # Architecture — ebd bn'b
 
-The BINF 503 implementation is a plain-JavaScript MERN application. The course starts backend and frontend independently and both import the shared workspace. [SPEC](../SPEC.md) owns behavior; [AGENTS](../AGENTS.md) owns conventions; [PLANS](../PLANS.md) records decisions and verification. The diagrams below describe the implemented P0/P1 product, including the approved model additions. P2 features remain outside this release.
+The BINF 503 marketplace uses React, Express and MongoDB. The course starts `backend/` and `frontend/` independently. Each package installs the shared validation and pricing module from `../shared`. The nine Phase 12 features are part of the implementation. The course PDF governs checker behaviour, and the [decision log](../PLANS.md) records each override.
 
 ## System context
 
@@ -11,7 +11,12 @@ flowchart LR
   APIClient[Course API client] -->|JSON access JWT in Bearer header| App
   App --> DB[(MongoDB Atlas replica set)]
   Socket --> DB
-  Jobs[Scheduled lifecycle jobs] --> DB
+  Jobs[Stay and review lifecycle jobs] --> DB
+  Jobs --> Reminders[Review reminders and email]
+  Reminders --> Brevo
+  Jobs --> Recon[Payment reconciliation]
+  Recon --> DB
+  Recon --> Stripe
   App -->|HTTP transactional email| Brevo[Brevo]
   App -->|SMTP on other hosts| SMTP[SMTP provider]
   App -->|Processed image variants| Cloudinary[Cloudinary]
@@ -209,6 +214,11 @@ sequenceDiagram
   participant A as Auth route / controller
   participant S as Auth and session services
   participant D as MongoDB replica set
+  opt First registration
+    B->>A: POST /auth/register with name, email, password
+    S->>D: Store bcrypt hash and create revocable session
+    A-->>B: 201 with safe user, JSON token and cookies
+  end
   B->>A: POST /auth/login with JSON credentials
   A->>A: Rate limit / strict input validation
   A->>S: Validate account, lockout and bcrypt password
@@ -219,7 +229,10 @@ sequenceDiagram
   end
   S->>D: Transaction: create session family / hash opaque refresh token
   A-->>B: JSON access JWT and safe user / HttpOnly session cookies
-  B->>A: Protected read with expired cookie or Bearer JWT
+  B->>A: Protected request with access cookie or Bearer JWT
+  A->>S: Verify JWT_SECRET signature and active session family
+  S->>D: Check revocation and account state
+  B->>A: Subsequent protected read after access JWT expiry
   A-->>B: 401 TOKEN_EXPIRED
   B->>B: Single-flight refresh / cross-tab Web Lock and session probe
   B->>A: POST /auth/refresh with opaque cookie
@@ -266,6 +279,21 @@ sequenceDiagram
 ```
 
 [Stripe adapter](../backend/providers/payments/stripe.js) accepts payment success/failure and refund updated/failed events. [paymentService](../backend/services/paymentService.js) and [refundEventService](../backend/services/refundEventService.js) validate normalized events and serialize effects. Provider calls cannot be rolled back by MongoDB; stable provider keys make retries safe. A failed transaction does not mark an event processed.
+
+## Phase 12 data paths
+
+```mermaid
+flowchart LR
+  Privacy[Account privacy] --> Account[Export or erase owned records]
+  Saved[Wishlist owner] --> Digest[Revocable share-token digest]
+  Digest --> Public[Read-only shared list]
+  Search[Search candidates] --> Histogram[Eight nightly price bands]
+  Offer[Host promotion] --> Price[Shared pricing calculation]
+  Price --> Quote[Quote and immutable booking terms]
+  Devices[Verified login on a new device] --> Mail[Security email]
+  Thread[Verified conversation participant] --> Typing[Ephemeral Socket.IO typing event]
+  Theme[System preference or saved choice] --> Tokens[Light and dark design tokens]
+```
 
 ## Feature consistency and operational boundaries
 

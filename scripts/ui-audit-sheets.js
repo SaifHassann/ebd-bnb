@@ -29,7 +29,7 @@ for (const [i, name] of names.entries()) {
     }
     top += height + 36;
   }
-  const file = `${directory}/${String(i + 1).padStart(2, '0')}-${name}.jpg`;
+  const file = `${directory}/${String(i + 1).padStart(2, '0')}-${name.replaceAll('/', '-')}.jpg`;
   await sharp({ create: { width: 1516, height: top, channels: 3, background: '#e7e2da' } })
     .composite(layers)
     .jpeg({ quality: 90 })

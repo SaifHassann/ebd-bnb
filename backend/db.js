@@ -12,13 +12,16 @@ export async function connectDatabase(env, logger) {
         'DEVELOPMENT ONLY: disposable in-memory MongoDB replica set. Data is lost on exit. Loading demo seed data.',
       );
       const { MongoMemoryReplSet } = await import('mongodb-memory-server');
-      memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+      // The launcher shuts MongoDB down after HTTP. A group SIGTERM must leave that order intact.
+      memory = await MongoMemoryReplSet.create({
+        replSet: { count: 1, spawn: { detached: process.platform !== 'win32' } },
+      });
       uri = memory.getUri();
     }
     await mongoose.connect(uri, {
       serverSelectionTimeoutMS: 10000,
-      // The disposable seed builds indexes explicitly after dropping the database.
-      // Automatic builds before that drop duplicate work and race the seed's builds.
+      // The seed builds indexes explicitly on disposable databases.
+      // Automatic builds would duplicate that work and race its first writes.
       ...(memory ? { autoIndex: false, autoCreate: false } : {}),
     });
     if (!memory) await migrateLegacyPasswords();

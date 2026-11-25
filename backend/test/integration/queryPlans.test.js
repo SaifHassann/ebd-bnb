@@ -1,3 +1,7 @@
+import { Wishlist } from '../../models/Wishlist.js';
+import { hashToken } from '../../utils/authCrypto.js';
+import { reconcilePayments } from '../../services/paymentReconciliationService.js';
+import { sendReviewReminders } from '../../services/reviewLifecycleService.js';
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -18,6 +22,7 @@ const env = testEnv(),
   app = createApp({ env, logger });
 let close, cookies, conversation;
 const reports = [];
+const fixtureShare = '0'.repeat(64);
 beforeAll(async () => {
   setClock(() => new Date('2028-06-01T12:00:00Z'));
   close = await connectDatabase(env, logger);
@@ -27,6 +32,14 @@ beforeAll(async () => {
     ['host', 2],
   ])
     cookies[role] = `ebd_at=${(await createSession(fixtureId(n), {}, env)).accessToken}`;
+  await Wishlist.updateOne(
+    { _id: fixtureId(80001) },
+    { $set: { sharingEnabled: true, shareTokenHash: hashToken(fixtureShare) } },
+  );
+  await Booking.updateOne(
+    { _id: fixtureId(70002) },
+    { $set: { 'payment.provider': 'simulated', 'payment.status': 'pending' } },
+  );
   conversation = await Conversation.findOne({
     guestId: fixtureId(1),
     listingId: fixtureId(1001),
@@ -42,7 +55,7 @@ afterAll(async () => {
     await writeFile(new URL('query-plans.json', folder), JSON.stringify(reports, null, 2) + '\n');
     await writeFile(
       new URL('query-plans.md', folder),
-      '# Actual service query plans\n\nCaptured Mongoose queries from real API requests against the full seed, then replayed with `explain("executionStats")`. No index hints or simplified replacement queries. Every winning plan uses an index and contains no COLLSCAN. Small seed measurements establish plan selection, not production-scale latency.\n\n| Query | Indexes | Returned | Keys examined | Documents examined |\n|---|---|---:|---:|---:|\n' +
+      '# Actual service query plans\n\nCaptured actual queries from API requests and scheduled jobs against the seeded database, then replayed with `explain("executionStats")`. No index hints or simplified replacement queries. Every winning plan uses an index and contains no COLLSCAN. Small seed measurements establish plan selection, not production-scale latency.\n\n| Query | Indexes | Returned | Keys examined | Documents examined |\n|---|---|---:|---:|---:|\n' +
         reports
           .map(
             (r) =>
@@ -99,21 +112,43 @@ const cases = [
     path: () => `/conversations/${conversation._id}/messages`,
     matches: (q) => Boolean(q.getOptions().sort?._id),
   },
+  {
+    name: 'Wishlist: public share digest',
+    Model: Wishlist,
+    method: 'findOne',
+    path: '/shared-wishlists?token=' + fixtureShare,
+    matches: (q) => Boolean(q.getFilter().shareTokenHash),
+  },
+  {
+    name: 'Job: open review reminders',
+    Model: Booking,
+    run: () => sendReviewReminders(app.locals),
+    matches: (q) => Boolean(q.getFilter().reviewWindowClosesAt),
+  },
+  {
+    name: 'Job: unsettled payments and refunds',
+    Model: Booking,
+    run: () => reconcilePayments(app.locals),
+    matches: (q) => Boolean(q.getFilter()['payment.provider']),
+  },
 ];
 for (const item of cases)
   it(`performance regression: ${item.name} uses a real index`, async () => {
     const captured = [],
-      original = item.Model.find;
-    const spy = vi.spyOn(item.Model, 'find').mockImplementation(function (...args) {
+      method = item.method ?? 'find',
+      original = item.Model[method];
+    const spy = vi.spyOn(item.Model, method).mockImplementation(function (...args) {
       const query = original.apply(this, args);
       captured.push(query);
       return query;
     });
     try {
-      await request(app)
-        .get('/api' + (typeof item.path === 'function' ? item.path() : item.path))
-        .set('Cookie', cookies[item.role ?? 'guest'])
-        .expect(200);
+      if (item.run) await item.run();
+      else
+        await request(app)
+          .get('/api' + (typeof item.path === 'function' ? item.path() : item.path))
+          .set('Cookie', cookies[item.role ?? 'guest'])
+          .expect(200);
     } finally {
       spy.mockRestore();
     }

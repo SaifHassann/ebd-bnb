@@ -364,3 +364,35 @@ describe('security regression: HTTP write allowlists', () => {
     ).toBe(0);
   });
 });
+
+// The same disposable session must protect browser and course clients identically.
+describe.each(['cookie', 'bearer'])('session boundaries over %s', (transport) => {
+  const authenticate = (operation, token) =>
+    transport === 'bearer'
+      ? operation.set('Authorization', `Bearer ${token}`)
+      : operation.set('Cookie', `ebd_at=${token}`).set('Origin', env.APP_URL);
+  it('exposes the account’s own records, rejects foreign records and honours revocation', async () => {
+    const { accessToken } = await createSession(id(4), {}, env);
+    const me = await authenticate(request(app).get('/api/auth/me'), accessToken).expect(200);
+    expect(String(me.body.user._id)).toBe(id(4));
+    const foreign = await authenticate(request(app).get(`/api/wishlists/${wishlist}`), accessToken);
+    expect([403, 404]).toContain(foreign.status);
+    expect(Object.keys(foreign.body).sort()).toEqual(['code', 'error']);
+    await authenticate(request(app).post('/api/auth/logout'), accessToken).send({}).expect(204);
+    for (const headers of [
+      { Authorization: `Bearer ${accessToken}` },
+      { Cookie: `ebd_at=${accessToken}` },
+    ])
+      await request(app).get('/api/auth/me').set(headers).expect(401);
+  });
+  it('checks strict types and rejects reserved and privileged fields without modifying the owner', async () => {
+    const { accessToken } = await createSession(id(4), {}, env);
+    const prior = await User.findById(id(4)).select('bio roles status').lean();
+    for (const input of [
+      { bio: { $comment: 'fixture annotation' } },
+      { bio: 'A profile edit', roles: ['admin'] },
+    ])
+      await authenticate(request(app).patch('/api/users/me'), accessToken).send(input).expect(400);
+    expect(await User.findById(id(4)).select('bio roles status').lean()).toEqual(prior);
+  });
+});

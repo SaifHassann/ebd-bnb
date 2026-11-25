@@ -203,3 +203,24 @@ test('security regression: source audit forbids unreviewed HTML sinks and fixes 
   }
   expect(sinks).toEqual([]);
 });
+
+test('a Bearer-authenticated biography containing markup is displayed as literal text', async ({
+  page,
+  request,
+}) => {
+  const login = await request.post('/api/auth/login', {
+    data: { email: 'guest@ebdbnb.test', password: 'Nile!Stay602' },
+  });
+  expect(login.status()).toBe(200);
+  const { token, user } = await login.json();
+  const bio = 'I enjoy <b>quiet stays</b> & local food.';
+  const written = await request.patch('/api/users/me', {
+    headers: { Authorization: `Bearer ${token}`, Cookie: '' },
+    data: { bio },
+  });
+  expect(written.status()).toBe(200);
+  await page.goto(`/users/${user._id}`);
+  const rendered = page.getByText(bio, { exact: true });
+  await expect(rendered).toBeVisible();
+  expect(await rendered.locator('b').count()).toBe(0);
+});

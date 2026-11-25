@@ -2,6 +2,8 @@
 
 The application exposes 147 method/path contracts for the marketplace, hosting, messaging, reviews, administration, account privacy, wishlist sharing and payment reconciliation. Resource paths begin with `/api`. The exported route metadata in `backend/routes/*Routes.js` drives authorization and security coverage.
 
+The local Postman collection exercises registration, explicit Bearer authentication and revocation. Both environment files leave `accessToken` blank. For the deployed URL, select the production environment and the eight-request read-only smoke collection. [Postman files](../postman/)
+
 ## GET /api/health
 
 The public liveness check takes no parameters. Its exact 200 response is `{"status":"ok"}`.
@@ -11,7 +13,7 @@ The public liveness check takes no parameters. Its exact 200 response is `{"stat
 The readiness check also reports the database connection, process uptime and package version. A connected database returns 200.
 
 ```json
-{ "status": "ok", "db": "up", "uptime": 42, "version": "0.1.0" }
+{ "status": "ok", "db": "up", "uptime": 42, "version": "1.0.0" }
 ```
 
 Disconnected database: **503**, with `status: "degraded"`, `db: "down"`. `uptime` is process uptime in whole seconds; it is not a business timestamp. Includes `X-Request-Id` and `Cache-Control: no-store`.
@@ -2790,7 +2792,7 @@ GET /api/diagnostics
   "status": "ok",
   "db": "up",
   "uptime": 23,
-  "version": "0.1.0"
+  "version": "1.0.0"
 }
 ```
 

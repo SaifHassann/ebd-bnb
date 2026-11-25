@@ -6,15 +6,17 @@ import { v2 as cloudinary } from 'cloudinary';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { randomBytes } from 'node:crypto';
 import { seedDatabase } from '../../services/seedService.js';
 import { User } from '../../models/User.js';
 import { Listing } from '../../models/Listing.js';
 import { Booking } from '../../models/Booking.js';
+import { Review } from '../../models/Review.js';
 import { demoAccounts, secureDemoAccount } from '../../seed/fixtures.js';
 import { productionSource } from '../helpers.js';
 
 let memory;
-const adminPassword = 'Private!Exam602Only';
+const adminPassword = randomBytes(24).toString('base64url');
 const options = {
   production: true,
   adminPassword,
@@ -32,7 +34,13 @@ afterAll(async () => {
 
 it('rejects absent/weak production admin passwords before any database deletion', async () => {
   await mongoose.connection.collection('preserved').insertOne({ value: 'keep' });
-  for (const password of [undefined, 'short', 'contains-admin-name'])
+  for (const password of [
+    undefined,
+    'short',
+    'contains-admin-name',
+    ...demoAccounts.map((account) => account.password),
+    secureDemoAccount.password,
+  ])
     await expect(seedDatabase({ ...options, adminPassword: password })).rejects.toMatchObject({
       code: 'SEED_ADMIN_PASSWORD_REQUIRED',
     });
@@ -78,7 +86,15 @@ it('uploads seed variants to Cloudinary, uses the private admin password and exc
   expect(await bcrypt.compare(adminPassword, admin.password)).toBe(true);
   expect(await bcrypt.compare(demoAccounts[2].password, admin.password)).toBe(false);
   expect(admin.roles).toContain('admin');
+  for (const demo of demoAccounts.slice(0, 2)) {
+    const account = await User.findOne({ email: demo.email }).select('+password');
+    expect(await bcrypt.compare(demo.password, account.password)).toBe(false);
+  }
+  expect(await mongoose.connection.collection('preserved').countDocuments()).toBe(1);
   expect(await User.exists({ email: secureDemoAccount.email })).toBeNull();
+  const reviews = await Review.find().select('ratings.overall').lean();
+  expect(reviews).toHaveLength(150);
+  expect(reviews.every(({ ratings }) => [1, 2, 3, 4, 5].includes(ratings.overall))).toBe(true);
   for (const listing of await Listing.find().lean())
     for (const photo of listing.photos) {
       expect(photo.url).toMatch(/^https:\/\/res\.cloudinary\.com\/seed-test\//);
@@ -114,7 +130,11 @@ it('blocks non-seed users including a seed-like email, preserves all data, and p
   expect(await Listing.findById(listing._id).lean()).toEqual(listing);
   const output = await run(process.execPath, [command, 'seed', '--force'], { env });
   expect(output.stdout).toContain('Seeded 45 users and 53 listings');
-  for (const privateValue of [adminPassword, secureDemoAccount.secret, demoAccounts[2].password])
+  for (const privateValue of [
+    adminPassword,
+    secureDemoAccount.secret,
+    ...[...demoAccounts, secureDemoAccount].map((item) => item.password),
+  ])
     expect(output.stdout + output.stderr).not.toContain(privateValue);
   expect(await User.exists({ email: 'demo-99@ebdbnb.test' })).toBeNull();
   expect((await Listing.findOne().lean()).photos[0].url).toMatch(/^\/uploads\/seed-v1-/);

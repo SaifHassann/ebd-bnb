@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import mongoose from 'mongoose';
 import { fileURLToPath } from 'node:url';
 import { parseEnv, EnvironmentError } from '../backend/config/env.js';
 import { createLogger } from '../backend/config/logger.js';
@@ -31,7 +32,9 @@ try {
     );
     const counts = await seedDatabase({
       privacySecret: env.LOCATION_PRIVACY_SECRET,
-      production: env.NODE_ENV === 'production',
+      production:
+        env.NODE_ENV === 'production' ||
+        !['localhost', '127.0.0.1', '::1', '[::1]'].includes(mongoose.connection.host),
       adminPassword: env.SEED_ADMIN_PASSWORD,
       cloudinaryUrl: env.CLOUDINARY_URL,
       force,

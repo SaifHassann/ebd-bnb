@@ -1,6 +1,6 @@
 # Deploy ebd bn'b to Frankfurt
 
-This checklist creates **one Render Free Node web service** and **one MongoDB Atlas Free (M0) cluster**, both in Frankfurt. Express serves the React build, `/api` and Socket.IO on the same HTTPS origin. There is no second frontend service or Render database. Local production checks are automated; **DEP-1 remains partial until the deployed URL passes live verification**.
+This checklist creates **one Render Free Node web service** and **one MongoDB Atlas Free (M0) cluster**, both in Frankfurt. Express serves the React build, `/api` and Socket.IO on the same HTTPS origin. There is no second frontend service or Render database. Local production checks are automated; the live deployment evidence belongs to the named service and deployed commit.
 
 ## 1. Prepare the accounts and values
 
@@ -12,17 +12,17 @@ This checklist creates **one Render Free Node web service** and **one MongoDB At
 - [ ] Password manager: three independently generated production application secrets and a private production admin password. Never copy development secrets or the public development admin password.
 - [ ] Google (to enable sign-in): a Google Cloud project, OAuth Web application client ID, support/developer email, and demo Google accounts. Stripe is optional and uses test mode only.
 
-Before creating the Render service, ensure the final Phase 11 commit is on GitHub’s `main` branch. If it is only local, run `git push origin main` from the repository root and wait for that branch’s CI checks to pass; the Render service below tracks `main`.
+Before creating the Render service, ensure the release candidate you intend to deploy is on GitHub’s `main` branch. If it is only local, run `git push origin main` from the repository root and wait for that branch’s CI checks to pass; the Render service below tracks `main`.
 
-No secret value belongs in Git, a screenshot, a support log or this document. The guest and host demo passwords in [README](../README.md) are intentionally public. The production admin password comes only from `SEED_ADMIN_PASSWORD`; the seed never prints it. The public TOTP demo identity is not seeded in production.
+No secret value belongs in Git, a screenshot, a support log or this document. Persistent guest and host sample accounts receive randomly generated passwords. Register and verify accounts you control for live demonstrations. The seeded administrator uses the private `SEED_ADMIN_PASSWORD`. The public TOTP fixture exists only on disposable development data.
 
 ## 2. Create Atlas in Frankfurt
 
 1. Sign in to [MongoDB Atlas](https://cloud.mongodb.com/), create/select a project such as **ebd-bnb**, then choose **Build a Database / Create a deployment**.
 2. Select **Free** (formerly **M0**), provider **AWS**, region **Frankfurt (`eu-central-1`)**. Confirm the displayed tier is Free before creating it. Name the cluster `ebd-bnb`.
 3. Open **Security → Database Access → Add New Database User**. Choose **Password** authentication, username `ebd_app`, and generate/store a new password. This is a database login, separate from your Atlas website login.
-4. Under specific database roles, grant **readWrite** and **dbAdmin** for database **ebd_bnb**. The seed needs to drop/recreate this application's database and indexes; these roles do not grant access to other application databases. Keep this cluster dedicated to the course project.
-5. Open **Security → Network Access → Add IP Address → Allow Access from Anywhere**, enter **`0.0.0.0/0`**, add a note such as “Render free and laptop seed”, and confirm. This permits network reachability; database credentials and TLS still authenticate connections. The free service has no dedicated static egress IP to put in a single-IP rule.
+4. Under specific database roles, grant **readWrite** and **dbAdmin** for database **ebd_bnb**. Scope the user to this course database. The seed replaces this application's sample records and ensures its indexes. Existing indexes and unrelated collections survive a repeat seed.
+5. In **Security → Network Access → Add IP Address**, add your laptop’s public IP. In the Render service, open **Connect → Outbound**, copy the listed outbound ranges and add each range to Atlas. Verify both the laptop and deployed service can reach the database. [Render outbound addresses](https://render.com/docs/outbound-ip-addresses)
 6. Wait for both cluster and access-list changes to become ready. Click **Connect → Drivers → Node.js** and copy the SRV connection string privately.
 7. Replace the username/password placeholders and explicitly set the database path to `/ebd_bnb` before `?`. Preserve the provided query options, including `retryWrites=true&w=majority`. Percent-encode reserved characters in credentials; an unencoded `@`, `/` or `:` changes the URI.
 
@@ -150,7 +150,7 @@ process.exit(result.status ?? 1);
 JS
 ```
 
-5. Expect only a safety notice and user/listing counts. Production creates **45 users and 53 listings**, including guest/host demos and the private-password admin. It excludes the public TOTP account. Cloudinary failures stop before the database reset. Normal Render startup never runs the seed.
+5. Expect only a safety notice and user/listing counts. Production creates **45 users and 53 listings**, including sample guest/host records with random passwords and the private-password administrator. It excludes the public TOTP account. Cloudinary failures stop before the database reset. Normal Render startup never runs the seed.
 6. If a non-seed user exists, the command refuses and preserves data. An email ending in `ebdbnb.test` is not sufficient: the ID/email pair must match a known seed identity. After a backup and an intentional decision to erase all records, the explicit override is:
 
 ```sh
@@ -173,8 +173,8 @@ npm run smoke -- --url https://<your-service>.onrender.com
 
 2. The read-only smoke verifies database health, runtime email configuration, seeded listings and an actual image, the built SPA/deep link/JavaScript, JSON API misses and disabled production mailbox. Record the URL, deployed commit and output. Use [the read-only Postman collection](../postman/production-smoke.postman_collection.json) with [the production environment](../postman/production.postman_environment.json) as an alternative; set both URL values to the exact origin. The large cumulative collection mutates disposable data and is for local tests.
 3. In the browser, sign up with a **real inbox you own**, receive the verification email and follow its link. Request/reset a password and receive the confirmation. This proves delivery beyond the startup API check; reserved `.test` demo addresses cannot receive mail.
-4. Log in as the public guest and host, complete a simulated reservation, exchange a message in two browser windows, cancel with the refund preview and open the receipt. If Cloudinary is configured, upload a host photo and confirm it still loads after a redeploy. Check Google and optional Stripe using steps 7–8.
-5. Share the deployed URL and successful smoke output for live verification. Keep **DEP-1 ◐** until that evidence is recorded; local preview and GitHub CI are separate evidence.
+4. Register two real test accounts, verify both by email, and publish a listing to make one a host. From those accounts, complete a simulated reservation, exchange a message in two browser windows, cancel with the refund preview and open the receipt. If Cloudinary is configured, upload a host photo and confirm it still loads after a redeploy. Check Google and optional Stripe using steps 7–8.
+5. Share the deployed URL and successful smoke output for live verification. Attach these results to the team deployment record.
 
 ## Local production proof and demo preparation
 

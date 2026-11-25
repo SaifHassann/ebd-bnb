@@ -1027,7 +1027,7 @@
     "name": "Inbox: message cursor",
     "collection": "messages",
     "filter": {
-      "conversationId": "6b066de0d1749179b1f518fc"
+      "conversationId": "6b0674d4cf7e4a2e85670b06"
     },
     "sort": {
       "_id": -1
@@ -1079,13 +1079,250 @@
             "direction": "forward",
             "indexBounds": {
               "conversationId": [
-                "[ObjectId('6b066de0d1749179b1f518fc'), ObjectId('6b066de0d1749179b1f518fc')]"
+                "[ObjectId('6b0674d4cf7e4a2e85670b06'), ObjectId('6b0674d4cf7e4a2e85670b06')]"
               ],
               "createdAt": [
                 "[MaxKey, MinKey]"
               ]
             }
           }
+        }
+      }
+    }
+  },
+  {
+    "name": "Wishlist: public share digest",
+    "collection": "wishlists",
+    "filter": {
+      "shareTokenHash": "60e05bd1b195af2f94112fa7197a5c88289058840ce7c6df9693756bc6250f55",
+      "sharingEnabled": true
+    },
+    "indexes": [
+      "shareTokenHash_1"
+    ],
+    "stages": [
+      "LIMIT",
+      "PROJECTION_SIMPLE",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 1,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 1,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "name": 1,
+          "listingIds": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "sharingEnabled": {
+              "$eq": true
+            }
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "shareTokenHash": 1
+            },
+            "indexName": "shareTokenHash_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "shareTokenHash": []
+            },
+            "isUnique": true,
+            "isSparse": true,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "shareTokenHash": [
+                "[\"60e05bd1b195af2f94112fa7197a5c88289058840ce7c6df9693756bc6250f55\", \"60e05bd1b195af2f94112fa7197a5c88289058840ce7c6df9693756bc6250f55\"]"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Job: open review reminders",
+    "collection": "bookings",
+    "filter": {
+      "status": "completed",
+      "reviewWindowClosesAt": {
+        "$gt": "2028-06-01T12:00:00.000Z"
+      },
+      "bookedTerms.scheduledCheckOutAt": {
+        "$lte": "2028-05-31T12:00:00.000Z"
+      }
+    },
+    "indexes": [
+      "status_1_reviewWindowClosesAt_1"
+    ],
+    "stages": [
+      "PROJECTION_DEFAULT",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 1,
+    "totalKeysExamined": 2,
+    "totalDocsExamined": 2,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "guestId": 1,
+        "hostId": 1,
+        "bookedTerms.scheduledCheckOutAt": 1,
+        "reviewRemindersSent": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "bookedTerms.scheduledCheckOutAt": {
+            "$lte": "2028-05-31T12:00:00.000Z"
+          }
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "status": 1,
+            "reviewWindowClosesAt": 1
+          },
+          "indexName": "status_1_reviewWindowClosesAt_1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "status": [],
+            "reviewWindowClosesAt": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "status": [
+              "[\"completed\", \"completed\"]"
+            ],
+            "reviewWindowClosesAt": [
+              "(new Date(1843473600000), new Date(9223372036854775807)]"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Job: unsettled payments and refunds",
+    "collection": "bookings",
+    "filter": {
+      "$or": [
+        {
+          "payment.status": {
+            "$in": [
+              "pending",
+              "failed"
+            ]
+          }
+        },
+        {
+          "refunds.status": "pending"
+        }
+      ],
+      "payment.provider": {
+        "$in": [
+          "simulated"
+        ]
+      }
+    },
+    "indexes": [
+      "payment.provider_1_payment.status_1",
+      "refunds.status_1"
+    ],
+    "stages": [
+      "PROJECTION_DEFAULT",
+      "FETCH",
+      "OR",
+      "IXSCAN"
+    ],
+    "nReturned": 1,
+    "totalKeysExamined": 2,
+    "totalDocsExamined": 1,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "payment.clientSecret": 0,
+        "reviewRemindersSent": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "payment.provider": {
+            "$eq": "simulated"
+          }
+        },
+        "inputStage": {
+          "stage": "OR",
+          "inputStages": [
+            {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "payment.provider": 1,
+                "payment.status": 1
+              },
+              "indexName": "payment.provider_1_payment.status_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "payment.provider": [],
+                "payment.status": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "payment.provider": [
+                  "[\"simulated\", \"simulated\"]"
+                ],
+                "payment.status": [
+                  "[\"failed\", \"failed\"]",
+                  "[\"pending\", \"pending\"]"
+                ]
+              }
+            },
+            {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "refunds.status": 1
+              },
+              "indexName": "refunds.status_1",
+              "isMultiKey": true,
+              "multiKeyPaths": {
+                "refunds.status": [
+                  "refunds"
+                ]
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "refunds.status": [
+                  "[\"pending\", \"pending\"]"
+                ]
+              }
+            }
+          ]
         }
       }
     }

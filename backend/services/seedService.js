@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { encryptSecret } from '../utils/twoFactorCrypto.js';
 import { seedOperations } from './seedOperationsService.js';
 import { seedMessaging } from './seedMessagingService.js';
@@ -51,15 +52,24 @@ export async function seedDatabase({
   secureDemoKey,
   identityOnly = false,
   production = false,
+  disposable = false,
   adminPassword,
   cloudinaryUrl,
   force = false,
 }) {
-  if (production && (!adminPassword || passwordIssues(adminPassword, 'admin@ebdbnb.test').length))
+  const publishedPasswords = [...demoAccounts, secureDemoAccount].map(
+    (account) => account.password,
+  );
+  if (
+    production &&
+    (!adminPassword ||
+      passwordIssues(adminPassword, 'admin@ebdbnb.test').length ||
+      (!disposable && publishedPasswords.includes(adminPassword)))
+  )
     throw new AppError(
       400,
       'SEED_ADMIN_PASSWORD_REQUIRED',
-      'Set a valid SEED_ADMIN_PASSWORD before production seeding (10+ characters, at most 72 UTF-8 bytes, no email name/common password).',
+      'Set a private, non-demo SEED_ADMIN_PASSWORD before production seeding (10+ characters, at most 72 UTF-8 bytes, no email name/common password).',
     );
   if (production) secureDemoKey = undefined;
   const fixtures = buildFixtures(now(), privacySecret);
@@ -72,15 +82,19 @@ export async function seedDatabase({
   }
   const hashes = await Promise.all(
     demoAccounts.map(({ password }, index) =>
-      bcrypt.hash(index === 2 && adminPassword ? adminPassword : password, 12),
+      bcrypt.hash(
+        index === 2 && adminPassword
+          ? adminPassword
+          : production && !disposable
+            ? randomBytes(32).toString('base64url')
+            : password,
+        12,
+      ),
     ),
   );
   for (let index = 0; index < 3; index++) fixtures.users[index].password = hashes[index];
   // Cloud uploads can take time; check again immediately before destructive work.
   await assertSeedUsers(fixtures, force);
-  // A freshly created replica set has nothing to reset. Dropping it would also wait on replication.
-  const existing = await mongoose.connection.db.listCollections({}, { nameOnly: true }).toArray();
-  if (existing.length) await mongoose.connection.dropDatabase();
   const models = [
     ListingView,
     ListingStatsDaily,
@@ -107,6 +121,17 @@ export async function seedDatabase({
     QuickReply,
     ScheduledMessage,
   ];
+  // Preserve other applications' data and existing indexes when replacing our sample records.
+  const existing = new Set(
+    (await mongoose.connection.db.listCollections({}, { nameOnly: true }).toArray()).map(
+      ({ name }) => name,
+    ),
+  );
+  await Promise.all(
+    models
+      .filter((Model) => existing.has(Model.collection.name))
+      .map((Model) => Model.collection.deleteMany({})),
+  );
   // Submit the complete schema index list in one command per collection. Every unique and TTL
   // constraint is ready before the first seed write, with one replication barrier per collection.
   await Promise.all(

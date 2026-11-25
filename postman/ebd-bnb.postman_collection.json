@@ -539,7 +539,7 @@
                   "value": "application/json; charset=utf-8"
                 }
               ],
-              "body": "{\n  \"status\": \"ok\",\n  \"db\": \"up\",\n  \"uptime\": 27,\n  \"version\": \"0.1.0\"\n}"
+              "body": "{\n  \"status\": \"ok\",\n  \"db\": \"up\",\n  \"uptime\": 27,\n  \"version\": \"1.0.0\"\n}"
             }
           ],
           "id": "b4bf29c8-c61b-4927-867a-a697b835eb77"

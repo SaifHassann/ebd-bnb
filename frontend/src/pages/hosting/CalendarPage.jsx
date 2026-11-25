@@ -41,6 +41,7 @@ export function CalendarPage() {
   });
   const edit = useHostingAction('editCalendar');
   const rows = query.data ? (id ? [query.data] : query.data.data) : [];
+  const selectionEnd = start ? end || addDays(start, 1) : '';
   function select(date) {
     if (!start || end || date < start) {
       setStart(date);
@@ -124,7 +125,10 @@ export function CalendarPage() {
               {rows[0].nights.map((night) => (
                 <button
                   key={night.date}
-                  className={`host-night ${night.kind} ${night.date >= start && night.date < (end || addDays(start || night.date, 1)) ? 'selected' : ''}`}
+                  className={`host-night ${night.kind} ${night.date >= start && night.date < selectionEnd ? 'selected' : ''}`}
+                  aria-pressed={
+                    night.bookingId ? undefined : night.date >= start && night.date < selectionEnd
+                  }
                   disabled={night.readOnly && !night.bookingId}
                   onClick={() =>
                     night.bookingId

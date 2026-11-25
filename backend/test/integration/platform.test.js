@@ -36,7 +36,7 @@ describe('platform and HTTP boundaries', () => {
     const response = await request(app).get('/api/health').expect(200);
     expect(response.body).toEqual({ status: 'ok' });
     const diagnostics = await request(app).get('/api/diagnostics').expect(200);
-    expect(diagnostics.body).toMatchObject({ status: 'ok', db: 'up', version: '0.1.0' });
+    expect(diagnostics.body).toMatchObject({ status: 'ok', db: 'up', version: '1.0.0' });
     expect(diagnostics.body.uptime).toBeGreaterThanOrEqual(0);
     expect(response.headers['x-request-id']).toMatch(/^[a-f\d-]{36}$/);
     expect(response.headers['x-powered-by']).toBeUndefined();

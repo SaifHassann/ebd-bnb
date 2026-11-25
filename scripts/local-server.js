@@ -56,7 +56,10 @@ export async function startLocalServer({
     for (const key of ['JWT_SECRET', 'TWO_FACTOR_ENCRYPTION_KEY', 'LOCATION_PRIVACY_SECRET'])
       env[key] = randomBytes(32).toString('base64');
     if (production || identityOnly) {
-      memory = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+      // The launcher shuts MongoDB down after HTTP. A group SIGTERM must leave that order intact.
+      memory = await MongoMemoryReplSet.create({
+        replSet: { count: 1, spawn: { detached: process.platform !== 'win32' } },
+      });
       env.MONGODB_URI = memory.getUri();
       // Seed only this launcher's disposable database; normal production never auto-seeds.
       const { default: mongoose } = await import('mongoose');
@@ -67,6 +70,7 @@ export async function startLocalServer({
           privacySecret: env.LOCATION_PRIVACY_SECRET,
           identityOnly,
           production,
+          disposable: true,
           // This database is disposable; capture scripts use the documented local identity.
           adminPassword: demoAccounts[2].password,
         });

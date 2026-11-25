@@ -53,12 +53,24 @@ try {
         });
         await settleAuditPage(page);
       }
+      // Preserve the layout while keeping each one-use credential out of the published images.
+      const mask = [
+        page.getByAltText('Authenticator setup QR code'),
+        page.getByTestId('totp-secret'),
+        page.locator('.backup-codes code'),
+      ];
       if (section)
         await page
           .getByRole('heading', { name: section, exact: true })
           .locator('xpath=ancestor::section[1]')
-          .screenshot({ path: directory + file });
-      else await page.screenshot({ path: directory + file, fullPage: true });
+          .screenshot({ path: directory + file, mask, maskColor: '#475569' });
+      else
+        await page.screenshot({
+          path: directory + file,
+          fullPage: true,
+          mask,
+          maskColor: '#475569',
+        });
       captures.push({
         name,
         path: new URL(page.url()).pathname,
@@ -121,7 +133,7 @@ try {
     await format(
       JSON.stringify({
         environment:
-          'production-local, isolated disposable database; real security APIs; Google SDK/button and public config locally mocked, no Google requests; captured codes are disposable test credentials',
+          'production-local, isolated disposable database; real security APIs; Google SDK/button and public config locally mocked, no Google requests; QR, setup secret and one-use backup codes are masked in the saved images',
         captures,
         pageErrors: errors,
       }),

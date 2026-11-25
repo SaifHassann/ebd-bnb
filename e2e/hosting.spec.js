@@ -58,6 +58,13 @@ test('J3 verified guest completes nine steps, publishes, gains host mode, manage
     ),
   ).toContain(id);
   await card.getByRole('link', { name: 'Calendar & iCal', exact: true }).click();
+  const monthCalendar = page.getByRole('region', { name: 'Listing month calendar' });
+  await expect(monthCalendar.getByRole('button').first()).toBeVisible();
+  await expect(monthCalendar.getByRole('button', { pressed: true })).toHaveCount(0);
+  await page.setViewportSize({ width: 375, height: 900 });
+  expect(await monthCalendar.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  await page.setViewportSize({ width: 1440, height: 1000 });
   const start = addDays(new Date().toISOString().slice(0, 10), 60),
     end = addDays(start, 2);
   await page.getByLabel('First night', { exact: true }).fill(start);

@@ -1,4 +1,5 @@
-import { execFile } from 'node:child_process';
+import { execFile, fork } from 'node:child_process';
+import { once } from 'node:events';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
@@ -6,7 +7,7 @@ import { readFile, rm, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import mongoose from 'mongoose';
 import { startServer } from '../../server.js';
 import * as database from '../../db.js';
@@ -148,4 +149,46 @@ it('refuses production readiness when the email provider fails without connectin
     message: 'SMTP verification failed. Check SMTP credentials, TLS and outbound connectivity.',
   });
   expect(mongoose.connection.readyState).toBe(0);
+});
+
+describe('browser-runner shutdown', () => {
+  const grouped = process.platform !== 'win32';
+  let child;
+  let closed;
+  let diagnostic = '';
+  function stop() {
+    if (child && child.exitCode === null && child.signalCode === null) {
+      if (grouped) process.kill(-child.pid, 'SIGTERM');
+      else child.kill('SIGTERM');
+    }
+  }
+  beforeAll(async () => {
+    child = fork(fileURLToPath(new URL('../fixtures/ownedReplica.js', import.meta.url)), [], {
+      execArgv: [],
+      detached: grouped,
+      silent: true,
+      env: { ...process.env, PORT: '0' },
+    });
+    closed = once(child, 'close');
+    child.stdout.resume();
+    child.stderr.on('data', (chunk) => {
+      diagnostic += chunk;
+    });
+    await Promise.race([
+      once(child, 'message').then(([message]) => expect(message.ready).toBe(true)),
+      closed.then(() => {
+        throw new Error('The replica fixture exited before startup');
+      }),
+    ]);
+  });
+  afterAll(async () => {
+    stop();
+    await closed;
+  });
+  it('shuts down the owned replica cleanly when a browser runner signals the process group', async () => {
+    stop();
+    const [code, signal] = await closed;
+    expect(code === 0 || (!grouped && signal === 'SIGTERM')).toBe(true);
+    expect(diagnostic).not.toMatch(/MongoServerSelectionError|ECONNREFUSED/);
+  });
 });

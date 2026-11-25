@@ -10,6 +10,7 @@ import {
   auditIdentity,
   settleAuditPage,
   inspectAuditPage,
+  navigateAuditRoute,
 } from '../e2e/ui-routes.js';
 
 const stage = process.argv[2];
@@ -26,9 +27,11 @@ const vite = spawn(
   { env: { ...process.env, API_PROXY_TARGET: server.url }, stdio: 'inherit' },
 );
 let browser;
-const records = await readFile(`${directory}/manifest.json`, 'utf8')
-  .then(JSON.parse)
-  .catch(() => []);
+const records = process.argv.includes('--fresh')
+  ? []
+  : await readFile(`${directory}/manifest.json`, 'utf8')
+      .then(JSON.parse)
+      .catch(() => []);
 try {
   for (let i = 0; i < 100; i++) {
     if (
@@ -42,6 +45,7 @@ try {
   browser = await chromium.launch();
   for (const role of auditRoles) {
     const context = await browser.newContext({
+      baseURL: origin,
       viewport: { width: 1280, height: 900 },
       reducedMotion: 'reduce',
     });
@@ -54,7 +58,7 @@ try {
       for (const width of auditWidths) {
         if (records.some((r) => r.role === role && r.name === name && r.width === width)) continue;
         await page.setViewportSize({ width, height: 900 });
-        if (!opened) await page.goto(`${origin}${path}`, { waitUntil: 'domcontentloaded' });
+        if (!opened) await navigateAuditRoute(page, path);
         opened = true;
         await settleAuditPage(page);
         const file = `${role}-${name}-${width}.jpg`;

@@ -39,7 +39,9 @@ Never paste generated secrets into tracked documents. Generate fresh production 
 
 Omitting optional provider variables is valid in development: no MongoDB URI uses the disposable seeded replica set, no Stripe trio uses TEST MODE payments, no Cloudinary uses local uploads, no Brevo or SMTP uses the local mailbox, and no geocoder identity uses manual pin placement. `SMTP_PORT` defaults to 587 and `GEOCODER_URL` defaults to `https://nominatim.openstreetmap.org/search`. `PIXABAY_API_KEY` is recognized only by the separate curation script, not `config/env.js`.
 
-### Correct an existing hexadecimal location key on macOS
+#On a fresh clone, copy `backend/.env.example` to `backend/.env`. The examiner supplies only `MONGODB_URI` and `JWT_SECRET`. Before seeding a persistent Atlas database, set a unique `SEED_ADMIN_PASSWORD` in the private environment. Published local guest, host and authenticator credentials work only with disposable fixtures. For the live demonstration, create accounts that can receive actual mail. [Deployment](DEPLOYMENT.md)
+
+## Correct an existing hexadecimal location key on macOS
 
 If the name-only audit flags `LOCATION_PRIVACY_SECRET` because its current value is 64 hexadecimal characters, preserve those same 32 bytes. From the repository root, this optional command copies the base64 representation to your clipboard without printing it or changing `.env`:
 

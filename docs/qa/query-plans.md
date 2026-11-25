@@ -1,6 +1,6 @@
 # Actual service query plans
 
-Captured Mongoose queries from real API requests against the full seed, then replayed with `explain("executionStats")`. No index hints or simplified replacement queries. Every winning plan uses an index and contains no COLLSCAN. Small seed measurements establish plan selection, not production-scale latency.
+Captured actual queries from API requests and scheduled jobs against the seeded database, then replayed with `explain("executionStats")`. No index hints or simplified replacement queries. Every winning plan uses an index and contains no COLLSCAN. Small seed measurements establish plan selection, not production-scale latency.
 
 | Query | Indexes | Returned | Keys examined | Documents examined |
 |---|---|---:|---:|---:|
@@ -14,3 +14,6 @@ Captured Mongoose queries from real API requests against the full seed, then rep
 | Inbox: guest | guestId_1_lastMessageAt_-1 | 4 | 4 | 4 |
 | Inbox: host | hostId_1_lastMessageAt_-1 | 20 | 35 | 35 |
 | Inbox: message cursor | conversationId_1_createdAt_-1 | 6 | 6 | 6 |
+| Wishlist: public share digest | shareTokenHash_1 | 1 | 1 | 1 |
+| Job: open review reminders | status_1_reviewWindowClosesAt_1 | 1 | 2 | 2 |
+| Job: unsettled payments and refunds | payment.provider_1_payment.status_1, refunds.status_1 | 1 | 2 | 1 |

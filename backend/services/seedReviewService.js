@@ -29,6 +29,9 @@ const guestComments = [
   'A comfortable two-night stay with an easy arrival. We liked the layout and the nearby shops; an extra towel would have been useful.',
   'Beautiful surroundings and a friendly welcome. The property was clean, communication was clear and we had a memorable visit.',
 ];
+const overallScores = [5, 5, 4, 5, 4, 5, 5, 4, 5, 3];
+const categoryScores = [5, 4, 5, 5, 4, 5, 3];
+
 export async function seedReviews({ currency = 'USD', fees = DEFAULT_FEES } = {}) {
   const listings = await Listing.find().select('+location').sort({ _id: 1 });
   const bookings = [],
@@ -156,13 +159,13 @@ export async function seedReviews({ currency = 'USD', fees = DEFAULT_FEES } = {}
         ? index % 11 === 0
           ? 4
           : 5
-        : [5, 5, 4, 5, 4, 5, 5, 4, 5, 3][index % 10];
+        : overallScores[index % overallScores.length];
     const ratings = {
       overall,
       ...Object.fromEntries(
         REVIEW_CATEGORIES.map(([key], category) => [
           key,
-          [5, 4, 5, 5, 4, 5, 3][(index * 3 + category) % 7],
+          categoryScores[(index * 3 + category) % categoryScores.length],
         ]),
       ),
     };
