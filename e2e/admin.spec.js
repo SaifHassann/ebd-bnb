@@ -23,8 +23,8 @@ async function login(page, email, password, path) {
       .click();
   await expect(page).toHaveURL(path);
 }
-async function confirm(page, label, reason) {
-  await page.getByRole('button', { name: label, exact: true }).click();
+async function confirm(page, label, reason, scope = page) {
+  await scope.getByRole('button', { name: label, exact: true }).click();
   const dialog = page.getByRole('dialog', { name: label, exact: true });
   await dialog.getByLabel('Reason', { exact: true }).fill(reason);
   await dialog.getByRole('button', { name: 'Confirm', exact: true }).click();
@@ -40,21 +40,23 @@ test('admin User 360: notes, reset email, force sign-out, suspension/reactivatio
   const email = 'admin-target@example.test',
     password = 'Target!Compass602';
   try {
-    expect(
-      (
-        await guest.request.post('/api/auth/register', {
-          headers: { Origin: origin },
-          data: { name: 'Support Target', email, password },
-        })
-      ).status(),
-    ).toBe(201);
+    const registration = await guest.request.post('/api/auth/register', {
+      data: { name: 'Support Target', email, password },
+    });
+    expect(registration.status()).toBe(201);
+    const { token } = await registration.json();
+    const registrationProfile = () =>
+      guest.request.get('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } });
     const mail = (await (await guest.request.get('/api/dev/mail')).json()).data.find(
       (m) => m.to === email,
     );
     expect(
       (
         await guest.request.post('/api/auth/email-verification/confirmation', {
-          headers: { Origin: origin },
+          headers: {
+            Origin: origin,
+            'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0',
+          },
           data: { token: mail.text.match(/token=([a-f\d]{64})/)[1] },
         })
       ).status(),
@@ -75,11 +77,18 @@ test('admin User 360: notes, reset email, force sign-out, suspension/reactivatio
         (m) => m.to === email && m.subject === 'Reset your password',
       ),
     ).toBe(true);
-    await confirm(page, 'Force sign-out', 'User lost access to this device');
+    const devices = page.getByRole('table', { name: 'Signed-in devices' });
+    await expect(devices.getByRole('button', { name: 'Force sign-out', exact: true })).toHaveCount(
+      2,
+    );
+    const verifiedDevice = devices.getByRole('row', { name: /Firefox on Linux/ });
+    await confirm(page, 'Force sign-out', 'User lost access to this device', verifiedDevice);
     expect((await guest.request.get('/api/auth/me')).status()).toBe(401);
+    expect((await registrationProfile()).status()).toBe(200);
     await login(guest, email, password, '/');
     await confirm(page, 'Suspend user', 'Account review in progress');
     expect((await guest.request.get('/api/auth/me')).status()).toBe(401);
+    expect((await registrationProfile()).status()).toBe(401);
     expect(
       (
         await guest.request.post('/api/auth/login', {
