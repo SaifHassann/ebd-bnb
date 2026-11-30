@@ -1,21 +1,21 @@
-# ebd bn'b
+# ebdnb
 
 GIU · BINF 503 · Electronic Business Development
 
 ## 1. Team
 
-| No. | Name                      | Student ID             | Tutorial group             | GitHub username             |
-| --- | ------------------------- | ---------------------- | -------------------------- | --------------------------- |
-| 1   | `<<FILL: member 1 name>>` | `<<FILL: student ID>>` | `<<FILL: tutorial group>>` | `<<FILL: GitHub username>>` |
-| 2   | `<<FILL: member 2 name>>` | `<<FILL: student ID>>` | `<<FILL: tutorial group>>` | `<<FILL: GitHub username>>` |
-| 3   | `<<FILL: member 3 name>>` | `<<FILL: student ID>>` | `<<FILL: tutorial group>>` | `<<FILL: GitHub username>>` |
-| 4   | `<<FILL: member 4 name>>` | `<<FILL: student ID>>` | `<<FILL: tutorial group>>` | `<<FILL: GitHub username>>` |
-| 5   | `<<FILL: member 5 name>>` | `<<FILL: student ID>>` | `<<FILL: tutorial group>>` | `<<FILL: GitHub username>>` |
-| 6   | `<<FILL: member 6 name>>` | `<<FILL: student ID>>` | `<<FILL: tutorial group>>` | `<<FILL: GitHub username>>` |
+| No. | Name                     | Student ID | Tutorial group | GitHub username             |
+| --- | ------------------------ | ---------- | -------------- | --------------------------- |
+| 1   | Saifeldin Mohamed Darwish | 16001569   | 3              | `<<FILL: GitHub username>>` |
+| 2   | Youssef Yehia             | 22002544   | 3              | `<<FILL: GitHub username>>` |
+| 3   | Ali Bekhiet               | 22002458   | 4              | `<<FILL: GitHub username>>` |
+| 4   | Ahmed Amr                 | 22002452   | 4              | `<<FILL: GitHub username>>` |
+| 5   | Aley Tamer                | 22002457   | 4              | `<<FILL: GitHub username>>` |
+| 6   | Karim Ahmed               | 22002488   | 4              | `<<FILL: GitHub username>>` |
 
 ## 2. The idea
 
-ebd bn'b helps guests book short stays and gives hosts one place to manage their homes. Guests can check actual availability, see the full price before reserving and contact the host. Both sides can track the same reservation from the first inquiry through checkout and review.
+ebdnb, branded in the app as ebd bn'b, helps guests book short stays and gives hosts one place to manage their homes. Guests can check actual availability, see the full price before reserving and contact the host. Both sides can track the same reservation from the first inquiry through checkout and review.
 
 ## 3.1 The full product
 
@@ -25,25 +25,25 @@ Guests can search homes by destination, dates, price and amenities; compare avai
 
 ## 3.2 Use cases
 
-| No. | Use case and user action                                                                                            | What the user sees                                                                                                                     | What persists in MongoDB                                                                                  | Owner                        |
-| --- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| 1   | Register with a name, email and password, then log in. Open the verification email to enable hosting and booking.   | The signup screen directs the guest to their inbox. Login opens the account menu. Email confirmation removes the verification banner.  | A User with a bcrypt password hash, hashed verification token and revocable Session records.              | `<<FILL: use case 1 owner>>` |
-| 2   | A verified guest opens Hosting → Listings, creates a listing, adds photos and availability, then publishes it.      | A saved draft resumes in the wizard. The published property appears in Explore, or in the admin approval queue when review is enabled. | The Listing stores its owner, photos, terms, location and status. First publication grants the host role. | `<<FILL: use case 2 owner>>` |
-| 3   | A guest saves a listing to a wishlist, names the list, opens it and removes the saved home.                         | The heart and Wishlist page reflect the change after reload.                                                                           | A Wishlist stores the owner, title and saved listing IDs. Renames and removals update the same document.  | `<<FILL: use case 3 owner>>` |
-| 4   | A verified guest chooses available dates, confirms a test payment, opens Trips and cancels an eligible reservation. | Checkout itemizes the price, Trips shows the confirmation and receipt, and cancellation displays the applicable refund.                | Booking, ReservedNight and LedgerEntry records track inventory, payment, refund and cancellation.         | `<<FILL: use case 4 owner>>` |
-| 5   | A guest sends a listing inquiry. The host opens Inbox and replies.                                                  | Both inboxes show the conversation. Opening the thread updates its unread count.                                                       | Conversation and Message records keep participants, messages and read state.                              | `<<FILL: use case 5 owner>>` |
-| 6   | After checkout, guest and host submit reviews of the same stay.                                                     | Each sees their own submission. The published reviews appear when both submit or the review window closes.                             | Review records link each author, booking, ratings and publication state.                                  | `<<FILL: use case 6 owner>>` |
+| No. | Use case and user action                                                                                            | What the user sees                                                                                                                     | What persists in MongoDB                                                                                  | Owner |
+| --- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----- |
+| 1   | Register with a name, email and password, then log in. Open the verification email to enable hosting and booking.   | The signup screen directs the guest to their inbox. Login opens the account menu. Email confirmation removes the verification banner.  | A User with a bcrypt password hash, hashed verification token and revocable Session records.              | Youssef Yehia |
+| 2   | A verified guest opens Hosting → Listings, creates a listing, adds photos and availability, then publishes it.      | A saved draft resumes in the wizard. The published property appears in Explore, or in the admin approval queue when review is enabled. | The Listing stores its owner, photos, terms, location and status. First publication grants the host role. | Ali Bekhiet |
+| 3   | A guest saves a listing to a wishlist, names the list, opens it and removes the saved home.                         | The heart and Wishlist page reflect the change after reload.                                                                           | A Wishlist stores the owner, title and saved listing IDs. Renames and removals update the same document.  | Ahmed Amr |
+| 4   | A verified guest chooses available dates, confirms a test payment, opens Trips and cancels an eligible reservation. | Checkout itemizes the price, Trips shows the confirmation and receipt, and cancellation displays the applicable refund.                | Booking, ReservedNight and LedgerEntry records track inventory, payment, refund and cancellation.         | Saifeldin Mohamed Darwish |
+| 5   | A guest sends a listing inquiry. The host opens Inbox and replies.                                                  | Both inboxes show the conversation. Opening the thread updates its unread count.                                                       | Conversation and Message records keep participants, messages and read state.                              | Aley Tamer |
+| 6   | After checkout, guest and host submit reviews of the same stay.                                                     | Each sees their own submission. The published reviews appear when both submit or the review window closes.                             | Review records link each author, booking, ratings and publication state.                                  | Karim Ahmed |
 
 ## 4. Who owns what
 
-| No. | Member and GitHub username                  | End-to-end responsibility                  |
-| --- | ------------------------------------------- | ------------------------------------------ |
-| 1   | `<<FILL: member name and GitHub username>>` | Registration, login and email verification |
-| 2   | `<<FILL: member name and GitHub username>>` | Listing creation and publication           |
-| 3   | `<<FILL: member name and GitHub username>>` | Wishlist creation and saved homes          |
-| 4   | `<<FILL: member name and GitHub username>>` | Booking, payment and cancellation          |
-| 5   | `<<FILL: member name and GitHub username>>` | Guest inquiry, host reply and read state   |
-| 6   | `<<FILL: member name and GitHub username>>` | Guest and host reviews                     |
+| No. | Member and GitHub username | End-to-end responsibility |
+| --- | --------------------------- | -------------------------- |
+| 1   | Youssef Yehia · `<<FILL: GitHub username>>` | Registration, login and email verification |
+| 2   | Ali Bekhiet · `<<FILL: GitHub username>>` | Listing creation and publication |
+| 3   | Ahmed Amr · `<<FILL: GitHub username>>` | Wishlist creation and saved homes |
+| 4   | Saifeldin Mohamed Darwish · `<<FILL: GitHub username>>` | Booking, payment and cancellation; cross-use-case integration coordination |
+| 5   | Aley Tamer · `<<FILL: GitHub username>>` | Guest inquiry, host reply and read state |
+| 6   | Karim Ahmed · `<<FILL: GitHub username>>` | Guest and host reviews |
 
 ## 5. Data model
 
