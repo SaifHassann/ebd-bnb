@@ -977,6 +977,27 @@ The course PDF takes precedence over SPEC and AGENTS. The original audit at the 
 | pp. 5–6 | `GET /api/health` returns exactly 200 `{"status":"ok"}` after startup. Move uptime, version, database state and degraded 503 to `/api/diagnostics`. Render and the production smoke verify readiness there. |
 | pp. 4–6 | Use the PDF’s numbered headings as directed by the user. Six provisional team/use-case/owner rows cover the maximum allowed team size. A five-person team removes its final row from each table. Names, IDs, groups, GitHub identities and ownership are explicit `<<FILL: …>>` fields. Each schema is reproduced from its actual model source. Only the team or TA can confirm approved scope and ownership. |
 
+### Submission 1 status — 2026-11-30
+
+The README plan has been prepared using the PDF headings, as the user directed when the original CMS `README-template.md` was unavailable. This is ready for the team's details and approval; it is not a claim that the form was submitted or that the TA approved the plan.
+
+| PDF requirement | Current status | Remaining action |
+|---|---|---|
+| Registered project name as the README title | `ebd bn'b` is present; the registration record is not in the repository | Confirm that exact registered name or provide the approved title. |
+| Section 1: team of five or six with name, student ID, tutorial group and GitHub username | Six `<<FILL: …>>` rows are present | Provide the real team size and each member's four fields. For a five-person team, remove the sixth row. |
+| Section 2: one-paragraph idea | Present | Confirm it still matches the TA-approved idea. |
+| Section 3.1: complete product vision | Present and expanded on 2026-11-30 to cover guest, host, admin, privacy, security, promotions, reminders and themes | Confirm it matches the approved scope. |
+| Section 3.2: five or six data-changing end-to-end use cases, with registration/login first and action, visible result and database change | Six candidate cases are present with those fields | Confirm team size and approved scope. For a five-person team, remove the sixth use case row. |
+| Section 4: one owner per use case | Six ownership placeholders are present | Assign one real member and GitHub username to each retained use case. |
+| Section 5: every Mongoose schema as code | Present: all 24 model exports across 20 expandable source-matched schema sections; the latest recorded course gate reports all sections match their source modules verbatim | Team should confirm the model set is the one in its approved plan. |
+| Section 6: preserve the template section until Submission 2 | Left as-is in the current README | No Submission 1 edit needed. |
+| Submit the team registration form once with project and member details | No receipt or form response is stored in the repo | Confirm whether submitted; if so, retain/share the receipt. Otherwise, submit it with the completed roster as the TA directs. |
+| Public repository and accepted team collaborators | Not verified this turn. The 2026-11-24 authenticated audit recorded the repo as private with only `SaifHassann` accepted; today's GitHub connector lookup returned 404, so that earlier state cannot be treated as a current check. | Repository owner must verify visibility while signed out and confirm every member accepted the collaborator invitation. |
+| TA approval and approved scope | No written response is in the repo | Provide the TA's written approval/feedback. The TA must approve the plan; do not describe the plan as approved until that response exists. |
+| Submission deadline | Conflicting PDF dates | Cover says 12 November; pp. 2 and 4 say 30 November 2026 at 23:59 Cairo. Ask the TA which controls and record the answer as `<<confirm with TA>>` until confirmed. |
+
+The current README is in `main`; before this status update the local `main` and its `origin/main` tracking ref both pointed to `f3484ab`. The new README/PLANS edits are local and still require a final commit and push after the team-specific fields and approved plan are confirmed. The historical checklist below describes the 2026-11-24 restore checkpoint and must not be read as a current implementation audit.
+
 #### Changes to pre-existing assertions
 
 | Test(s) or collection request | Changed expectation and authority |

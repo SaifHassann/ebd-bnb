@@ -19,7 +19,7 @@ ebd bn'b helps guests book short stays and gives hosts one place to manage their
 
 ## 3.1 The full product
 
-A guest can explore a map, compare nightly prices and promotions, share saved stays, book, exchange messages and review a completed trip. Hosts publish properties, manage inventory and request decisions, set prices, schedule guest messages and reconcile earnings. Administrators review listings and reports, resolve booking disputes and audit account actions. Guest and host views work on phones and laptops, with account controls for device security, privacy and notification preferences.
+Guests can search homes by destination, dates, price and amenities; compare availability and trip totals; inspect photos, maps, host profiles and reviews; and share listings or wishlists. They can book instantly or request a stay, then manage trips, payments, receipts, cancellations, messages, notifications, account security and privacy, including data export and account deletion. Hosts create and publish listings, manage photos, pricing and promotions, maintain availability calendars, handle reservations, message guests, and track earnings and performance. Administrators moderate listings, users and reports, resolve booking issues, review platform metrics and audit account actions. Responsive guest and host experiences include accessible light and dark themes, while email notices and reminders keep people informed about sign-ins, stays and reviews.
 
 ![Explore homes](docs/screenshots/home-desktop.png)
 
