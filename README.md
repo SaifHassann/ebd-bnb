@@ -6,12 +6,12 @@ GIU · BINF 503 · Electronic Business Development
 
 | No. | Name                     | Student ID | Tutorial group | GitHub username             |
 | --- | ------------------------ | ---------- | -------------- | --------------------------- |
-| 1   | Saifeldin Mohamed Darwish | 16001569   | 3              | `<<FILL: GitHub username>>` |
-| 2   | Youssef Yehia             | 22002544   | 3              | `<<FILL: GitHub username>>` |
-| 3   | Ali Bekhiet               | 22002458   | 4              | `<<FILL: GitHub username>>` |
-| 4   | Ahmed Amr                 | 22002452   | 4              | `<<FILL: GitHub username>>` |
-| 5   | Aley Tamer                | 22002457   | 4              | `<<FILL: GitHub username>>` |
-| 6   | Karim Ahmed               | 22002488   | 4              | `<<FILL: GitHub username>>` |
+| 1   | Saifeldin Mohamed Darwish | 16001569   | 3              | SaifHassann |
+| 2   | Youssef Yehia             | 22002544   | 3              | youssef-yehia |
+| 3   | Ali Bekhiet               | 22002458   | 4              | AliBekhiet |
+| 4   | Ahmed Amr                 | 22002452   | 4              | ahmedshahbourr |
+| 5   | Aley Tamer                | 22002457   | 4              | aleytamer79 |
+| 6   | Karim Ahmed               | 22002488   | 4              | karimabdelkawy |
 
 ## 2. The idea
 
@@ -38,12 +38,12 @@ Guests can search homes by destination, dates, price and amenities; compare avai
 
 | No. | Member and GitHub username | End-to-end responsibility |
 | --- | --------------------------- | -------------------------- |
-| 1   | Youssef Yehia · `<<FILL: GitHub username>>` | Registration, login and email verification |
-| 2   | Ali Bekhiet · `<<FILL: GitHub username>>` | Listing creation and publication |
-| 3   | Ahmed Amr · `<<FILL: GitHub username>>` | Wishlist creation and saved homes |
-| 4   | Saifeldin Mohamed Darwish · `<<FILL: GitHub username>>` | Booking, payment and cancellation; cross-use-case integration coordination |
-| 5   | Aley Tamer · `<<FILL: GitHub username>>` | Guest inquiry, host reply and read state |
-| 6   | Karim Ahmed · `<<FILL: GitHub username>>` | Guest and host reviews |
+| 1   | Youssef Yehia · youssef-yehia | Registration, login and email verification |
+| 2   | Ali Bekhiet · AliBekhiet | Listing creation and publication |
+| 3   | Ahmed Amr · ahmedshahbourr | Wishlist creation and saved homes |
+| 4   | Saifeldin Mohamed Darwish · SaifHassann | Booking, payment and cancellation; cross-use-case integration coordination |
+| 5   | Aley Tamer · aleytamer79 | Guest inquiry, host reply and read state |
+| 6   | Karim Ahmed · karimabdelkawy | Guest and host reviews |
 
 ## 5. Data model
 
@@ -1007,7 +1007,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The home page displays **ebd bn'b** in `#project-name`. An empty database opens with an empty search result. Sign up to create the first account. Development email links are available from the local mailbox when no mail provider is configured. Both packages declare their local `@ebd/shared` dependency.
+Open `http://localhost:5173`. The home page displays **ebdnb** in `#project-name`. An empty database opens with an empty search result. Sign up to create the first account. Development email links are available from the local mailbox when no mail provider is configured. Both packages declare their local `@ebd/shared` dependency.
 
 From the repository root, `npm run check:course` repeats the clean-clone examination on the current commit using a disposable MongoDB replica set. Stop the two servers first so ports 3000 and 5173 are available. `npm run --silent db:check` pings the configured database and prints its host and database name.
 

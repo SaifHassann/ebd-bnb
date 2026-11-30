@@ -1,6 +1,18 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('static home page exposes the project name before JavaScript or API data', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/');
+  const project = page.locator('#project-name');
+  await expect(project).toHaveCount(1);
+  await expect(project).toBeVisible();
+  await expect(project).toHaveText('ebdnb');
+  await page.close();
+});
+
 test('home shell, proxy health, native dialog keyboard behavior and 404 navigation', async ({
   page,
   request,
@@ -16,8 +28,9 @@ test('home shell, proxy health, native dialog keyboard behavior and 404 navigati
   expect(await health.json()).toEqual({ status: 'ok' });
   expect((await (await request.get('/api/diagnostics')).json()).db).toBe('up');
   await page.goto('/');
-  await expect(page.locator('#project-name')).toHaveText("ebd bn'b");
-  await expect(page.getByRole('link', { name: "ebd bn'b home" })).toBeVisible();
+  await expect(page.locator('#project-name')).toHaveCount(1);
+  await expect(page.locator('#project-name')).toHaveText('ebdnb');
+  await expect(page.getByRole('link', { name: "ebdnb, ebd bn'b home" })).toBeVisible();
   await expect(page.getByRole('heading', { name: /A little closer/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No stays to show' })).toBeVisible();
   const trigger = page.getByRole('button', { name: 'Our story', exact: true });

@@ -273,16 +273,23 @@ try {
   await ready(webProcess, web);
   const chromium = await browserTools();
   browser = await chromium.launch({ channel: 'chromium' });
+  const firstLoadPage = await browser.newPage({ javaScriptEnabled: false });
+  await firstLoadPage.goto(web);
+  const firstLoadProject = firstLoadPage.locator('#project-name');
+  assert.equal(await firstLoadProject.count(), 1);
+  assert(await firstLoadProject.isVisible());
+  assert.equal((await firstLoadProject.innerText()).trim(), 'ebdnb');
+  await firstLoadPage.close();
+
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.name));
   await page.goto(web);
-  // Wait for React and the proxied API to finish loading before examining the brand.
   await page.getByRole('heading', { name: /A little closer/ }).waitFor();
   const project = page.locator('#project-name');
   assert.equal(await project.count(), 1);
   assert(await project.isVisible());
-  assert.equal((await project.innerText()).trim(), "ebd bn'b");
+  assert.equal((await project.innerText()).trim(), 'ebdnb');
   assert.deepEqual(errors, []);
   console.log('Course check PASS');
 } finally {

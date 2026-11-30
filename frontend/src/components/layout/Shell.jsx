@@ -101,7 +101,7 @@ export function Shell({ mode, footer }) {
         to={mode === 'hosting' && user?.roles.includes('host') ? '/hosting' : config.home}
         className="shell-brand"
         data-shell-slot="brand"
-        aria-label={mode === 'traveling' ? "ebd bn'b home" : `ebd bn'b ${config.label}`}
+        aria-label={mode === 'traveling' ? "ebdnb, ebd bn'b home" : `ebdnb, ebd bn'b ${config.label}`}
       >
         <Wordmark id="project-name" />
         {mode !== 'traveling' && <span className="shell-mode">{config.label}</span>}
