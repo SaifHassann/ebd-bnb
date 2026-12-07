@@ -26,8 +26,6 @@
     "smoke": "node scripts/smoke.js",
     "screenshots": "node scripts/screenshots.js",
     "seed": "node scripts/database-command.js seed",
-    "seed:ml-bookings": "node scripts/seed-ml-bookings.js",
-    "data:export:ml-bookings": "node scripts/export-ml-bookings.js",
     "photos:fetch": "node scripts/photos-fetch.js",
     "make-admin": "node scripts/database-command.js make-admin",
     "lint:ui": "node scripts/lint-ui.js",
