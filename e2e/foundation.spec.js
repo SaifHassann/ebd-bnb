@@ -30,7 +30,7 @@ test('home shell, proxy health, native dialog keyboard behavior and 404 navigati
   await page.goto('/');
   await expect(page.locator('#project-name')).toHaveCount(1);
   await expect(page.locator('#project-name')).toHaveText('ebdnb');
-  await expect(page.getByRole('link', { name: "ebdnb, ebd bn'b home" })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'ebdnb home' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /A little closer/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No stays to show' })).toBeVisible();
   const trigger = page.getByRole('button', { name: 'Our story', exact: true });

@@ -132,11 +132,16 @@ export async function navigateAuditRoute(page, path) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     return;
   }
-  // Use the real data router and wait for its lazy modules and redirects.
   await page.evaluate(async (destination) => {
-    const { router } = await import('/src/router.jsx');
+    const router = window.__ebdRouterForAudit;
+    if (!router) throw new Error('The active app router is unavailable to the route audit.');
     await router.navigate(destination);
   }, path);
+  await page.waitForFunction(
+    () => window.__ebdRouterForAudit.state.location.pathname === window.location.pathname,
+    undefined,
+    { timeout: 20000 },
+  );
 }
 
 export async function settleAuditPage(page) {

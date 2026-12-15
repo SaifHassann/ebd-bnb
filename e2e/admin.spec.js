@@ -210,9 +210,28 @@ test('admin loading, empty results, failure/retry, mobile tables and navigation'
   await page.getByLabel('Search users').fill('no-such-person-xyz');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.getByText('No users match these filters.')).toBeVisible();
-  let fail = true;
+  await page.addInitScript(() => {
+    let retryRequested = false;
+    Object.defineProperty(window, '__adminUsersRetryRequested', {
+      configurable: true,
+      get: () => retryRequested,
+    });
+    document.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target;
+        if (
+          target instanceof Element &&
+          target.closest('button')?.textContent?.trim() === 'Try again'
+        )
+          retryRequested = true;
+      },
+      true,
+    );
+  });
   await page.route('**/api/admin/users?*', async (route) => {
-    if (fail)
+    const retryRequested = await page.evaluate(() => window.__adminUsersRetryRequested === true);
+    if (!retryRequested)
       await route.fulfill({
         status: 500,
         json: { error: 'User list unavailable', code: 'INTERNAL_ERROR' },
@@ -221,8 +240,8 @@ test('admin loading, empty results, failure/retry, mobile tables and navigation'
   });
   await page.goto('/admin/users');
   await expect(page.getByRole('alert')).toContainText('User list unavailable');
-  fail = false;
-  await page.getByRole('button', { name: 'Try again' }).click();
+  const retry = page.getByRole('button', { name: 'Try again' });
+  await retry.click();
   await expect(page.getByRole('table', { name: 'User accounts' })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
