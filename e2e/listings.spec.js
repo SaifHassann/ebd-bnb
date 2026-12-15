@@ -19,7 +19,15 @@ test('seeded catalogue infinite loading, URL text/category filtering and detail 
   await expect(page.locator('.listing-card')).toHaveCount(8);
   await page.getByRole('button', { name: 'All stays', exact: true }).click();
   await page.getByLabel('City or listing name').fill('Nile');
+  const nileSearch = page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return url.pathname === '/api/listings' && url.searchParams.get('q') === 'Nile';
+  });
   await page.getByRole('button', { name: 'Find stays' }).click();
+  const response = await nileSearch;
+  expect(response.status()).toBe(200);
+  expect((await response.json()).total).toBeGreaterThan(0);
+  await expect(page).toHaveURL(/\/s\?.*q=Nile/);
   await page.getByRole('link', { name: /Nile View Apartment/ }).click();
   await expect(page.getByRole('heading', { name: 'Nile View Apartment' })).toBeVisible();
   await expect(page.locator('.listing-detail strong').filter({ hasText: '$45.00' })).toBeVisible();

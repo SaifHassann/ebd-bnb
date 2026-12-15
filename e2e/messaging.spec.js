@@ -110,6 +110,8 @@ test('J6 contact host, real-time messages, persistent masking, seen receipts, cr
     const conversations = (await (await page.request.get('/api/conversations?limit=50')).json())
       .data;
     const confirmed = conversations.find((c) => c.listing.title === 'Nile View Apartment');
+    const guestName = confirmed?.participant?.firstName;
+    expect(guestName).toBeTruthy();
     await page.goto('/inbox/' + confirmed._id);
     await send(page, 'Confirmed contact: nour@example.test');
     await expect(page.locator('.message-thread')).toContainText(
@@ -149,6 +151,8 @@ test('HST-8 hosts manage and preview quick replies, schedule a confirmed stay an
   await audit(page);
   const conversations = (await (await page.request.get('/api/conversations?limit=50')).json()).data;
   const confirmed = conversations.find((c) => c.listing.title === 'Nile View Apartment');
+  const guestName = confirmed?.participant?.firstName;
+  expect(guestName).toBeTruthy();
   await page.goto('/hosting/inbox/' + confirmed._id);
   await page.getByRole('button', { name: 'Quick reply', exact: true }).click();
   await page
@@ -156,7 +160,7 @@ test('HST-8 hosts manage and preview quick replies, schedule a confirmed stay an
     .getByRole('button', { name: 'Personal arrival', exact: true })
     .click();
   await expect(page.getByRole('dialog').locator('.message-preview')).toContainText(
-    'Hello Nour, welcome to Nile View Apartment',
+    `Hello ${guestName}, welcome to Nile View Apartment`,
   );
   await page.getByRole('button', { name: 'Use this reply' }).click();
   await expect(page.getByLabel('Your message')).not.toHaveValue(/\{/);
@@ -166,7 +170,9 @@ test('HST-8 hosts manage and preview quick replies, schedule a confirmed stay an
   await page.getByLabel('Quick reply', { exact: true }).selectOption({ label: 'Personal arrival' });
   await page.getByLabel('Days before arrival').fill('2');
   await page.getByRole('button', { name: 'Preview scheduled message' }).click();
-  await expect(page.getByRole('dialog').locator('.message-preview')).toContainText('Hello Nour');
+  await expect(page.getByRole('dialog').locator('.message-preview')).toContainText(
+    `Hello ${guestName}`,
+  );
   await page.getByRole('button', { name: 'Confirm schedule' }).click();
   await expect(page.getByRole('dialog')).toContainText('Message scheduled');
   await page.getByRole('link', { name: 'View scheduled messages' }).click();

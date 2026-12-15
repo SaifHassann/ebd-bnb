@@ -68,10 +68,17 @@ test('J8 password reset through mailbox invalidates an existing browser session'
     await resetPage.goto('/login');
     await resetPage.getByRole('link', { name: 'Forgot password?' }).click();
     await resetPage.getByLabel('Email', { exact: true }).fill('guest@ebdbnb.test');
+    const resetResponse = resetPage.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === '/api/auth/password-reset' &&
+        response.request().method() === 'POST',
+    );
     await resetPage.getByRole('button', { name: 'Send reset link' }).click();
+    const response = await resetResponse;
+    expect(response.status()).toBe(200);
     await expect(
       resetPage.getByText('If an account exists, check your inbox for a password reset link'),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 10000 });
     await openMail(resetPage, 'guest@ebdbnb.test', 'Reset your password');
     await resetPage.getByRole('link', { name: 'Open password reset link' }).click();
     await resetPage.getByLabel('New password').fill('New!Sunrise602');
