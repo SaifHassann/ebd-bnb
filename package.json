@@ -66,6 +66,13 @@
     "engine.io": "6.6.13",
     "engine.io-client": "6.6.9",
     "socket.io-adapter": "2.5.9",
-    "ws": "8.23.2"
+    "ws": "8.23.2",
+    "semver@^6.0.0": "6.3.2",
+    "jsonwebtoken": { "semver@^7.5.4": "7.8.6" },
+    "mongodb-memory-server-core": { "semver@^7.8.5": "7.8.6" },
+    "newman": { "semver@7.6.3": "7.8.6" },
+    "postman-collection-transformer": { "semver@7.5.4": "7.8.6" },
+    "postman-collection": { "semver@7.5.4": "7.8.6" },
+    "sharp": { "semver@^7.8.5": "7.8.6" }
   }
 }
