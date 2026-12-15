@@ -15,8 +15,8 @@ const temporary = await mkdtemp(join(tmpdir(), 'ebd-course-'));
 const checkout = join(temporary, 'checkout');
 const backend = join(checkout, 'backend');
 const frontend = join(checkout, 'frontend');
-const api = 'http://localhost:3000';
-const web = 'http://localhost:5173';
+let api;
+let web;
 const env = Object.fromEntries(
   Object.entries(process.env).filter(([key]) =>
     /^(?:PATH|HOME|USER|USERPROFILE|SystemRoot|ComSpec|PATHEXT|APPDATA|LOCALAPPDATA|TMPDIR|TMP|TEMP|LANG|LC_ALL|TZ|XDG_CACHE_HOME|PLAYWRIGHT_BROWSERS_PATH|NODE_EXTRA_CA_CERTS|HTTPS?_PROXY|NO_PROXY)$/i.test(
@@ -83,15 +83,13 @@ async function run(command, args, cwd) {
   }
   return job.output().trim();
 }
-async function freePort(port) {
+async function availablePort() {
   const listener = createServer();
-  listener.listen(port);
-  try {
-    await once(listener, 'listening');
-  } catch {
-    throw new Error('Port ' + port + ' must be available for the PDF commands');
-  }
+  listener.listen(0, '127.0.0.1');
+  await once(listener, 'listening');
+  const { port } = listener.address();
   await new Promise((resolve) => listener.close(resolve));
+  return port;
 }
 async function ready(job, url) {
   const deadline = Date.now() + 120000;
@@ -188,8 +186,12 @@ try {
   ])
     await access(join(backend, file));
   console.log('Fresh clone ' + revision.slice(0, 12));
-  await freePort(3000);
-  await freePort(5173);
+  const apiPort = await availablePort();
+  let webPort = await availablePort();
+  while (webPort === apiPort) webPort = await availablePort();
+  api = `http://127.0.0.1:${apiPort}`;
+  web = `http://127.0.0.1:${webPort}`;
+  Object.assign(env, { PORT: String(apiPort), API_PROXY_TARGET: api });
   const example = await readFile(join(backend, '.env.example'), 'utf8');
   assert.deepEqual(
     example.split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#')),
@@ -269,7 +271,11 @@ try {
   console.log('frontend/ $ npm install');
   await run(npm, ['install'], frontend);
   console.log('frontend/ $ npm run dev');
-  webProcess = launch(npm, ['run', 'dev'], frontend);
+  webProcess = launch(
+    npm,
+    ['run', 'dev', '--', '--host', '127.0.0.1', '--port', String(webPort)],
+    frontend,
+  );
   await ready(webProcess, web);
   const chromium = await browserTools();
   browser = await chromium.launch({ channel: 'chromium' });
