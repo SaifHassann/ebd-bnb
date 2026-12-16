@@ -13,11 +13,11 @@ flowchart LR
   Socket --> DB
   Jobs[Stay and review lifecycle jobs] --> DB
   Jobs --> Reminders[Review reminders and email]
-  Reminders --> Brevo
+  Reminders --> EmailHTTP
   Jobs --> Recon[Payment reconciliation]
   Recon --> DB
   Recon --> Stripe
-  App -->|HTTP transactional email| Brevo[Brevo]
+  App -->|Resend HTTPS API| EmailHTTP[Resend]
   App -->|SMTP on other hosts| SMTP[SMTP provider]
   App -->|Processed image variants| Cloudinary[Cloudinary]
   App -->|Test payments and refunds| Stripe[Stripe]
@@ -30,7 +30,7 @@ flowchart LR
 
 Render runs **one** Frankfurt Free web service serving assets, API and sockets on the same origin. Atlas M0 is in Frankfurt. [server.js](../backend/server.js) validates environment, verifies the production email credentials and sender, then binds the configured HTTP port. During database and image initialization the server returns 503 with a retry interval. It enables Express, sockets and jobs when initialization succeeds, and releases the port if initialization fails. Shutdown stops jobs, closes sockets/HTTP and disconnects MongoDB. Read-time lifecycle reconciliation compensates for a sleeping free instance; the jobs improve timeliness rather than confer correctness. [Deployment](DEPLOYMENT.md) separates local proof from the still-pending live verification.
 
-In development Vite proxies `/api` and `/socket.io` to Express. No MongoDB URI creates a disposable replica set and deterministic seed. Adapters select simulated payments, local image storage, a database-backed development mailbox and manual map placement when keys are absent. Production requires persistent MongoDB and a verified Brevo or SMTP connection; the development mailbox is not mounted. Brevo has precedence because Render Free blocks SMTP ports.
+In development Vite proxies `/api` and `/socket.io` to Express. No MongoDB URI creates a disposable replica set and deterministic seed. Adapters select simulated payments, local image storage, a database-backed development mailbox and manual map placement when keys are absent. Production requires persistent MongoDB and a verified Resend, Brevo or SMTP connection; the development mailbox is not mounted. Resend is preferred for Render Free because it uses HTTPS and Render Free blocks outbound SMTP ports.
 
 ## Server and browser layers
 
@@ -301,4 +301,4 @@ flowchart LR
 - **Reviews and saved places:** [reviewLifecycleService](../backend/services/reviewLifecycleService.js) serializes publication at dual submission/deadline, recomputes visible aggregates and persists notifications atomically. [wishlistService](../backend/services/wishlistService.js) enforces owner-only membership with no admin bypass; hidden listings expose no private details.
 - **Messaging:** [messagingService](../backend/services/messagingService.js) persists masked/authorized content, counts and notifications in one transaction. [hostMessagingService](../backend/services/hostMessagingService.js) snapshots scheduled text and revalidates the relationship before sending. Socket user rooms carry small invalidation references; reconnect/focus refetch recovers missed messages. No outbox or event bus is introduced.
 - **Admin and reports:** [adminUserService](../backend/services/adminUserService.js), [adminListingService](../backend/services/adminListingService.js), [adminBookingService](../backend/services/adminBookingService.js) and [reportModerationService](../backend/services/reportModerationService.js) commit mutation plus append-only audit. Reversal checks prevent overwriting later independent decisions. Financial/reporting reads derive from immutable snapshots, signed ledger entries and retained night history.
-- **Deployment:** [env.js](../backend/config/env.js) rejects incomplete production configuration; [Brevo](../backend/providers/email/brevo.js) checks credentials, transactional activation and the chosen active sender before listening. This is readiness, not a promise of inbox delivery; the live checklist tests delivery. [seedService](../backend/services/seedService.js) checks exact seed identities before destructive reset and requires a private production admin password. Linux CI exercises actual sharp processing and the same production startup with an owned loopback HTTP email fixture.
+- **Deployment:** [env.js](../backend/config/env.js) rejects incomplete production configuration; [Resend](../backend/providers/email/resend.js) checks credentials and that the configured sender domain can send before listening. This is readiness, not a promise of inbox delivery; the live checklist tests delivery. [seedService](../backend/services/seedService.js) checks exact seed identities before destructive reset and requires a private production admin password. Linux CI exercises actual sharp processing and the same production startup with an owned loopback HTTP email fixture.

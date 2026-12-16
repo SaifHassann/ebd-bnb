@@ -16,17 +16,15 @@ services:
         value: production
       - key: MONGOMS_DISABLE_POSTINSTALL
         value: '1'
-      - key: APP_URL
-        sync: false
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
-        sync: false
+        generateValue: true
       - key: TWO_FACTOR_ENCRYPTION_KEY
-        sync: false
+        generateValue: true
       - key: LOCATION_PRIVACY_SECRET
-        sync: false
-      - key: BREVO_API_KEY
+        generateValue: true
+      - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
         sync: false

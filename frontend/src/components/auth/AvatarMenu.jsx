@@ -122,7 +122,7 @@ export function AvatarMenu({ profileOpen, closeProfile }) {
               </Link>
             </>
           )}
-          {!features.smtp && !features.brevo && (
+          {!features.smtp && !features.brevo && !features.resend && (
             <Link
               to="/dev/mail"
               onClick={() => {

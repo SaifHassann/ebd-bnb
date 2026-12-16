@@ -35,6 +35,7 @@ const schema = z.object({
   STRIPE_WEBHOOK_SECRET: optionalText,
   CLOUDINARY_URL: optionalText,
   BREVO_API_KEY: optionalText,
+  RESEND_API_KEY: optionalText,
   SEED_ADMIN_PASSWORD: optionalText,
   SMTP_HOST: optionalText,
   SMTP_PORT: integer(587, 1, 65535),
@@ -47,7 +48,13 @@ const schema = z.object({
 });
 
 export function parseEnv(source, { warn = console.warn } = {}) {
-  const parsed = schema.safeParse(source);
+  const parsedSource = {
+    ...source,
+    ...(!source.APP_URL && source.NODE_ENV === 'production' && source.RENDER_EXTERNAL_URL
+      ? { APP_URL: source.RENDER_EXTERNAL_URL }
+      : {}),
+  };
+  const parsed = schema.safeParse(parsedSource);
   if (!parsed.success) {
     throw new EnvironmentError(
       `Invalid environment fields: ${[...new Set(parsed.error.issues.map((issue) => issue.path.join('.')))].join(', ')}`,
@@ -112,7 +119,9 @@ export function parseEnv(source, { warn = console.warn } = {}) {
     problems.add('GOOGLE_CLIENT_ID');
   if (env.CLOUDINARY_URL && !env.CLOUDINARY_URL.startsWith('cloudinary://'))
     problems.add('CLOUDINARY_URL');
-  if (env.BREVO_API_KEY) {
+  if (env.BREVO_API_KEY && env.RESEND_API_KEY) {
+    problems.add('BREVO_API_KEY/RESEND_API_KEY');
+  } else if (env.BREVO_API_KEY || env.RESEND_API_KEY) {
     if (!env.EMAIL_FROM) problems.add('EMAIL_FROM');
   } else if (env.SMTP_HOST || env.NODE_ENV === 'production') {
     for (const field of ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'EMAIL_FROM'])
@@ -122,7 +131,7 @@ export function parseEnv(source, { warn = console.warn } = {}) {
   if (env.GEOCODER_USER_AGENT && !/[^\s@]+@[^\s@]+\.[^\s@]+/.test(env.GEOCODER_USER_AGENT))
     problems.add('GEOCODER_USER_AGENT');
   if (env.NODE_ENV === 'production') {
-    if (!source.APP_URL) problems.add('APP_URL');
+    if (!source.APP_URL && !source.RENDER_EXTERNAL_URL) problems.add('APP_URL');
     if (!env.MONGODB_URI) problems.add('MONGODB_URI');
     if (
       appUrl.protocol !== 'https:' &&

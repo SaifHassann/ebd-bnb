@@ -36,13 +36,20 @@ export function GuestFields({ values, onChange }) {
 }
 export function SearchPill() {
   const [params] = useSearchParams();
-  return <SearchForm key={params.toString()} initial={Object.fromEntries(params)} />;
+  const searchKey = params.toString();
+  return <SearchForm key={searchKey} initial={Object.fromEntries(params)} />;
 }
 function SearchForm({ initial }) {
   const navigate = useNavigate();
   const [values, setValues] = useState(initial);
   const [open, setOpen] = useState(false);
   const destinations = useDestinations(values.q ?? '');
+  function updateValue(key, value) {
+    setValues((current) => ({
+      ...current,
+      [key]: value,
+    }));
+  }
   function submit(event) {
     event.preventDefault();
     navigate(
@@ -63,12 +70,7 @@ function SearchForm({ initial }) {
           maxLength={100}
           list="destinations"
           value={values.q ?? ''}
-          onChange={(e) =>
-            setValues({
-              ...values,
-              q: e.target.value,
-            })
-          }
+          onChange={(e) => updateValue('q', e.target.value)}
         />
         <datalist id="destinations">
           {destinations.data?.data.map((v) => (
@@ -84,24 +86,14 @@ function SearchForm({ initial }) {
         name="checkIn"
         type="date"
         value={values.checkIn ?? ''}
-        onChange={(e) =>
-          setValues({
-            ...values,
-            checkIn: e.target.value,
-          })
-        }
+        onChange={(e) => updateValue('checkIn', e.target.value)}
       />
       <Input
         label="Checkout"
         name="checkOut"
         type="date"
         value={values.checkOut ?? ''}
-        onChange={(e) =>
-          setValues({
-            ...values,
-            checkOut: e.target.value,
-          })
-        }
+        onChange={(e) => updateValue('checkOut', e.target.value)}
       />
       <Button variant="secondary" onClick={() => setOpen(true)}>
         Who · {formatCount(Number(values.adults ?? 1) + Number(values.children ?? 0), 'guest')}

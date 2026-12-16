@@ -37,7 +37,7 @@ export async function startServer(source = process.env, emailOptions = {}) {
       const fallbacks = [
         !env.STRIPE_SECRET_KEY && 'simulated test payments',
         !env.CLOUDINARY_URL && 'local photo storage',
-        !env.BREVO_API_KEY && !env.SMTP_HOST && 'local development mailbox',
+        !env.RESEND_API_KEY && !env.BREVO_API_KEY && !env.SMTP_HOST && 'local development mailbox',
         !env.GEOCODER_USER_AGENT && 'manual map pin placement',
         !env.GOOGLE_CLIENT_ID && 'password sign-in only',
       ].filter(Boolean);
@@ -48,9 +48,11 @@ export async function startServer(source = process.env, emailOptions = {}) {
         await app.locals.email.verify();
       } catch {
         throw new EmailProviderError(
-          env.BREVO_API_KEY
-            ? 'Brevo verification failed. Check BREVO_API_KEY, EMAIL_FROM, sender verification and transactional email activation.'
-            : 'SMTP verification failed. Check SMTP credentials, TLS and outbound connectivity.',
+          env.RESEND_API_KEY
+            ? 'Resend verification failed. Check RESEND_API_KEY, EMAIL_FROM, and that the sender domain is verified for sending.'
+            : env.BREVO_API_KEY
+              ? 'Brevo verification failed. Check BREVO_API_KEY, EMAIL_FROM, sender verification and transactional email activation.'
+              : 'SMTP verification failed. Check SMTP credentials, TLS and outbound connectivity.',
         );
       }
     }

@@ -1,46 +1,41 @@
 # Deploy ebd bn'b to Frankfurt
 
-This checklist creates **one Render Free Node web service** and **one MongoDB Atlas Free (M0) cluster**, both in Frankfurt. Express serves the React build, `/api` and Socket.IO on the same HTTPS origin. There is no second frontend service or Render database. Local production checks are automated; the live deployment evidence belongs to the named service and deployed commit.
+This checklist creates **one Render Free Node web service** in Frankfurt and connects it to the team's already-seeded MongoDB Atlas database `ebdnb`. Express serves the React build, `/api` and Socket.IO on the same HTTPS origin. There is no second frontend service or new Render database. Local production checks are automated; the live deployment evidence belongs to the named service and deployed commit.
 
 ## 1. Prepare the accounts and values
 
 - [ ] GitHub: access to the repository, a passing CI run for the commit you will deploy, and permission to connect that repository to Render.
-- [ ] MongoDB Atlas: account/project, a Frankfurt Free cluster, a database user and its password, and the `mongodb+srv://…/ebd_bnb?…` connection string.
-- [ ] Brevo: account with transactional email activated, a verified sender address you control, and a new **API key** (not an SMTP key).
+- [ ] MongoDB Atlas: access to the already-seeded project/database **`ebdnb`**, its connection URI and a network access rule for Render. Do not reseed it.
+- [ ] Resend: account, a domain/subdomain whose DNS you control, verified sending DNS records, a sender at that domain, and a new API key.
 - [ ] Cloudinary: account/product environment and its `CLOUDINARY_URL` for persistent host uploads and seed photos. Leaving this unset preserves bundled seed photos but disables new production uploads.
 - [ ] Render: account connected to GitHub, service name and the resulting `https://<service>.onrender.com` origin.
-- [ ] Password manager: three independently generated production application secrets and a private production admin password. Never copy development secrets or the public development admin password.
+- [ ] Render Blueprint: it generates three independent production application secrets. Do not reuse the app secrets previously pasted in chat. A private admin password is unnecessary unless an approved production reseed is planned.
 - [ ] Google (to enable sign-in): a Google Cloud project, OAuth Web application client ID, support/developer email, and demo Google accounts. Stripe is optional and uses test mode only.
 
 Before creating the Render service, ensure the release candidate you intend to deploy is on GitHub’s `main` branch. If it is only local, run `git push origin main` from the repository root and wait for that branch’s CI checks to pass; the Render service below tracks `main`.
 
 No secret value belongs in Git, a screenshot, a support log or this document. Persistent guest and host sample accounts receive randomly generated passwords. Register and verify accounts you control for live demonstrations. The seeded administrator uses the private `SEED_ADMIN_PASSWORD`. The public TOTP fixture exists only on disposable development data.
 
-## 2. Create Atlas in Frankfurt
+## 2. Connect the existing Atlas database
 
-1. Sign in to [MongoDB Atlas](https://cloud.mongodb.com/), create/select a project such as **ebd-bnb**, then choose **Build a Database / Create a deployment**.
-2. Select **Free** (formerly **M0**), provider **AWS**, region **Frankfurt (`eu-central-1`)**. Confirm the displayed tier is Free before creating it. Name the cluster `ebd-bnb`.
-3. Open **Security → Database Access → Add New Database User**. Choose **Password** authentication, username `ebd_app`, and generate/store a new password. This is a database login, separate from your Atlas website login.
-4. Under specific database roles, grant **readWrite** and **dbAdmin** for database **ebd_bnb**. Scope the user to this course database. The seed replaces this application's sample records and ensures its indexes. Existing indexes and unrelated collections survive a repeat seed.
-5. In **Security → Network Access → Add IP Address**, add your laptop’s public IP. In the Render service, open **Connect → Outbound**, copy the listed outbound ranges and add each range to Atlas. Verify both the laptop and deployed service can reach the database. [Render outbound addresses](https://render.com/docs/outbound-ip-addresses)
-6. Wait for both cluster and access-list changes to become ready. Click **Connect → Drivers → Node.js** and copy the SRV connection string privately.
-7. Replace the username/password placeholders and explicitly set the database path to `/ebd_bnb` before `?`. Preserve the provided query options, including `retryWrites=true&w=majority`. Percent-encode reserved characters in credentials; an unencoded `@`, `/` or `:` changes the URI.
+1. Sign in to [MongoDB Atlas](https://cloud.mongodb.com/) and open the project/cluster that already contains the seeded **`ebdnb`** data.
+2. In **Security → Network Access**, add the laptop's current IP only if you still need local database checks. After the Render service exists, open its **Connect → Outbound** panel, copy the listed outbound IP ranges and add them to the Atlas access list. [Render outbound addresses](https://render.com/docs/outbound-ip-addresses)
+3. Click **Connect → Drivers → Node.js** and copy the existing application's connection string privately. Confirm its database path is `/ebdnb`; preserve its current user, password and query options. Do not create a new database user or replace the seeded database unless the current Atlas access is broken.
+4. From the project root, `npm run --silent db:check` verifies the locally configured URI and reports only the host and database name. It should report `ebdnb`. Never paste the URI into chat or logs.
 
-Example structure only: `mongodb+srv://ebd_app:<URL_ENCODED_PASSWORD>@<ATLAS_HOST>/ebd_bnb?retryWrites=true&w=majority&appName=ebd-bnb`. Never omit the database name and accidentally seed `test`.
+Do not run `npm run seed` against this already-populated database. The seed is a destructive reset of this application's records; deployment only needs the existing seeded dataset.
 
 Atlas documents [Free cluster creation](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/), [AWS regions](https://www.mongodb.com/docs/atlas/reference/amazon-aws/), [database users](https://www.mongodb.com/docs/atlas/security-add-mongodb-users/) and [IP access lists](https://www.mongodb.com/docs/atlas/security/ip-access-list/).
 
-## 3. Prepare Brevo HTTP email
+## 3. Prepare Resend HTTP email
 
-1. Sign in to [Brevo](https://app.brevo.com/), complete the account/contact details and open **Transactional → Email**. Complete any activation review shown there; an account with transactional sending disabled will fail the startup check.
-2. Open **Settings → Senders, Domains & Dedicated IPs → Senders → Add a sender**. Enter display name **ebd bn'b** and an inbox you control. Complete the emailed verification code/link. If you own a domain, authenticate it using Brevo's displayed DNS records as well.
-3. Save that exact email address as **`EMAIL_FROM`**. Do not include the display name or angle brackets; the app supplies its own display name.
-4. Open **Settings → SMTP & API → API Keys → Generate a new API key**, name it `ebd-bnb-production`, and store it as **`BREVO_API_KEY`**. Do not use a key from the SMTP tab.
-5. If API IP blocking is enabled, review Brevo's security notice/authorized IP settings for the Render egress address. Unknown-IP blocking can reject a cold-start request after an address change; resolve this in Brevo rather than disabling application verification.
+1. Sign in to [Resend](https://resend.com/) and open **Domains → Add Domain**. Add a domain or subdomain for which you control DNS; a provider-owned `onrender.com` address cannot be verified as yours.
+2. Copy the exact DNS records Resend displays into your domain's DNS settings, then click **Verify DNS Records** in Resend. Wait until the domain's sending capability is enabled.
+3. Create an API key in **API Keys**, with sending-only and domain scope where available. Store it privately as **`RESEND_API_KEY`**. Set **`EMAIL_FROM`** to an address at the verified domain (for example `bookings@notify.your-domain.example`); do not include a display name.
 
-The adapter uses Node's `fetch` and `POST https://api.brevo.com/v3/smtp/email`, with `api-key`, sender, recipient, subject, HTML and text content. Production startup reads `/v3/account` and `/v3/senders` to confirm authenticated access, transactional activation and an active matching sender. It does not send a startup message. Runtime delivery can still fail because of quotas, recipient rejection or an outage, so the live signup/reset checks below remain necessary. Provider responses and credentials are never logged.
+The adapter uses Node's `fetch` and `POST https://api.resend.com/emails` with a Bearer token and the same HTML/text email content as other providers. Startup lists Resend domains and checks for the exact sender domain with sending enabled. It does not send a startup message. Runtime delivery can still fail because of quota, recipient rejection or an outage, so the live signup/reset checks below remain necessary. Provider responses and credentials are never logged.
 
-Render Free blocks outbound SMTP ports **25/465/587**; use Brevo HTTPS here. SMTP with TLS remains supported on other hosts, and the development mailbox remains local/test-only. See [Render's free-service restrictions](https://render.com/docs/free), [Brevo sending API](https://developers.brevo.com/reference/send-transac-email), [account API](https://developers.brevo.com/reference/get-account), [sender API](https://developers.brevo.com/reference/get-senders) and [IP security](https://developers.brevo.com/docs/ip-security).
+Resend requires a verified sending domain and API key; see [verified domains](https://resend.com/docs/dashboard/domains/introduction), [domain status](https://resend.com/docs/dashboard/domains/manage-domains), [list domains API](https://resend.com/docs/api-reference/domains/list-domains) and [send email API](https://resend.com/docs/api-reference/emails/send-email). Render Free blocks outbound SMTP ports **25/465/587**, so use Resend HTTPS here. SMTP remains supported on other hosts. Brevo remains a supported HTTP alternative. [Render Free limitations](https://render.com/docs/free)
 
 ## 4. Prepare Cloudinary
 
@@ -53,45 +48,35 @@ Without Cloudinary the seed writes same-origin `/uploads/seed-v1-…/<width>.web
 
 ## 5. Generate fresh production secrets
 
-On the laptop, run this **three separate times**, saving each clipboard result in your password manager under its own name:
+Use the repository's Render Blueprint. Its `generateValue: true` entries create fresh values for `JWT_SECRET`, `TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET`. Keep these values private and stable across redeploys; losing the encryption key prevents existing authenticators from decrypting. If creating a service manually instead, use Render's **Generate Value** control for each setting. Never reuse the values previously pasted in chat.
 
-```sh
-node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64'))" | pbcopy
-```
-
-Assign the three independent values to `JWT_SECRET`, `TWO_FACTOR_ENCRYPTION_KEY` and `LOCATION_PRIVACY_SECRET`. Each output is 32 random bytes in canonical base64 (44 characters ending in `=`). The encryption and location keys require this exact encoding. Keep them stable across redeploys; losing the encryption key prevents existing authenticators from decrypting. On another operating system, use its clipboard utility or a password manager's secure random generator.
-
-Create **`SEED_ADMIN_PASSWORD`** in your password manager: at least 10 characters, at most 72 UTF-8 bytes, not a common password and not containing `admin`. Use a long unique value. Paste it only into the private laptop production environment file; never print it. This value is needed for seeding, not normal Render startup.
+Create **`SEED_ADMIN_PASSWORD`** only for a separately approved deliberate production seed reset. The database is already seeded, so do not run the seed just to deploy it.
 
 ## 6. Create the Render service
 
-1. Sign in to [Render](https://dashboard.render.com/), connect GitHub and grant access to this repository.
-2. Choose **New → Web Service → Build and deploy from a Git repository**, select the repository, and choose branch **main** (or the explicitly approved deployment branch).
-3. Enter your service name. Choose **Region: Frankfurt**, **Language/runtime: Node**, **Instance Type: Free**. Leave **Root Directory** empty so workspaces install from the repository root.
-4. Set **Build Command** exactly to `npm ci --include=dev && npm run build`. Render sets `NODE_ENV=production`; `--include=dev` ensures Vite, Tailwind and the workspace build tools are installed.
-5. Set **Start Command** to `npm run start:prod -w backend`. Under **Advanced**, set **Health Check Path** to `/api/diagnostics` and **Auto-Deploy** to **After CI Checks Pass** if available.
-6. Add the required values from the table below before deploying. Use the service's actual HTTPS origin for `APP_URL`, with no path or trailing slash. If Render finalizes a different hostname, update `APP_URL` to match and redeploy before testing authentication.
-7. Leave **NODE_VERSION unset**, remove any manually supplied `.node-version`, and let the committed **`.nvmrc`** select Node 24. The engine floor is `>=24.15.0`; CI reads that same file. Watch the build log for the resolved Node version.
-8. Click **Create Web Service**. Watch logs for successful installation/build, email verification, database connection and **ebd bn'b API ready**. The dashboard should report a successful `/api/health` check.
+1. Sign in to [Render](https://dashboard.render.com/) and confirm GitHub is connected to `SaifHassann/ebd-bnb`.
+2. Choose **New → Blueprint**, select the `main` branch of this repository, and review [render.yaml](../render.yaml).
+3. Keep the root directory empty. The Blueprint selects Frankfurt, Free Node, `npm ci --include=dev && npm run build`, `npm run start:prod -w backend`, health path `/api/diagnostics`, and deploys after CI checks pass.
+4. Enter the existing Atlas URI ending in `/ebdnb` as `MONGODB_URI`; enter the new Resend sending key and verified sender address as `RESEND_API_KEY` and `EMAIL_FROM`. Leave `CLOUDINARY_URL` blank until the exposed Cloudinary credentials have been rotated; the app then uses its documented restricted-upload fallback.
+5. Confirm Render generates the three application secrets and supplies its public origin. Do not add `APP_URL`; startup uses Render's `RENDER_EXTERNAL_URL`. Leave `NODE_VERSION` unset so `.nvmrc` selects Node 24.
+6. Create the Blueprint and watch for successful installation/build, Resend sender-domain verification, Atlas connection and **ebd bn'b API ready**. The dashboard should report a successful `/api/diagnostics` health check.
 
-Alternatively use **New → Blueprint**, select this repository and [render.yaml](../render.yaml), and fill its `sync: false` values. It defines the same single Frankfurt Free service. Optional Google, Stripe and geocoder settings can be added in the service's Environment tab. Cloudinary may be left blank to use the documented restricted-upload fallback. No database, disk, worker, paid service or seed command is provisioned by the Blueprint.
-
-[Render's Node version precedence](https://render.com/docs/node-version) explains why `NODE_VERSION` must be absent; [Blueprint fields](https://render.com/docs/blueprint-spec) document the region, free plan, commands and health check.
+Optional Google, Stripe and geocoder settings can be added in the service's Environment tab. No database, disk, worker, paid service or seed command is provisioned by the Blueprint. [Render's Node version precedence](https://render.com/docs/node-version) explains why `NODE_VERSION` must be absent; [Blueprint fields](https://render.com/docs/blueprint-spec) document the generated values, commands and health check.
 
 ### Complete environment table
 
 | Variable                              | Where it is set / exact value source                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                            | Render: `production`; private seed file: `production`.                                                                                |
+| `NODE_ENV`                            | Render: `production`.                                                                                                                 |
 | `PORT`                                | Use Render's supplied value; do not hardcode a browser port. Local default is 3000.                                                   |
-| `APP_URL`                             | Actual Render HTTPS origin, e.g. `https://<your-service>.onrender.com`; no path. Same value in laptop seed file.                      |
-| `MONGODB_URI`                         | Atlas Drivers connection string with private database credentials and explicit `/ebd_bnb`. Same database on Render and laptop.        |
-| `JWT_SECRET`                          | First newly generated production secret from step 5.                                                                                  |
-| `TWO_FACTOR_ENCRYPTION_KEY`           | Second independently generated production secret from step 5.                                                                         |
-| `LOCATION_PRIVACY_SECRET`             | Third independently generated production secret from step 5. Use the same value during seed and Render startup.                       |
-| `BREVO_API_KEY`                       | New Brevo API key from step 3. Selected before SMTP.                                                                                  |
-| `EMAIL_FROM`                          | Exact active, verified Brevo sender address from step 3.                                                                              |
-| `CLOUDINARY_URL`                      | Production Cloudinary URL from step 4; leave unset only if intentionally disabling new uploads. Use the same value on the laptop.     |
+| `APP_URL`                             | Leave unset; in production startup uses Render's `RENDER_EXTERNAL_URL` as the exact HTTPS origin.                                     |
+| `MONGODB_URI`                         | Existing Atlas connection string with private credentials and explicit `/ebdnb`. This is the already-seeded database.                 |
+| `JWT_SECRET`                          | Fresh Render-generated secret.                                                                                                        |
+| `TWO_FACTOR_ENCRYPTION_KEY`           | Fresh Render-generated base64 32-byte secret.                                                                                         |
+| `LOCATION_PRIVACY_SECRET`             | Fresh Render-generated base64 32-byte secret.                                                                                         |
+| `RESEND_API_KEY`                      | New Resend sending API key from step 3. Required for production email on Render.                                                      |
+| `EMAIL_FROM`                          | Sender address at the Resend domain with sending enabled, from step 3.                                                                |
+| `CLOUDINARY_URL`                      | Optional; leave blank until Cloudinary credentials have been rotated and a complete URL is assembled.                                 |
 | `MONGOMS_DISABLE_POSTINSTALL`         | Render and CI: `1`. Prevents installation from downloading a disposable MongoDB binary; normal production never starts one.           |
 | `CURRENCY`                            | `USD`. One platform currency; do not change it after creating money records.                                                          |
 | `SERVICE_FEE_GUEST_BPS`               | `1200` (12%); environment default until Admin → Settings overrides it.                                                                |
@@ -106,7 +91,7 @@ Alternatively use **New → Blueprint**, select this repository and [render.yaml
 | `GEOCODER_URL`                        | Optional override; default `https://nominatim.openstreetmap.org/search`.                                                              |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | Leave unset on Render Free. Other hosts may use their SMTP provider's host/auth credentials.                                          |
 | `SMTP_PORT`                           | Leave unset on Render Free; other hosts default to 587/STARTTLS, or use 465/TLS when supported.                                       |
-| `SEED_ADMIN_PASSWORD`                 | Private laptop seed file only, from the password manager. Not needed in Render.                                                       |
+| `SEED_ADMIN_PASSWORD`                 | Not needed for normal deployment. Set only for a separately approved deliberate seed reset.                                           |
 | `NODE_VERSION`                        | Leave unset; `.nvmrc` owns Node selection.                                                                                            |
 | `PIXABAY_API_KEY`                     | Leave unset; historical photo-curation tooling only.                                                                                  |
 | `API_PROXY_TARGET`                    | Leave unset in production; Vite development/test proxy tooling only.                                                                  |
@@ -135,33 +120,11 @@ See [GIS client setup](https://developers.google.com/identity/gsi/web/guides/get
 
 For local setup use `stripe listen --forward-to localhost:3000/api/payments/webhook` and its separate local signing secret. See [Stripe sandboxes](https://docs.stripe.com/sandboxes), [API keys](https://docs.stripe.com/keys), [webhooks](https://docs.stripe.com/webhooks) and [SETUP_KEYS](SETUP_KEYS.md).
 
-## 9. Seed Atlas from the laptop
+## 9. Preserve the existing Atlas data
 
-1. Use the same committed code and Node 24 as Render. Run `MONGOMS_DISABLE_POSTINSTALL=1 npm ci --include=dev` locally; seed requires the development-only Faker package.
-2. Create a private **`.env.production.local`** in the repository root using your editor. It is gitignored. Copy the **production values from your password manager**, not the development `backend/.env`: `NODE_ENV`, `APP_URL`, `MONGODB_URI`, the three independent application secrets, `BREVO_API_KEY`, `EMAIL_FROM`, `CLOUDINARY_URL` (if enabled), `CURRENCY`/fee defaults and `SEED_ADMIN_PASSWORD`. Use dotenv syntax and quote values containing spaces or `#`. The production seed does not load the development `backend/.env`. Do not paste values into chat, screenshots or shell history.
-3. Check that `MONGODB_URI` names only the course database **ebd_bnb**. Seed before opening the service to other users. For a deliberate later reseed, stop user traffic first; it is a destructive database reset, not a migration.
-4. Run the root `npm run seed` command with Node's private environment-file loading. The child process inherits the loaded values without printing or shell-evaluating them. Do not put `--env-file` in `NODE_OPTIONS`; Node does not allow it there:
-
-```sh
-node --env-file=.env.production.local --input-type=module <<'JS'
-import { spawnSync } from 'node:child_process';
-const result = spawnSync('npm', ['run', 'seed'], { stdio: 'inherit' });
-process.exit(result.status ?? 1);
-JS
-```
-
-5. Expect only a safety notice and user/listing counts. Production creates **45 users and 53 listings**, including sample guest/host records with random passwords and the private-password administrator. It excludes the public TOTP account. Cloudinary failures stop before the database reset. Normal Render startup never runs the seed.
-6. If a non-seed user exists, the command refuses and preserves data. An email ending in `ebdbnb.test` is not sufficient: the ID/email pair must match a known seed identity. After a backup and an intentional decision to erase all records, the explicit override is:
-
-```sh
-node --env-file=.env.production.local --input-type=module <<'JS'
-import { spawnSync } from 'node:child_process';
-const result = spawnSync('npm', ['run', 'seed', '--', '--force'], { stdio: 'inherit' });
-process.exit(result.status ?? 1);
-JS
-```
-
-7. Keep the private file/password-manager entries for maintenance, with access restricted to you. Use the admin password from the manager to sign in; never add it to README or examiner handouts. Guest/host public passwords are sufficient for routine examiner journeys.
+1. The Atlas database is already seeded and contains the team's current dataset. Do not run `npm run seed` during deployment; it can replace the application's records.
+2. Before deploying, run `npm run --silent db:check` and confirm only the expected Atlas host and database name `ebdnb` are reported.
+3. After the Render service is created, add its outbound IP ranges to the existing Atlas network access list. The readiness endpoint and `npm run smoke -- --url <origin>` verify that Render can reach the same database without changing its records.
 
 ## 10. Verify the live deployment
 

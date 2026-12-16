@@ -37,6 +37,14 @@ describe('environment validation', () => {
     expect(env.UNRELATED_SECRET).toBeUndefined();
     expect(Object.isFrozen(env)).toBe(true);
   });
+  it('uses Render’s assigned public origin when APP_URL is not set explicitly', () => {
+    const env = parseEnv({
+      ...productionSource,
+      APP_URL: undefined,
+      RENDER_EXTERNAL_URL: 'https://ebd-bnb.onrender.com',
+    });
+    expect(env.APP_URL).toBe('https://ebd-bnb.onrender.com');
+  });
   it.each([
     'MONGODB_URI',
     'JWT_SECRET',

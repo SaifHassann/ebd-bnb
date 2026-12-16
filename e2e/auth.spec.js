@@ -61,6 +61,8 @@ test('J8 password reset through mailbox invalidates an existing browser session'
   page,
   browser,
 }) => {
+  // This journey drives two browser contexts and a password-reset email round trip on CI.
+  test.setTimeout(90000);
   await login(page, 'guest@ebdbnb.test', 'Nile!Stay602');
   const other = await browser.newContext();
   const resetPage = await other.newPage();

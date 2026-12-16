@@ -163,7 +163,7 @@ function AuthForm({ pathname }) {
           <Stack role="status">
             <h2 className="heading-card">{signup ? 'Check your inbox' : 'You’re all set'}</h2>
             <p>{finished}</p>
-            {!features.smtp && !features.brevo && (
+            {!features.smtp && !features.brevo && !features.resend && (
               <Link className="button button-primary" to="/dev/mail">
                 Open development mailbox
               </Link>

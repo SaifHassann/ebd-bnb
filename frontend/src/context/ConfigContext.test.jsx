@@ -11,6 +11,7 @@ const config = {
     cloudinary: false,
     smtp: false,
     brevo: false,
+    resend: false,
     google: false,
     uploads: true,
     geocoding: false,

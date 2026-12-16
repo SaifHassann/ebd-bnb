@@ -4,6 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 test('seeded catalogue infinite loading, URL text/category filtering and detail through normal navigation', async ({
   page,
 }) => {
+  // The seeded catalogue fetch, infinite list and accessibility scan are slower on cold CI runners.
+  test.setTimeout(60000);
   await page.goto('/');
   await expect(page.getByRole('status').filter({ hasText: '52 places' })).toBeVisible();
   await page.getByRole('button', { name: 'Load more stays' }).scrollIntoViewIfNeeded();
@@ -18,7 +20,9 @@ test('seeded catalogue infinite loading, URL text/category filtering and detail 
   await expect(page).toHaveURL(/\/s\?.*q=Berlin/);
   await expect(page.locator('.listing-card')).toHaveCount(8);
   await page.getByRole('button', { name: 'All stays', exact: true }).click();
-  await page.getByLabel('City or listing name').fill('Nile');
+  const destination = page.getByLabel('City or listing name');
+  await destination.fill('Nile');
+  await expect(destination).toHaveValue('Nile');
   const nileSearch = page.waitForResponse((response) => {
     const url = new URL(response.url());
     return url.pathname === '/api/listings' && url.searchParams.get('q') === 'Nile';

@@ -47,6 +47,91 @@ it('selects Brevo before SMTP and sends existing HTML and plain text with the AP
   expect(storeEmail).not.toHaveBeenCalled();
 });
 
+it('selects Resend before SMTP and sends the shared HTML and text over its authenticated API', async () => {
+  const resendEnv = {
+    ...env,
+    BREVO_API_KEY: '',
+    RESEND_API_KEY: 'private-resend-test-key',
+  };
+  const fetchImpl = vi.fn().mockResolvedValue(reply({ id: 'resend-message-1' }));
+  const transport = { sendMail: vi.fn() };
+  const provider = createEmailProvider(resendEnv, { fetchImpl, transport });
+  await expect(
+    provider.send({
+      to: 'guest@example.test',
+      subject: 'Welcome',
+      html: '<p>Hello</p>',
+      text: 'Hello',
+    }),
+  ).resolves.toEqual({ messageId: 'resend-message-1' });
+  const [url, request] = fetchImpl.mock.calls[0];
+  expect(url).toBe('https://api.resend.com/emails');
+  expect(request).toMatchObject({
+    method: 'POST',
+    redirect: 'error',
+    headers: {
+      authorization: 'Bearer private-resend-test-key',
+      'content-type': 'application/json',
+      accept: 'application/json',
+    },
+  });
+  expect(request.signal).toBeInstanceOf(AbortSignal);
+  expect(JSON.parse(request.body)).toEqual({
+    from: "ebd bn'b <sender@example.test>",
+    to: ['guest@example.test'],
+    subject: 'Welcome',
+    html: '<p>Hello</p>',
+    text: 'Hello',
+  });
+  expect(transport.sendMail).not.toHaveBeenCalled();
+});
+
+it('checks the exact Resend sender domain is verified for sending before production startup', async () => {
+  const resendEnv = {
+    ...env,
+    BREVO_API_KEY: '',
+    RESEND_API_KEY: 'private-resend-test-key',
+  };
+  const fetchImpl = vi.fn().mockResolvedValue(
+    reply({
+      data: [
+        {
+          name: 'example.test',
+          status: 'verified',
+          capabilities: { sending: 'enabled', receiving: 'disabled' },
+        },
+      ],
+      has_more: false,
+    }),
+  );
+  await createEmailProvider(resendEnv, { fetchImpl }).verify();
+  expect(fetchImpl).toHaveBeenCalledWith(
+    'https://api.resend.com/domains?limit=100',
+    expect.objectContaining({
+      method: 'GET',
+      headers: expect.objectContaining({ authorization: 'Bearer private-resend-test-key' }),
+    }),
+  );
+});
+
+it.each([
+  [{ data: [] }],
+  [{ data: [{ name: 'other.test', status: 'verified', capabilities: { sending: 'enabled' } }] }],
+  [{ data: [{ name: 'example.test', status: 'pending', capabilities: { sending: 'enabled' } }] }],
+  [{ data: [{ name: 'example.test', status: 'verified', capabilities: { sending: 'disabled' } }] }],
+])('rejects Resend domains that cannot send from the configured sender: %j', async (payload) => {
+  const resendEnv = {
+    ...env,
+    BREVO_API_KEY: '',
+    RESEND_API_KEY: 'private-resend-test-key',
+  };
+  await expect(
+    createEmailProvider(resendEnv, {
+      fetchImpl: vi.fn().mockResolvedValue(reply(payload)),
+    }).verify(),
+  ).rejects.toMatchObject({ code: 'EMAIL_PROVIDER_UNAVAILABLE' });
+});
+
 it.each([400, 401, 403, 429, 500])(
   'rejects Brevo HTTP %s without exposing provider bodies or falling back',
   async (status) => {
@@ -130,6 +215,23 @@ it('accepts production Brevo without SMTP and requires a valid sender', () => {
   expect(() => parseEnv({ ...source, EMAIL_FROM: '' })).toThrow('EMAIL_FROM');
   expect(() => parseEnv({ ...source, EMAIL_FROM: 'invalid' })).toThrow('EMAIL_FROM');
   expect(() => parseEnv({ ...source, BREVO_API_KEY: '' })).toThrow('SMTP_HOST');
+});
+
+it('accepts production Resend without SMTP and rejects ambiguous HTTP providers', () => {
+  const source = {
+    ...env,
+    BREVO_API_KEY: '',
+    RESEND_API_KEY: 'private-resend-test-key',
+    SMTP_HOST: '',
+    SMTP_USER: '',
+    SMTP_PASS: '',
+  };
+  expect(parseEnv(source).RESEND_API_KEY).toBe(source.RESEND_API_KEY);
+  expect(() => parseEnv({ ...source, EMAIL_FROM: '' })).toThrow('EMAIL_FROM');
+  expect(() => parseEnv({ ...source, EMAIL_FROM: 'invalid' })).toThrow('EMAIL_FROM');
+  expect(() => parseEnv({ ...source, BREVO_API_KEY: env.BREVO_API_KEY })).toThrow(
+    'BREVO_API_KEY/RESEND_API_KEY',
+  );
 });
 
 it('rejects malformed Brevo readiness data with the sanitized provider error', async () => {

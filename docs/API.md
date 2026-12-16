@@ -33,6 +33,7 @@ Public runtime settings; no parameters. **200**, default development configurati
     "cloudinary": false,
     "smtp": false,
     "brevo": false,
+    "resend": false,
     "google": false,
     "uploads": true,
     "geocoding": false
@@ -42,7 +43,7 @@ Public runtime settings; no parameters. **200**, default development configurati
 }
 ```
 
-Feature flags describe provider configuration. `brevo` is true when the HTTP provider is selected; `smtp` is true only when SMTP is selected instead. Uploads reflect environment eligibility (development local storage or production Cloudinary). Only public Stripe/Google identifiers may be returned; secret keys, database URIs and provider credentials never appear.
+Feature flags describe provider configuration. Exactly one of `resend`, `brevo`, or `smtp` may be true; the HTTP providers use HTTPS and SMTP is supported on hosts that permit it. Uploads reflect environment eligibility (development local storage or production Cloudinary). Only public Stripe/Google identifiers may be returned; secret keys, database URIs and provider credentials never appear.
 
 ## Validation and errors
 
@@ -2547,6 +2548,7 @@ GET /api/config
     "cloudinary": false,
     "smtp": false,
     "brevo": false,
+    "resend": false,
     "google": false,
     "uploads": true,
     "geocoding": false

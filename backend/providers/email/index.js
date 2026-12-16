@@ -1,9 +1,12 @@
 import nodemailer from 'nodemailer';
 import { createBrevoProvider, EmailProviderError } from './brevo.js';
+import { createResendProvider } from './resend.js';
 export function createEmailProvider(env, { storeEmail, transport, fetchImpl } = {}) {
+  if (env.RESEND_API_KEY) return createResendProvider(env, fetchImpl);
   if (env.BREVO_API_KEY) return createBrevoProvider(env, fetchImpl);
   if (!env.SMTP_HOST) {
-    if (env.NODE_ENV === 'production') throw new Error('Brevo or SMTP is required in production');
+    if (env.NODE_ENV === 'production')
+      throw new Error('Resend, Brevo or SMTP is required in production');
     return { send: storeEmail };
   }
   const smtp =
