@@ -36,6 +36,7 @@ const schema = z.object({
   CLOUDINARY_URL: optionalText,
   BREVO_API_KEY: optionalText,
   RESEND_API_KEY: optionalText,
+  RESEND_TEST_RECIPIENT: optionalText,
   SEED_ADMIN_PASSWORD: optionalText,
   SMTP_HOST: optionalText,
   SMTP_PORT: integer(587, 1, 65535),
@@ -119,14 +120,25 @@ export function parseEnv(source, { warn = console.warn } = {}) {
     problems.add('GOOGLE_CLIENT_ID');
   if (env.CLOUDINARY_URL && !env.CLOUDINARY_URL.startsWith('cloudinary://'))
     problems.add('CLOUDINARY_URL');
+  const resendTestSender = env.EMAIL_FROM?.toLowerCase() === 'onboarding@resend.dev';
+  if (env.RESEND_TEST_RECIPIENT && !z.email().safeParse(env.RESEND_TEST_RECIPIENT).success)
+    problems.add('RESEND_TEST_RECIPIENT');
   if (env.BREVO_API_KEY && env.RESEND_API_KEY) {
     problems.add('BREVO_API_KEY/RESEND_API_KEY');
   } else if (env.BREVO_API_KEY || env.RESEND_API_KEY) {
     if (!env.EMAIL_FROM) problems.add('EMAIL_FROM');
+    if (env.RESEND_API_KEY && resendTestSender && !env.RESEND_TEST_RECIPIENT)
+      problems.add('RESEND_TEST_RECIPIENT');
+    if (env.RESEND_TEST_RECIPIENT && !(env.RESEND_API_KEY && resendTestSender))
+      problems.add('RESEND_TEST_RECIPIENT');
   } else if (env.SMTP_HOST || env.NODE_ENV === 'production') {
+    if (env.RESEND_TEST_RECIPIENT) problems.add('RESEND_TEST_RECIPIENT');
     for (const field of ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'EMAIL_FROM'])
       if (!env[field]) problems.add(field);
-  } else if (env.SMTP_USER || env.SMTP_PASS || env.EMAIL_FROM) problems.add('SMTP_HOST');
+  } else {
+    if (env.RESEND_TEST_RECIPIENT) problems.add('RESEND_TEST_RECIPIENT');
+    if (env.SMTP_USER || env.SMTP_PASS || env.EMAIL_FROM) problems.add('SMTP_HOST');
+  }
   if (env.EMAIL_FROM && !z.email().safeParse(env.EMAIL_FROM).success) problems.add('EMAIL_FROM');
   if (env.GEOCODER_USER_AGENT && !/[^\s@]+@[^\s@]+\.[^\s@]+/.test(env.GEOCODER_USER_AGENT))
     problems.add('GEOCODER_USER_AGENT');

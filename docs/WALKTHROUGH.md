@@ -161,7 +161,7 @@ The client also recovers a missing access cookie after its browser Max-Age expir
 
 ## Email adapter and zero-key journeys
 
-`backend/providers/email/index.js` prefers Resend HTTPS when `RESEND_API_KEY` is present, then Brevo HTTPS, then Nodemailer SMTP with TLS, or delegates local persistence to `services/emailService.js`, the only layer accessing `models/DevEmail.js`. One responsive HTML template escapes text and supplies a plain-text alternative; provider failures emit only a redacted error code, so signup/reset cannot disclose account existence through delivery errors.
+`backend/providers/email/index.js` prefers Resend HTTPS when `RESEND_API_KEY` is present, then Brevo HTTPS, then Nodemailer SMTP with TLS, or delegates local persistence to `services/emailService.js`, the only layer accessing `models/DevEmail.js`. With a verified Resend sender domain, startup checks that domain's sending capability. For a no-domain demo, `EMAIL_FROM=onboarding@resend.dev` requires `RESEND_TEST_RECIPIENT`; delivery is hard-limited to that Resend account email and other recipients are rejected before the provider call. One responsive HTML template escapes text and supplies a plain-text alternative; provider failures emit only a redacted error code, so signup/reset cannot disclose account existence through delivery errors.
 
 The dev mailbox is mounted only outside production and the UI labels its all-account visibility explicitly. HTML renders in a sandbox with no script or same-origin capability, with explicit safe action links, so a student can complete signup/verification and reset without any external keys.
 

@@ -6,7 +6,7 @@ This checklist creates **one Render Free Node web service** in Frankfurt and con
 
 - [ ] GitHub: access to the repository, a passing CI run for the commit you will deploy, and permission to connect that repository to Render.
 - [ ] MongoDB Atlas: access to the already-seeded project/database **`ebdnb`**, its connection URI and a network access rule for Render. Do not reseed it.
-- [ ] Resend: account, a domain/subdomain whose DNS you control, verified sending DNS records, a sender at that domain, and a new API key.
+- [ ] Resend: account and a new API key. A verified domain is needed for mail to arbitrary users; without one, the restricted test sender can deliver only to the Resend account email.
 - [ ] Cloudinary: account/product environment and its `CLOUDINARY_URL` for persistent host uploads and seed photos. Leaving this unset preserves bundled seed photos but disables new production uploads.
 - [ ] Render: account connected to GitHub, service name and the resulting `https://<service>.onrender.com` origin.
 - [ ] Render Blueprint: it generates three independent production application secrets. Do not reuse the app secrets previously pasted in chat. A private admin password is unnecessary unless an approved production reseed is planned.
@@ -29,11 +29,11 @@ Atlas documents [Free cluster creation](https://www.mongodb.com/docs/atlas/tutor
 
 ## 3. Prepare Resend HTTP email
 
-1. Sign in to [Resend](https://resend.com/) and open **Domains → Add Domain**. Add a domain or subdomain for which you control DNS; a provider-owned `onrender.com` address cannot be verified as yours.
-2. Copy the exact DNS records Resend displays into your domain's DNS settings, then click **Verify DNS Records** in Resend. Wait until the domain's sending capability is enabled.
-3. Create an API key in **API Keys**, with sending-only and domain scope where available. Store it privately as **`RESEND_API_KEY`**. Set **`EMAIL_FROM`** to an address at the verified domain (for example `bookings@notify.your-domain.example`); do not include a display name.
+1. Sign in to [Resend](https://resend.com/). For regular delivery, add a domain/subdomain whose DNS you control, publish the displayed records and wait until sending is enabled. The service's `onrender.com` hostname is not a domain you own.
+2. Create a Resend API key and store it privately as **`RESEND_API_KEY`**. With a verified domain, set **`EMAIL_FROM`** to an address at that domain (no display name).
+3. If you have no domain, use Resend's test sender: set **`EMAIL_FROM=onboarding@resend.dev`** and **`RESEND_TEST_RECIPIENT`** to the email address on the Resend account. The application allows delivery only to that one address; signup verification, password reset and other emails to different addresses will not be delivered. This is a demo/testing configuration, not general transactional email. Resend documents this 403 restriction in its [API error reference](https://resend.com/docs/api-reference/errors).
 
-The adapter uses Node's `fetch` and `POST https://api.resend.com/emails` with a Bearer token and the same HTML/text email content as other providers. Startup lists Resend domains and checks for the exact sender domain with sending enabled. It does not send a startup message. Runtime delivery can still fail because of quota, recipient rejection or an outage, so the live signup/reset checks below remain necessary. Provider responses and credentials are never logged.
+The adapter uses Node's `fetch` and `POST https://api.resend.com/emails` with a Bearer token and the same HTML/text email content as other providers. With a verified domain, startup checks that domain's sending capability. In sandbox mode startup checks the configuration locally; the first real delivery validates the key. It does not send a startup message. Runtime delivery can still fail because of quota, recipient rejection or an outage. Provider responses and credentials are never logged.
 
 Resend requires a verified sending domain and API key; see [verified domains](https://resend.com/docs/dashboard/domains/introduction), [domain status](https://resend.com/docs/dashboard/domains/manage-domains), [list domains API](https://resend.com/docs/api-reference/domains/list-domains) and [send email API](https://resend.com/docs/api-reference/emails/send-email). Render Free blocks outbound SMTP ports **25/465/587**, so use Resend HTTPS here. SMTP remains supported on other hosts. Brevo remains a supported HTTP alternative. [Render Free limitations](https://render.com/docs/free)
 
@@ -56,8 +56,8 @@ Create **`SEED_ADMIN_PASSWORD`** only for a separately approved deliberate produ
 
 1. Sign in to [Render](https://dashboard.render.com/) and confirm GitHub is connected to `SaifHassann/ebd-bnb`.
 2. Choose **New → Blueprint**, select the `main` branch of this repository, and review [render.yaml](../render.yaml).
-3. Keep the root directory empty. The Blueprint selects Frankfurt, Free Node, `npm ci --include=dev && npm run build`, `npm run start:prod -w backend`, health path `/api/diagnostics`, and deploys after CI checks pass.
-4. Enter the existing Atlas URI ending in `/ebdnb` as `MONGODB_URI`; enter the new Resend sending key and verified sender address as `RESEND_API_KEY` and `EMAIL_FROM`. Leave `CLOUDINARY_URL` blank until the exposed Cloudinary credentials have been rotated; the app then uses its documented restricted-upload fallback.
+3. Keep the root directory empty. The Blueprint selects Frankfurt, Free Node, a production-mode install/build (`NODE_ENV=production npm ci --include=dev && NODE_ENV=production npm run build`), `npm run start:prod -w backend`, health path `/api/diagnostics`, and deploys after CI checks pass. The explicit build mode prevents a dashboard `NODE_ENV=development` value from shipping React's development runtime or failing the bundle budget.
+4. Enter the existing Atlas URI ending in `/ebdnb` as `MONGODB_URI`; enter the Resend API key and sender as `RESEND_API_KEY` and `EMAIL_FROM`. For no-domain sandbox mode, also set `RESEND_TEST_RECIPIENT` to the Resend account email. Leave `CLOUDINARY_URL` blank until the exposed Cloudinary credentials have been rotated; the app then uses its documented restricted-upload fallback.
 5. Confirm Render generates the three application secrets and supplies its public origin. Do not add `APP_URL`; startup uses Render's `RENDER_EXTERNAL_URL`. Leave `NODE_VERSION` unset so `.nvmrc` selects Node 24.
 6. Create the Blueprint and watch for successful installation/build, Resend sender-domain verification, Atlas connection and **ebd bn'b API ready**. The dashboard should report a successful `/api/diagnostics` health check.
 
@@ -65,38 +65,39 @@ Optional Google, Stripe and geocoder settings can be added in the service's Envi
 
 ### Complete environment table
 
-| Variable                              | Where it is set / exact value source                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                            | Render: `production`.                                                                                                                 |
-| `PORT`                                | Use Render's supplied value; do not hardcode a browser port. Local default is 3000.                                                   |
-| `APP_URL`                             | Leave unset; in production startup uses Render's `RENDER_EXTERNAL_URL` as the exact HTTPS origin.                                     |
-| `MONGODB_URI`                         | Existing Atlas connection string with private credentials and explicit `/ebdnb`. This is the already-seeded database.                 |
-| `JWT_SECRET`                          | Fresh Render-generated secret.                                                                                                        |
-| `TWO_FACTOR_ENCRYPTION_KEY`           | Fresh Render-generated base64 32-byte secret.                                                                                         |
-| `LOCATION_PRIVACY_SECRET`             | Fresh Render-generated base64 32-byte secret.                                                                                         |
-| `RESEND_API_KEY`                      | New Resend sending API key from step 3. Required for production email on Render.                                                      |
-| `EMAIL_FROM`                          | Sender address at the Resend domain with sending enabled, from step 3.                                                                |
-| `CLOUDINARY_URL`                      | Optional; leave blank until Cloudinary credentials have been rotated and a complete URL is assembled.                                 |
-| `MONGOMS_DISABLE_POSTINSTALL`         | Render and CI: `1`. Prevents installation from downloading a disposable MongoDB binary; normal production never starts one.           |
-| `CURRENCY`                            | `USD`. One platform currency; do not change it after creating money records.                                                          |
-| `SERVICE_FEE_GUEST_BPS`               | `1200` (12%); environment default until Admin → Settings overrides it.                                                                |
-| `SERVICE_FEE_HOST_BPS`                | `300` (3%); same settings precedence.                                                                                                 |
-| `TAX_BPS`                             | `0`; same settings precedence.                                                                                                        |
-| `LOG_LEVEL`                           | `info` on Render. Logs exclude bodies, credentials, full cookies and provider errors.                                                 |
-| `GOOGLE_CLIENT_ID`                    | Optional Google Web application client ID from step 7. No client secret. Unset hides the button.                                      |
-| `STRIPE_SECRET_KEY`                   | Optional Stripe **test** secret key `sk_test_…`; configure together with the other two Stripe values.                                 |
-| `STRIPE_PUBLISHABLE_KEY`              | Matching **test** publishable key `pk_test_…`; safe runtime public identifier.                                                        |
-| `STRIPE_WEBHOOK_SECRET`               | `whsec_…` signing secret of the **deployed** webhook endpoint from step 8. Never reuse the local Stripe CLI secret.                   |
-| `GEOCODER_USER_AGENT`                 | Optional descriptive string with your contact email, e.g. `ebd-bnb-course (contact: <your-email>)`. Unset keeps manual map placement. |
-| `GEOCODER_URL`                        | Optional override; default `https://nominatim.openstreetmap.org/search`.                                                              |
-| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | Leave unset on Render Free. Other hosts may use their SMTP provider's host/auth credentials.                                          |
-| `SMTP_PORT`                           | Leave unset on Render Free; other hosts default to 587/STARTTLS, or use 465/TLS when supported.                                       |
-| `SEED_ADMIN_PASSWORD`                 | Not needed for normal deployment. Set only for a separately approved deliberate seed reset.                                           |
-| `NODE_VERSION`                        | Leave unset; `.nvmrc` owns Node selection.                                                                                            |
-| `PIXABAY_API_KEY`                     | Leave unset; historical photo-curation tooling only.                                                                                  |
-| `API_PROXY_TARGET`                    | Leave unset in production; Vite development/test proxy tooling only.                                                                  |
+| Variable                              | Where it is set / exact value source                                                                                                         |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                            | Render: `production`.                                                                                                                        |
+| `PORT`                                | Use Render's supplied value; do not hardcode a browser port. Local default is 3000.                                                          |
+| `APP_URL`                             | Leave unset; in production startup uses Render's `RENDER_EXTERNAL_URL` as the exact HTTPS origin.                                            |
+| `MONGODB_URI`                         | Existing Atlas connection string with private credentials and explicit `/ebdnb`. This is the already-seeded database.                        |
+| `JWT_SECRET`                          | Fresh Render-generated secret.                                                                                                               |
+| `TWO_FACTOR_ENCRYPTION_KEY`           | Fresh Render-generated base64 32-byte secret.                                                                                                |
+| `LOCATION_PRIVACY_SECRET`             | Fresh Render-generated base64 32-byte secret.                                                                                                |
+| `RESEND_API_KEY`                      | New Resend sending API key from step 3. Required for production email on Render.                                                             |
+| `EMAIL_FROM`                          | Verified Resend sender, or `onboarding@resend.dev` for sandbox mode.                                                                         |
+| `RESEND_TEST_RECIPIENT`               | Sandbox only: the Resend account email; application code blocks delivery to every other recipient. Leave unset for a verified sender domain. |
+| `CLOUDINARY_URL`                      | Optional; leave blank until Cloudinary credentials have been rotated and a complete URL is assembled.                                        |
+| `MONGOMS_DISABLE_POSTINSTALL`         | Render and CI: `1`. Prevents installation from downloading a disposable MongoDB binary; normal production never starts one.                  |
+| `CURRENCY`                            | `USD`. One platform currency; do not change it after creating money records.                                                                 |
+| `SERVICE_FEE_GUEST_BPS`               | `1200` (12%); environment default until Admin → Settings overrides it.                                                                       |
+| `SERVICE_FEE_HOST_BPS`                | `300` (3%); same settings precedence.                                                                                                        |
+| `TAX_BPS`                             | `0`; same settings precedence.                                                                                                               |
+| `LOG_LEVEL`                           | `info` on Render. Logs exclude bodies, credentials, full cookies and provider errors.                                                        |
+| `GOOGLE_CLIENT_ID`                    | Optional Google Web application client ID from step 7. No client secret. Unset hides the button.                                             |
+| `STRIPE_SECRET_KEY`                   | Optional Stripe **test** secret key `sk_test_…`; configure together with the other two Stripe values.                                        |
+| `STRIPE_PUBLISHABLE_KEY`              | Matching **test** publishable key `pk_test_…`; safe runtime public identifier.                                                               |
+| `STRIPE_WEBHOOK_SECRET`               | `whsec_…` signing secret of the **deployed** webhook endpoint from step 8. Never reuse the local Stripe CLI secret.                          |
+| `GEOCODER_USER_AGENT`                 | Optional descriptive string with your contact email, e.g. `ebd-bnb-course (contact: <your-email>)`. Unset keeps manual map placement.        |
+| `GEOCODER_URL`                        | Optional override; default `https://nominatim.openstreetmap.org/search`.                                                                     |
+| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | Leave unset on Render Free. Other hosts may use their SMTP provider's host/auth credentials.                                                 |
+| `SMTP_PORT`                           | Leave unset on Render Free; other hosts default to 587/STARTTLS, or use 465/TLS when supported.                                              |
+| `SEED_ADMIN_PASSWORD`                 | Not needed for normal deployment. Set only for a separately approved deliberate seed reset.                                                  |
+| `NODE_VERSION`                        | Leave unset; `.nvmrc` owns Node selection.                                                                                                   |
+| `PIXABAY_API_KEY`                     | Leave unset; historical photo-curation tooling only.                                                                                         |
+| `API_PROXY_TARGET`                    | Leave unset in production; Vite development/test proxy tooling only.                                                                         |
 
-None of the private settings use a `VITE_` prefix. `/api/config` exposes only public availability flags and Google/Stripe public identifiers. Production exits before listening if email verification fails; it never silently falls back to the dev mailbox.
+For an already-created Render Blueprint, add new `sync: false` variables manually under **Environment**; Render only prompts for them on initial Blueprint creation. None of the private settings use a `VITE_` prefix. `/api/config` exposes only public availability flags and Google/Stripe public identifiers. Production exits before listening if required email configuration is missing; it never silently falls back to the dev mailbox.
 
 ## 7. Enable Google sign-in
 

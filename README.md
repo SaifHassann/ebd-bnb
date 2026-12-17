@@ -1013,34 +1013,35 @@ From the repository root, `npm run check:course` repeats the clean-clone examina
 
 The following settings are optional for the course launch. Render uses `npm run start:prod -w backend` with an explicit HTTPS origin, database, stable secrets and email provider. Provider setup and production seed instructions are in the deployment guide. [Provider setup](docs/SETUP_KEYS.md) · [Deployment](docs/DEPLOYMENT.md)
 
-| Optional setting              | Purpose                                                                                     |
-| ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                    | Runtime mode. The course start uses development defaults and start:prod selects production. |
-| `PORT`                        | HTTP port, default 3000.                                                                    |
-| `APP_URL`                     | Browser origin for cookie writes and links in email, default http://localhost:5173.         |
-| `TWO_FACTOR_ENCRYPTION_KEY`   | Stable, independent 32-byte base64 key for authenticator secrets in production.             |
-| `LOCATION_PRIVACY_SECRET`     | Stable, independent 32-byte base64 key for approximate public locations in production.      |
-| `CURRENCY`                    | Three-letter listing currency, default USD.                                                 |
-| `SERVICE_FEE_GUEST_BPS`       | Guest service fee in basis points, default 1200.                                            |
-| `SERVICE_FEE_HOST_BPS`        | Host service fee in basis points, default 300.                                              |
-| `TAX_BPS`                     | Tax in basis points, default 0.                                                             |
-| `LOG_LEVEL`                   | Application log level, default info.                                                        |
-| `STRIPE_SECRET_KEY`           | Stripe test secret key for server-side payments. Supply all three Stripe settings together. |
-| `STRIPE_PUBLISHABLE_KEY`      | Stripe test publishable key for the browser payment form.                                   |
-| `STRIPE_WEBHOOK_SECRET`       | Stripe signing secret for the payment webhook.                                              |
-| `CLOUDINARY_URL`              | Cloudinary connection URL for persistent uploads.                                           |
-| `BREVO_API_KEY`               | Brevo transactional HTTP API key, used together with EMAIL_FROM on Render.                  |
-| `EMAIL_FROM`                  | Verified sender address for Brevo or SMTP.                                                  |
-| `SMTP_HOST`                   | SMTP relay hostname when using the alternative SMTP provider.                               |
-| `SMTP_PORT`                   | SMTP submission port, default 587.                                                          |
-| `SMTP_USER`                   | SMTP relay username.                                                                        |
-| `SMTP_PASS`                   | SMTP relay password.                                                                        |
-| `SEED_ADMIN_PASSWORD`         | Private administrator password for an explicit production seed.                             |
-| `GOOGLE_CLIENT_ID`            | Google web client ID for sign-in.                                                           |
-| `GEOCODER_USER_AGENT`         | Nominatim user agent including a monitored contact email, for address searches.             |
-| `GEOCODER_URL`                | Geocoding endpoint, default https://nominatim.openstreetmap.org/search.                     |
-| `MONGOMS_DISABLE_POSTINSTALL` | Skip the disposable MongoDB binary download at install time on hosted builders.             |
-| `PIXABAY_API_KEY`             | Optional photo-curation API key. Bundled seed photographs work without it.                  |
+| Optional setting              | Purpose                                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                    | Runtime mode. The course start uses development defaults and start:prod selects production.  |
+| `PORT`                        | HTTP port, default 3000.                                                                     |
+| `APP_URL`                     | Browser origin for cookie writes and links in email, default http://localhost:5173.          |
+| `TWO_FACTOR_ENCRYPTION_KEY`   | Stable, independent 32-byte base64 key for authenticator secrets in production.              |
+| `LOCATION_PRIVACY_SECRET`     | Stable, independent 32-byte base64 key for approximate public locations in production.       |
+| `CURRENCY`                    | Three-letter listing currency, default USD.                                                  |
+| `SERVICE_FEE_GUEST_BPS`       | Guest service fee in basis points, default 1200.                                             |
+| `SERVICE_FEE_HOST_BPS`        | Host service fee in basis points, default 300.                                               |
+| `TAX_BPS`                     | Tax in basis points, default 0.                                                              |
+| `LOG_LEVEL`                   | Application log level, default info.                                                         |
+| `STRIPE_SECRET_KEY`           | Stripe test secret key for server-side payments. Supply all three Stripe settings together.  |
+| `STRIPE_PUBLISHABLE_KEY`      | Stripe test publishable key for the browser payment form.                                    |
+| `STRIPE_WEBHOOK_SECRET`       | Stripe signing secret for the payment webhook.                                               |
+| `CLOUDINARY_URL`              | Cloudinary connection URL for persistent uploads.                                            |
+| `BREVO_API_KEY`               | Brevo transactional HTTP API key, used together with EMAIL_FROM on Render.                   |
+| `EMAIL_FROM`                  | Verified sender address or `onboarding@resend.dev` for recipient-locked Resend testing.      |
+| `RESEND_TEST_RECIPIENT`       | Optional Resend no-domain sandbox recipient; only the Resend account email can receive mail. |
+| `SMTP_HOST`                   | SMTP relay hostname when using the alternative SMTP provider.                                |
+| `SMTP_PORT`                   | SMTP submission port, default 587.                                                           |
+| `SMTP_USER`                   | SMTP relay username.                                                                         |
+| `SMTP_PASS`                   | SMTP relay password.                                                                         |
+| `SEED_ADMIN_PASSWORD`         | Private administrator password for an explicit production seed.                              |
+| `GOOGLE_CLIENT_ID`            | Google web client ID for sign-in.                                                            |
+| `GEOCODER_USER_AGENT`         | Nominatim user agent including a monitored contact email, for address searches.              |
+| `GEOCODER_URL`                | Geocoding endpoint, default https://nominatim.openstreetmap.org/search.                      |
+| `MONGOMS_DISABLE_POSTINSTALL` | Skip the disposable MongoDB binary download at install time on hosted builders.              |
+| `PIXABAY_API_KEY`             | Optional photo-curation API key. Bundled seed photographs work without it.                   |
 
 For a disposable, populated local demo, leave `MONGODB_URI` blank in development. The backend creates a temporary replica set and loads the sample homes and accounts. Its startup banner identifies the local demo logins. An explicitly configured database persists across restarts. The development checkout uses simulated payments when Stripe test keys are absent.
 

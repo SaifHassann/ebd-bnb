@@ -7,7 +7,7 @@ services:
     region: frankfurt
     plan: free
     branch: main
-    buildCommand: npm ci --include=dev && npm run build
+    buildCommand: NODE_ENV=production npm ci --include=dev && NODE_ENV=production npm run build
     startCommand: npm run start:prod -w backend
     healthCheckPath: /api/diagnostics
     autoDeployTrigger: checksPass
@@ -27,6 +27,8 @@ services:
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
+        sync: false
+      - key: RESEND_TEST_RECIPIENT
         sync: false
       - key: CLOUDINARY_URL
         sync: false

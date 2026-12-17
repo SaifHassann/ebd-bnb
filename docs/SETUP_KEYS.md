@@ -4,29 +4,29 @@ The application selects payment, storage, email and geocoding adapters from serv
 
 For the course, copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` and `JWT_SECRET`. Running with both unset starts a disposable development demo. Optional providers have local fallbacks.
 
-| Setting                                                            | Default / rule                                                                                                      |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| NODE_ENV                                                           | development; `npm run start:prod` explicitly selects production                                                     |
-| PORT                                                               | 3000                                                                                                                |
-| APP_URL                                                            | http://localhost:5173 in development; set the public origin in production except on Render, which supplies it       |
-| MONGODB_URI                                                        | disposable replica set when absent in dev/test; required in production                                              |
-| JWT_SECRET                                                         | supplied course signing secret, at least 32 bytes in strict production                                              |
-| TWO_FACTOR_ENCRYPTION_KEY                                          | 32-byte base64 value, derived from the course JWT secret when omitted in development                                |
-| LOCATION_PRIVACY_SECRET                                            | independent 32-byte base64 value in production, derived for course development                                      |
-| CURRENCY                                                           | uppercase three-letter currency code; USD                                                                           |
-| SERVICE_FEE_GUEST_BPS / SERVICE_FEE_HOST_BPS / TAX_BPS             | 1200 / 300 / 0; integers 0–10000                                                                                    |
-| LOG_LEVEL                                                          | info; pino level or silent                                                                                          |
-| STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY / STRIPE_WEBHOOK_SECRET | complete test-key trio or all absent; partial/live configuration rejected                                           |
-| CLOUDINARY_URL                                                     | Cloudinary URL; absent disables production upload eligibility                                                       |
-| RESEND_API_KEY / EMAIL_FROM                                        | Resend API key and address on a verified sending domain; preferred on Render                                        |
-| BREVO_API_KEY / EMAIL_FROM                                         | Optional Brevo transactional API key and active verified sender; cannot be combined with Resend                     |
-| SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS                      | complete SMTP credentials on other hosts; port 587; production needs one complete provider                          |
-| SEED_ADMIN_PASSWORD                                                | private strong administrator password; required only for production seeding, never printed                          |
-| MONGOMS_DISABLE_POSTINSTALL                                        | set 1 on Render/CI to prevent Mongo binary download during npm install                                              |
-| GOOGLE_CLIENT_ID                                                   | absent means Google button hidden; web client ID: `digits-client.apps.googleusercontent.com`                        |
-| GEOCODER_USER_AGENT                                                | descriptive identity including contact email; absent means manual pin fallback                                      |
-| GEOCODER_URL                                                       | `https://nominatim.openstreetmap.org/search`; explicit Find on map requests only                                    |
-| PIXABAY_API_KEY                                                    | one-time `photos:fetch` acquisition only; absent selects anonymous Openverse; never required by application startup |
+| Setting                                                            | Default / rule                                                                                                                             |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| NODE_ENV                                                           | development; `npm run start:prod` explicitly selects production                                                                            |
+| PORT                                                               | 3000                                                                                                                                       |
+| APP_URL                                                            | http://localhost:5173 in development; set the public origin in production except on Render, which supplies it                              |
+| MONGODB_URI                                                        | disposable replica set when absent in dev/test; required in production                                                                     |
+| JWT_SECRET                                                         | supplied course signing secret, at least 32 bytes in strict production                                                                     |
+| TWO_FACTOR_ENCRYPTION_KEY                                          | 32-byte base64 value, derived from the course JWT secret when omitted in development                                                       |
+| LOCATION_PRIVACY_SECRET                                            | independent 32-byte base64 value in production, derived for course development                                                             |
+| CURRENCY                                                           | uppercase three-letter currency code; USD                                                                                                  |
+| SERVICE_FEE_GUEST_BPS / SERVICE_FEE_HOST_BPS / TAX_BPS             | 1200 / 300 / 0; integers 0–10000                                                                                                           |
+| LOG_LEVEL                                                          | info; pino level or silent                                                                                                                 |
+| STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY / STRIPE_WEBHOOK_SECRET | complete test-key trio or all absent; partial/live configuration rejected                                                                  |
+| CLOUDINARY_URL                                                     | Cloudinary URL; absent disables production upload eligibility                                                                              |
+| RESEND_API_KEY / EMAIL_FROM / RESEND_TEST_RECIPIENT                | Resend API key and verified sender for regular delivery; no-domain sandbox requires its test sender plus a single locked account recipient |
+| BREVO_API_KEY / EMAIL_FROM                                         | Optional Brevo transactional API key and active verified sender; cannot be combined with Resend                                            |
+| SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS                      | complete SMTP credentials on other hosts; port 587; production needs one complete provider                                                 |
+| SEED_ADMIN_PASSWORD                                                | private strong administrator password; required only for production seeding, never printed                                                 |
+| MONGOMS_DISABLE_POSTINSTALL                                        | set 1 on Render/CI to prevent Mongo binary download during npm install                                                                     |
+| GOOGLE_CLIENT_ID                                                   | absent means Google button hidden; web client ID: `digits-client.apps.googleusercontent.com`                                               |
+| GEOCODER_USER_AGENT                                                | descriptive identity including contact email; absent means manual pin fallback                                                             |
+| GEOCODER_URL                                                       | `https://nominatim.openstreetmap.org/search`; explicit Find on map requests only                                                           |
+| PIXABAY_API_KEY                                                    | one-time `photos:fetch` acquisition only; absent selects anonymous Openverse; never required by application startup                        |
 
 Generate each secret independently:
 
@@ -82,10 +82,10 @@ The full zero-key path needs network access for package/binary downloads and map
 
 ## Resend HTTP email, Brevo, SMTP and the development mailbox
 
-1. Sign in to [Resend](https://resend.com/), open **Domains → Add Domain**, and add a domain or subdomain for which your team controls DNS. Resend requires a verified domain you own before sending; its shared `resend.dev` test sender is not a production sender for arbitrary recipients. Add the exact DNS records Resend displays, click **Verify DNS Records**, and wait until sending is enabled.
-2. Open **API Keys → Create API Key**, choose a sending-only key scoped to the verified domain where available, and store it privately. Set `RESEND_API_KEY`; set `EMAIL_FROM` to an address at that verified domain (for example `bookings@notify.your-domain.example`). Keep `APP_URL` equal to the browser origin so links and cookie checks agree.
-3. Before production listens, the app calls `GET https://api.resend.com/domains?limit=100` with a Bearer token and checks for the exact sender domain with sending enabled. Messages use `POST https://api.resend.com/emails` with sender, recipient, subject, HTML and text. Responses and credentials are never logged; HTTP or network failures use a sanitized error.
-4. Register an account using an inbox you control, verify it, request a password reset and confirm delivery in the Resend dashboard. Startup readiness does not prove delivery to an inbox. See [Resend verified domains](https://resend.com/docs/dashboard/domains/introduction), [domain status](https://resend.com/docs/dashboard/domains/manage-domains), [list domains API](https://resend.com/docs/api-reference/domains/list-domains) and [send email API](https://resend.com/docs/api-reference/emails/send-email).
+1. For regular delivery, verify a domain/subdomain whose DNS your team controls. Add Resend's displayed DNS records and wait until sending is enabled. Create a Resend API key and set `RESEND_API_KEY`; set `EMAIL_FROM` to an address at that verified domain. Keep `APP_URL` equal to the browser origin so links and cookie checks agree.
+2. Without a domain, set `EMAIL_FROM=onboarding@resend.dev` and `RESEND_TEST_RECIPIENT` to the Resend account email. The app allows sends only to that address. This supports a single-recipient demo, not general user verification/reset email. No-domain mode does not list domains during startup; the first send validates the key. See Resend's [403 test-sender restriction](https://resend.com/docs/api-reference/errors).
+3. With a verified domain, startup calls `GET https://api.resend.com/domains?limit=100` and checks sending capability. Messages use `POST https://api.resend.com/emails` with sender, recipient, subject, HTML and text. Responses and credentials are never logged; HTTP or network failures use a sanitized error.
+4. Test signup verification and password reset with the configured recipient; startup readiness does not prove delivery to an inbox. See [Resend verified domains](https://resend.com/docs/dashboard/domains/introduction), [domain status](https://resend.com/docs/dashboard/domains/manage-domains), [list domains API](https://resend.com/docs/api-reference/domains/list-domains) and [send email API](https://resend.com/docs/api-reference/emails/send-email).
 
 `RESEND_API_KEY` takes precedence over SMTP and cannot be set with `BREVO_API_KEY`. For another host, leave both HTTP keys absent and configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `EMAIL_FROM`. Port 465 uses immediate TLS; other ports require STARTTLS. Production verifies connectivity/authentication before listening. Render Free blocks ports 25/465/587, so use an HTTP provider there. See [Render Free limitations](https://render.com/docs/free). Brevo remains available as a compatible HTTP alternative by setting only `BREVO_API_KEY` and its matching `EMAIL_FROM`.
 

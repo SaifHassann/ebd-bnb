@@ -24,6 +24,10 @@ export function createResendProvider(env, fetchImpl = globalThis.fetch) {
 
   return {
     async verify() {
+      // Resend's shared onboarding sender is sandbox-only and cannot be domain-verified.
+      // Config validation requires its single permitted account recipient in this mode. Its
+      // sending-only API key may not have permission to list domains, so delivery verifies it.
+      if (env.EMAIL_FROM.toLowerCase() === 'onboarding@resend.dev') return;
       const result = await request('/domains?limit=100');
       const senderDomain = env.EMAIL_FROM.split('@').at(-1).toLowerCase();
       const sender = result?.data?.find((domain) => domain?.name?.toLowerCase() === senderDomain);
@@ -35,6 +39,11 @@ export function createResendProvider(env, fetchImpl = globalThis.fetch) {
         throw new EmailProviderError();
     },
     async send({ to, subject, html, text }) {
+      if (
+        env.RESEND_TEST_RECIPIENT &&
+        to?.toLowerCase() !== env.RESEND_TEST_RECIPIENT.toLowerCase()
+      )
+        throw new EmailProviderError();
       const result = await request('/emails', {
         from: `ebd bn'b <${env.EMAIL_FROM}>`,
         to: [to],

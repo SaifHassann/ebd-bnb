@@ -114,6 +114,35 @@ it('checks the exact Resend sender domain is verified for sending before product
   );
 });
 
+it('allows Resend sandbox mode only to its configured account recipient', async () => {
+  const resendEnv = {
+    ...env,
+    BREVO_API_KEY: '',
+    RESEND_API_KEY: 'private-resend-test-key',
+    EMAIL_FROM: 'onboarding@resend.dev',
+    RESEND_TEST_RECIPIENT: 'account@example.test',
+  };
+  const fetchImpl = vi.fn().mockResolvedValue(reply({ id: 'sandbox-message-1' }));
+  const provider = createEmailProvider(resendEnv, { fetchImpl });
+  await expect(provider.verify()).resolves.toBeUndefined();
+  await expect(
+    provider.send({ to: 'ACCOUNT@example.test', subject: 'Demo mail' }),
+  ).resolves.toEqual({
+    messageId: 'sandbox-message-1',
+  });
+  expect(fetchImpl).toHaveBeenCalledOnce();
+  expect(JSON.parse(fetchImpl.mock.calls[0][1].body)).toMatchObject({
+    from: "ebd bn'b <onboarding@resend.dev>",
+    to: ['ACCOUNT@example.test'],
+  });
+  await expect(
+    provider.send({ to: 'another@example.test', subject: 'Blocked mail' }),
+  ).rejects.toMatchObject({
+    code: 'EMAIL_PROVIDER_UNAVAILABLE',
+  });
+  expect(fetchImpl).toHaveBeenCalledOnce();
+});
+
 it.each([
   [{ data: [] }],
   [{ data: [{ name: 'other.test', status: 'verified', capabilities: { sending: 'enabled' } }] }],
@@ -231,6 +260,26 @@ it('accepts production Resend without SMTP and rejects ambiguous HTTP providers'
   expect(() => parseEnv({ ...source, EMAIL_FROM: 'invalid' })).toThrow('EMAIL_FROM');
   expect(() => parseEnv({ ...source, BREVO_API_KEY: env.BREVO_API_KEY })).toThrow(
     'BREVO_API_KEY/RESEND_API_KEY',
+  );
+});
+
+it('accepts Resend no-domain sandbox only with its locked account recipient', () => {
+  const source = {
+    ...productionSource,
+    SMTP_HOST: '',
+    SMTP_USER: '',
+    SMTP_PASS: '',
+    RESEND_API_KEY: 'private-resend-test-key',
+    EMAIL_FROM: 'onboarding@resend.dev',
+    RESEND_TEST_RECIPIENT: 'account@example.test',
+  };
+  expect(parseEnv(source).RESEND_TEST_RECIPIENT).toBe('account@example.test');
+  expect(() => parseEnv({ ...source, RESEND_TEST_RECIPIENT: '' })).toThrow('RESEND_TEST_RECIPIENT');
+  expect(() => parseEnv({ ...source, RESEND_TEST_RECIPIENT: 'not-an-email' })).toThrow(
+    'RESEND_TEST_RECIPIENT',
+  );
+  expect(() => parseEnv({ ...source, EMAIL_FROM: 'sender@example.test' })).toThrow(
+    'RESEND_TEST_RECIPIENT',
   );
 });
 

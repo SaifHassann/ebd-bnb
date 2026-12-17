@@ -49,7 +49,7 @@ export async function startServer(source = process.env, emailOptions = {}) {
       } catch {
         throw new EmailProviderError(
           env.RESEND_API_KEY
-            ? 'Resend verification failed. Check RESEND_API_KEY, EMAIL_FROM, and that the sender domain is verified for sending.'
+            ? 'Resend verification failed. Check RESEND_API_KEY and EMAIL_FROM; use a verified sender domain or the restricted onboarding sender with RESEND_TEST_RECIPIENT.'
             : env.BREVO_API_KEY
               ? 'Brevo verification failed. Check BREVO_API_KEY, EMAIL_FROM, sender verification and transactional email activation.'
               : 'SMTP verification failed. Check SMTP credentials, TLS and outbound connectivity.',
