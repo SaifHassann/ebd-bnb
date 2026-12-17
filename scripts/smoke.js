@@ -13,7 +13,12 @@ export async function smoke(url) {
     if (path.endsWith('diagnostics') && data.db !== 'up') throw new Error('Database is not ready');
     if (path.endsWith('config') && (!data.currency || !data.features))
       throw new Error('Config is incomplete');
-    if (path.endsWith('config') && !data.features.brevo && !data.features.smtp)
+    if (
+      path.endsWith('config') &&
+      !data.features.resend &&
+      !data.features.brevo &&
+      !data.features.smtp
+    )
       throw new Error('Production email provider is not configured');
     if (path.endsWith('listings') && (!Array.isArray(data.data) || !Number.isInteger(data.total)))
       throw new Error('Listings response is incomplete');
