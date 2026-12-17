@@ -20,7 +20,13 @@ test('seeded catalogue infinite loading, URL text/category filtering and detail 
   await expect(page).toHaveURL(/\/s\?.*q=Berlin/);
   await expect(page.locator('.listing-card')).toHaveCount(8);
   await page.getByRole('button', { name: 'All stays', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'All stays', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   const destination = page.getByLabel('City or listing name');
+  // Removing the category changes the URL and remounts the search form with its current query.
+  await expect(destination).toHaveValue('Berlin');
   await destination.fill('Nile');
   await expect(destination).toHaveValue('Nile');
   const nileSearch = page.waitForResponse((response) => {

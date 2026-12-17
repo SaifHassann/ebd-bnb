@@ -81,7 +81,13 @@ test('J6 contact host, real-time messages, persistent masking, seen receipts, cr
     await expect(page.locator('.message-thread')).toContainText('Yes, 4 pm works beautifully.');
     const guestTab = await page.context().newPage();
     await guestTab.goto(origin + '/inbox');
-    await page.goto('/inbox');
+    // Keep the guest's authenticated socket connected while returning to the live inbox list.
+    await page
+      .getByRole('navigation', { name: 'Main navigation', exact: true })
+      .getByRole('link', { name: /Inbox/ })
+      .click();
+    await expect(page).toHaveURL('/inbox');
+    await expect(page.locator('.conversation-list')).toContainText('Yes, 4 pm works beautifully.');
     await send(host, 'A second note for your arrival, just sent in real time.');
     await expect(page.locator('.conversation-list')).toContainText(
       'A second note for your arrival',
@@ -150,9 +156,11 @@ test('HST-8 hosts manage and preview quick replies, schedule a confirmed stay an
   await page.setViewportSize({ width: 375, height: 900 });
   await audit(page);
   const conversations = (await (await page.request.get('/api/conversations?limit=50')).json()).data;
-  const confirmed = conversations.find((c) => c.listing.title === 'Nile View Apartment');
+  const confirmed = conversations.find((c) => c.listing.title === 'Maadi Jacaranda Garden');
   const guestName = confirmed?.participant?.firstName;
+  const listingTitle = confirmed?.listing.title;
   expect(guestName).toBeTruthy();
+  expect(listingTitle).toBeTruthy();
   await page.goto('/hosting/inbox/' + confirmed._id);
   await page.getByRole('button', { name: 'Quick reply', exact: true }).click();
   await page
@@ -160,7 +168,7 @@ test('HST-8 hosts manage and preview quick replies, schedule a confirmed stay an
     .getByRole('button', { name: 'Personal arrival', exact: true })
     .click();
   await expect(page.getByRole('dialog').locator('.message-preview')).toContainText(
-    `Hello ${guestName}, welcome to Nile View Apartment`,
+    `Hello ${guestName}, welcome to ${listingTitle}`,
   );
   await page.getByRole('button', { name: 'Use this reply' }).click();
   await expect(page.getByLabel('Your message')).not.toHaveValue(/\{/);
@@ -168,7 +176,7 @@ test('HST-8 hosts manage and preview quick replies, schedule a confirmed stay an
   await expect(page.getByLabel('Your message')).toHaveValue('');
   await page.getByRole('button', { name: 'Schedule a message', exact: true }).click();
   await page.getByLabel('Quick reply', { exact: true }).selectOption({ label: 'Personal arrival' });
-  await page.getByLabel('Days before arrival').fill('2');
+  await page.getByLabel('Days before arrival').fill('0');
   await page.getByRole('button', { name: 'Preview scheduled message' }).click();
   await expect(page.getByRole('dialog').locator('.message-preview')).toContainText(
     `Hello ${guestName}`,
