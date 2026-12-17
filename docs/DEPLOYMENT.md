@@ -121,11 +121,14 @@ See [GIS client setup](https://developers.google.com/identity/gsi/web/guides/get
 
 For local setup use `stripe listen --forward-to localhost:3000/api/payments/webhook` and its separate local signing secret. See [Stripe sandboxes](https://docs.stripe.com/sandboxes), [API keys](https://docs.stripe.com/keys), [webhooks](https://docs.stripe.com/webhooks) and [SETUP_KEYS](SETUP_KEYS.md).
 
-## 9. Preserve the existing Atlas data
+## 9. Populate the marketplace in the shared Atlas database
 
-1. The Atlas database is already seeded and contains the team's current dataset. Do not run `npm run seed` during deployment; it can replace the application's records.
-2. Before deploying, run `npm run --silent db:check` and confirm only the expected Atlas host and database name `ebdnb` are reported.
-3. After the Render service is created, add its outbound IP ranges to the existing Atlas network access list. The readiness endpoint and `npm run smoke -- --url <origin>` verify that Render can reach the same database without changing its records.
+The shared Atlas database also stores the AI dataset in `ml_booking_records`. The EBD seeder does not read, clear or rewrite that collection. When the EBD-owned collections are empty, the production seed creates 53 marketplace listings and five demo bookings with supporting records. It replaces records in EBD-owned collections, so inspect counts and back up first if they contain real app data. With Cloudinary unset, seeded listing photos use the reviewed assets bundled with the app; persistent user uploads still require Cloudinary.
+
+1. Run `npm run --silent db:check` and confirm the configured database is `ebdnb`.
+2. Set a private `SEED_ADMIN_PASSWORD` in the ignored local `backend/.env`, then run `npm run seed` once. The seed does not print that password. Never use `--force` unless intentionally replacing non-seed app users.
+3. Do not rerun the seed after users create live app data. Run `npm run smoke -- --url <origin>` to verify Atlas, public listings and their photos.
+4. Add Render's outbound IP ranges to the existing Atlas network access list if Render cannot connect. The seed does not alter `ml_booking_records`.
 
 ## 10. Verify the live deployment
 

@@ -7,8 +7,20 @@ import { createCloudinaryStorage } from '../providers/storage/cloudinary.js';
 
 const assets = new URL('./assets/photos/', import.meta.url);
 
-export async function prepareSeedPhotos({ cloudinaryUrl } = {}) {
+export async function prepareSeedPhotos({ cloudinaryUrl, bundledAssets = false } = {}) {
   const manifest = JSON.parse(await readFile(new URL('manifest.json', assets), 'utf8'));
+  if (bundledAssets && !cloudinaryUrl)
+    return manifest.map((photo) => {
+      const url = `/seed-assets/${encodeURIComponent(photo.file)}`;
+      return {
+        url,
+        widths: Object.fromEntries([400, 800, 1600].map((width) => [width, url])),
+        publicId: `seed-${photo.id}`,
+        caption: photo.caption,
+        types: photo.types,
+        cover: photo.cover,
+      };
+    });
   const local = createLocalStorage();
   const remote = cloudinaryUrl ? createCloudinaryStorage(cloudinaryUrl) : null;
   async function prepare(photo) {

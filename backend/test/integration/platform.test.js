@@ -1,6 +1,6 @@
 import { beforeAll, afterAll, describe, it, expect } from 'vitest';
 import { Writable } from 'node:stream';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import request from 'supertest';
@@ -147,6 +147,13 @@ describe('platform and HTTP boundaries', () => {
       .expect(200)
       .expect('Content-Type', /text\/plain/)
       .expect(/Property photography credits/);
+    const [seedPhoto] = JSON.parse(
+      await readFile(new URL('../../seed/assets/photos/manifest.json', import.meta.url), 'utf8'),
+    );
+    await request(production)
+      .get(`/seed-assets/${seedPhoto.file}`)
+      .expect(200)
+      .expect('Content-Type', /image\/webp/);
     await request(production).get('/api/nope').expect(404).expect('Content-Type', /json/);
     await request(production).get('/missing.js').expect(404);
     await request(production).get('/api/dev/mail').expect(404);

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { expect, it } from 'vitest';
 import { reviewedPhotos } from '../../../scripts/photos-fetch.js';
+import { prepareSeedPhotos } from '../../seed/photos.js';
 
 it('bundles the reviewed, uniquely licensed property masters without private metadata', async () => {
   const assets = new URL('../../seed/assets/photos/', import.meta.url);
@@ -33,4 +34,14 @@ it('bundles the reviewed, uniquely licensed property masters without private met
     expect(metadata.xmp).toBeUndefined();
   }
   expect(hashes.size).toBe(manifest.length);
+});
+
+it('uses bundled reviewed photos for production seeds without a storage provider', async () => {
+  const photos = await prepareSeedPhotos({ bundledAssets: true });
+  expect(photos.length).toBeGreaterThanOrEqual(75);
+  expect(photos[0]).toMatchObject({
+    url: expect.stringMatching(/^\/seed-assets\/openverse-[\w-]+\.webp$/),
+    publicId: expect.stringMatching(/^seed-openverse-/),
+    widths: { 400: expect.any(String), 800: expect.any(String), 1600: expect.any(String) },
+  });
 });

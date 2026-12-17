@@ -100,6 +100,15 @@ export function createApp({
     if (!developmentOnly || env.NODE_ENV !== 'production') app.use('/api', createRouter());
   app.use('/api', notFound);
   app.use('/uploads', express.static(uploadsDirectory, { immutable: true, maxAge: '1y' }));
+  app.use(
+    '/seed-assets',
+    express.static(fileURLToPath(new URL('./seed/assets/photos/', import.meta.url)), {
+      immutable: true,
+      maxAge: '1y',
+      index: false,
+      dotfiles: 'deny',
+    }),
+  );
   app.get('/photo-credits', (req, res, next) => {
     res.vary('Accept');
     if (env.NODE_ENV === 'production' && req.get('Accept')?.includes('text/html')) return next();

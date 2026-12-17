@@ -137,5 +137,7 @@ it('blocks non-seed users including a seed-like email, preserves all data, and p
   ])
     expect(output.stdout + output.stderr).not.toContain(privateValue);
   expect(await User.exists({ email: 'demo-99@ebdbnb.test' })).toBeNull();
-  expect((await Listing.findOne().lean()).photos[0].url).toMatch(/^\/uploads\/seed-v1-/);
+  expect((await Listing.findOne().lean()).photos[0].url).toMatch(
+    /^\/seed-assets\/openverse-[\w-]+\.webp$/,
+  );
 });

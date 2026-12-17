@@ -75,7 +75,10 @@ export async function seedDatabase({
   const fixtures = buildFixtures(now(), privacySecret);
   await assertSeedUsers(fixtures, force);
   if (!identityOnly) {
-    const photos = await prepareSeedPhotos({ cloudinaryUrl });
+    const photos = await prepareSeedPhotos({
+      cloudinaryUrl,
+      bundledAssets: production && !cloudinaryUrl,
+    });
     fixtures.listings.forEach((listing, index) => {
       listing.photos = listingPhotos(photos, listing.propertyType, index);
     });
