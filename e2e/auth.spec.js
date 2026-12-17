@@ -69,6 +69,8 @@ test('J8 password reset through mailbox invalidates an existing browser session'
   try {
     await resetPage.goto('/login');
     await resetPage.getByRole('link', { name: 'Forgot password?' }).click();
+    // The destination is a lazy route. Wait for its form before filling the shared Email label.
+    await expect(resetPage.getByRole('heading', { name: 'Forgot your password?' })).toBeVisible();
     await resetPage.getByLabel('Email', { exact: true }).fill('guest@ebdbnb.test');
     const resetResponse = resetPage.waitForResponse(
       (response) =>
@@ -211,5 +213,6 @@ test('signup/login/draft editor accessibility and bad-link states', async ({ pag
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'docs/screenshots/draft-editor-mobile.png', fullPage: true });
   await page.goto('/signup');
+  await expect(page.getByRole('heading', { name: 'Make yourself at home' })).toBeVisible();
   await page.screenshot({ path: 'docs/screenshots/signup-mobile.png', fullPage: true });
 });
